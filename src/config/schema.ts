@@ -680,6 +680,7 @@ export const RULE_IDS = [
   "pure-param-mutation",
   "pure-instance-mutation",
   "call-unresolved",
+  "doc-throws",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
@@ -746,6 +747,8 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "pure-param-mutation": "warn",
   "pure-instance-mutation": "warn",
   "call-unresolved": "warn",
+  // Design 0005 phase 4.
+  "doc-throws": "warn",
 };
 
 export function severityOf(config: Config, rule: RuleId): RuleSeverity {

@@ -85,7 +85,7 @@ more. **An older installed version may lack them:** the `rules` tool (or
   throws only `Error` subclasses. Take each of these from a port passed as a parameter, or
   move the code to an `io` file. With `pure` set, these replace `env-input-direct` in `pure` files.
 - **Documented contract** (`doc-summary`, `doc-param`, `doc-returns`,
-  `doc-returns-variant`, `doc-type-property`, `port-method-kind`, `doc-io-file`). For a unit in a
+  `doc-returns-variant`, `doc-type-property`, `port-method-kind`, `doc-io-file`, `doc-throws`). For a unit in a
   `pure` file: a summary; `@param` for exactly the parameters; `@returns` unless void; in
   `@returns`, a code span for every value of a literal-union or enum result, every discriminant
   of a discriminated-union result, and `undefined` / `null` when the result can be one; a doc
@@ -94,6 +94,10 @@ more. **An older installed version may lack them:** the `rules` tool (or
   exactly one of its spellings: `"ok"`, `'ok'` or `ok` for the string `"ok"`; `Color.Red`, `Red`
   or the member's value for an enum member; `true`, `0`, `undefined`, `null` as written; for a
   discriminant also `kind: "ok"`. Destructured parameters need no `@param`.
+  `doc-throws`: one `@throws {@link X}` per error type that can leave the unit, no more. specgate
+  computes the set from `throw`, calls into `pure` functions, `@throws` of ports, built-ins such
+  as `JSON.parse`, and `pure.allow` throws, less what `catch` handles; check its message for the
+  exact names.
 
   ```ts
   /**

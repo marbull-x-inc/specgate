@@ -285,6 +285,33 @@ nothing. `@sideEffect` (block) is defined in `tsdoc.json` with its code spans re
 effect rules of 0005 phase 5. To accept one finding, write `@acceptFinding <rule> <item> <reason>`
 on the unit, with the item the message quotes (`@acceptFinding doc-param id the type says it`).
 
+### Exception flow
+
+`doc-throws` compares the `@throws {@link X}` tags of each function and method in a `pure` file
+with the error types that can leave it, by name (the last segment of `X`); both missing and
+extra tags are reported. The set is computed from the code:
+
+- `throw` of a value whose type is an `Error`: its class name.
+- A call or `new` into a function, method or constructor of a `pure` file: that function's set,
+  transitively; recursion is followed to a fixed point. A function expression counts where it is
+  passed to a call (`items.map((x) => parse(x))`), since the callee may run it; one stored or
+  returned counts when it is called. A higher-order function that only stores its callback is
+  therefore over-reported: accept that finding.
+- A call to anything else (a `@port` method, an `io` function, a declaration file): the
+  `@throws` tags on its declaration.
+- A call into a package: the `throws` that `pure.allow` declares for it, keyed by
+  `Class.method` or the function name.
+- Built-ins: `JSON.parse` (`SyntaxError`), `new URL` (`TypeError`), `encodeURI*` / `decodeURI*`
+  (`URIError`), `BigInt` (`RangeError`, `SyntaxError`), `structuredClone` (`DOMException`),
+  `repeat` on a string, `toFixed` / `toPrecision` on a number and `new Array(n)` (`RangeError`).
+- `Promise.reject(new X())`: `X`.
+- `try` / `catch`: a clause that never rethrows its binding removes everything from the `try`
+  block; one that rethrows keeps it, less the classes of branches `if (e instanceof X)` that do
+  not rethrow (`X` and its subclasses by `extends`, nominally; `Error` handles everything).
+  What the `catch` and `finally` blocks throw themselves is added.
+
+A call the checker cannot resolve adds nothing; `call-unresolved` reports it.
+
 ## Presets
 
 `dddTs` (`import { dddTs } from "@marbull-x-inc/specgate"`): application and domain directories as the

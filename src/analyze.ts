@@ -5,6 +5,7 @@ import { applyAccepted, readAccepted } from "./accepted.ts";
 import type { Config } from "./config/schema.ts";
 import { extractContract } from "./extract/contract.ts";
 import { packageEntries } from "./extract/entries.ts";
+import { extractExceptions } from "./extract/exceptions.ts";
 import { createProgramHost, type ProgramHost } from "./extract/program.ts";
 import { extractPurity } from "./extract/purity.ts";
 import { extractStructure } from "./extract/structure.ts";
@@ -108,6 +109,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
   const structure = config.pure ? extractStructure(host, config, surfaceFiles) : undefined;
   const contract = config.pure ? extractContract(host, config, parser, surface.units, surfaceFiles) : undefined;
   const pureFiles = structure ? structure.files.filter((f) => f.class === "pure").map((f) => f.path) : [];
+  const exceptions = config.pure ? extractExceptions(host, config, parser, surface.units) : undefined;
   const purity = structure
     ? {
         violations: extractPurity(
@@ -231,6 +233,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       },
       ...(contract ? { contract } : {}),
       ...(purity ? { purity } : {}),
+      ...(exceptions ? { exceptions } : {}),
     }),
     options.accepted === false ? new Set() : readAccepted(config),
   );
