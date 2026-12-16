@@ -34,6 +34,41 @@ export interface ProgramHost {
    * options (paths aliases, workspaces). `external`: resolved inside a package (node_modules).
    */
   resolveModule(specifier: string, fromFile: string): { file: string; external: boolean } | undefined;
+  /**
+   * The result of a callable, awaited: whether it is `void`, and the values a `@returns` comment
+   * must name (design 0005, `doc-returns-variant`). `declaration` is the function, method or
+   * method signature; `nameNode` gives the type when the declaration has no signature (a constant
+   * holding a function). `undefined` when neither is callable.
+   */
+  resultOf(declaration: ts.Node, nameNode: ts.Node): ResultShape | undefined;
+  /**
+   * Exported interfaces and object type aliases of this project that a callable takes or returns:
+   * through unions, intersections, arrays, `Promise` and the type arguments of library aliases
+   * such as `Readonly<T>` (design 0005, `doc-type-property`).
+   */
+  contractTypesOf(declaration: ts.Node, nameNode: ts.Node): ContractType[];
+}
+
+/** One value a `@returns` comment must name in a code span. */
+export interface ResultVariant {
+  kind: "literal" | "enum" | "discriminant" | "undefined" | "null";
+  /** The value as messages quote it: `ok` for the string `"ok"`, `Color.Red`, `true`, `undefined`. */
+  token: string;
+  /** Every code span that names it, compared exactly. */
+  spellings: string[];
+}
+
+export interface ResultShape {
+  /** `void` or `Promise<void>` (also `never`): nothing for `@returns` to document. */
+  void: boolean;
+  variants: ResultVariant[];
+}
+
+/** An object type of the contract, with the members whose doc comments are checked. */
+export interface ContractType {
+  name: string;
+  declaration: ts.InterfaceDeclaration | ts.TypeAliasDeclaration;
+  members: readonly ts.TypeElement[];
 }
 
 function parseTsconfig(root: string, tsconfigPath: string): ts.ParsedCommandLine | undefined {
@@ -127,6 +162,53 @@ export function createProgramHost(
     return map;
   };
 
+  const projectFiles = new Set(files.map((f) => f.fileName));
+
+  const signatureOf = (declaration: ts.Node, nameNode: ts.Node): ts.Signature | undefined => {
+    if (ts.isFunctionLike(declaration)) {
+      const signature = checker.getSignatureFromDeclaration(declaration);
+      if (signature) return signature;
+    }
+    return checker.getTypeAtLocation(nameNode).getCallSignatures()[0];
+  };
+  const isReference = (type: ts.Type): type is ts.TypeReference =>
+    checker.isArrayType(type) || checker.isTupleType(type);
+  const constituents = (type: ts.Type): readonly ts.Type[] => (type.isUnion() ? type.types : [type]);
+
+  /** The literal value a unit type stands for, with its spellings; `undefined` for any other type. */
+  const literalOf = (type: ts.Type): Omit<ResultVariant, "kind"> | undefined => {
+    const written = checker.typeToString(type);
+    if (type.flags & ts.TypeFlags.EnumLiteral && type.symbol !== undefined) {
+      const value = type.isStringLiteral() ? JSON.stringify(type.value) : type.isNumberLiteral() ? `${type.value}` : "";
+      return { token: written, spellings: [...new Set([written, type.symbol.name, ...(value ? [value] : [])])] };
+    }
+    if (type.isStringLiteral())
+      return { token: type.value, spellings: [JSON.stringify(type.value), `'${type.value}'`, type.value] };
+    if (type.flags & (ts.TypeFlags.NumberLiteral | ts.TypeFlags.BigIntLiteral | ts.TypeFlags.BooleanLiteral))
+      return { token: written, spellings: [written] };
+    return undefined;
+  };
+
+  /** A property every object member of the union has, typed as a literal; the first in declaration order. */
+  const discriminantOf = (objects: readonly ts.Type[]): ResultVariant[] => {
+    const [first] = objects;
+    if (first === undefined || objects.length < 2) return [];
+    for (const property of first.getProperties()) {
+      const values = objects.map((o) => {
+        const p = o.getProperty(property.name);
+        return p === undefined ? undefined : literalOf(checker.getTypeOfSymbol(p));
+      });
+      const known = values.flatMap((v) => (v === undefined ? [] : [v]));
+      if (known.length !== objects.length || new Set(known.map((v) => v.token)).size < 2) continue;
+      return known.map((v) => ({
+        kind: "discriminant",
+        token: v.token,
+        spellings: [...v.spellings, ...v.spellings.map((s) => `${property.name}: ${s}`)],
+      }));
+    }
+    return [];
+  };
+
   const host: ProgramHost = {
     root,
     program,
@@ -218,6 +300,64 @@ export function createProgramHost(
         )
         .map((p) => p.name)
         .filter((n) => !n.startsWith("__"));
+    },
+    resultOf(declaration, nameNode) {
+      const signature = signatureOf(declaration, nameNode);
+      if (!signature) return undefined;
+      const returned = signature.getReturnType();
+      const result = checker.getAwaitedType(returned) ?? returned;
+      const parts = constituents(result);
+      if (parts.every((t) => t.flags & (ts.TypeFlags.Void | ts.TypeFlags.Never))) return { void: true, variants: [] };
+      const variants: ResultVariant[] = [];
+      const objects: ts.Type[] = [];
+      // `boolean` is the union `true | false`: a plain boolean result names neither.
+      const booleans = parts.filter((t) => t.flags & ts.TypeFlags.BooleanLiteral);
+      for (const part of parts) {
+        if (part.flags & ts.TypeFlags.Undefined)
+          variants.push({ kind: "undefined", token: "undefined", spellings: ["undefined"] });
+        else if (part.flags & ts.TypeFlags.Null) variants.push({ kind: "null", token: "null", spellings: ["null"] });
+        else if (part.flags & ts.TypeFlags.BooleanLiteral && booleans.length > 1) continue;
+        else if (part.flags & ts.TypeFlags.Object) objects.push(part);
+        else {
+          const literal = literalOf(part);
+          if (literal) variants.push({ kind: part.flags & ts.TypeFlags.EnumLiteral ? "enum" : "literal", ...literal });
+        }
+      }
+      variants.push(...discriminantOf(objects));
+      const byToken = new Map<string, ResultVariant>();
+      for (const v of variants) if (!byToken.has(v.token)) byToken.set(v.token, v);
+      return { void: false, variants: [...byToken.values()] };
+    },
+    contractTypesOf(declaration, nameNode) {
+      const signature = signatureOf(declaration, nameNode);
+      if (!signature) return [];
+      const out = new Map<ts.Node, ContractType>();
+      const seen = new Set<ts.Type>();
+      const exported = (d: ts.Declaration): boolean =>
+        projectFiles.has(d.getSourceFile().fileName) &&
+        (ts.getCombinedModifierFlags(d) & ts.ModifierFlags.Export) !== 0;
+      const add = (d: ts.Declaration | undefined): boolean => {
+        if (d === undefined || !exported(d)) return false;
+        if (ts.isInterfaceDeclaration(d)) out.set(d, { name: d.name.text, declaration: d, members: d.members });
+        else if (ts.isTypeAliasDeclaration(d) && ts.isTypeLiteralNode(d.type))
+          out.set(d, { name: d.name.text, declaration: d, members: d.type.members });
+        else return false;
+        return true;
+      };
+      const visit = (type: ts.Type): void => {
+        if (seen.has(type)) return;
+        seen.add(type);
+        if (type.isUnionOrIntersection()) for (const t of type.types) visit(t);
+        if (isReference(type)) for (const t of checker.getTypeArguments(type)) visit(t);
+        const alias = type.aliasSymbol?.declarations?.[0];
+        if (alias !== undefined && add(alias)) return;
+        for (const t of type.aliasTypeArguments ?? []) visit(t);
+        for (const d of type.getSymbol()?.declarations ?? []) add(d);
+      };
+      for (const parameter of signature.getParameters()) visit(checker.getTypeOfSymbol(parameter));
+      const returned = signature.getReturnType();
+      visit(checker.getAwaitedType(returned) ?? returned);
+      return [...out.values()];
     },
   };
   return host;

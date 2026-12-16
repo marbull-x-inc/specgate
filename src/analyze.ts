@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import type ts from "typescript";
 import { applyAccepted, readAccepted } from "./accepted.ts";
 import type { Config } from "./config/schema.ts";
+import { extractContract } from "./extract/contract.ts";
 import { packageEntries } from "./extract/entries.ts";
 import { createProgramHost, type ProgramHost } from "./extract/program.ts";
 import { extractStructure } from "./extract/structure.ts";
@@ -104,6 +105,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
   const { parser, configMessages } = createTsdocParser(config.root);
   const surface = extractSurface(host, config, parser, surfaceFiles, testFiles, entries);
   const structure = config.pure ? extractStructure(host, config, surfaceFiles) : undefined;
+  const contract = config.pure ? extractContract(host, config, parser, surface.units, surfaceFiles) : undefined;
   const knownTargets = new Set(
     surface.units.flatMap((e) => [
       ...(e.unit.target ? [e.unit.target] : []),
@@ -213,6 +215,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
         ...(structure ? { pureFile: pureFileOf(structure.files) } : {}),
         ...(testResults ? { results: testResults } : {}),
       },
+      ...(contract ? { contract } : {}),
     }),
     options.accepted === false ? new Set() : readAccepted(config),
   );

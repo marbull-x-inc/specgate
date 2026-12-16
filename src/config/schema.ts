@@ -638,6 +638,13 @@ export const RULE_IDS = [
   "test-mocks-pure",
   "test-nondeterministic",
   "test-no-assertion",
+  "doc-summary",
+  "doc-param",
+  "doc-returns",
+  "doc-returns-variant",
+  "doc-type-property",
+  "port-method-kind",
+  "doc-io-file",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
@@ -683,6 +690,13 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "test-mocks-pure": "warn",
   "test-nondeterministic": "warn",
   "test-no-assertion": "warn",
+  "doc-summary": "warn",
+  "doc-param": "warn",
+  "doc-returns": "warn",
+  "doc-returns-variant": "warn",
+  "doc-type-property": "warn",
+  "port-method-kind": "warn",
+  "doc-io-file": "warn",
 };
 
 export function severityOf(config: Config, rule: RuleId): RuleSeverity {

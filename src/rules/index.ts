@@ -1,7 +1,9 @@
 import { type Config, RULE_IDS, type RuleId, severityOf } from "../config/schema.ts";
+import type { ContractExtraction } from "../extract/contract.ts";
 import { decisionMentioned } from "../extract/decisions.ts";
 import type { Decision, Finding, Report, Severity, TestCase, Unit } from "../ir/schema.ts";
 import { applyAcceptTags } from "./accept-tags.ts";
+import { evaluateContractRules } from "./contract.ts";
 import { escapeRegExp, evaluateDecisionRules, linkedTestsIndex } from "./decisions.ts";
 import { evaluateMutationRules, type MutationRuleInput } from "./mutation.ts";
 import { evaluateStructureRules, type StructureRuleInput } from "./structure.ts";
@@ -41,6 +43,8 @@ export interface RuleContext {
   structure?: StructureRuleInput;
   /** Tests linked by call, module mocks and `tests.results` (design 0005, phase 6). */
   testBodies?: Omit<TestRuleInput, "units" | "titleLinked">;
+  /** Documented-contract facts of `pure` units and `io` files (design 0005); absent when `pure` is unset. */
+  contract?: ContractExtraction;
 }
 
 /** `downgrade` lowers the configured severity one step (fail → warn, warn → info). */
@@ -77,6 +81,7 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
       },
       emit,
     );
+  if (ctx.contract) evaluateContractRules(ctx.contract, emit);
 
   for (const m of ctx.docMessages) emit("tsdoc-syntax", { message: m.text, file: m.file, line: m.line });
 
