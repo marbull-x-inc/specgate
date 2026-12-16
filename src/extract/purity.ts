@@ -25,7 +25,10 @@ export type PurityRuleId =
   | "pure-log"
   | "pure-module-state"
   | "pure-hidden-injection"
-  | "throw-non-error";
+  | "pure-param-mutation"
+  | "pure-instance-mutation"
+  | "throw-non-error"
+  | "call-unresolved";
 
 export interface PurityViolation {
   rule: PurityRuleId;
@@ -164,11 +167,15 @@ function isReference(id: ts.Identifier): boolean {
   return true;
 }
 
-/** `a.b[c].d` → `a`. */
-function rootIdentifier(expression: ts.Expression): ts.Identifier | undefined {
+function isThis(node: ts.Node): node is ts.ThisExpression {
+  return node.kind === ts.SyntaxKind.ThisKeyword;
+}
+
+/** `a.b[c].d` → `a`; `this.x.y` → `this`. */
+function rootIdentifier(expression: ts.Expression): ts.Identifier | ts.ThisExpression | undefined {
   let current: ts.Expression = expression;
   for (;;) {
-    if (ts.isIdentifier(current)) return current;
+    if (ts.isIdentifier(current) || isThis(current)) return current;
     if (ts.isPropertyAccessExpression(current) || ts.isElementAccessExpression(current)) current = current.expression;
     else if (ts.isParenthesizedExpression(current) || ts.isNonNullExpression(current)) current = current.expression;
     else return undefined;
@@ -246,10 +253,30 @@ export function extractPurity(
             d.parent.parent.parent === sf,
         );
     const typeText = (node: ts.Node): string => host.typeToString(node);
-    const reportStateChange = (target: ts.Expression, at: ts.Node): void => {
+    /** The parameter an identifier names, when it names one (destructured names included). */
+    const parameterOf = (id: ts.Identifier): ts.ParameterDeclaration | undefined => {
+      for (const d of host.declarationsOf(id)) {
+        let current: ts.Node = d;
+        while (ts.isBindingElement(current) || ts.isObjectBindingPattern(current) || ts.isArrayBindingPattern(current))
+          current = current.parent;
+        if (ts.isParameter(current) && current.getSourceFile() === sf) return current;
+      }
+      return undefined;
+    };
+    /** `rebinds`: an assignment or `++`, which on a bare name changes the binding, not the value. */
+    const reportStateChange = (target: ts.Expression, at: ts.Node, rebinds = false): void => {
       const root = rootIdentifier(target);
-      if (root !== undefined && isTopLevelBinding(root))
+      if (root === undefined) return;
+      if (!ts.isIdentifier(root)) {
+        if (!inConstructor(root))
+          report("pure-instance-mutation", at, at.getText(sf), "changes the instance outside its constructor");
+        return;
+      }
+      if (isTopLevelBinding(root))
         report("pure-module-state", at, at.getText(sf), `changes the module-level \`${root.text}\``);
+      // Rebinding the parameter itself changes nothing the caller holds.
+      else if (!(rebinds && root === target) && parameterOf(root) !== undefined)
+        report("pure-param-mutation", at, at.getText(sf), `changes the caller's \`${root.text}\``);
     };
 
     // Module level: bindings that can change, and statements that run on import.
@@ -291,17 +318,30 @@ export function extractPurity(
         }
       }
 
-      if (ts.isNewExpression(node) || ts.isCallExpression(node)) callViolations(node);
+      if (ts.isNewExpression(node) || ts.isCallExpression(node)) {
+        callViolations(node);
+        // `import()` and `super()` resolve differently; the I/O rules cover dynamic imports.
+        const special =
+          node.expression.kind === ts.SyntaxKind.ImportKeyword || node.expression.kind === ts.SyntaxKind.SuperKeyword;
+        if (!special && !host.callResolved(node))
+          report(
+            "call-unresolved",
+            node,
+            node.expression.getText(sf),
+            "calls through `any`, so what it does and throws is unknown",
+          );
+      }
 
       if (ts.isThrowStatement(node) && host.thrownKind(node.expression) === "other")
         report("throw-non-error", node, node.expression.getText(sf));
 
-      if (ts.isBinaryExpression(node) && isAssignment(node.operatorToken.kind)) reportStateChange(node.left, node);
+      if (ts.isBinaryExpression(node) && isAssignment(node.operatorToken.kind))
+        reportStateChange(node.left, node, true);
       if (
         (ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) &&
         (node.operator === ts.SyntaxKind.PlusPlusToken || node.operator === ts.SyntaxKind.MinusMinusToken)
       )
-        reportStateChange(node.operand, node);
+        reportStateChange(node.operand, node, true);
       if (ts.isDeleteExpression(node)) reportStateChange(node.expression, node);
 
       if (ts.isParameter(node) && node.initializer !== undefined) hiddenInjection(node, node.initializer);
@@ -432,6 +472,16 @@ export function extractPurity(
 function oneLine(text: string): string {
   const [first = "", ...rest] = text.split("\n");
   return rest.length > 0 ? `${first.trimEnd()} …` : first;
+}
+
+/** Whether `this` here is the instance a constructor is building (arrow functions see through). */
+function inConstructor(node: ts.Node): boolean {
+  for (let current = node.parent; !ts.isSourceFile(current); current = current.parent) {
+    if (ts.isConstructorDeclaration(current)) return true;
+    if (ts.isFunctionLike(current) && !ts.isArrowFunction(current)) return false;
+    if (ts.isPropertyDeclaration(current) || ts.isClassStaticBlockDeclaration(current)) return true;
+  }
+  return false;
 }
 
 function isAssignment(kind: ts.SyntaxKind): boolean {

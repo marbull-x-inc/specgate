@@ -99,6 +99,12 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
     "Design 0005, with `pure` set: a `pure` file has a module-level `let` / `var`, a top-level statement that runs on import, or changes a module-level value. Keep state in parameters and return values.",
   "pure-hidden-injection":
     "Design 0005, with `pure` set: a parameter's default builds a `@port` implementation, or a call in `pure.locators` fetches one. Make the caller pass the implementation.",
+  "pure-param-mutation":
+    "Design 0005, with `pure` set: a `pure` file changes a value reached from a parameter (assignment, `++`, `delete`, `push` / `set` / …, `Object.assign`). Return a new value instead.",
+  "pure-instance-mutation":
+    "Design 0005, with `pure` set: a method in a `pure` file changes `this` outside the constructor. Return a new instance or value instead.",
+  "call-unresolved":
+    "Design 0005, with `pure` set: a call in a `pure` file goes through `any`, so what it does and throws cannot be checked. Give the callee a type.",
   "throw-non-error":
     "Design 0005, with `pure` set: a `pure` file throws a value whose type is not an `Error`. Throw an `Error` subclass.",
   "unit-no-test":

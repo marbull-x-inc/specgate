@@ -677,6 +677,9 @@ export const RULE_IDS = [
   "pure-module-state",
   "pure-hidden-injection",
   "throw-non-error",
+  "pure-param-mutation",
+  "pure-instance-mutation",
+  "call-unresolved",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
@@ -740,6 +743,9 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "pure-module-state": "warn",
   "pure-hidden-injection": "warn",
   "throw-non-error": "warn",
+  "pure-param-mutation": "warn",
+  "pure-instance-mutation": "warn",
+  "call-unresolved": "warn",
 };
 
 export function severityOf(config: Config, rule: RuleId): RuleSeverity {

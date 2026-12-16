@@ -17,6 +17,8 @@ const PURITY_RULES = new Set([
   "pure-module-state",
   "pure-hidden-injection",
   "throw-non-error",
+  "pure-param-mutation",
+  "pure-instance-mutation",
 ]);
 
 function project(files: Record<string, string>): string {
@@ -294,6 +296,83 @@ export function d(f: () => void): void {
       ["throw-non-error", '"empty"'],
       ["throw-non-error", "{ code: 1 }"],
     ]);
+  });
+});
+
+describe("pure-param-mutation and pure-instance-mutation", () => {
+  test("changes to arguments and to this outside the constructor are reported; copies and rebinding are not", async () => {
+    const found = await purity({
+      "src/mutate.ts": `export interface Cart {
+  items: number[];
+  total: number;
+}
+export function add(cart: Cart, item: number): void {
+  cart.items.push(item);
+  cart.total += item;
+}
+export function rename({ meta }: { meta: { name: string } }): void {
+  meta.name = "x";
+}
+export function merge(target: Record<string, number>, source: Record<string, number>): void {
+  Object.assign(target, source);
+}
+export function append(list: number[], item: number): void {
+  list.push(item);
+}
+export function added(cart: Cart, item: number): Cart {
+  const items = [...cart.items];
+  items.push(item);
+  return { items, total: cart.total + item };
+}
+export function clamp(n: number): number {
+  n = Math.max(0, n);
+  return n;
+}
+export class Counter {
+  count = 0;
+  constructor(start: number) {
+    this.count = start;
+  }
+  increment(): void {
+    this.count++;
+  }
+  incremented(): Counter {
+    return new Counter(this.count + 1);
+  }
+}
+`,
+    });
+    expect(found).toEqual([
+      ["pure-param-mutation", "cart.items.push(item)"],
+      ["pure-param-mutation", "cart.total += item"],
+      ["pure-param-mutation", 'meta.name = "x"'],
+      ["pure-param-mutation", "Object.assign(target, source)"],
+      ["pure-param-mutation", "list.push(item)"],
+      ["pure-instance-mutation", "this.count++"],
+    ]);
+  });
+});
+
+describe("call-unresolved", () => {
+  test("a call through any is reported; typed calls, parameters of function type and super() are not", async () => {
+    const report = await reportOf(
+      project({
+        "src/calls.ts": `declare const loose: any;
+class Base {}
+export class Child extends Base {
+  constructor() {
+    super();
+  }
+}
+export function run(f: (n: number) => number, n: number): unknown {
+  return [loose.compute(n), f(n), Math.max(n, 1), new loose.Thing()];
+}
+`,
+      }),
+    );
+    expect(
+      report.findings.filter((f) => f.rule === "call-unresolved").map((f) => /"(.*)" /.exec(f.message)?.[1]),
+    ).toEqual(["loose.compute", "loose.Thing"]);
   });
 });
 

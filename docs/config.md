@@ -236,23 +236,26 @@ pure: { allow: { zod: { throws: { "ZodType.parse": "ZodError" } } } },
 
 ### Anti-patterns
 
-The `pure-*` rules and `throw-non-error` check every node of a `pure` file, module level
+The `pure-*` rules, `throw-non-error` and `call-unresolved` check every node of a `pure` file, module level
 included, not only unit bodies. A global counts only when no binding of the project shadows it:
 a parameter named `fetch` or a local `Date` is an injected value. In `pure` files these rules
 replace `env-input-direct`, which keeps reporting in other files and when `pure` is unset.
 
-| Rule                    | Reported                                                                                                                                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pure-clock`            | `Date.now`, `new Date()`, `Date()`, `performance.now`, `process.hrtime`, `Temporal.Now`                                                                                                                   |
-| `pure-locale`           | local `Date` getters and setters, `toString`; `toLocale*` and `Intl.*` without a locale (and `timeZone` for dates); `localeCompare` without a locale; `new Date(y, m, …)`; date strings without an offset |
-| `pure-random`           | `Math.random`, `crypto.randomUUID`, `crypto.getRandomValues`, random exports of `node:crypto`, value imports of `pure.random` modules                                                                     |
-| `pure-env`              | `process.env`, `process.argv`, `process.cwd`, `import.meta.env`, `Bun.env`, `Deno.env`                                                                                                                    |
-| `pure-io-global`        | `fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage`, `sessionStorage`, `indexedDB`, `document`, `window`, `navigator`                                                                                  |
-| `pure-timer`            | `setTimeout`, `setInterval`, `setImmediate`, `queueMicrotask`, `requestAnimationFrame`                                                                                                                    |
-| `pure-log`              | `console`, value imports of `pure.log` modules                                                                                                                                                            |
-| `pure-module-state`     | module-level `let` / `var`; top-level statements other than declarations; assignment, `++`, `delete`, mutating array or collection methods and `Object.assign` on a module-level binding                  |
-| `pure-hidden-injection` | a parameter default that builds a `@port` type; calls listed in `pure.locators`                                                                                                                           |
-| `throw-non-error`       | `throw` of a value whose type lacks `name` and `message` (a string, a plain object); `unknown` and `any` are not reported                                                                                 |
+| Rule                     | Reported                                                                                                                                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pure-clock`             | `Date.now`, `new Date()`, `Date()`, `performance.now`, `process.hrtime`, `Temporal.Now`                                                                                                                   |
+| `pure-locale`            | local `Date` getters and setters, `toString`; `toLocale*` and `Intl.*` without a locale (and `timeZone` for dates); `localeCompare` without a locale; `new Date(y, m, …)`; date strings without an offset |
+| `pure-random`            | `Math.random`, `crypto.randomUUID`, `crypto.getRandomValues`, random exports of `node:crypto`, value imports of `pure.random` modules                                                                     |
+| `pure-env`               | `process.env`, `process.argv`, `process.cwd`, `import.meta.env`, `Bun.env`, `Deno.env`                                                                                                                    |
+| `pure-io-global`         | `fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage`, `sessionStorage`, `indexedDB`, `document`, `window`, `navigator`                                                                                  |
+| `pure-timer`             | `setTimeout`, `setInterval`, `setImmediate`, `queueMicrotask`, `requestAnimationFrame`                                                                                                                    |
+| `pure-log`               | `console`, value imports of `pure.log` modules                                                                                                                                                            |
+| `pure-module-state`      | module-level `let` / `var`; top-level statements other than declarations; assignment, `++`, `delete`, mutating array or collection methods and `Object.assign` on a module-level binding                  |
+| `pure-hidden-injection`  | a parameter default that builds a `@port` type; calls listed in `pure.locators`                                                                                                                           |
+| `throw-non-error`        | `throw` of a value whose type lacks `name` and `message` (a string, a plain object); `unknown` and `any` are not reported                                                                                 |
+| `pure-param-mutation`    | assignment, `++`, `delete`, mutating array or collection methods and `Object.assign` on a value reached from a parameter (destructured ones included); rebinding the parameter itself is not reported     |
+| `pure-instance-mutation` | the same changes on `this` in a method, outside the constructor and property initializers                                                                                                                 |
+| `call-unresolved`        | a call or `new` the checker resolves to no declared signature (a call through `any`, an untyped package); `super()` and `import()` are not reported                                                       |
 
 Each finding quotes the expression as written; `@acceptFinding pure-clock "Date.now" <reason>` on
 the enclosing unit accepts it. Single-file checks that need no type information (floating
