@@ -594,7 +594,7 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "test-tautology": "warn",
   "decision-collection-truncated": "info",
   "mutant-survived": "warn",
-  "mutant-contradicts-guarantee": "fail",
+  "mutant-contradicts-guarantee": "warn",
   "unit-not-executed": "warn",
   "mutation-report-unreadable": "warn",
   "accept-tag-invalid": "fail",

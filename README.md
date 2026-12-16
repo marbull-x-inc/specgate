@@ -120,7 +120,7 @@ export default defineConfig({
 | `test-tautology`                                  | warn    | A linked test takes its cases from the collection the unit checks membership in, so removing an element cannot fail it                                                                    |
 | `decision-collection-truncated`                   | info    | A collection holds more elements than `decisions.collectionLimit`; the rest are not checked                                                                                               |
 | `mutant-survived`                                 | warn    | With `mutation.report`: a mutant no linked test failed on (Survived), or one no test ran in a unit the tests do run (NoCoverage). Names the decision on that line                         |
-| `mutant-contradicts-guarantee`                    | fail    | With `mutation.report`: a mutant survived on a value a guarantee or `@example` of the unit names (a `Value` mutant, or a `StringLiteral` on a decision). Names the guarantee              |
+| `mutant-contradicts-guarantee`                    | warn    | With `mutation.report`: a mutant survived on a value a guarantee or `@example` of the unit names (a `Value` mutant, or a `StringLiteral` on a decision). Names the guarantee              |
 | `unit-not-executed`                               | warn    | With `mutation.report`: a unit has linked tests, yet every mutant in it is NoCoverage (the tests stub it or call another implementation)                                                  |
 | `mutation-report-unreadable`                      | warn    | `mutation.report` is missing, not JSON, or not a mutation-testing-report-schema report; the mutation rules did not run                                                                    |
 | `accept-tag-invalid`                              | fail    | An `@acceptFinding` tag names an unknown rule, or gives no value or no reason                                                                                                             |
@@ -297,7 +297,7 @@ npx specgate-mutate --command "npx vitest run --bail=1 {files}"
 feature is on its branch until benchmark 0003 decides. Design: `docs/design/0004-value-mutants.md`.
 
 A survivor on a value the contract names is a broken promise rather than a gap in the tests, so
-it is reported as `mutant-contradicts-guarantee` (`fail`), naming the guarantee or example:
+it is reported as `mutant-contradicts-guarantee` (`warn`; design 0005 drops it), naming the guarantee or example:
 ``useCounter: `useCounter.ok.initial` names `0` ("starts at 0"), but the default `initialValue` 0 → 1 survived``.
 The value is the one a `Value` mutant changed, or the string a Stryker `StringLiteral` mutant
 changed in the decision on its line; the match is `decision-unspecified`'s, except that a
