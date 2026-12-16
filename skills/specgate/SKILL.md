@@ -66,7 +66,7 @@ runner). `check` writes `.specgate/report.json` (the IR), `summary.md` and `repo
 specgate is moving to design 0005 (`docs/design/0005-clean-structure-for-mutation.md` in the
 specgate repository): comments stay natural language; the items a comment must cover are built
 from the code and the types and matched only by exact tokens. The rules below (file classes and
-the documented contract, phases 1 and 3) are on specgate's `main` and ship in the first release
+the anti-patterns and the documented contract, phases 1, 2 and 3) are on specgate's `main` and ship in the first release
 after 0.7.0, as `warn`; they only run when the config sets `pure` (even to `{}`). Later phases add
 more. **An older installed version may lack them:** the `rules` tool (or
 `node_modules/@marbull-x-inc/specgate/tsdoc.json` for tags) lists only what is there.
@@ -76,6 +76,12 @@ more. **An older installed version may lack them:** the `rules` tool (or
   `composition` files (`import type` of a port is fine), I/O built-ins (`node:fs`, …) or packages
   outside `pure.allow`. Rules: `pure-imports-io`, `imports-composition`, `pure-io-module`,
   `pure-package`.
+- **Anti-patterns in `pure` files** (`pure-clock`, `pure-locale`, `pure-random`, `pure-env`,
+  `pure-io-global`, `pure-timer`, `pure-log`, `pure-module-state`, `pure-hidden-injection`,
+  `throw-non-error`). A `pure` file reads no clock, random source, environment, I/O global or
+  timer, does not log, keeps no module-level state, does not build its own port implementations
+  and throws only `Error` subclasses. Take each of these from a port passed as a parameter, or
+  move the code to an `io` file. With `pure` set, these replace `env-input-direct` in `pure` files.
 - **Documented contract** (`doc-summary`, `doc-param`, `doc-returns`,
   `doc-returns-variant`, `doc-type-property`, `port-method-kind`, `doc-io-file`). For a unit in a
   `pure` file: a summary; `@param` for exactly the parameters; `@returns` unless void; in

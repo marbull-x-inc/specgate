@@ -29,7 +29,7 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
   "uses-mismatch":
     "Ports called (including through private helpers) differ from `@uses` / `@modifies`. Make the tags list the ports the body really reaches.",
   "env-input-direct":
-    "`Date.now`, `new Date`, `Math.random`, `fetch`, … used directly. Take them through a port (a parameter or an injected member).",
+    "`Date.now`, `new Date`, `Math.random`, `fetch`, … used directly. Take them through a port (a parameter or an injected member). With `pure` set, the `pure-*` rules report these in `pure` files instead.",
   "decision-unspecified":
     "The implementation commits to a value (boundary, constant, output, match, member) that no guarantee names. Name it in a guarantee, or accept the finding with a reason.",
   "guarantee-on-non-unit":
@@ -81,6 +81,26 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
     "Design 0005, with `pure` set: a `@port` method carries neither `@query` nor `@command`, or both. Mark it `@query` (reads only) or `@command` (changes the state behind the port).",
   "doc-io-file":
     "Design 0005, with `pure` set: an `io` file has no `@packageDocumentation` comment. Add one saying what the file talks to.",
+  "pure-clock":
+    "Design 0005, with `pure` set: a `pure` file reads the clock (`Date.now`, `new Date()`, `Date()`, `performance.now`, `process.hrtime`, `Temporal.Now`). Take the time from a clock port passed as a parameter.",
+  "pure-locale":
+    "Design 0005, with `pure` set: a `pure` file depends on the machine's time zone or locale (local `Date` getters and setters, `toLocale*` and `Intl` without a locale or `timeZone`, `localeCompare` without a locale, `new Date(y, m, …)`, date strings without an offset). Use UTC methods and an explicit locale and time zone.",
+  "pure-random":
+    "Design 0005, with `pure` set: a `pure` file reads a random source (`Math.random`, `crypto.randomUUID`, random exports of `node:crypto`, modules in `pure.random`). Take ids and random values from a port.",
+  "pure-env":
+    "Design 0005, with `pure` set: a `pure` file reads the process environment (`process.env`, `process.argv`, `process.cwd`, `import.meta.env`, `Bun.env`, `Deno.env`). Pass the values in as parameters.",
+  "pure-io-global":
+    "Design 0005, with `pure` set: a `pure` file uses an I/O global (`fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage`, `document`, `window`, …). Reach it through a port implemented in an `io` file.",
+  "pure-timer":
+    "Design 0005, with `pure` set: a `pure` file schedules work (`setTimeout`, `setInterval`, `setImmediate`, `queueMicrotask`, `requestAnimationFrame`). Use a scheduler port.",
+  "pure-log":
+    "Design 0005, with `pure` set: a `pure` file uses `console` or imports a module in `pure.log`. Return the information as a value and log it in an `io` file.",
+  "pure-module-state":
+    "Design 0005, with `pure` set: a `pure` file has a module-level `let` / `var`, a top-level statement that runs on import, or changes a module-level value. Keep state in parameters and return values.",
+  "pure-hidden-injection":
+    "Design 0005, with `pure` set: a parameter's default builds a `@port` implementation, or a call in `pure.locators` fetches one. Make the caller pass the implementation.",
+  "throw-non-error":
+    "Design 0005, with `pure` set: a `pure` file throws a value whose type is not an `Error`. Throw an `Error` subclass.",
 };
 
 export interface RuleDescription {
