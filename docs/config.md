@@ -281,9 +281,31 @@ exact tokens, never by the meaning of its prose.
 A code span names a value when it is exactly one of its spellings: `"ok"`, `'ok'` or `ok` for the
 string `"ok"`; `Color.Red`, `Red` or the member's value for an enum member; `true`, `0`, `undefined`,
 `null` as written; and for a discriminant also `kind: "ok"`. A plain `boolean` result names
-nothing. `@sideEffect` (block) is defined in `tsdoc.json` with its code spans read, for the side
-effect rules of 0005 phase 5. To accept one finding, write `@acceptFinding <rule> <item> <reason>`
+nothing. To accept one finding, write `@acceptFinding <rule> <item> <reason>`
 on the unit, with the item the message quotes (`@acceptFinding doc-param id the type says it`).
+
+### Side effects
+
+A side effect is a call to a `@command` method of a `@port` interface. For each function and
+method of a `pure` file, specgate computes the bindings those calls go through, as written at the
+call without `this.` (`orders`, `deps.orders`), directly, in callbacks passed to calls, or through
+functions of `pure` files (a parameter of the helper maps to the caller's argument; a field
+reached through `this.helper()` stays as it is).
+
+| Rule                     | Reported                                                                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `side-effect-undeclared` | a computed binding no code span of `@sideEffect` names, or a non-empty set with no `@sideEffect`                              |
+| `side-effect-extra`      | a code span of `@sideEffect` naming a binding the unit reaches no `@command` on                                               |
+| `side-effect-partial`    | a path on which a command runs, then an error can leave the unit (a point of the exception flow below), outside a transaction |
+
+The path walk follows evaluation order, both branches of `if`, `?:` and `&&` / `||` / `??`, loop
+bodies twice, `catch` after any prefix of its `try`, and `finally` on every path. A call to a
+method in `sideEffects.transactions` is a transaction: commands and errors inside its callback
+are not reported, and once it returns, its commands count as done.
+
+| Option                     | Default | Meaning                                                                                                      |
+| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `sideEffects.transactions` | `[]`    | Methods that run their callback as one transaction, as `Interface.method` (`"Tx.run"`) or a bare method name |
 
 ### Exception flow
 

@@ -24,12 +24,19 @@ export interface ExceptionUnit {
   computed: string[];
   /** Error type names its `@throws {@link X}` tags name, in order (the last segment of `X`). */
   documented: string[];
+  /**
+   * The nodes of the unit's own body where an error can leave it: `throw` statements and calls,
+   * in source order. Phase 5 orders them against `@command` calls.
+   */
+  escapes: ts.Node[];
 }
 
 /** An error that can be thrown: its name, and its type when the checker knows it. */
 interface Thrown {
   name: string;
   type?: ts.Type;
+  /** Where, in the function being scanned, it can be thrown (a `throw` or a call). */
+  points: ts.Node[];
 }
 
 type ThrownSet = Map<string, Thrown>;
@@ -151,10 +158,12 @@ export function extractExceptions(
   let changed = false;
 
   const add = (set: ThrownSet, thrown: Thrown): void => {
-    if (!set.has(thrown.name)) set.set(thrown.name, thrown);
+    const known = set.get(thrown.name);
+    if (known === undefined) set.set(thrown.name, { ...thrown, points: [...thrown.points] });
+    else for (const p of thrown.points) if (!known.points.includes(p)) known.points.push(p);
   };
-  const addNames = (set: ThrownSet, names: readonly string[]): void => {
-    for (const name of names) add(set, { name });
+  const addNames = (set: ThrownSet, names: readonly string[], at?: ts.Node): void => {
+    for (const name of names) add(set, { name, points: at === undefined ? [] : [at] });
   };
 
   /** What a function body can throw; recursion reads the partial result, then iterates. */
@@ -213,7 +222,7 @@ export function extractExceptions(
   };
 
   const scanCall = (node: ts.CallExpression | ts.NewExpression, set: ThrownSet): void => {
-    addNames(set, builtinThrows(node));
+    addNames(set, builtinThrows(node), node);
     // `Promise.reject(new X())` rejects with X.
     if (
       ts.isCallExpression(node) &&
@@ -221,22 +230,24 @@ export function extractExceptions(
       node.expression.getText() === "Promise.reject" &&
       node.arguments[0] !== undefined
     )
-      addThrownValue(node.arguments[0], set);
+      addThrownValue(node.arguments[0], set, node);
     let declaration: ts.Node | undefined = host.calleeOf(node);
     if (declaration === undefined && ts.isNewExpression(node))
       declaration = host.declarationsOf(node.expression).find((d) => ts.isClassDeclaration(d));
     // A method signature of a class resolves to the class member; an implicit constructor to the class.
     if (declaration !== undefined && ts.isConstructorDeclaration(declaration) && declaration.body === undefined)
       declaration = declaration.parent;
-    if (declaration !== undefined) for (const t of throwsOfDeclaration(declaration).values()) add(set, t);
+    // In the caller, the call is where the callee's errors come from.
+    if (declaration !== undefined)
+      for (const t of throwsOfDeclaration(declaration).values()) add(set, { ...t, points: [node] });
   };
 
-  const addThrownValue = (expression: ts.Expression, set: ThrownSet): void => {
+  const addThrownValue = (expression: ts.Expression, set: ThrownSet, at: ts.Node): void => {
     const kind = host.thrownKind(expression);
     if (kind !== "error") return; // `unknown` rethrows are handled by the catch; the rest is `throw-non-error`
     const type = host.typeOf(expression);
     const name = host.nameOfType(type);
-    if (name !== undefined) add(set, { name, type });
+    if (name !== undefined) add(set, { name, type, points: [at] });
   };
 
   /**
@@ -317,7 +328,7 @@ export function extractExceptions(
       }
       if (ts.isThrowStatement(node)) {
         if (!(binding !== undefined && ts.isIdentifier(node.expression) && node.expression.text === binding))
-          addThrownValue(node.expression, set);
+          addThrownValue(node.expression, set, node);
       }
       if (ts.isCallExpression(node) || ts.isNewExpression(node)) scanCall(node, set);
       ts.forEachChild(node, visit);
@@ -354,6 +365,9 @@ export function extractExceptions(
       file: e.unit.file,
       line: comment === undefined ? e.unit.line : lineOf(sf, comment.pos),
       computed: [...(result.get(e.unit.id)?.keys() ?? [])].sort(),
+      escapes: [...new Set([...(result.get(e.unit.id)?.values() ?? [])].flatMap((t) => t.points))].sort(
+        (a, b) => a.getStart() - b.getStart(),
+      ),
       documented: (e.doc?.throws ?? []).flatMap((t) => (t.errorType === undefined ? [] : [lastSegment(t.errorType)])),
     };
   });
