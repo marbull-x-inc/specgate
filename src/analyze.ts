@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import type ts from "typescript";
 import { applyAccepted, readAccepted } from "./accepted.ts";
 import type { Config } from "./config/schema.ts";
 import { packageEntries } from "./extract/entries.ts";
@@ -8,7 +9,7 @@ import { extractStructure } from "./extract/structure.ts";
 import { type ExtractedUnit, extractSurface } from "./extract/surface.ts";
 import { extractTests } from "./extract/tests/index.ts";
 import { createTsdocParser } from "./extract/tsdoc-parser.ts";
-import { isReport, type Report, type Unit } from "./ir/schema.ts";
+import { type FileEntry, isReport, type Report, type Unit } from "./ir/schema.ts";
 import { valueMeasurement, valueOriginals } from "./mutants/index.ts";
 import {
   countMutants,
@@ -23,6 +24,7 @@ import { readRevision } from "./provenance/revision.ts";
 import { resolveReferences } from "./resolve/identifiers.ts";
 import { evaluateRules } from "./rules/index.ts";
 import { VALUE_MUTATOR } from "./rules/mutation.ts";
+import { readTestResults } from "./tests-report/index.ts";
 import { sha256 } from "./util/hash.ts";
 import { expandGlobs, fileExists, globToRegExp } from "./util/paths.ts";
 
@@ -108,9 +110,23 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       ...(e.unit.kind === "port" ? [e.unit.id] : []),
     ]),
   );
-  const testExtraction = extractTests(config, testFiles, config.tests.adapter, knownTargets);
+  // A call resolves to the declaration the checker returns: the function, method or variable
+  // declaration around the unit's name (design 0005, call linking).
+  const unitOf = new Map<ts.Node, string>();
+  for (const u of surface.units) {
+    unitOf.set(u.declaration, u.unit.id);
+    unitOf.set(u.nameNode.parent, u.unit.id);
+  }
+  const testExtraction = extractTests(config, testFiles, config.tests.adapter, knownTargets, { host, unitOf });
 
   const units: Unit[] = surface.units.map((u) => u.unit);
+  const testsByUnit = new Map<string, string[]>();
+  for (const t of testExtraction.cases)
+    for (const id of t.calls) testsByUnit.set(id, [...(testsByUnit.get(id) ?? []), `${t.file}:${t.line}`]);
+  for (const unit of units) {
+    const linked = testsByUnit.get(unit.id);
+    if (linked !== undefined && (unit.kind === "function" || unit.kind === "method")) unit.tests = linked;
+  }
   const testsByKey = new Map<string, string[]>();
   for (const t of testExtraction.tests) {
     const list = testsByKey.get(t.key) ?? [];
@@ -165,6 +181,8 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       ? mutationRead.mutants.length - mutation.result.mapped.length
       : undefined;
 
+  const testResults = readTestResults(config);
+
   const docMessages = [
     ...surface.docMessages,
     ...configMessages.map((text) => ({ file: "tsdoc.json", line: 1, text })),
@@ -189,6 +207,12 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       ...(mutation ? { mutation: originals ? { ...mutation, changedValue: valueOfMutant(originals) } : mutation } : {}),
       ...(decisionMeasured ? { decisionMeasured } : {}),
       ...(structure && config.pure ? { structure: { ...structure, allow: config.pure.allow } } : {}),
+      testBodies: {
+        cases: testExtraction.cases,
+        mocks: testExtraction.mocks,
+        ...(structure ? { pureFile: pureFileOf(structure.files) } : {}),
+        ...(testResults ? { results: testResults } : {}),
+      },
     }),
     options.accepted === false ? new Set() : readAccepted(config),
   );
@@ -232,6 +256,12 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
 export function exitCodeFor(report: Report, strict = false): number {
   if (report.mode === "advisory" && !strict) return 0;
   return report.summary.findings.fail > 0 ? 1 : 0;
+}
+
+/** Whether a path is a surface file of class `pure`; a file outside the surface is not. */
+function pureFileOf(files: readonly FileEntry[]): (path: string) => boolean {
+  const pure = new Set(files.filter((f) => f.class === "pure").map((f) => f.path));
+  return (path) => pure.has(path);
 }
 
 /** `mutation.exclude`: an entry is a unit id, or a glob over the unit's file. */

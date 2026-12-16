@@ -5,6 +5,7 @@ import { applyAcceptTags } from "./accept-tags.ts";
 import { escapeRegExp, evaluateDecisionRules, linkedTestsIndex } from "./decisions.ts";
 import { evaluateMutationRules, type MutationRuleInput } from "./mutation.ts";
 import { evaluateStructureRules, type StructureRuleInput } from "./structure.ts";
+import { evaluateTestRules, type TestRuleInput } from "./tests.ts";
 
 /**
  * Deterministic judgement rules.
@@ -38,6 +39,8 @@ export interface RuleContext {
   mutation?: Omit<MutationRuleInput, "linkedTests">;
   /** File classes and imports (design 0005); absent when `pure` is unset. */
   structure?: StructureRuleInput;
+  /** Tests linked by call, module mocks and `tests.results` (design 0005, phase 6). */
+  testBodies?: Omit<TestRuleInput, "units" | "titleLinked">;
 }
 
 /** `downgrade` lowers the configured severity one step (fail → warn, warn → info). */
@@ -65,6 +68,15 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
     for (const callee of u.operationCalls) callersOf.set(callee, [...(callersOf.get(callee) ?? []), u.id]);
 
   if (ctx.structure) evaluateStructureRules(ctx.structure, emit);
+  if (ctx.testBodies)
+    evaluateTestRules(
+      {
+        ...ctx.testBodies,
+        units: ctx.units,
+        titleLinked: new Set(ctx.tests.map((t) => `${t.file}:${t.line}`)),
+      },
+      emit,
+    );
 
   for (const m of ctx.docMessages) emit("tsdoc-syntax", { message: m.text, file: m.file, line: m.line });
 

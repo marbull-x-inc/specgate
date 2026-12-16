@@ -401,6 +401,13 @@
             ],
             "additionalProperties": false
           },
+          "tests": {
+            "description": "Tests whose body calls the unit (file:line), directly, through a function of the test file or an each table, resolved by the checker; functions and methods only",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "implHash": {
             "type": "string",
             "description": "sha256 of the implementation body text"
