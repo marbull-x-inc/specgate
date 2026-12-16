@@ -192,8 +192,10 @@ file, line, column and description, so a stale report measures nothing, and neit
 ## `files` and `pure`
 
 File classes of design 0005 (`docs/design/0005-clean-structure-for-mutation.md`). The structure
-rules (`pure-imports-io`, `imports-composition`, `pure-io-module`, `pure-package`) run only when
-`pure` is set, even to `{}`; the report then lists every surface file with its class in `files`.
+rules (`pure-imports-io`, `imports-composition`, `pure-io-module`, `pure-package`) and the
+documented-contract rules (`doc-summary`, `doc-param`, `doc-returns`, `doc-returns-variant`,
+`doc-type-property`, `port-method-kind`, `doc-io-file`) run only when `pure` is set, even to `{}`;
+the report then lists every surface file with its class in `files`.
 
 | Option                | Default | Meaning                                                                                                                                                                           |
 | --------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -215,6 +217,30 @@ anything under `node_modules` or outside `root` is a package. The I/O built-ins 
 files: { io: ["src/infra/**", "**/*.io.ts"], composition: ["src/main.ts"] },
 pure: { allow: { zod: { throws: { "ZodType.parse": "ZodError" } } } },
 ```
+
+### Documented contract
+
+The contract rules check units in `pure` files (exported functions, public methods of exported
+classes, `@port` interfaces) and the `io` files themselves. The list of items a comment must
+cover comes from the signature and the type checker; the comment is matched against it only by
+exact tokens, never by the meaning of its prose.
+
+| Rule                  | Items, from the code                                                                                                      | Matched against                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `doc-summary`         | the unit                                                                                                                  | a non-empty summary                                  |
+| `doc-param`           | parameter names (destructured parameters need none, and then an extra `@param` is not reported)                           | `@param` names, both ways                            |
+| `doc-returns`         | a result other than `void`, `Promise<void>` or `never`                                                                    | a `@returns` block                                   |
+| `doc-returns-variant` | the awaited result: literal-union values, enum members, discriminant values of a discriminated union, `undefined`, `null` | code spans of `@returns`                             |
+| `doc-type-property`   | properties of exported interfaces and object type aliases the unit takes or returns (through unions, arrays, `Promise`)   | a doc comment on each property                       |
+| `port-method-kind`    | methods of a `@port` interface                                                                                            | exactly one of the `@query` and `@command` modifiers |
+| `doc-io-file`         | `io` files                                                                                                                | a `@packageDocumentation` comment                    |
+
+A code span names a value when it is exactly one of its spellings: `"ok"`, `'ok'` or `ok` for the
+string `"ok"`; `Color.Red`, `Red` or the member's value for an enum member; `true`, `0`, `undefined`,
+`null` as written; and for a discriminant also `kind: "ok"`. A plain `boolean` result names
+nothing. `@sideEffect` (block) is defined in `tsdoc.json` with its code spans read, for the side
+effect rules of 0005 phase 5. To accept one finding, write `@acceptFinding <rule> <item> <reason>`
+on the unit, with the item the message quotes (`@acceptFinding doc-param id the type says it`).
 
 ## Presets
 
