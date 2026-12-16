@@ -50,6 +50,8 @@ export interface TestBody {
   calls: string[];
   /** Whether the body (or a test-file function it calls) calls `expect`, `assert` or `fc.assert` */
   asserts: boolean;
+  /** Whether the body (or a test-file function it calls) runs a property: `fc.assert` or `fc.check` */
+  properties: boolean;
   /** Clock, random, timer and network reads in the body or a test-file function it calls */
   nondeterministic: Array<{ expression: string; line: number }>;
   /**
@@ -642,7 +644,7 @@ const NETWORK_CALLS = new Set(["fetch", "globalThis.fetch", "window.fetch"]);
 /** Calls that replace the clock and the timers with fakes for the whole file. */
 const FAKE_CLOCK = new Set(["useFakeTimers", "setSystemTime"]);
 
-type BodyFacts = Pick<TestBody, "calls" | "asserts" | "nondeterministic" | "expected">;
+type BodyFacts = Pick<TestBody, "calls" | "asserts" | "properties" | "nondeterministic" | "expected">;
 
 /** The dotted name of a callee, `undefined` past anything but identifiers and property names. */
 function dottedName(expr: ts.Expression): string | undefined {
@@ -732,6 +734,7 @@ function bodyScanner(
     scan(body, tables) {
       const calls = new Set<string>();
       let asserts = false;
+      let properties = false;
       const nondeterministic: BodyFacts["nondeterministic"] = [];
       const expected = new Map<string, BodyFacts["expected"][number]>();
       const followed = new Set<ts.Node>();
@@ -782,6 +785,7 @@ function bodyScanner(
           const name = dottedName(n.expression);
           const parts = calleeParts(n.expression);
           if (parts?.some((p) => ASSERTION_CALLEES.has(p))) asserts = true;
+          if (name === "fc.assert" || name === "fc.check") properties = true;
           if (name !== undefined) {
             const nameNode = calleeName(n.expression);
             const isGlobal =
@@ -821,6 +825,7 @@ function bodyScanner(
       return {
         calls: [...calls].sort(),
         asserts,
+        properties,
         nondeterministic,
         expected: [...expected.values()],
       };

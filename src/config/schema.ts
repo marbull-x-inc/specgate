@@ -130,6 +130,11 @@ export interface Config {
    */
   sideEffects: { transactions: string[] };
   /**
+   * Property-based tests (design 0005, phase 7). `require`: globs of files whose functions and
+   * methods need a linked test that runs a property (`fc.assert` / `fc.check`); `pbt-missing`.
+   */
+  pbt: { require: string[] };
+  /**
    * Turns the structure rules on (unset: off). `allow`: the packages a `pure` file may import
    * values from, keyed by package name (`zod`, `@scope/name`, `node:path`); `throws` declares
    * the error types their calls throw (`{ "ZodType.parse": "ZodError" }`), read from phase 4 on.
@@ -169,6 +174,7 @@ export interface ConfigInput {
   resolve?: Partial<Config["resolve"]>;
   files?: Partial<Config["files"]>;
   sideEffects?: Partial<Config["sideEffects"]>;
+  pbt?: Partial<Config["pbt"]>;
   pure?: {
     allow?: Record<string, Partial<PureAllowance>>;
     random?: string[];
@@ -229,6 +235,7 @@ export function defaultConfig(): Config {
     resolve: { ignore: [], allowProgramTypes: true },
     files: { io: [], composition: [] },
     sideEffects: { transactions: [] },
+    pbt: { require: [] },
   };
 }
 
@@ -566,6 +573,11 @@ function applyInput(config: Config, input: unknown, label: string): void {
       config.sideEffects.transactions = v;
     });
   });
+  r.object("pbt", (x) => {
+    x.strings("require", (v) => {
+      config.pbt.require = v;
+    });
+  });
   r.object("pure", (p) => {
     const pure = config.pure ?? { allow: {}, random: [], log: [], locators: [] };
     p.packages("allow", (v) => {
@@ -697,6 +709,8 @@ export const RULE_IDS = [
   "side-effect-undeclared",
   "side-effect-extra",
   "side-effect-partial",
+  "pbt-missing",
+  "mutation-design-leak",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
@@ -769,6 +783,9 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "side-effect-undeclared": "warn",
   "side-effect-extra": "warn",
   "side-effect-partial": "warn",
+  // Design 0005 phase 7.
+  "pbt-missing": "warn",
+  "mutation-design-leak": "warn",
 };
 
 export function severityOf(config: Config, rule: RuleId): RuleSeverity {
