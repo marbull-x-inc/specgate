@@ -9,6 +9,7 @@ import { escapeRegExp, evaluateDecisionRules, linkedTestsIndex } from "./decisio
 import { evaluateMutationRules, type MutationRuleInput } from "./mutation.ts";
 import { evaluatePurityRules } from "./purity.ts";
 import { evaluateStructureRules, type StructureRuleInput } from "./structure.ts";
+import { evaluateTestRules, type TestRuleInput } from "./tests.ts";
 
 /**
  * Deterministic judgement rules.
@@ -42,6 +43,8 @@ export interface RuleContext {
   mutation?: Omit<MutationRuleInput, "linkedTests">;
   /** File classes and imports (design 0005); absent when `pure` is unset. */
   structure?: StructureRuleInput;
+  /** Tests linked by call, module mocks and `tests.results` (design 0005, phase 6). */
+  testBodies?: Omit<TestRuleInput, "units" | "titleLinked">;
   /** Documented-contract facts of `pure` units and `io` files (design 0005); absent when `pure` is unset. */
   contract?: ContractExtraction;
   /** Anti-patterns in `pure` files (design 0005); absent when `pure` is unset. */
@@ -73,6 +76,15 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
     for (const callee of u.operationCalls) callersOf.set(callee, [...(callersOf.get(callee) ?? []), u.id]);
 
   if (ctx.structure) evaluateStructureRules(ctx.structure, emit);
+  if (ctx.testBodies)
+    evaluateTestRules(
+      {
+        ...ctx.testBodies,
+        units: ctx.units,
+        titleLinked: new Set(ctx.tests.map((t) => `${t.file}:${t.line}`)),
+      },
+      emit,
+    );
   if (ctx.contract) evaluateContractRules(ctx.contract, emit);
   if (ctx.purity) evaluatePurityRules(ctx.purity.violations, emit);
 

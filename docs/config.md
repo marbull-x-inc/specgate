@@ -67,6 +67,12 @@ instead. A `@guarantee` anywhere else is reported by `guarantee-on-non-unit`.
 | `prefixRules`                                 | `[]`                                                      | `[{ id, throws?, prefix }]`, tried in order before `prefixes[kind]` when `gen` writes a title: the first rule whose `id` regular expression matches the guarantee id (and `throws`, if given, its error type) gives the prefix. Use it when a kind splits into categories, such as 4xx and 5xx errors.                                                                                                |
 | `arrange`                                     | unset                                                     | `{ sut?, port?, imports? }` templates for projects whose tests take the unit and its dependencies from a container. `sut` replaces `new Target(ports…)`; `port` replaces each port's stub; placeholders `{Target}`, `{operation}`, `{Port}`, `{member}`; `imports` are added as written. With `port` set, the frame, atomic and idempotent skeletons (which need recording stubs) become `test.todo`. |
 | `literalLimit`                                | `1000`                                                    | Most literal values recorded per test (`TestCase.literals`), which `decision-untested` and the `decision-unspecified` downgrade read.                                                                                                                                                                                                                                                                 |
+| `results`                                     | unset                                                     | Test results another tool wrote in the same CI job, relative to `root`, or a list of them: JUnit XML (Vitest, `bun test --reporter=junit`, jest-junit) or the JSON of `vitest --reporter=json` / `jest --json`. Turns `test-failed` on; each input that cannot be read gives its own `test-results-unreadable`. How results join to tests is described below.                                         |
+
+A result is joined to a test by file (equal, or one path a suffix of the other; a JUnit test case
+without a file matches any) and by full title: the `describe` titles and the test title joined
+with one space, as Jest and Vitest write `fullName`. An `each` title's placeholders (`%s`, `%i`,
+`$name`, `${…}`) match any text, and the test counts as failed when any of its rows failed.
 
 ## `ids`
 
@@ -208,6 +214,12 @@ the report then lists every surface file with its class in `files`.
 | `pure.random`         | `[]`    | Modules whose value imports generate ids or random values (`"uuid"`, `"nanoid"`); a `pure` file that imports one gets `pure-random`.                                              |
 | `pure.log`            | `[]`    | Modules whose value imports log (`"pino"`, `"./logger"`, as written in the import); a `pure` file that imports one gets `pure-log`.                                               |
 | `pure.locators`       | `[]`    | Calls that fetch an implementation from a container, by callee text or method name (`"container.get"`, `"getInstance"`); `pure-hidden-injection`.                                 |
+
+With `pure` set, two of the test completeness rules of 0005 phase 6 run too: `unit-no-test` (a
+function or method of a `pure` file that no test calls) and `test-mocks-pure` (a test mocks a
+`pure` module). A test calls a unit when its body, a function of the test file the body calls, or
+the `each` table of the test or an enclosing `describe` reaches the unit's declaration, resolved
+by the type checker; the report lists those tests in `units[].tests`.
 
 An import counts as a value import unless it is `import type`, `export type`, or names only
 `type` specifiers. A side-effect import (`import "x"`), `import()`, `require()` and

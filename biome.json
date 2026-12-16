@@ -4,6 +4,7 @@
     "includes": [
       "**",
       "!tests/fixtures/.work",
+      "!tests/fixtures/test-results",
       "!examples/shop-expected",
       "!schema",
       "!skills/**/SKILL.md",

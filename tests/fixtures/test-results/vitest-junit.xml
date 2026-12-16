@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="1" errors="0" time="0.004122708">
+    <testsuite name="math.test.ts" timestamp="2026-12-16T14:13:25.179Z" hostname="ci-runner" tests="7" failures="1" errors="0" skipped="1" time="0.004122708">
+        <testcase classname="math.test.ts" name="add &gt; adds two numbers" time="0.0007105">
+        </testcase>
+        <testcase classname="math.test.ts" name="add &gt; fails on purpose" time="0.002433708">
+            <failure message="expected 3 to be 4 // Object.is equality" type="AssertionError">
+AssertionError: expected 3 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 3
+
+ ❯ math.test.ts:9:23
+            </failure>
+        </testcase>
+        <testcase classname="math.test.ts" name="add &gt; is skipped" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="math.test.ts" name="add &gt; add(1, 1) is 2" time="0.000089875">
+        </testcase>
+        <testcase classname="math.test.ts" name="add &gt; add(2, 3) is 5" time="0.000070042">
+        </testcase>
+        <testcase classname="math.test.ts" name="add &gt; nested &gt; deep title" time="0.000060708">
+        </testcase>
+        <testcase classname="math.test.ts" name="top level" time="0.000051">
+        </testcase>
+    </testsuite>
+</testsuites>

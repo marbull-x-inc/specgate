@@ -101,6 +101,20 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
     "Design 0005, with `pure` set: a parameter's default builds a `@port` implementation, or a call in `pure.locators` fetches one. Make the caller pass the implementation.",
   "throw-non-error":
     "Design 0005, with `pure` set: a `pure` file throws a value whose type is not an `Error`. Throw an `Error` subclass.",
+  "unit-no-test":
+    "Design 0005, with `pure` set: no test calls a function or method of a `pure` file, directly, through a function of the test file or an `each` table. Write a test that calls it.",
+  "test-failed":
+    "With `tests.results`: a test linked by call or by title failed, or did not run, in the runner's JUnit XML or Vitest / Jest JSON. Fix the code or the test, and run the suite before `check`.",
+  "test-results-unreadable":
+    "An input of `tests.results` is missing or not a JUnit XML or Jest / Vitest JSON report, so `test-failed` did not run. Point `tests.results` at the file the runner writes in the same job.",
+  "test-expected-from-impl":
+    "A test compares a unit's result with a constant or function of the unit's own module, so the expected value moves with the implementation. Write the expected value as a literal in the test.",
+  "test-mocks-pure":
+    "Design 0005, with `pure` set: a test mocks a `pure` module (`vi.mock`, `jest.mock`, `mock.module`). Call the real code; fake only ports, passed in as parameters.",
+  "test-nondeterministic":
+    "A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.",
+  "test-no-assertion":
+    "A test calls no `expect`, `assert` or `fc.assert`, in its body or in a function of the test file it calls. Assert on the result.",
 };
 
 export interface RuleDescription {

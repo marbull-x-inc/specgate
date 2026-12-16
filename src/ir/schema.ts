@@ -173,6 +173,12 @@ export interface Unit {
   constantRanges?: Array<{ name: string; file: string; line: number; endLine: number }>;
   /** Mutants of the unit in the mutation report (`mutation.report`), when one was read. */
   mutation?: MutationCounts;
+  /**
+   * Tests whose body calls the unit (`file:line`), directly, through a function of the test file
+   * or an `each` table, resolved by the checker (design 0005). Functions and methods only;
+   * absent when no test calls it.
+   */
+  tests?: string[];
   /** sha256 of the implementation body text */
   implHash: string;
   guarantees: Guarantee[];
