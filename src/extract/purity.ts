@@ -1,0 +1,439 @@
+import ts from "typescript";
+import type { Config } from "../config/schema.ts";
+import type { Unit } from "../ir/schema.ts";
+import { absoluteFrom } from "../util/paths.ts";
+import { lineOf, type ProgramHost } from "./program.ts";
+import { builtinName, packageName } from "./structure.ts";
+
+/**
+ * Anti-patterns in `pure` files (design 0005, phase 2).
+ *
+ * @remarks
+ * Every node of a `pure` file is checked, not only unit bodies, so module-level code counts too.
+ * Globals are matched only when no binding of the project shadows them (`ProgramHost.isAmbient`):
+ * a local `const fetch = …` or a parameter named `clock` is an injected value, not a global.
+ * Each violation names the expression as written, so `@acceptFinding <rule> "<expression>" <reason>`
+ * on the enclosing unit accepts it.
+ */
+export type PurityRuleId =
+  | "pure-clock"
+  | "pure-locale"
+  | "pure-random"
+  | "pure-env"
+  | "pure-io-global"
+  | "pure-timer"
+  | "pure-log"
+  | "pure-module-state"
+  | "pure-hidden-injection"
+  | "throw-non-error";
+
+export interface PurityViolation {
+  rule: PurityRuleId;
+  file: string;
+  line: number;
+  /** The expression as written, quoted by the finding. */
+  expression: string;
+  /** Why it is a violation, when the rule has more than one reason. */
+  detail?: string;
+  /** The unit whose lines hold the violation; absent at module level outside every unit. */
+  unit?: string;
+}
+
+/** Property paths on globals, by rule. A longer access (`process.env.PORT`) is reported at its prefix. */
+const AMBIENT_PATHS: ReadonlyArray<readonly [string, PurityRuleId]> = [
+  ["Date.now", "pure-clock"],
+  ["performance.now", "pure-clock"],
+  ["process.hrtime", "pure-clock"],
+  ["Temporal.Now", "pure-clock"],
+  ["Math.random", "pure-random"],
+  ["crypto.randomUUID", "pure-random"],
+  ["crypto.getRandomValues", "pure-random"],
+  ["process.env", "pure-env"],
+  ["process.argv", "pure-env"],
+  ["process.cwd", "pure-env"],
+  ["import.meta.env", "pure-env"],
+  ["Bun.env", "pure-env"],
+  ["Deno.env", "pure-env"],
+];
+
+/** Globals that are I/O, timers or logging wherever they are referenced. */
+const AMBIENT_NAMES: ReadonlyMap<string, PurityRuleId> = new Map<string, PurityRuleId>([
+  ...[
+    "fetch",
+    "XMLHttpRequest",
+    "WebSocket",
+    "localStorage",
+    "sessionStorage",
+    "indexedDB",
+    "document",
+    "window",
+    "navigator",
+  ].map((n): [string, PurityRuleId] => [n, "pure-io-global"]),
+  ...["setTimeout", "setInterval", "setImmediate", "queueMicrotask", "requestAnimationFrame"].map(
+    (n): [string, PurityRuleId] => [n, "pure-timer"],
+  ),
+  ["console", "pure-log"],
+]);
+
+/** Exports of `node:crypto` that produce random values. */
+const CRYPTO_RANDOM: ReadonlySet<string> = new Set([
+  "randomUUID",
+  "randomBytes",
+  "randomInt",
+  "randomFill",
+  "randomFillSync",
+  "getRandomValues",
+]);
+
+/** `Date` methods that read or write local time (the time zone of the machine). */
+const LOCAL_DATE_METHODS: ReadonlySet<string> = new Set([
+  "getFullYear",
+  "getYear",
+  "getMonth",
+  "getDate",
+  "getDay",
+  "getHours",
+  "getMinutes",
+  "getTimezoneOffset",
+  "setFullYear",
+  "setYear",
+  "setMonth",
+  "setDate",
+  "setHours",
+  "setMinutes",
+  "toString",
+  "toDateString",
+  "toTimeString",
+]);
+
+const LOCALE_METHODS: ReadonlySet<string> = new Set(["toLocaleString", "toLocaleDateString", "toLocaleTimeString"]);
+
+/** `Intl` constructors that take a locale; `DateTimeFormat` also needs `timeZone`. */
+const INTL_CONSTRUCTORS: ReadonlySet<string> = new Set([
+  "DateTimeFormat",
+  "NumberFormat",
+  "Collator",
+  "PluralRules",
+  "RelativeTimeFormat",
+  "ListFormat",
+  "Segmenter",
+  "DisplayNames",
+  "DurationFormat",
+]);
+
+const ARRAY_MUTATORS: ReadonlySet<string> = new Set([
+  "push",
+  "pop",
+  "shift",
+  "unshift",
+  "splice",
+  "sort",
+  "reverse",
+  "fill",
+  "copyWithin",
+]);
+const COLLECTION_MUTATORS: ReadonlySet<string> = new Set(["set", "add", "delete", "clear"]);
+
+/** Top-level statements a `pure` module may hold: declarations, nothing that runs. */
+function isDeclarationStatement(statement: ts.Statement): boolean {
+  return (
+    ts.isImportDeclaration(statement) ||
+    ts.isImportEqualsDeclaration(statement) ||
+    ts.isExportDeclaration(statement) ||
+    ts.isExportAssignment(statement) ||
+    ts.isFunctionDeclaration(statement) ||
+    ts.isClassDeclaration(statement) ||
+    ts.isInterfaceDeclaration(statement) ||
+    ts.isTypeAliasDeclaration(statement) ||
+    ts.isEnumDeclaration(statement) ||
+    ts.isModuleDeclaration(statement) ||
+    ts.isVariableStatement(statement) ||
+    ts.isEmptyStatement(statement) ||
+    (ts.isExpressionStatement(statement) && ts.isStringLiteral(statement.expression)) // a directive
+  );
+}
+
+/** Whether an identifier is read as a value here, rather than naming a declaration or a property. */
+function isReference(id: ts.Identifier): boolean {
+  const parent = id.parent;
+  if (ts.isPropertyAccessExpression(parent) && parent.name === id) return false;
+  if (ts.isQualifiedName(parent)) return false;
+  if (ts.isBindingElement(parent) && parent.propertyName === id) return false;
+  if (ts.isShorthandPropertyAssignment(parent)) return true;
+  if ("name" in parent && parent.name === id) return false;
+  return true;
+}
+
+/** `a.b[c].d` → `a`. */
+function rootIdentifier(expression: ts.Expression): ts.Identifier | undefined {
+  let current: ts.Expression = expression;
+  for (;;) {
+    if (ts.isIdentifier(current)) return current;
+    if (ts.isPropertyAccessExpression(current) || ts.isElementAccessExpression(current)) current = current.expression;
+    else if (ts.isParenthesizedExpression(current) || ts.isNonNullExpression(current)) current = current.expression;
+    else return undefined;
+  }
+}
+
+/** A date string read in local time: anything but a bare ISO date or a date-time with an offset. */
+function isLocalDateString(text: string): boolean {
+  if (/^\d{4}(-\d{2}(-\d{2})?)?$/.test(text)) return false; // ISO date only: UTC by the spec
+  return !/(Z|[+-]\d{2}:?\d{2})$/i.test(text.trim());
+}
+
+function hasTimeZoneOption(options: ts.Expression | undefined): boolean {
+  return (
+    options !== undefined &&
+    ts.isObjectLiteralExpression(options) &&
+    options.properties.some((p) => p.name !== undefined && ts.isIdentifier(p.name) && p.name.text === "timeZone")
+  );
+}
+
+function givesLocale(argument: ts.Expression | undefined): boolean {
+  return argument !== undefined && !(ts.isIdentifier(argument) && argument.text === "undefined");
+}
+
+export function extractPurity(
+  host: ProgramHost,
+  config: Config,
+  pureFiles: readonly string[],
+  units: readonly Unit[],
+  portNames: ReadonlySet<string>,
+): PurityViolation[] {
+  const pure = config.pure;
+  if (pure === undefined) return [];
+  const randomModules = new Set(pure.random);
+  const logModules = new Set(pure.log);
+  const locators = new Set(pure.locators);
+  const out: PurityViolation[] = [];
+
+  for (const file of pureFiles) {
+    const sf = host.program.getSourceFile(absoluteFrom(config.root, file));
+    if (sf === undefined) continue;
+    const unitsHere = units.filter((u) => u.file === file).sort((a, b) => a.endLine - a.line - (b.endLine - b.line));
+    const report = (rule: PurityRuleId, node: ts.Node, expression: string, detail?: string): void => {
+      const line = lineOf(sf, node.getStart(sf));
+      const unit = unitsHere.find((u) => u.line <= line && line <= u.endLine)?.id;
+      out.push({
+        rule,
+        file,
+        line,
+        expression: oneLine(expression),
+        ...(detail !== undefined ? { detail } : {}),
+        ...(unit !== undefined ? { unit } : {}),
+      });
+    };
+    const ambient = (id: ts.Identifier): boolean => host.isAmbient(id);
+    /** `Date.now` for an access on an unshadowed global; `import.meta.env` too. */
+    const ambientPath = (expression: ts.Expression): string | undefined => {
+      if (ts.isIdentifier(expression)) return ambient(expression) ? expression.text : undefined;
+      if (ts.isMetaProperty(expression)) return expression.getText(sf);
+      if (ts.isPropertyAccessExpression(expression)) {
+        const base = ambientPath(expression.expression);
+        return base === undefined ? undefined : `${base}.${expression.name.text}`;
+      }
+      return undefined;
+    };
+    const isTopLevelBinding = (id: ts.Identifier): boolean =>
+      host
+        .declarationsOf(id)
+        .some(
+          (d) =>
+            ts.isVariableDeclaration(d) &&
+            d.getSourceFile() === sf &&
+            ts.isVariableDeclarationList(d.parent) &&
+            ts.isVariableStatement(d.parent.parent) &&
+            d.parent.parent.parent === sf,
+        );
+    const typeText = (node: ts.Node): string => host.typeToString(node);
+    const reportStateChange = (target: ts.Expression, at: ts.Node): void => {
+      const root = rootIdentifier(target);
+      if (root !== undefined && isTopLevelBinding(root))
+        report("pure-module-state", at, at.getText(sf), `changes the module-level \`${root.text}\``);
+    };
+
+    // Module level: bindings that can change, and statements that run on import.
+    for (const statement of sf.statements) {
+      if (!isDeclarationStatement(statement)) {
+        report("pure-module-state", statement, statement.getText(sf), "runs when the module is imported");
+      } else if (
+        ts.isVariableStatement(statement) &&
+        (ts.getCombinedNodeFlags(statement.declarationList) & ts.NodeFlags.Const) === 0
+      ) {
+        for (const d of statement.declarationList.declarations)
+          report("pure-module-state", d, d.name.getText(sf), "a module-level binding that can be reassigned");
+      }
+    }
+
+    const visit = (node: ts.Node): void => {
+      if (ts.isTypeNode(node) && !ts.isExpressionWithTypeArguments(node)) return;
+      if (ts.isImportDeclaration(node)) {
+        importViolations(node);
+        return;
+      }
+
+      if (ts.isPropertyAccessExpression(node) || ts.isMetaProperty(node)) {
+        const path = ambientPath(node);
+        const hit = path === undefined ? undefined : AMBIENT_PATHS.find(([p]) => p === path);
+        if (hit !== undefined) report(hit[1], node, path ?? hit[0]);
+        if (ts.isPropertyAccessExpression(node) && path?.startsWith("globalThis.")) {
+          const rule = AMBIENT_NAMES.get(node.name.text);
+          if (rule !== undefined) report(rule, node, path);
+        }
+      }
+
+      if (ts.isIdentifier(node) && isReference(node)) {
+        const rule = AMBIENT_NAMES.get(node.text);
+        if (rule !== undefined && ambient(node)) {
+          const shown =
+            ts.isPropertyAccessExpression(node.parent) && node.parent.expression === node ? node.parent : node;
+          report(rule, node, shown.getText(sf));
+        }
+      }
+
+      if (ts.isNewExpression(node) || ts.isCallExpression(node)) callViolations(node);
+
+      if (ts.isThrowStatement(node) && host.thrownKind(node.expression) === "other")
+        report("throw-non-error", node, node.expression.getText(sf));
+
+      if (ts.isBinaryExpression(node) && isAssignment(node.operatorToken.kind)) reportStateChange(node.left, node);
+      if (
+        (ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) &&
+        (node.operator === ts.SyntaxKind.PlusPlusToken || node.operator === ts.SyntaxKind.MinusMinusToken)
+      )
+        reportStateChange(node.operand, node);
+      if (ts.isDeleteExpression(node)) reportStateChange(node.expression, node);
+
+      if (ts.isParameter(node) && node.initializer !== undefined) hiddenInjection(node, node.initializer);
+
+      ts.forEachChild(node, visit);
+    };
+
+    const callViolations = (node: ts.CallExpression | ts.NewExpression): void => {
+      const callee = node.expression;
+      const args = node.arguments ?? [];
+      const isNew = ts.isNewExpression(node);
+      // Clock: `new Date()` and `Date()` read now; `new Date(y, m, …)` and date strings read local time.
+      if (ts.isIdentifier(callee) && callee.text === "Date" && ambient(callee)) {
+        if (!isNew || args.length === 0) report("pure-clock", node, node.getText(sf));
+        else if (args.length >= 2)
+          report("pure-locale", node, node.getText(sf), "builds a date in the local time zone");
+        else if (args[0] !== undefined && ts.isStringLiteralLike(args[0]) && isLocalDateString(args[0].text))
+          report(
+            "pure-locale",
+            node,
+            node.getText(sf),
+            "parses a date string without an offset in the local time zone",
+          );
+      }
+      if (ts.isPropertyAccessExpression(callee)) {
+        const method = callee.name.text;
+        const path = ambientPath(callee);
+        if (
+          path === "Date.parse" &&
+          args[0] !== undefined &&
+          ts.isStringLiteralLike(args[0]) &&
+          isLocalDateString(args[0].text)
+        )
+          report(
+            "pure-locale",
+            node,
+            node.getText(sf),
+            "parses a date string without an offset in the local time zone",
+          );
+        if (path?.startsWith("Intl.") && INTL_CONSTRUCTORS.has(method)) {
+          const needsZone = method === "DateTimeFormat";
+          if (!givesLocale(args[0]) || (needsZone && !hasTimeZoneOption(args[1])))
+            report(
+              "pure-locale",
+              node,
+              node.getText(sf),
+              needsZone ? "needs an explicit locale and timeZone" : "needs an explicit locale",
+            );
+        }
+        if (path === undefined) {
+          const receiverIsDate = typeText(callee.expression) === "Date";
+          if (receiverIsDate && LOCAL_DATE_METHODS.has(method))
+            report("pure-locale", node, node.getText(sf), "reads or writes local time");
+          if (LOCALE_METHODS.has(method)) {
+            const needsZone = receiverIsDate || method !== "toLocaleString";
+            if (!givesLocale(args[0]) || (needsZone && !hasTimeZoneOption(args[1])))
+              report(
+                "pure-locale",
+                node,
+                node.getText(sf),
+                needsZone ? "needs an explicit locale and timeZone" : "needs an explicit locale",
+              );
+          }
+          if (method === "localeCompare" && args.length < 2)
+            report("pure-locale", node, node.getText(sf), "needs an explicit locale");
+          // State: mutating a module-level array or collection.
+          const receiverType = typeText(callee.expression);
+          const isArray = /\[\]$/.test(receiverType) || /^Array</.test(receiverType);
+          const isCollection = /^(Map|Set|WeakMap|WeakSet)</.test(receiverType);
+          if ((isArray && ARRAY_MUTATORS.has(method)) || (isCollection && COLLECTION_MUTATORS.has(method)))
+            reportStateChange(callee.expression, node);
+        }
+        if (path === "Object.assign" && args[0] !== undefined) reportStateChange(args[0], node);
+      }
+      // Locators: a call that fetches an implementation from a container.
+      const calleeText = callee.getText(sf);
+      const calleeName = ts.isPropertyAccessExpression(callee)
+        ? callee.name.text
+        : ts.isIdentifier(callee)
+          ? callee.text
+          : "";
+      if (locators.has(calleeText) || locators.has(calleeName))
+        report("pure-hidden-injection", node, calleeText, "fetches an implementation instead of receiving it");
+    };
+
+    const hiddenInjection = (param: ts.ParameterDeclaration, initializer: ts.Expression): void => {
+      if (!ts.isNewExpression(initializer) && !ts.isCallExpression(initializer)) return;
+      const typeName =
+        param.type !== undefined && ts.isTypeReferenceNode(param.type)
+          ? param.type.typeName.getText(sf)
+          : typeText(param);
+      if (portNames.has(typeName))
+        report(
+          "pure-hidden-injection",
+          param,
+          param.getText(sf),
+          `builds a default \`${typeName}\` instead of receiving one from the caller`,
+        );
+    };
+
+    const importViolations = (node: ts.ImportDeclaration): void => {
+      if (!ts.isStringLiteral(node.moduleSpecifier)) return;
+      const clause = node.importClause;
+      if (clause?.isTypeOnly) return;
+      const specifier = node.moduleSpecifier.text;
+      const names = [specifier, packageName(specifier)];
+      if (names.some((n) => randomModules.has(n)))
+        report("pure-random", node, specifier, "generates ids or random values");
+      if (names.some((n) => logModules.has(n))) report("pure-log", node, specifier);
+      if (builtinName(specifier) === "node:crypto" && clause !== undefined) {
+        const bindings = clause.namedBindings;
+        if (clause.name !== undefined || (bindings !== undefined && ts.isNamespaceImport(bindings)))
+          report("pure-random", node, specifier, "gives access to random values");
+        else if (bindings !== undefined)
+          for (const element of bindings.elements) {
+            const imported = (element.propertyName ?? element.name).text;
+            if (!element.isTypeOnly && CRYPTO_RANDOM.has(imported)) report("pure-random", element, imported);
+          }
+      }
+    };
+
+    visit(sf);
+  }
+  return out.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.rule.localeCompare(b.rule));
+}
+
+/** The first line of a multi-line expression, with "…" when the rest is cut. */
+function oneLine(text: string): string {
+  const [first = "", ...rest] = text.split("\n");
+  return rest.length > 0 ? `${first.trimEnd()} …` : first;
+}
+
+function isAssignment(kind: ts.SyntaxKind): boolean {
+  return kind >= ts.SyntaxKind.FirstAssignment && kind <= ts.SyntaxKind.LastAssignment;
+}

@@ -200,7 +200,8 @@ file, line, column and description, so a stale report measures nothing, and neit
 File classes of design 0005 (`docs/design/0005-clean-structure-for-mutation.md`). The structure
 rules (`pure-imports-io`, `imports-composition`, `pure-io-module`, `pure-package`) and the
 documented-contract rules (`doc-summary`, `doc-param`, `doc-returns`, `doc-returns-variant`,
-`doc-type-property`, `port-method-kind`, `doc-io-file`) run only when `pure` is set, even to `{}`;
+`doc-type-property`, `port-method-kind`, `doc-io-file`) and the anti-pattern rules below run only
+when `pure` is set, even to `{}`;
 the report then lists every surface file with its class in `files`.
 
 | Option                | Default | Meaning                                                                                                                                                                           |
@@ -210,6 +211,9 @@ the report then lists every surface file with its class in `files`.
 | `pure`                | unset   | Turns the structure rules on. Every surface file that is neither `io` nor `composition` is `pure`.                                                                                |
 | `pure.allow`          | `{}`    | Packages a `pure` file may import values from, keyed by package name (`"zod"`, `"@scope/name"`; a built-in with or without `node:`). Presets' entries are merged with the repo's. |
 | `pure.allow.*.throws` | `{}`    | Error types the package's calls throw (`{ "ZodType.parse": "ZodError" }`). Recorded now; the exception-flow rules of 0005 phase 4 read it.                                        |
+| `pure.random`         | `[]`    | Modules whose value imports generate ids or random values (`"uuid"`, `"nanoid"`); a `pure` file that imports one gets `pure-random`.                                              |
+| `pure.log`            | `[]`    | Modules whose value imports log (`"pino"`, `"./logger"`, as written in the import); a `pure` file that imports one gets `pure-log`.                                               |
+| `pure.locators`       | `[]`    | Calls that fetch an implementation from a container, by callee text or method name (`"container.get"`, `"getInstance"`); `pure-hidden-injection`.                                 |
 
 With `pure` set, two of the test completeness rules of 0005 phase 6 run too: `unit-no-test` (a
 function or method of a `pure` file that no test calls) and `test-mocks-pure` (a test mocks a
@@ -229,6 +233,30 @@ anything under `node_modules` or outside `root` is a package. The I/O built-ins 
 files: { io: ["src/infra/**", "**/*.io.ts"], composition: ["src/main.ts"] },
 pure: { allow: { zod: { throws: { "ZodType.parse": "ZodError" } } } },
 ```
+
+### Anti-patterns
+
+The `pure-*` rules and `throw-non-error` check every node of a `pure` file, module level
+included, not only unit bodies. A global counts only when no binding of the project shadows it:
+a parameter named `fetch` or a local `Date` is an injected value. In `pure` files these rules
+replace `env-input-direct`, which keeps reporting in other files and when `pure` is unset.
+
+| Rule                    | Reported                                                                                                                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pure-clock`            | `Date.now`, `new Date()`, `Date()`, `performance.now`, `process.hrtime`, `Temporal.Now`                                                                                                                   |
+| `pure-locale`           | local `Date` getters and setters, `toString`; `toLocale*` and `Intl.*` without a locale (and `timeZone` for dates); `localeCompare` without a locale; `new Date(y, m, …)`; date strings without an offset |
+| `pure-random`           | `Math.random`, `crypto.randomUUID`, `crypto.getRandomValues`, random exports of `node:crypto`, value imports of `pure.random` modules                                                                     |
+| `pure-env`              | `process.env`, `process.argv`, `process.cwd`, `import.meta.env`, `Bun.env`, `Deno.env`                                                                                                                    |
+| `pure-io-global`        | `fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage`, `sessionStorage`, `indexedDB`, `document`, `window`, `navigator`                                                                                  |
+| `pure-timer`            | `setTimeout`, `setInterval`, `setImmediate`, `queueMicrotask`, `requestAnimationFrame`                                                                                                                    |
+| `pure-log`              | `console`, value imports of `pure.log` modules                                                                                                                                                            |
+| `pure-module-state`     | module-level `let` / `var`; top-level statements other than declarations; assignment, `++`, `delete`, mutating array or collection methods and `Object.assign` on a module-level binding                  |
+| `pure-hidden-injection` | a parameter default that builds a `@port` type; calls listed in `pure.locators`                                                                                                                           |
+| `throw-non-error`       | `throw` of a value whose type lacks `name` and `message` (a string, a plain object); `unknown` and `any` are not reported                                                                                 |
+
+Each finding quotes the expression as written; `@acceptFinding pure-clock "Date.now" <reason>` on
+the enclosing unit accepts it. Single-file checks that need no type information (floating
+promises, swallowed `catch`, unbounded loops, complexity) are left to Biome or ESLint.
 
 ### Documented contract
 

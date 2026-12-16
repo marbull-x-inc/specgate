@@ -200,6 +200,9 @@ describe("config", () => {
     });
     expect(config.pure).toEqual({
       allow: { zod: { throws: { "ZodType.parse": "ZodError" } }, "date-fns": { throws: {} } },
+      random: [],
+      log: [],
+      locators: [],
     });
     expect(config.files).toEqual({ io: [], composition: [] });
   });

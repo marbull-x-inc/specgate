@@ -6,6 +6,7 @@ import type { Config } from "./config/schema.ts";
 import { extractContract } from "./extract/contract.ts";
 import { packageEntries } from "./extract/entries.ts";
 import { createProgramHost, type ProgramHost } from "./extract/program.ts";
+import { extractPurity } from "./extract/purity.ts";
 import { extractStructure } from "./extract/structure.ts";
 import { type ExtractedUnit, extractSurface } from "./extract/surface.ts";
 import { extractTests } from "./extract/tests/index.ts";
@@ -106,6 +107,19 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
   const surface = extractSurface(host, config, parser, surfaceFiles, testFiles, entries);
   const structure = config.pure ? extractStructure(host, config, surfaceFiles) : undefined;
   const contract = config.pure ? extractContract(host, config, parser, surface.units, surfaceFiles) : undefined;
+  const pureFiles = structure ? structure.files.filter((f) => f.class === "pure").map((f) => f.path) : [];
+  const purity = structure
+    ? {
+        violations: extractPurity(
+          host,
+          config,
+          pureFiles,
+          surface.units.map((u) => u.unit),
+          new Set(surface.ports.map((p) => p.name)),
+        ),
+        pureFiles: new Set(pureFiles),
+      }
+    : undefined;
   const knownTargets = new Set(
     surface.units.flatMap((e) => [
       ...(e.unit.target ? [e.unit.target] : []),
@@ -216,6 +230,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
         ...(testResults ? { results: testResults } : {}),
       },
       ...(contract ? { contract } : {}),
+      ...(purity ? { purity } : {}),
     }),
     options.accepted === false ? new Set() : readAccepted(config),
   );
