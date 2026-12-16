@@ -7,6 +7,7 @@ import { scaffoldDocs } from "./commands/scaffold.ts";
 import { loadConfig } from "./config/load.ts";
 import { renderDocs, writeDocs } from "./docs/index.ts";
 import { generateTests } from "./gen/index.ts";
+import { serveStdio, specgateServer } from "./mcp/server.ts";
 import { listValueMutants, writeValueMutants } from "./mutants/index.ts";
 import { renderConsole, writeReportFiles } from "./report/index.ts";
 import { relativeTo } from "./util/paths.ts";
@@ -20,6 +21,7 @@ Commands
   check      Judge guarantees ↔ tests ↔ implementation; write IR JSON, Step Summary, SARIF
   docs       Render code-derived Markdown from the IR
   mutants    List value changes for a mutation runner (.specgate/mutants.json); runs no test
+  mcp        Serve the Model Context Protocol on stdin / stdout (tools: check, unit, units, rules)
 
 Options
   --cwd <dir>        Repository root (default: current directory)
@@ -33,6 +35,8 @@ Options
   --baseline <path>  check: previous report.json for change detection (default: .specgate/report.json)
   --out <dir>        check / mutants: output directory (default: .specgate); docs: docs directory
   --ci               init: also write .github/workflows/specgate.yml
+  --claude           init: also write the Claude Code skill (.claude/skills/specgate/SKILL.md)
+                     and add the specgate MCP server to .mcp.json
   --force            init: overwrite existing files
   --adapter <name>   init: bun | vitest | jest | playwright
   --format <ts|json> init: config file format (default: ts when the package is installed, else json)
@@ -54,6 +58,7 @@ export async function main(argv: string[]): Promise<number> {
       baseline: { type: "string" },
       out: { type: "string" },
       ci: { type: "boolean", default: false },
+      claude: { type: "boolean", default: false },
       force: { type: "boolean", default: false },
       adapter: { type: "string" },
       format: { type: "string" },
@@ -78,6 +83,7 @@ export async function main(argv: string[]): Promise<number> {
     const result = initRepo(cwd, {
       ...(format !== undefined ? { format } : {}),
       ci: values.ci,
+      claude: values.claude,
       force: values.force,
       preset: values["no-preset"] ? "none" : "ddd-ts",
       ...(adapter === "bun" || adapter === "vitest" || adapter === "jest" || adapter === "playwright"
@@ -85,7 +91,14 @@ export async function main(argv: string[]): Promise<number> {
         : {}),
     });
     for (const f of result.written) console.log(`wrote   ${f}`);
-    for (const f of result.skipped) console.log(`skipped ${f} (exists; use --force)`);
+    for (const f of result.skipped) console.log(`skipped ${f}${f.includes(" (") ? "" : " (exists; use --force)"}`);
+    for (const f of result.merged) console.log(`merged  ${f}`);
+    return 0;
+  }
+
+  if (command === "mcp") {
+    // stdout carries the protocol; every message for people goes to stderr.
+    await serveStdio(specgateServer(cwd), process.stdin, process.stdout);
     return 0;
   }
 

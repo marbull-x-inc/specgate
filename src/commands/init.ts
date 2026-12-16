@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /**
  * Places the three files a repository needs: `tsdoc.json` extending the shipped tag
@@ -11,9 +12,14 @@ import { dirname, join, resolve } from "node:path";
  * `defineConfig`), and `specgate.config.json` otherwise: a `.ts` config that imports a package
  * the repository does not have cannot load when specgate is run through `bunx` / `npx`.
  * `format` forces either.
+ *
+ * `claude` also places the Claude Code skill shipped in the package (`skills/specgate/SKILL.md`)
+ * under `.claude/skills/specgate/` and adds the `specgate mcp` server to `.mcp.json`, keeping the
+ * servers already there.
  */
 export interface InitOptions {
   ci?: boolean;
+  claude?: boolean;
   force?: boolean;
   preset?: "ddd-ts" | "none";
   adapter?: "bun" | "vitest" | "jest" | "playwright";
@@ -23,6 +29,23 @@ export interface InitOptions {
 export interface InitResult {
   written: string[];
   skipped: string[];
+  /** Existing files a server entry was added to (`.mcp.json`). */
+  merged: string[];
+}
+
+/** The skill as shipped: `skills/specgate/SKILL.md`, two levels above both `src/commands` and `dist/commands`. */
+export const SKILL_SOURCE = fileURLToPath(new URL("../../skills/specgate/SKILL.md", import.meta.url));
+
+export const SKILL_TARGET = ".claude/skills/specgate/SKILL.md";
+
+/**
+ * The `.mcp.json` entry. The scoped name: npx runs the installed package, and a bare `specgate`
+ * would fetch an unrelated npm package where it is not installed.
+ */
+export const MCP_SERVER_ENTRY = { command: "npx", args: ["@marbull-x-inc/specgate", "mcp"] };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 const TSDOC_JSON = `{
@@ -119,7 +142,7 @@ jobs:
 `;
 
 export function initRepo(root: string, options: InitOptions = {}): InitResult {
-  const result: InitResult = { written: [], skipped: [] };
+  const result: InitResult = { written: [], skipped: [], merged: [] };
   const place = (rel: string, content: string): void => {
     const path = join(root, rel);
     if (existsSync(path) && !options.force) {
@@ -135,5 +158,41 @@ export function initRepo(root: string, options: InitOptions = {}): InitResult {
   if (format === "ts") place("specgate.config.ts", configTs(options));
   else place("specgate.config.json", configJson(options));
   if (options.ci) place(".github/workflows/specgate.yml", WORKFLOW);
+  if (options.claude) {
+    place(SKILL_TARGET, readFileSync(SKILL_SOURCE, "utf8"));
+    addMcpServer(root, options.force === true, result);
+  }
   return result;
+}
+
+/**
+ * Adds `mcpServers.specgate` to `.mcp.json`, creating the file when it is missing. An existing
+ * `specgate` entry is kept unless `force`; a file that is not a JSON object is never rewritten.
+ */
+function addMcpServer(root: string, force: boolean, result: InitResult): void {
+  const rel = ".mcp.json";
+  const path = join(root, rel);
+  if (!existsSync(path)) {
+    writeFileSync(path, `${JSON.stringify({ mcpServers: { specgate: MCP_SERVER_ENTRY } }, null, 2)}\n`);
+    result.written.push(rel);
+    return;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    parsed = undefined;
+  }
+  if (!isRecord(parsed)) {
+    result.skipped.push(`${rel} (not a JSON object; add the server by hand)`);
+    return;
+  }
+  const servers = isRecord(parsed["mcpServers"]) ? parsed["mcpServers"] : {};
+  if ("specgate" in servers && !force) {
+    result.skipped.push(rel);
+    return;
+  }
+  const next = { ...parsed, mcpServers: { ...servers, specgate: MCP_SERVER_ENTRY } };
+  writeFileSync(path, `${JSON.stringify(next, null, 2)}\n`);
+  result.merged.push(rel);
 }

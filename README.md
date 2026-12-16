@@ -65,9 +65,10 @@ bunx specgate init --adapter vitest --ci
 
 `init` writes `tsdoc.json` (extending `@marbull-x-inc/specgate/tsdoc.json`), a config and, with
 `--ci`, a GitHub Actions workflow that publishes the Step Summary and SARIF (every action pinned
-by SHA). The config is `specgate.config.ts` when the package is installed and
-`specgate.config.json` otherwise, so that trying specgate through `bunx` / `npx` before adding
-it works; `--format ts|json` chooses explicitly. When several config files exist, the first of
+by SHA). With `--claude` it also sets up Claude Code (see [Claude Code: MCP server and
+skill](#claude-code-mcp-server-and-skill)). The config is `specgate.config.ts` when the package
+is installed and `specgate.config.json` otherwise, so that trying specgate through `bunx` /
+`npx` before adding it works; `--format ts|json` chooses explicitly. When several config files exist, the first of
 `specgate.config.{ts,mts,js,mjs,json}` is used and the others are named on stderr.
 
 ```ts
@@ -97,6 +98,7 @@ export default defineConfig({
 | `specgate check`    | Rules below. Writes `.specgate/report.json` (IR), `summary.md` (GitHub Step Summary), `report.sarif`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | yes           |
 | `specgate docs`     | Markdown per source file: what (guarantees ↔ tests), why (`@remarks`), how (ports and operations actually called, extracted from the implementation), plus `index.md` and `vocabulary.md`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | yes           |
 | `specgate mutants`  | Value changes Stryker never makes, at the code units with guarantees own: a number `n` → `n + 1`, a string with a suffix, one element of a literal list, one entry of a module-level object, one word of a regex group removed. Writes `.specgate/mutants.json` for a runner; runs no test. See [Value mutants](#value-mutants).                                                                                                                                                                                                                                                                                                                                                              | yes           |
+| `specgate mcp`      | Serves the Model Context Protocol on stdin / stdout for coding agents: tools `check` (findings, filtered), `unit` (what a unit's comment must cover, and its findings), `units` and `rules`. See [Claude Code: MCP server and skill](#claude-code-mcp-server-and-skill).                                                                                                                                                                                                                                                                                                                                                                                                                      | yes           |
 
 ### Rules
 
@@ -360,6 +362,53 @@ idempotence need fakes with real state that pass the port's own contract, so `ge
 two as skipped skeletons for you to finish. For a `@port` interface, `gen` currently emits one
 `test.todo` per guarantee; generating a contract suite that runs the same tests against the
 real implementation and an in-memory fake is planned.
+
+## Claude Code: MCP server and skill
+
+The package ships a local MCP server and a Claude Code skill, so that an agent editing a
+repository runs the gate while it works instead of after the pull request.
+
+```bash
+bunx specgate init --claude   # or: npx specgate init --claude
+```
+
+writes `.claude/skills/specgate/SKILL.md` (copied from `skills/specgate/SKILL.md` in the package)
+and adds the server to `.mcp.json`, keeping any servers already there (an existing `specgate`
+entry is kept unless `--force`):
+
+```json
+{
+  "mcpServers": {
+    "specgate": { "command": "npx", "args": ["@marbull-x-inc/specgate", "mcp"] }
+  }
+}
+```
+
+Use `"command": "bunx"` with the same arguments in a Bun-only setup. To install by hand, copy
+`node_modules/@marbull-x-inc/specgate/skills/specgate/SKILL.md` to `.claude/skills/specgate/` (or
+`~/.claude/skills/specgate/` for every repository) and add the entry above.
+
+`specgate mcp` serves on stdin / stdout in the directory it is started in (`--cwd` to change it).
+Every tool takes optional `cwd` (relative to that directory) and `config`, runs the same analysis
+as `check` without git provenance, and returns JSON. Importing a config runs it, so both must stay
+inside the directory the server was started in (symlinks are followed) and `config` must be named
+`specgate.config.{ts,mts,js,mjs,json}`:
+
+| Tool    | Arguments                                                                    | Returns                                                                                                                                                                          |
+| ------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check` | `file`, `unit`, `rule`, `severity`, `includeAccepted`, `limit` (50), `write` | mode, exit code, summary and the matching findings (accepted ones only with `includeAccepted`); with `write: true` also the report files `check` writes                          |
+| `unit`  | `id` (required)                                                              | signature, `mustDocument` (summary, each `@param`, whether `@returns` is needed), the comment's summary and remarks, guarantees with linked tests, port calls, accepts, findings |
+| `units` | `file`, `query`, `withFindings`, `limit` (200)                               | unit ids with file, line, kind, file class, guarantee count and unaccepted finding counts                                                                                        |
+| `rules` | `rule`                                                                       | every rule (or one) with its default severity, the severity the config sets and what a finding means                                                                             |
+
+The skill tells the agent how to use those tools, how to write comments that pass, design 0005's
+file classes, documented-contract rules and tags (`@query`, `@command`, `@sideEffect`) and when
+`@acceptFinding` is appropriate.
+
+The server is part of the package and adds no dependency: it implements the JSON-RPC framing of
+the MCP stdio transport itself (protocol versions 2024-11-05 to 2025-11-25 with the `initialize`
+handshake, and 2026-07-28 without it). A config written in TypeScript or JavaScript is imported
+once per server process under Bun; restart the server after changing it.
 
 ## Writing TSDoc that parses
 
