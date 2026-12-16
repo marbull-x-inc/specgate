@@ -46,6 +46,12 @@ export interface ProgramHost {
   thrownKind(expression: ts.Expression): "error" | "unknown" | "other";
   /** Whether the checker resolves a call to a declared signature (not a call through `any`). */
   callResolved(call: ts.CallExpression | ts.NewExpression): boolean;
+  /** The declaration the checker resolves a call or `new` to (the overload it picked), if any. */
+  calleeOf(call: ts.CallExpression | ts.NewExpression): ts.Declaration | undefined;
+  /** The type of a value; for a thrown expression, the error it throws. */
+  typeOf(node: ts.Node): ts.Type;
+  /** The name of the class or interface a type is an instance of (`ZodError`), if it has one. */
+  nameOfType(type: ts.Type): string | undefined;
   /**
    * The result of a callable, awaited: whether it is `void`, and the values a `@returns` comment
    * must name (design 0005, `doc-returns-variant`). `declaration` is the function, method or
@@ -291,6 +297,15 @@ export function createProgramHost(
     },
     isAmbient(identifier) {
       return host.declarationsOf(identifier).every((d) => d.getSourceFile().isDeclarationFile);
+    },
+    calleeOf(call) {
+      return checker.getResolvedSignature(call)?.declaration ?? undefined;
+    },
+    typeOf(node) {
+      return checker.getTypeAtLocation(node);
+    },
+    nameOfType(type) {
+      return (type.aliasSymbol ?? type.getSymbol())?.getName();
     },
     callResolved(call) {
       return checker.getResolvedSignature(call)?.declaration !== undefined;

@@ -1,13 +1,17 @@
 import { type Config, RULE_IDS, type RuleId, severityOf } from "../config/schema.ts";
 import type { ContractExtraction } from "../extract/contract.ts";
 import { decisionMentioned } from "../extract/decisions.ts";
+import type { ExceptionUnit } from "../extract/exceptions.ts";
 import type { PurityViolation } from "../extract/purity.ts";
+import type { SideEffectUnit } from "../extract/side-effects.ts";
 import type { Decision, Finding, Report, Severity, TestCase, Unit } from "../ir/schema.ts";
 import { applyAcceptTags } from "./accept-tags.ts";
 import { evaluateContractRules } from "./contract.ts";
 import { escapeRegExp, evaluateDecisionRules, linkedTestsIndex } from "./decisions.ts";
+import { evaluateExceptionRules } from "./exceptions.ts";
 import { evaluateMutationRules, type MutationRuleInput } from "./mutation.ts";
 import { evaluatePurityRules } from "./purity.ts";
+import { evaluateSideEffectRules } from "./side-effects.ts";
 import { evaluateStructureRules, type StructureRuleInput } from "./structure.ts";
 import { evaluateTestRules, type TestRuleInput } from "./tests.ts";
 
@@ -48,6 +52,10 @@ export interface RuleContext {
   /** Documented-contract facts of `pure` units and `io` files (design 0005); absent when `pure` is unset. */
   contract?: ContractExtraction;
   /** Anti-patterns in `pure` files (design 0005); absent when `pure` is unset. */
+  /** Error types per `pure` unit, computed and documented (design 0005); absent when `pure` is unset. */
+  exceptions?: readonly ExceptionUnit[];
+  /** Port bindings each `pure` unit commands, declared and computed (design 0005). */
+  sideEffects?: readonly SideEffectUnit[];
   purity?: { violations: readonly PurityViolation[]; pureFiles: ReadonlySet<string> };
 }
 
@@ -87,6 +95,8 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
     );
   if (ctx.contract) evaluateContractRules(ctx.contract, emit);
   if (ctx.purity) evaluatePurityRules(ctx.purity.violations, emit);
+  if (ctx.exceptions) evaluateExceptionRules(ctx.exceptions, emit);
+  if (ctx.sideEffects) evaluateSideEffectRules(ctx.sideEffects, emit);
 
   for (const m of ctx.docMessages) emit("tsdoc-syntax", { message: m.text, file: m.file, line: m.line });
 

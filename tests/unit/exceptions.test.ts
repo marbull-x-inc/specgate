@@ -1,0 +1,277 @@
+import { describe, expect, test } from "bun:test";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { analyze } from "../../src/analyze.ts";
+import { type ConfigInput, defineConfig } from "../../src/config/schema.ts";
+import type { Report } from "../../src/ir/schema.ts";
+import { workDir } from "../helpers/paths.ts";
+
+function project(files: Record<string, string>): string {
+  const dir = workDir("exceptions");
+  writeFileSync(
+    join(dir, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: { strict: true, module: "ESNext", moduleResolution: "Bundler", target: "ES2022", types: [] },
+      include: ["src/**/*.ts"],
+    }),
+  );
+  for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), content);
+  }
+  return dir;
+}
+
+async function reportOf(files: Record<string, string>, overrides: ConfigInput = {}, pure = true): Promise<Report> {
+  const dir = project(files);
+  const config = defineConfig({
+    root: dir,
+    surface: { include: ["src/**/*.ts"], exclude: [], mode: "exported" },
+    tests: { include: ["tests/**/*.test.ts"] },
+    files: { io: ["src/infra/**"] },
+    ...(pure ? { pure: {} } : {}),
+    ...overrides,
+  });
+  return (await analyze({ ...config, root: dir }, { provenance: false, baseline: null })).report;
+}
+
+/** Per unit, the error types `doc-throws` says are missing (all of them, for undocumented units). */
+async function thrown(files: Record<string, string>, overrides: ConfigInput = {}): Promise<Record<string, string[]>> {
+  const report = await reportOf(files, overrides);
+  const out: Record<string, string[]> = {};
+  for (const f of report.findings) {
+    if (f.rule !== "doc-throws" || !f.message.includes("can throw") || f.unit === undefined) continue;
+    const name = /"(.*)"/.exec(f.message)?.[1] ?? "";
+    out[f.unit] = [...(out[f.unit] ?? []), name].sort();
+  }
+  return out;
+}
+
+const ERRORS = `export class EmptyError extends Error {}
+export class LimitError extends Error {}
+export class HardLimitError extends LimitError {}
+`;
+
+describe("exception flow sources", () => {
+  test("throws in the body, calls into pure functions, recursion and constructors", async () => {
+    const found = await thrown({
+      "src/errors.ts": ERRORS,
+      "src/order.ts": `import { EmptyError, LimitError } from "./errors";
+export function check(n: number): number {
+  if (n === 0) throw new EmptyError("empty");
+  return n;
+}
+export function viaHelper(n: number): number {
+  return check(n);
+}
+export function countdown(n: number): number {
+  if (n > 100) throw new LimitError("limit");
+  return n <= 0 ? 0 : countdown(n - 1);
+}
+export function viaRecursion(n: number): number {
+  return countdown(n);
+}
+class Guarded {
+  constructor(n: number) {
+    check(n);
+  }
+}
+export function build(n: number): unknown {
+  return new Guarded(n);
+}
+export function rejecting(): Promise<never> {
+  return Promise.reject(new EmptyError("empty"));
+}
+export function safe(n: number): number {
+  return n + 1;
+}
+export function viaCallback(items: number[]): number[] {
+  return items.map((n) => check(n));
+}
+export function deferred(n: number): () => number {
+  return () => check(n);
+}
+`,
+    });
+    expect(found).toEqual({
+      check: ["EmptyError"],
+      viaHelper: ["EmptyError"],
+      countdown: ["LimitError"],
+      viaRecursion: ["LimitError"],
+      build: ["EmptyError"],
+      rejecting: ["EmptyError"],
+      viaCallback: ["EmptyError"],
+    });
+  });
+
+  test("port methods, built-ins and pure.allow throws", async () => {
+    const found = await thrown(
+      {
+        "src/errors.ts": ERRORS,
+        "src/ports.ts": `import type { LimitError } from "./errors";
+/** @port */
+export interface Stock {
+  /**
+   * Reserves items.
+   * @command
+   * @throws {@link LimitError} when stock runs out
+   */
+  reserve(n: number): void;
+}
+`,
+        "src/use.ts": `import type { Stock } from "./ports";
+import { Parser } from "fakeparse";
+export function reserve(stock: Stock, n: number): void {
+  stock.reserve(n);
+}
+export function read(text: string): unknown {
+  return JSON.parse(text);
+}
+export function link(text: string): URL {
+  return new URL(text);
+}
+export function pad(text: string, n: number): string {
+  return text.repeat(n);
+}
+export function parse(p: Parser, text: string): number {
+  return p.parse(text);
+}
+`,
+        "node_modules/fakeparse/package.json": JSON.stringify({ name: "fakeparse", types: "index.d.ts" }),
+        "node_modules/fakeparse/index.d.ts": "export declare class Parser {\n  parse(text: string): number;\n}\n",
+      },
+      { pure: { allow: { fakeparse: { throws: { "Parser.parse": "ParseError" } } } } },
+    );
+    expect(found).toEqual({
+      reserve: ["LimitError"],
+      read: ["SyntaxError"],
+      link: ["TypeError"],
+      pad: ["RangeError"],
+      parse: ["ParseError"],
+    });
+  });
+});
+
+describe("try / catch", () => {
+  test("a catch removes what it handles and keeps what it rethrows", async () => {
+    const found = await thrown({
+      "src/errors.ts": ERRORS,
+      "src/flow.ts": `import { EmptyError, HardLimitError, LimitError } from "./errors";
+function risky(n: number): number {
+  if (n === 0) throw new EmptyError("empty");
+  if (n > 10) throw new HardLimitError("hard");
+  return n;
+}
+export function swallowAll(n: number): number {
+  try {
+    return risky(n);
+  } catch {
+    return 0;
+  }
+}
+export function narrowed(n: number): number {
+  try {
+    return risky(n);
+  } catch (e) {
+    if (e instanceof LimitError) return 10;
+    throw e;
+  }
+}
+export function rethrown(n: number): number {
+  try {
+    return risky(n);
+  } catch (e) {
+    throw e;
+  }
+}
+export function translated(n: number): number {
+  try {
+    return risky(n);
+  } catch {
+    throw new LimitError("translated");
+  }
+}
+export function nested(n: number): number {
+  try {
+    try {
+      return risky(n);
+    } catch (e) {
+      if (e instanceof EmptyError) return 0;
+      throw e;
+    }
+  } catch (e) {
+    if (e instanceof HardLimitError) return 10;
+    throw e;
+  } finally {
+    JSON.parse("1");
+  }
+}
+`,
+    });
+    expect(found).toEqual({
+      narrowed: ["EmptyError"],
+      rethrown: ["EmptyError", "HardLimitError"],
+      translated: ["LimitError"],
+      nested: ["SyntaxError"],
+    });
+  });
+});
+
+describe("doc-throws", () => {
+  test("reports missing and extra @throws, and @acceptFinding accepts one", async () => {
+    const report = await reportOf({
+      "src/errors.ts": ERRORS,
+      "src/doc.ts": `import { EmptyError, LimitError } from "./errors";
+/**
+ * Checks n.
+ * @param n - the number
+ * @returns n
+ * @throws {@link EmptyError} when n is zero
+ */
+export function documented(n: number): number {
+  if (n === 0) throw new EmptyError("empty");
+  return n;
+}
+/**
+ * Checks n.
+ * @param n - the number
+ * @returns n
+ * @throws {@link LimitError} when n is large
+ */
+export function extra(n: number): number {
+  if (n === 0) throw new EmptyError("empty");
+  return n;
+}
+/**
+ * Checks n.
+ * @param n - the number
+ * @returns n
+ * @acceptFinding doc-throws EmptyError callers check for zero first
+ */
+export function accepted(n: number): number {
+  if (n === 0) throw new EmptyError("empty");
+  return n;
+}
+void LimitError;
+`,
+    });
+    const findings = report.findings
+      .filter((f) => f.rule === "doc-throws" && f.file === "src/doc.ts")
+      .map((f) => [f.unit, f.accepted ?? false, f.message.includes("can throw") ? "missing" : "extra"])
+      .sort((a, b) => String(a).localeCompare(String(b), "en"));
+    expect(findings).toEqual([
+      ["accepted", true, "missing"],
+      ["extra", false, "extra"],
+      ["extra", false, "missing"],
+    ]);
+  });
+
+  test("does not run without pure", async () => {
+    const report = await reportOf(
+      { "src/a.ts": "export function a(): never {\n  throw new Error('x');\n}\n" },
+      {},
+      false,
+    );
+    expect(report.findings.filter((f) => f.rule === "doc-throws")).toEqual([]);
+  });
+});

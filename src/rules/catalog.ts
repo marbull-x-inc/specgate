@@ -103,6 +103,14 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
     "Design 0005, with `pure` set: a `pure` file changes a value reached from a parameter (assignment, `++`, `delete`, `push` / `set` / …, `Object.assign`). Return a new value instead.",
   "pure-instance-mutation":
     "Design 0005, with `pure` set: a method in a `pure` file changes `this` outside the constructor. Return a new instance or value instead.",
+  "side-effect-undeclared":
+    "Design 0005, with `pure` set: a unit in a `pure` file reaches a `@command` method of a `@port` on a binding (`orders`, `deps.orders`) that no code span of its `@sideEffect` names, or has no `@sideEffect` at all. Name each changed port in `@sideEffect`.",
+  "side-effect-extra":
+    "Design 0005, with `pure` set: `@sideEffect` names a binding in a code span on which the unit reaches no `@command` method. Remove it, or mark the port method `@command`.",
+  "side-effect-partial":
+    "Design 0005, with `pure` set: on some path a `@command` call runs and then an error can leave the unit, so the change stays half done. Run the steps in a transaction listed in `sideEffects.transactions`, do the commands last, or return the failure as a value.",
+  "doc-throws":
+    "Design 0005, with `pure` set: the `@throws {@link X}` tags of a unit in a `pure` file do not name exactly the error types that can leave it (throws in its body, calls into `pure` functions, `@throws` of ports and other declarations, built-ins, `pure.allow` throws, less what `catch` handles). Add the missing tags, remove the extra ones.",
   "call-unresolved":
     "Design 0005, with `pure` set: a call in a `pure` file goes through `any`, so what it does and throws cannot be checked. Give the callee a type.",
   "throw-non-error":

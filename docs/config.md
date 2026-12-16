@@ -281,9 +281,58 @@ exact tokens, never by the meaning of its prose.
 A code span names a value when it is exactly one of its spellings: `"ok"`, `'ok'` or `ok` for the
 string `"ok"`; `Color.Red`, `Red` or the member's value for an enum member; `true`, `0`, `undefined`,
 `null` as written; and for a discriminant also `kind: "ok"`. A plain `boolean` result names
-nothing. `@sideEffect` (block) is defined in `tsdoc.json` with its code spans read, for the side
-effect rules of 0005 phase 5. To accept one finding, write `@acceptFinding <rule> <item> <reason>`
+nothing. To accept one finding, write `@acceptFinding <rule> <item> <reason>`
 on the unit, with the item the message quotes (`@acceptFinding doc-param id the type says it`).
+
+### Side effects
+
+A side effect is a call to a `@command` method of a `@port` interface. For each function and
+method of a `pure` file, specgate computes the bindings those calls go through, as written at the
+call without `this.` (`orders`, `deps.orders`), directly, in callbacks passed to calls, or through
+functions of `pure` files (a parameter of the helper maps to the caller's argument; a field
+reached through `this.helper()` stays as it is).
+
+| Rule                     | Reported                                                                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `side-effect-undeclared` | a computed binding no code span of `@sideEffect` names, or a non-empty set with no `@sideEffect`                              |
+| `side-effect-extra`      | a code span of `@sideEffect` naming a binding the unit reaches no `@command` on                                               |
+| `side-effect-partial`    | a path on which a command runs, then an error can leave the unit (a point of the exception flow below), outside a transaction |
+
+The path walk follows evaluation order, both branches of `if`, `?:` and `&&` / `||` / `??`, loop
+bodies twice, `catch` after any prefix of its `try`, and `finally` on every path. A call to a
+method in `sideEffects.transactions` is a transaction: commands and errors inside its callback
+are not reported, and once it returns, its commands count as done.
+
+| Option                     | Default | Meaning                                                                                                      |
+| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `sideEffects.transactions` | `[]`    | Methods that run their callback as one transaction, as `Interface.method` (`"Tx.run"`) or a bare method name |
+
+### Exception flow
+
+`doc-throws` compares the `@throws {@link X}` tags of each function and method in a `pure` file
+with the error types that can leave it, by name (the last segment of `X`); both missing and
+extra tags are reported. The set is computed from the code:
+
+- `throw` of a value whose type is an `Error`: its class name.
+- A call or `new` into a function, method or constructor of a `pure` file: that function's set,
+  transitively; recursion is followed to a fixed point. A function expression counts where it is
+  passed to a call (`items.map((x) => parse(x))`), since the callee may run it; one stored or
+  returned counts when it is called. A higher-order function that only stores its callback is
+  therefore over-reported: accept that finding.
+- A call to anything else (a `@port` method, an `io` function, a declaration file): the
+  `@throws` tags on its declaration.
+- A call into a package: the `throws` that `pure.allow` declares for it, keyed by
+  `Class.method` or the function name.
+- Built-ins: `JSON.parse` (`SyntaxError`), `new URL` (`TypeError`), `encodeURI*` / `decodeURI*`
+  (`URIError`), `BigInt` (`RangeError`, `SyntaxError`), `structuredClone` (`DOMException`),
+  `repeat` on a string, `toFixed` / `toPrecision` on a number and `new Array(n)` (`RangeError`).
+- `Promise.reject(new X())`: `X`.
+- `try` / `catch`: a clause that never rethrows its binding removes everything from the `try`
+  block; one that rethrows keeps it, less the classes of branches `if (e instanceof X)` that do
+  not rethrow (`X` and its subclasses by `extends`, nominally; `Error` handles everything).
+  What the `catch` and `finally` blocks throw themselves is added.
+
+A call the checker cannot resolve adds nothing; `call-unresolved` reports it.
 
 ## Presets
 

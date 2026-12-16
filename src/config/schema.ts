@@ -124,6 +124,12 @@ export interface Config {
    */
   files: { io: string[]; composition: string[] };
   /**
+   * Side effects (design 0005, phase 5). `transactions`: methods that run their callback as one
+   * transaction (`TransactionRunner.run`, or a bare method name); `@command` calls inside the
+   * callback are exempt from `side-effect-partial`.
+   */
+  sideEffects: { transactions: string[] };
+  /**
    * Turns the structure rules on (unset: off). `allow`: the packages a `pure` file may import
    * values from, keyed by package name (`zod`, `@scope/name`, `node:path`); `throws` declares
    * the error types their calls throw (`{ "ZodType.parse": "ZodError" }`), read from phase 4 on.
@@ -162,6 +168,7 @@ export interface ConfigInput {
   mutation?: Partial<Config["mutation"]>;
   resolve?: Partial<Config["resolve"]>;
   files?: Partial<Config["files"]>;
+  sideEffects?: Partial<Config["sideEffects"]>;
   pure?: {
     allow?: Record<string, Partial<PureAllowance>>;
     random?: string[];
@@ -221,6 +228,7 @@ export function defaultConfig(): Config {
     },
     resolve: { ignore: [], allowProgramTypes: true },
     files: { io: [], composition: [] },
+    sideEffects: { transactions: [] },
   };
 }
 
@@ -553,6 +561,11 @@ function applyInput(config: Config, input: unknown, label: string): void {
       config.files.composition = v;
     });
   });
+  r.object("sideEffects", (x) => {
+    x.strings("transactions", (v) => {
+      config.sideEffects.transactions = v;
+    });
+  });
   r.object("pure", (p) => {
     const pure = config.pure ?? { allow: {}, random: [], log: [], locators: [] };
     p.packages("allow", (v) => {
@@ -680,6 +693,10 @@ export const RULE_IDS = [
   "pure-param-mutation",
   "pure-instance-mutation",
   "call-unresolved",
+  "doc-throws",
+  "side-effect-undeclared",
+  "side-effect-extra",
+  "side-effect-partial",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
@@ -746,6 +763,12 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "pure-param-mutation": "warn",
   "pure-instance-mutation": "warn",
   "call-unresolved": "warn",
+  // Design 0005 phase 4.
+  "doc-throws": "warn",
+  // Design 0005 phase 5.
+  "side-effect-undeclared": "warn",
+  "side-effect-extra": "warn",
+  "side-effect-partial": "warn",
 };
 
 export function severityOf(config: Config, rule: RuleId): RuleSeverity {
