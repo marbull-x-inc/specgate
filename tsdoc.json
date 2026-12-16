@@ -38,6 +38,19 @@
     {
       "tagName": "@port",
       "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@sideEffect",
+      "syntaxKind": "block",
+      "allowMultiple": true
+    },
+    {
+      "tagName": "@query",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@command",
+      "syntaxKind": "modifier"
     }
   ]
 }
