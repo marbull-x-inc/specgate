@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { analyze } from "../../src/analyze.ts";
-import { initRepo, packageResolvesFrom } from "../../src/commands/init.ts";
+import { BIOME_FRAGMENT, initRepo, packageResolvesFrom } from "../../src/commands/init.ts";
 import { loadConfig } from "../../src/config/load.ts";
 import { defineConfig, parseConfig } from "../../src/config/schema.ts";
 import { workDir } from "../helpers/paths.ts";
@@ -82,5 +82,35 @@ describe('surface.mode "referenced"', () => {
     });
     const { report } = await analyze({ ...config, root: dir }, { provenance: false, baseline: null });
     expect(report.units.map((u) => u.id)).toEqual(["used"]);
+  });
+});
+
+describe("init --lint", () => {
+  test("writes the Biome and ESLint fragments only when asked, and keeps existing ones", () => {
+    const plain = workDir("init-no-lint");
+    expect(initRepo(plain, { format: "json" }).written).not.toContain("specgate.biome.json");
+
+    const dir = workDir("init-lint");
+    writeFileSync(join(dir, "specgate.eslint.mjs"), "export default [];\n");
+    const result = initRepo(dir, { format: "json", lint: true });
+    expect(result.written).toContain("specgate.biome.json");
+    expect(result.skipped).toContain("specgate.eslint.mjs");
+    expect(readFileSync(join(dir, "specgate.eslint.mjs"), "utf8")).toBe("export default [];\n");
+    const biome = JSON.parse(readFileSync(join(dir, "specgate.biome.json"), "utf8"));
+    expect(biome).toEqual(JSON.parse(BIOME_FRAGMENT));
+    expect(Object.keys(biome.linter.rules).sort()).toEqual(["complexity", "correctness", "nursery", "suspicious"]);
+  });
+
+  test("the Biome fragment is a configuration the installed Biome accepts", async () => {
+    const dir = workDir("init-lint-biome");
+    initRepo(dir, { format: "json", lint: true });
+    writeFileSync(join(dir, "biome.json"), JSON.stringify({ extends: ["./specgate.biome.json"] }));
+    writeFileSync(join(dir, "a.ts"), "export const a = 1;\n");
+    writeFileSync(join(dir, "b.ts"), "export function f(g: () => void): void {\n  try {\n    g();\n  } catch {}\n}\n");
+    const clean = Bun.spawnSync(["bunx", "biome", "lint", "a.ts"], { cwd: dir });
+    expect(clean.stderr.toString() + clean.stdout.toString()).not.toContain("configuration");
+    expect(clean.exitCode).toBe(0);
+    const swallowed = Bun.spawnSync(["bunx", "biome", "lint", "b.ts"], { cwd: dir });
+    expect(swallowed.stderr.toString() + swallowed.stdout.toString()).toContain("noEmptyBlockStatements");
   });
 });

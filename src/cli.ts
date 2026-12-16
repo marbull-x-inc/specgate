@@ -37,6 +37,8 @@ Options
   --ci               init: also write .github/workflows/specgate.yml
   --claude           init: also write the Claude Code skill (.claude/skills/specgate/SKILL.md)
                      and add the specgate MCP server to .mcp.json
+  --lint             init: also write specgate.biome.json and specgate.eslint.mjs, linter
+                     fragments for the design 0005 single-file checks, to extend from your config
   --force            init: overwrite existing files
   --adapter <name>   init: bun | vitest | jest | playwright
   --format <ts|json> init: config file format (default: ts when the package is installed, else json)
@@ -59,6 +61,7 @@ export async function main(argv: string[]): Promise<number> {
       out: { type: "string" },
       ci: { type: "boolean", default: false },
       claude: { type: "boolean", default: false },
+      lint: { type: "boolean", default: false },
       force: { type: "boolean", default: false },
       adapter: { type: "string" },
       format: { type: "string" },
@@ -84,6 +87,7 @@ export async function main(argv: string[]): Promise<number> {
       ...(format !== undefined ? { format } : {}),
       ci: values.ci,
       claude: values.claude,
+      lint: values.lint,
       force: values.force,
       preset: values["no-preset"] ? "none" : "ddd-ts",
       ...(adapter === "bun" || adapter === "vitest" || adapter === "jest" || adapter === "playwright"

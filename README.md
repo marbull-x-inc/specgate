@@ -66,7 +66,12 @@ bunx specgate init --adapter vitest --ci
 `init` writes `tsdoc.json` (extending `@marbull-x-inc/specgate/tsdoc.json`), a config and, with
 `--ci`, a GitHub Actions workflow that publishes the Step Summary and SARIF (every action pinned
 by SHA). With `--claude` it also sets up Claude Code (see [Claude Code: MCP server and
-skill](#claude-code-mcp-server-and-skill)). The config is `specgate.config.ts` when the package
+skill](#claude-code-mcp-server-and-skill)). With `--lint` it writes `specgate.biome.json` and
+`specgate.eslint.mjs`: linter settings for the design 0005 checks one file shows (promises
+nobody awaits, empty `catch`, constant conditions, cognitive complexity over 15; ESLint's
+`no-constant-condition` also reports `while (true)`, which Biome's rule allows).
+Extend one from your own config (`"extends": ["./specgate.biome.json"]`, or spread the ESLint
+array); `init` never edits an existing linter config. The config is `specgate.config.ts` when the package
 is installed and `specgate.config.json` otherwise, so that trying specgate through `bunx` /
 `npx` before adding it works; `--format ts|json` chooses explicitly. When several config files exist, the first of
 `specgate.config.{ts,mts,js,mjs,json}` is used and the others are named on stderr.
