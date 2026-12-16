@@ -35,6 +35,16 @@ export interface ProgramHost {
    */
   resolveModule(specifier: string, fromFile: string): { file: string; external: boolean } | undefined;
   /**
+   * Whether an identifier names something only declaration files declare (a global of the
+   * standard library or of `@types/*`), or nothing at all: no binding of the project shadows it.
+   */
+  isAmbient(identifier: ts.Node): boolean;
+  /**
+   * What a thrown expression is: `error` when every type it can have carries `name` and `message`,
+   * `unknown` for `any` / `unknown` (a rethrown catch binding), `other` otherwise.
+   */
+  thrownKind(expression: ts.Expression): "error" | "unknown" | "other";
+  /**
    * The result of a callable, awaited: whether it is `void`, and the values a `@returns` comment
    * must name (design 0005, `doc-returns-variant`). `declaration` is the function, method or
    * method signature; `nameNode` gives the type when the declaration has no signature (a constant
@@ -276,6 +286,30 @@ export function createProgramHost(
     hasPublicMember(typeName, member) {
       publicMembers ??= collectPublicMembers();
       return publicMembers.get(typeName)?.has(member) ?? false;
+    },
+    isAmbient(identifier) {
+      return host.declarationsOf(identifier).every((d) => d.getSourceFile().isDeclarationFile);
+    },
+    thrownKind(expression) {
+      const type = checker.getTypeAtLocation(expression);
+      if (type.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown)) return "unknown";
+      const parts = type.isUnion() ? type.types : [type];
+      // Primitives are never errors, though their apparent (wrapper) type is an object.
+      const primitive =
+        ts.TypeFlags.StringLike |
+        ts.TypeFlags.NumberLike |
+        ts.TypeFlags.BigIntLike |
+        ts.TypeFlags.BooleanLike |
+        ts.TypeFlags.ESSymbolLike |
+        ts.TypeFlags.Null |
+        ts.TypeFlags.Undefined |
+        ts.TypeFlags.Void;
+      const isError = (t: ts.Type): boolean => {
+        if (t.flags & primitive) return false;
+        const apparent = checker.getApparentType(t);
+        return apparent.getProperty("name") !== undefined && apparent.getProperty("message") !== undefined;
+      };
+      return parts.every(isError) ? "error" : "other";
     },
     resolveModule(specifier, fromFile) {
       const resolved = ts.resolveModuleName(specifier, fromFile, program.getCompilerOptions(), ts.sys).resolvedModule;

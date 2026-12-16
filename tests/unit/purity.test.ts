@@ -1,0 +1,327 @@
+import { describe, expect, test } from "bun:test";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { analyze } from "../../src/analyze.ts";
+import { type ConfigInput, defineConfig } from "../../src/config/schema.ts";
+import type { Report } from "../../src/ir/schema.ts";
+import { workDir } from "../helpers/paths.ts";
+
+const PURITY_RULES = new Set([
+  "pure-clock",
+  "pure-locale",
+  "pure-random",
+  "pure-env",
+  "pure-io-global",
+  "pure-timer",
+  "pure-log",
+  "pure-module-state",
+  "pure-hidden-injection",
+  "throw-non-error",
+]);
+
+function project(files: Record<string, string>): string {
+  const dir = workDir("purity");
+  writeFileSync(
+    join(dir, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: { strict: true, module: "ESNext", moduleResolution: "Bundler", target: "ES2022", types: [] },
+      include: ["src/**/*.ts"],
+    }),
+  );
+  for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), content);
+  }
+  return dir;
+}
+
+async function reportOf(dir: string, overrides: ConfigInput = {}): Promise<Report> {
+  const config = defineConfig({
+    root: dir,
+    surface: { include: ["src/**/*.ts"], exclude: [], mode: "exported" },
+    tests: { include: ["tests/**/*.test.ts"] },
+    files: { io: ["src/infra/**"] },
+    pure: {},
+    ...overrides,
+  });
+  return (await analyze({ ...config, root: dir }, { provenance: false, baseline: null })).report;
+}
+
+/** `[rule, quoted expression]` of every purity finding, in report order. */
+async function purity(files: Record<string, string>, overrides: ConfigInput = {}): Promise<Array<[string, string]>> {
+  const report = await reportOf(project(files), overrides);
+  return report.findings
+    .filter((f) => PURITY_RULES.has(f.rule))
+    .map((f): [string, string] => [f.rule, /"(.*)" /.exec(f.message)?.[1] ?? f.message]);
+}
+
+describe("pure-clock", () => {
+  test("reads of the current time are reported; conversions and injected clocks are not", async () => {
+    const found = await purity({
+      "src/time.ts": `export function now(): number {
+  return Date.now();
+}
+export function today(): Date {
+  return new Date();
+}
+export function stamp(): string {
+  return Date();
+}
+export function elapsed(): number {
+  return performance.now();
+}
+export function precise(): bigint {
+  return process.hrtime.bigint();
+}
+export function fromMs(ms: number): Date {
+  return new Date(ms);
+}
+export function viaPort(clock: { now(): number }): number {
+  return clock.now();
+}
+export function shadowed(Date: { now(): number }): number {
+  return Date.now();
+}
+`,
+    });
+    expect(found).toEqual([
+      ["pure-clock", "Date.now"],
+      ["pure-clock", "new Date()"],
+      ["pure-clock", "Date()"],
+      ["pure-clock", "performance.now"],
+      ["pure-clock", "process.hrtime"],
+    ]);
+  });
+});
+
+describe("pure-locale", () => {
+  test("local-time methods, implicit locales and offset-less date strings are reported", async () => {
+    const found = await purity({
+      "src/format.ts": `export function hour(d: Date): number {
+  return d.getHours();
+}
+export function utcHour(d: Date): number {
+  return d.getUTCHours();
+}
+export function day(d: Date): string {
+  return d.toLocaleDateString();
+}
+export function dayIn(d: Date): string {
+  return d.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" });
+}
+export function amount(n: number): string {
+  return n.toLocaleString();
+}
+export function amountIn(n: number): string {
+  return n.toLocaleString("en-US");
+}
+export function order(a: string, b: string): number {
+  return a.localeCompare(b);
+}
+export function orderIn(a: string, b: string): number {
+  return a.localeCompare(b, "en");
+}
+export const dateFormat = new Intl.DateTimeFormat("en");
+export const numberFormat = new Intl.NumberFormat("en");
+export const local = new Date("2024-01-01T10:00");
+export const dateOnly = new Date("2024-01-01");
+export const utc = new Date("2024-01-01T10:00Z");
+export const parts = new Date(2024, 0, 1);
+`,
+    });
+    expect(found).toEqual([
+      ["pure-locale", "d.getHours()"],
+      ["pure-locale", "d.toLocaleDateString()"],
+      ["pure-locale", "n.toLocaleString()"],
+      ["pure-locale", "a.localeCompare(b)"],
+      ["pure-locale", 'new Intl.DateTimeFormat("en")'],
+      ["pure-locale", 'new Date("2024-01-01T10:00")'],
+      ["pure-locale", "new Date(2024, 0, 1)"],
+    ]);
+  });
+});
+
+describe("pure-random, pure-env, pure-io-global, pure-timer, pure-log", () => {
+  test("globals are reported unless a parameter or local shadows them", async () => {
+    const found = await purity(
+      {
+        "src/effects.ts": `import { createHash, randomUUID } from "node:crypto";
+import { nanoid } from "nanoid";
+import { log } from "./logger";
+export function roll(): number {
+  return Math.random();
+}
+export function id(): string {
+  return crypto.randomUUID() + randomUUID() + nanoid() + createHash("sha256");
+}
+export function port(): string | undefined {
+  return process.env.PORT ?? import.meta.env.PORT ?? process.cwd();
+}
+export async function load(url: string): Promise<unknown> {
+  return [await fetch(url), await globalThis.fetch(url), localStorage.getItem("k")];
+}
+export async function loadWith(fetch: (u: string) => Promise<unknown>, url: string): Promise<unknown> {
+  return fetch(url);
+}
+export function later(f: () => void): void {
+  setTimeout(f, 1);
+}
+export function say(text: string): void {
+  console.log(text);
+  log(text);
+}
+`,
+        "src/logger.ts": "export function log(_text: string): void {}\n",
+      },
+      { pure: { allow: { "node:crypto": {}, nanoid: {} }, random: ["nanoid"], log: ["./logger"] } },
+    );
+    expect(found).toEqual([
+      ["pure-random", "randomUUID"],
+      ["pure-random", "nanoid"],
+      ["pure-log", "./logger"],
+      ["pure-random", "Math.random"],
+      ["pure-random", "crypto.randomUUID"],
+      ["pure-env", "process.env"],
+      ["pure-env", "import.meta.env"],
+      ["pure-env", "process.cwd"],
+      ["pure-io-global", "fetch"],
+      ["pure-io-global", "globalThis.fetch"],
+      ["pure-io-global", "localStorage.getItem"],
+      ["pure-timer", "setTimeout"],
+      ["pure-log", "console.log"],
+    ]);
+  });
+
+  test("io files are not checked", async () => {
+    expect(await purity({ "src/infra/clock.ts": "export const now = (): number => Date.now();\n" })).toEqual([]);
+  });
+});
+
+describe("pure-module-state", () => {
+  test("reassignable bindings, code that runs on import and changes to module-level values", async () => {
+    const found = await purity({
+      "src/state.ts": `"use strict";
+let count = 0;
+const cache = new Map<string, number>();
+const LIST: number[] = [];
+const CONFIG = { debug: false };
+function register(): void {}
+register();
+export function bump(): number {
+  count++;
+  cache.set("k", count);
+  LIST.push(count);
+  Object.assign(CONFIG, { debug: true });
+  return count;
+}
+export function local(): number {
+  const own = new Map<string, number>();
+  own.set("k", 1);
+  const list: number[] = [];
+  list.push(1);
+  return own.size + list.length;
+}
+`,
+    });
+    expect(found).toEqual([
+      ["pure-module-state", "count"],
+      ["pure-module-state", "register();"],
+      ["pure-module-state", "count++"],
+      ["pure-module-state", 'cache.set("k", count)'],
+      ["pure-module-state", "LIST.push(count)"],
+      ["pure-module-state", "Object.assign(CONFIG, { debug: true })"],
+    ]);
+  });
+});
+
+describe("pure-hidden-injection", () => {
+  test("a default port implementation and a configured locator are reported", async () => {
+    const found = await purity(
+      {
+        "src/order.ts": `/** @port */
+export interface Clock {
+  now(): number;
+}
+class SystemClock implements Clock {
+  now(): number {
+    return 0;
+  }
+}
+declare const Container: { getInstance(): Clock };
+export function place(clock: Clock = new SystemClock()): number {
+  return clock.now();
+}
+export function located(): number {
+  return Container.getInstance().now();
+}
+export function passed(clock: Clock): number {
+  return clock.now();
+}
+`,
+      },
+      { pure: { locators: ["getInstance"] } },
+    );
+    expect(found).toEqual([
+      ["pure-hidden-injection", "clock: Clock = new SystemClock()"],
+      ["pure-hidden-injection", "Container.getInstance"],
+    ]);
+  });
+});
+
+describe("throw-non-error", () => {
+  test("throwing a primitive or a plain object is reported; Error subclasses and rethrows are not", async () => {
+    const found = await purity({
+      "src/fail.ts": `export class EmptyError extends Error {}
+export function a(): never {
+  throw "empty";
+}
+export function b(): never {
+  throw { code: 1 };
+}
+export function c(): never {
+  throw new EmptyError("empty");
+}
+export function d(f: () => void): void {
+  try {
+    f();
+  } catch (e) {
+    throw e;
+  }
+}
+`,
+    });
+    expect(found).toEqual([
+      ["throw-non-error", '"empty"'],
+      ["throw-non-error", "{ code: 1 }"],
+    ]);
+  });
+});
+
+describe("findings", () => {
+  test("carry the unit, can be accepted by a tag, and replace env-input-direct in pure files", async () => {
+    const dir = project({
+      "src/time.ts": `/**
+ * @acceptFinding pure-clock "Date.now" the audit log records wall time by design
+ */
+export function now(): number {
+  return Date.now();
+}
+export function later(): number {
+  return Date.now() + 1;
+}
+`,
+    });
+    const report = await reportOf(dir);
+    const clock = report.findings.filter((f) => f.rule === "pure-clock");
+    expect(clock.map((f) => [f.unit, f.severity, f.accepted ?? false])).toEqual([
+      ["later", "warn", false],
+      ["now", "info", true],
+    ]);
+    expect(report.findings.filter((f) => f.rule === "env-input-direct")).toEqual([]);
+
+    const config = defineConfig({ root: dir, surface: { include: ["src/**/*.ts"], exclude: [], mode: "exported" } });
+    const without = (await analyze({ ...config, root: dir }, { provenance: false, baseline: null })).report;
+    expect(without.findings.filter((f) => f.rule === "env-input-direct")).toHaveLength(2);
+    expect(without.findings.filter((f) => PURITY_RULES.has(f.rule))).toEqual([]);
+  });
+});

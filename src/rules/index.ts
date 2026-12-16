@@ -1,11 +1,13 @@
 import { type Config, RULE_IDS, type RuleId, severityOf } from "../config/schema.ts";
 import type { ContractExtraction } from "../extract/contract.ts";
 import { decisionMentioned } from "../extract/decisions.ts";
+import type { PurityViolation } from "../extract/purity.ts";
 import type { Decision, Finding, Report, Severity, TestCase, Unit } from "../ir/schema.ts";
 import { applyAcceptTags } from "./accept-tags.ts";
 import { evaluateContractRules } from "./contract.ts";
 import { escapeRegExp, evaluateDecisionRules, linkedTestsIndex } from "./decisions.ts";
 import { evaluateMutationRules, type MutationRuleInput } from "./mutation.ts";
+import { evaluatePurityRules } from "./purity.ts";
 import { evaluateStructureRules, type StructureRuleInput } from "./structure.ts";
 
 /**
@@ -42,6 +44,8 @@ export interface RuleContext {
   structure?: StructureRuleInput;
   /** Documented-contract facts of `pure` units and `io` files (design 0005); absent when `pure` is unset. */
   contract?: ContractExtraction;
+  /** Anti-patterns in `pure` files (design 0005); absent when `pure` is unset. */
+  purity?: { violations: readonly PurityViolation[]; pureFiles: ReadonlySet<string> };
 }
 
 /** `downgrade` lowers the configured severity one step (fail → warn, warn → info). */
@@ -70,6 +74,7 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
 
   if (ctx.structure) evaluateStructureRules(ctx.structure, emit);
   if (ctx.contract) evaluateContractRules(ctx.contract, emit);
+  if (ctx.purity) evaluatePurityRules(ctx.purity.violations, emit);
 
   for (const m of ctx.docMessages) emit("tsdoc-syntax", { message: m.text, file: m.file, line: m.line });
 
@@ -185,7 +190,9 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
           unit: unit.id,
         });
     }
-    for (const env of unit.envInputs) {
+    // In a `pure` file the phase 2 rules report these, each under its own rule.
+    const coveredByPurity = ctx.purity?.pureFiles.has(unit.file) ?? false;
+    for (const env of coveredByPurity ? [] : unit.envInputs) {
       emit("env-input-direct", {
         message: `${unit.id} reads an environment input directly (${env.expression}); route it through a port`,
         file: unit.file,

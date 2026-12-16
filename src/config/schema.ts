@@ -122,7 +122,15 @@ export interface Config {
    * values from, keyed by package name (`zod`, `@scope/name`, `node:path`); `throws` declares
    * the error types their calls throw (`{ "ZodType.parse": "ZodError" }`), read from phase 4 on.
    */
-  pure?: { allow: Record<string, PureAllowance> };
+  pure?: {
+    allow: Record<string, PureAllowance>;
+    /** Modules whose imports generate ids or random values (`uuid`, `nanoid`); `pure-random`. */
+    random: string[];
+    /** Modules whose imports log (`pino`, `./logger`); `pure-log`. */
+    log: string[];
+    /** Calls that fetch an implementation from a container (`getInstance`, `container.get`); `pure-hidden-injection`. */
+    locators: string[];
+  };
 }
 
 /** One package a `pure` file may import (`pure.allow`). */
@@ -148,7 +156,12 @@ export interface ConfigInput {
   mutation?: Partial<Config["mutation"]>;
   resolve?: Partial<Config["resolve"]>;
   files?: Partial<Config["files"]>;
-  pure?: { allow?: Record<string, Partial<PureAllowance>> };
+  pure?: {
+    allow?: Record<string, Partial<PureAllowance>>;
+    random?: string[];
+    log?: string[];
+    locators?: string[];
+  };
 }
 
 /** A preset is a partial config; later entries and the repo config override earlier ones. */
@@ -532,9 +545,18 @@ function applyInput(config: Config, input: unknown, label: string): void {
     });
   });
   r.object("pure", (p) => {
-    const pure = config.pure ?? { allow: {} };
+    const pure = config.pure ?? { allow: {}, random: [], log: [], locators: [] };
     p.packages("allow", (v) => {
       pure.allow = { ...pure.allow, ...v };
+    });
+    p.strings("random", (v) => {
+      pure.random = v;
+    });
+    p.strings("log", (v) => {
+      pure.log = v;
+    });
+    p.strings("locators", (v) => {
+      pure.locators = v;
     });
     config.pure = pure;
   });
@@ -629,6 +651,16 @@ export const RULE_IDS = [
   "doc-type-property",
   "port-method-kind",
   "doc-io-file",
+  "pure-clock",
+  "pure-locale",
+  "pure-random",
+  "pure-env",
+  "pure-io-global",
+  "pure-timer",
+  "pure-log",
+  "pure-module-state",
+  "pure-hidden-injection",
+  "throw-non-error",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
@@ -674,6 +706,17 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "doc-type-property": "warn",
   "port-method-kind": "warn",
   "doc-io-file": "warn",
+  // Design 0005 phase 2: `warn` until phase 8.
+  "pure-clock": "warn",
+  "pure-locale": "warn",
+  "pure-random": "warn",
+  "pure-env": "warn",
+  "pure-io-global": "warn",
+  "pure-timer": "warn",
+  "pure-log": "warn",
+  "pure-module-state": "warn",
+  "pure-hidden-injection": "warn",
+  "throw-non-error": "warn",
 };
 
 export function severityOf(config: Config, rule: RuleId): RuleSeverity {
