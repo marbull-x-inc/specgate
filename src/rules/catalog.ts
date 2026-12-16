@@ -1,0 +1,81 @@
+import { DEFAULT_SEVERITIES, RULE_IDS, type RuleId, type RuleSeverity } from "../config/schema.ts";
+
+/**
+ * One line per rule: what a finding of the rule means and the usual way to resolve it. The MCP
+ * server (`specgate mcp`, tool `rules`) returns these; the README's rule table says the same at
+ * more length. A `Record` over `RuleId`, so a new rule does not compile without its line.
+ */
+export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
+  "tsdoc-syntax":
+    "Undefined tags or malformed TSDoc. Put tag names and object literals in backticks or fenced code; `tsdoc.jsdoc: true` accepts JSDoc conventions.",
+  "operation-no-guarantee":
+    "A public operation has no `@guarantee` / `@throws`. Add guarantees (`specgate scaffold` writes a skeleton) or keep the operation out of the surface.",
+  "guarantee-placeholder": "A `TODO` guarantee id is still there. Replace it with a real id such as `ok.stored`.",
+  "guarantee-id-invalid": "A guarantee id does not match `ids.pattern`. Rename it.",
+  "guarantee-id-duplicate": "A guarantee id repeats within the unit. Give each statement its own id.",
+  "guarantee-no-test":
+    "No test title names the guarantee key (`Unit#operation.id`). Write the test (`specgate gen` emits a skeleton).",
+  "test-orphan":
+    "A test names a key that no guarantee has: the guarantee was renamed or removed. Rename the test or restore the guarantee (`@supersedes` hands tests over).",
+  "test-todo": "A linked test is still `test.todo`. Fill in arrange and assert.",
+  "identifier-unresolved":
+    "A code-shaped token in a guarantee is not a parameter, declared port, entity or public operation. Fix the word, declare it, or add it to `resolve.ignore`.",
+  "guarantee-changed-test-unchanged":
+    "A guarantee statement changed while its linked tests did not (needs a previous report). Update the tests to follow the statement.",
+  "impl-changed-spec-unchanged":
+    "The implementation changed while its guarantees and tests did not. Check whether the contract still holds and update the statement or the tests.",
+  "operation-removed":
+    "An operation of the previous report is gone and nothing `@supersedes` it. Add `@supersedes` on the replacement, or accept the removal.",
+  "uses-mismatch":
+    "Ports called (including through private helpers) differ from `@uses` / `@modifies`. Make the tags list the ports the body really reaches.",
+  "env-input-direct":
+    "`Date.now`, `new Date`, `Math.random`, `fetch`, … used directly. Take them through a port (a parameter or an injected member).",
+  "decision-unspecified":
+    "The implementation commits to a value (boundary, constant, output, match, member) that no guarantee names. Name it in a guarantee, or accept the finding with a reason.",
+  "guarantee-on-non-unit":
+    "A `@guarantee` sits on a declaration that is not a unit (not exported, private, a type, …). Move it to the public operation.",
+  "surface-empty":
+    "No unit was extracted. Check `surface.include` / `surface.exclude`, `surface.mode` and the tsconfig the config points to.",
+  "guarantee-known-violation":
+    "A linked test is `test.failing` / `test.fails`: the implementation is known not to keep the guarantee. Fix the implementation, then make the test a normal test.",
+  "entry-unmapped":
+    "A `package.json#exports` subpath points only to build output. Map it to its source with `surface.entries`.",
+  "decision-untested":
+    "A value the contract names that no linked test writes as a literal, so no test fails when it changes. Write the value in a test.",
+  "test-tautology":
+    "A linked test takes its cases from the collection the unit checks membership in, so removing an element cannot fail it. Write the expected values in the test.",
+  "decision-collection-truncated":
+    "A collection holds more elements than `decisions.collectionLimit`; the rest are not checked. Raise the limit if they matter.",
+  "mutant-survived":
+    "With `mutation.report`: a mutant no linked test failed on (Survived), or one no test ran (NoCoverage). Add an assertion that fails on the change, or accept it with `@acceptFinding mutant-survived Mutator <reason>`.",
+  "mutant-contradicts-guarantee":
+    "With `mutation.report`: a mutant survived on a value a guarantee or `@example` names. Pin the value in a test.",
+  "unit-not-executed":
+    "With `mutation.report`: the unit has linked tests, yet every mutant in it is NoCoverage. The tests stub the unit or call another implementation.",
+  "mutation-report-unreadable":
+    "`mutation.report` is missing, not JSON, or not a mutation-testing-report-schema report; the mutation rules did not run. Fix the path or rerun the mutation tool.",
+  "accept-tag-invalid":
+    "An `@acceptFinding` tag names an unknown rule, or gives no value or no reason. Write `@acceptFinding <rule-id> <value> <reason>`.",
+  "accept-tag-unused": "An `@acceptFinding` tag no longer matches a finding on its unit. Remove it.",
+  "baseline-stale":
+    "The default baseline (`.specgate/report.json`) was written on another revision or config, so change-detection findings are one step lower. Pass `--baseline` to compare on purpose.",
+  "pure-imports-io":
+    "Design 0005, with `pure` set: a `pure` file imports a value from an `io` file. Import only the port type (`import type`) and receive the implementation as a parameter.",
+  "imports-composition":
+    "Design 0005, with `pure` set: a `pure` or `io` file imports a `composition` file, even only its types. Only composition files wire others together.",
+  "pure-package":
+    "Design 0005, with `pure` set: a `pure` file imports a value from a package or built-in that `pure.allow` does not list. Allow the package, or move the code to an `io` file.",
+  "pure-io-module":
+    "Design 0005, with `pure` set: a `pure` file imports a built-in that performs I/O (`node:fs`, `node:net`, `node:http`, `node:child_process`, …). Move the code to an `io` file behind a port.",
+};
+
+export interface RuleDescription {
+  id: RuleId;
+  defaultSeverity: RuleSeverity;
+  description: string;
+}
+
+/** Every rule with its default severity and description, in `RULE_IDS` order. */
+export function describeRules(): RuleDescription[] {
+  return RULE_IDS.map((id) => ({ id, defaultSeverity: DEFAULT_SEVERITIES[id], description: RULE_DESCRIPTIONS[id] }));
+}

@@ -6,6 +6,7 @@
       "!tests/fixtures/.work",
       "!examples/shop-expected",
       "!schema",
+      "!skills/**/SKILL.md",
       "!node_modules",
       "!dist",
       "!**/dist",
