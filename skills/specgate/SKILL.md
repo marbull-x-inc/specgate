@@ -142,9 +142,12 @@ more. **An older installed version may lack them:** the `rules` tool (or
    */
   ```
 
-  `@sideEffect` is defined and parsed now; the rules that compare it with the side effects the
-  code really has (`side-effect-undeclared`, `side-effect-extra`, `side-effect-partial`) come in
-  phase 5. Write the tag now so the comment is ready.
+  `side-effect-undeclared` reports a binding the unit changes that no code span names (or a
+  missing `@sideEffect`), `side-effect-extra` a code span naming a binding it never changes. A
+  binding is written as at the call, without `this.`: `orders`, `deps.orders`; through a
+  helper, the caller's argument. `side-effect-partial` reports a path where a command runs and
+  then an error can leave the unit: put the commands last, run them in a method listed in
+  `sideEffects.transactions`, or return the failure as a value.
 
 - **Tests** (`unit-no-test`, `test-failed`, `test-results-unreadable`, `test-expected-from-impl`,
   `test-mocks-pure`, `test-nondeterministic`, `test-no-assertion`). A test is linked to the units
