@@ -65,9 +65,10 @@ runner). `check` writes `.specgate/report.json` (the IR), `summary.md` and `repo
 
 specgate is moving to design 0005 (`docs/design/0005-clean-structure-for-mutation.md` in the
 specgate repository): comments stay natural language; the items a comment must cover are built
-from the code and the types and matched only by exact tokens. The rules arrive in phases, as
-`warn`, and only run when the config sets `pure` (even to `{}`). **Check what the installed
-version supports before relying on a tag or rule:** the `rules` tool (or
+from the code and the types and matched only by exact tokens. The rules below (file classes and
+the documented contract, phases 1 and 3) are on specgate's `main` and ship in the first release
+after 0.7.0, as `warn`; they only run when the config sets `pure` (even to `{}`). Later phases add
+more. **An older installed version may lack them:** the `rules` tool (or
 `node_modules/@marbull-x-inc/specgate/tsdoc.json` for tags) lists only what is there.
 
 - **File classes** (`files.io`, `files.composition` globs; every other surface file is `pure`).
@@ -75,13 +76,16 @@ version supports before relying on a tag or rule:** the `rules` tool (or
   `composition` files (`import type` of a port is fine), I/O built-ins (`node:fs`, …) or packages
   outside `pure.allow`. Rules: `pure-imports-io`, `imports-composition`, `pure-io-module`,
   `pure-package`.
-- **Documented contract** (later phase; `doc-summary`, `doc-param`, `doc-returns`,
+- **Documented contract** (`doc-summary`, `doc-param`, `doc-returns`,
   `doc-returns-variant`, `doc-type-property`, `port-method-kind`, `doc-io-file`). For a unit in a
   `pure` file: a summary; `@param` for exactly the parameters; `@returns` unless void; in
   `@returns`, a code span for every value of a literal-union or enum result, every discriminant
   of a discriminated-union result, and `undefined` / `null` when the result can be one; a doc
   comment on every property of an exported object type the unit takes or returns; a
-  `@packageDocumentation` comment on every `io` file.
+  `@packageDocumentation` comment on every `io` file. A code span names a value when it is
+  exactly one of its spellings: `"ok"`, `'ok'` or `ok` for the string `"ok"`; `Color.Red`, `Red`
+  or the member's value for an enum member; `true`, `0`, `undefined`, `null` as written; for a
+  discriminant also `kind: "ok"`. Destructured parameters need no `@param`.
 
   ```ts
   /**
@@ -94,7 +98,7 @@ version supports before relying on a tag or rule:** the `rules` tool (or
   export function placeOrder(order: Readonly<Order>, clock: Clock): "placed" | "backordered";
   ```
 
-- **Port method kinds and side effects** (tags in `tsdoc.json` from the same phase). Each method
+- **Port method kinds and side effects** (`port-method-kind`; the tags are in `tsdoc.json`). Each method
   of a `@port` interface carries exactly one modifier: `@query` (reads only) or `@command`
   (changes the state behind the port). A unit that reaches `@command` methods names those port
   parameters (or injected fields) in code spans in a `@sideEffect` block:
@@ -126,8 +130,9 @@ version supports before relying on a tag or rule:** the `rules` tool (or
    */
   ```
 
-  The rules that compare `@sideEffect` with the computed side effects come in a later phase;
-  write the tag now where the installed `tsdoc.json` defines it.
+  `@sideEffect` is defined and parsed now; the rules that compare it with the side effects the
+  code really has (`side-effect-undeclared`, `side-effect-extra`, `side-effect-partial`) come in
+  phase 5. Write the tag now so the comment is ready.
 
 ## Accepting a finding
 

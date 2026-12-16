@@ -67,6 +67,20 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
     "Design 0005, with `pure` set: a `pure` file imports a value from a package or built-in that `pure.allow` does not list. Allow the package, or move the code to an `io` file.",
   "pure-io-module":
     "Design 0005, with `pure` set: a `pure` file imports a built-in that performs I/O (`node:fs`, `node:net`, `node:http`, `node:child_process`, …). Move the code to an `io` file behind a port.",
+  "doc-summary":
+    "Design 0005, with `pure` set: a unit in a `pure` file (exported function, public method, `@port` interface) has no doc comment, or one without a summary. Write a summary sentence.",
+  "doc-param":
+    "Design 0005, with `pure` set: a parameter of a `pure` unit has no `@param`, or a `@param` names no parameter (names compared exactly). Write one `@param` per parameter, named as in the signature.",
+  "doc-returns":
+    "Design 0005, with `pure` set: a `pure` unit returns something other than `void` / `Promise<void>` and has no `@returns`. Add `@returns`.",
+  "doc-returns-variant":
+    "Design 0005, with `pure` set: `@returns` does not name in a code span a value of the literal-union or enum result, a discriminant of the discriminated-union result, or `undefined` / `null`. Name each value the message quotes in backticks.",
+  "doc-type-property":
+    "Design 0005, with `pure` set: a property of an exported interface or object type alias that a `pure` unit takes or returns has no doc comment. Document the property on the type.",
+  "port-method-kind":
+    "Design 0005, with `pure` set: a `@port` method carries neither `@query` nor `@command`, or both. Mark it `@query` (reads only) or `@command` (changes the state behind the port).",
+  "doc-io-file":
+    "Design 0005, with `pure` set: an `io` file has no `@packageDocumentation` comment. Add one saying what the file talks to.",
 };
 
 export interface RuleDescription {

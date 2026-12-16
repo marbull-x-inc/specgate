@@ -392,8 +392,8 @@ inside the directory the server was started in (symlinks are followed) and `conf
 | `rules` | `rule`                                                                       | every rule (or one) with its default severity, the severity the config sets and what a finding means                                                                             |
 
 The skill tells the agent how to use those tools, how to write comments that pass, design 0005's
-file classes and contract tags (`@query`, `@command`, `@sideEffect`, as far as the installed
-version defines them) and when `@acceptFinding` is appropriate.
+file classes, documented-contract rules and tags (`@query`, `@command`, `@sideEffect`) and when
+`@acceptFinding` is appropriate.
 
 The server is part of the package and adds no dependency: it implements the JSON-RPC framing of
 the MCP stdio transport itself (protocol versions 2024-11-05 to 2025-11-25 with the `initialize`
