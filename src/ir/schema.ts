@@ -328,6 +328,14 @@ export interface Summary {
   mutantsUnmapped?: number;
 }
 
+/** `pure`: logic and port interfaces; `io`: performs I/O; `composition`: wires `io` into `pure` (design 0005). */
+export type FileClass = "pure" | "io" | "composition";
+
+export interface FileEntry {
+  path: string;
+  class: FileClass;
+}
+
 export interface Report {
   $schema?: string;
   version: "1";
@@ -347,6 +355,8 @@ export interface Report {
   tests: TestCase[];
   findings: Finding[];
   summary: Summary;
+  /** The class of every surface file; absent when the structure rules are off (`pure` unset). */
+  files?: FileEntry[];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

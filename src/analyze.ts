@@ -4,6 +4,7 @@ import { applyAccepted, readAccepted } from "./accepted.ts";
 import type { Config } from "./config/schema.ts";
 import { packageEntries } from "./extract/entries.ts";
 import { createProgramHost, type ProgramHost } from "./extract/program.ts";
+import { extractStructure } from "./extract/structure.ts";
 import { type ExtractedUnit, extractSurface } from "./extract/surface.ts";
 import { extractTests } from "./extract/tests/index.ts";
 import { createTsdocParser } from "./extract/tsdoc-parser.ts";
@@ -100,6 +101,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
   const host = createProgramHost(config.root, config.tsconfig, [...surfaceFiles, ...testFiles, ...entrySources]);
   const { parser, configMessages } = createTsdocParser(config.root);
   const surface = extractSurface(host, config, parser, surfaceFiles, testFiles, entries);
+  const structure = config.pure ? extractStructure(host, config, surfaceFiles) : undefined;
   const knownTargets = new Set(
     surface.units.flatMap((e) => [
       ...(e.unit.target ? [e.unit.target] : []),
@@ -186,6 +188,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       truncatedCollections: surface.truncatedCollections,
       ...(mutation ? { mutation: originals ? { ...mutation, changedValue: valueOfMutant(originals) } : mutation } : {}),
       ...(decisionMeasured ? { decisionMeasured } : {}),
+      ...(structure && config.pure ? { structure: { ...structure, allow: config.pure.allow } } : {}),
     }),
     options.accepted === false ? new Set() : readAccepted(config),
   );
@@ -220,6 +223,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       },
       ...(mutantsUnmapped !== undefined ? { mutantsUnmapped } : {}),
     },
+    ...(structure ? { files: structure.files } : {}),
   };
   return { report, extracted: surface.units, host, surfaceFiles, testFiles };
 }

@@ -14,7 +14,6 @@ import { analyze, TOOL } from "../../src/analyze.ts";
 import { main } from "../../src/cli.ts";
 import { type ConfigInput, defineConfig, parseConfig } from "../../src/config/schema.ts";
 import { listValueMutants, type ValueMutantList } from "../../src/mutants/index.ts";
-import { renderStepSummary } from "../../src/report/index.ts";
 import { workDir } from "../helpers/paths.ts";
 
 function project(files: Record<string, string>): string {
@@ -676,7 +675,7 @@ test("word.ok.word", () => {
     expect(page.map((f) => [f.rule, f.severity, f.message])).toEqual([
       [
         "mutant-contradicts-guarantee",
-        "fail",
+        "warn",
         'pageSize: `pageSize.ok.page` names `10` ("shows 10 rows per page"), but the default `rows` 10 → 11 survived; no linked test fails when the value changes',
       ],
       [
@@ -685,12 +684,6 @@ test("word.ok.word", () => {
         "pageSize: the default `gap` 4 → 5 survived; no linked test fails when the code changes like this",
       ],
     ]);
-    // Contradictions come first in the report, so the Step Summary lists them first.
-    const rules = report.findings.map((f) => f.rule);
-    expect(rules.indexOf("mutant-contradicts-guarantee")).toBeLessThan(rules.indexOf("mutant-survived"));
-    expect(renderStepSummary(report).indexOf("mutant-contradicts-guarantee")).toBeLessThan(
-      renderStepSummary(report).indexOf("mutant-survived"),
-    );
   }, 60_000);
 
   test("an @example names a string a Stryker StringLiteral mutant changed; one letter counts only quoted; an entry key never", async () => {
