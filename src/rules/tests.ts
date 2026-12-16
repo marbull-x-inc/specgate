@@ -18,6 +18,7 @@ import { fullTitle, outcomeOf, type TestResult } from "../tests-report/index.ts"
  * | `test-mocks-pure`         | a test mocks a `pure` module (`pure` set)                                  |
  * | `test-nondeterministic`   | a clock, random, timer or network read in a test                           |
  * | `test-no-assertion`       | a test with no `expect`, `assert` or `fc.assert`                           |
+ * | `pbt-missing`             | a unit in `pbt.require` that no property-running test calls                |
  */
 export type TestRuleId =
   | "unit-no-test"
@@ -26,7 +27,8 @@ export type TestRuleId =
   | "test-expected-from-impl"
   | "test-mocks-pure"
   | "test-nondeterministic"
-  | "test-no-assertion";
+  | "test-no-assertion"
+  | "pbt-missing";
 
 export interface TestRuleInput {
   cases: readonly TestBody[];
@@ -39,6 +41,8 @@ export interface TestRuleInput {
    * unset: `unit-no-test` and `test-mocks-pure` do not run.
    */
   pureFile?: (path: string) => boolean;
+  /** Whether a path matches `pbt.require`; absent when it is empty. */
+  pbtRequired?: (path: string) => boolean;
   /** `tests.results` as read; absent when unset */
   results?: { results: readonly TestResult[]; errors: ReadonlyArray<{ path: string; error: string }> };
 }
@@ -107,6 +111,19 @@ export function evaluateTestRules(input: TestRuleInput, emit: (rule: TestRuleId,
           ...(t.calls[0] !== undefined ? { unit: t.calls[0] } : {}),
         });
       }
+  }
+
+  if (input.pbtRequired) {
+    const withProperty = new Set(input.cases.filter((t) => t.properties).flatMap((t) => t.calls));
+    for (const unit of input.units) {
+      if (!CALLABLE.has(unit.kind) || withProperty.has(unit.id) || !input.pbtRequired(unit.file)) continue;
+      emit("pbt-missing", {
+        message: `${unit.id} is in a pbt.require file but no test that calls it runs a property (fc.assert or fc.check)`,
+        file: unit.file,
+        line: unit.line,
+        unit: unit.id,
+      });
+    }
   }
 
   for (const t of input.cases) {

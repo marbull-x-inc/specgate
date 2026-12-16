@@ -59,8 +59,11 @@ export interface RuleContext {
   purity?: { violations: readonly PurityViolation[]; pureFiles: ReadonlySet<string> };
 }
 
-/** `downgrade` lowers the configured severity one step (fail → warn, warn → info). */
-type Draft = Omit<Finding, "severity"> & { downgrade?: boolean };
+/**
+ * `downgrade` lowers the configured severity one step (fail → warn, warn → info); `gate` makes a
+ * finding that is not `off` a `fail` (the design 0005 completeness gate).
+ */
+type Draft = Omit<Finding, "severity"> & { downgrade?: boolean; gate?: boolean };
 
 function toIrSeverity(config: Config, rule: RuleId): Severity | undefined {
   const s = severityOf(config, rule);
@@ -239,15 +242,24 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
     emit,
   );
 
-  if (ctx.mutation)
+  if (ctx.mutation) {
+    const gateOf = completenessGate(ctx);
     evaluateMutationRules(
       {
         ...ctx.mutation,
         linkedTests: linkedTestsIndex(ctx.tests, callersOf),
         namedBy: (unit, value) => namingContract(unit, value, unitsById, callersOf, placeholder, ignoredDecisions),
+        ...(ctx.testBodies?.pureFile ? { pureFile: ctx.testBodies.pureFile } : {}),
       },
-      emit,
+      (rule, draft) =>
+        emit(
+          rule,
+          rule === "mutant-survived" && draft.unit !== undefined && gateOf(draft.unit)
+            ? { ...draft, gate: true }
+            : draft,
+        ),
     );
+  }
 
   for (const t of ctx.tests) {
     if (!guaranteeKeys.has(t.key)) {
@@ -300,9 +312,9 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
 
   const raw: Finding[] = [];
   for (const { rule, draft } of drafts) {
-    const { downgrade, ...finding } = draft;
+    const { downgrade, gate, ...finding } = draft;
     const configured = toIrSeverity(ctx.config, rule);
-    const severity = configured && downgrade ? lowered(configured) : configured;
+    const severity = configured && gate ? "fail" : configured && downgrade ? lowered(configured) : configured;
     if (severity) raw.push({ ...finding, severity });
   }
   const findings = applyAcceptTags(ctx.units, raw, (rule) => toIrSeverity(ctx.config, rule));
@@ -385,6 +397,30 @@ function evaluateAgainstBaseline(
 }
 
 export const ALL_RULES: readonly RuleId[] = RULE_IDS;
+
+/**
+ * The completeness gate of design 0005: with `pure` set and a baseline from this revision line,
+ * a `mutant-survived` finding is a `fail` when its unit is new or its implementation changed, or
+ * when the unit has more survivors (Survived plus NoCoverage) than in the baseline (the ratchet).
+ * Otherwise it keeps its configured severity.
+ */
+function completenessGate(ctx: RuleContext): (unitId: string) => boolean {
+  const baseline = ctx.baseline;
+  if (ctx.config.pure === undefined || baseline === undefined || ctx.baselineStale !== undefined) return () => false;
+  const before = new Map(baseline.units.map((u) => [u.id, u] as const));
+  const now = new Map(ctx.units.map((u) => [u.id, u] as const));
+  const survivors = (u: Unit): number | undefined =>
+    u.mutation === undefined ? undefined : u.mutation.survived + u.mutation.noCoverage;
+  return (unitId) => {
+    const unit = now.get(unitId);
+    if (unit === undefined) return false;
+    const base = before.get(unitId);
+    if (base === undefined || base.implHash !== unit.implHash) return true;
+    const was = survivors(base);
+    const is = survivors(unit);
+    return was !== undefined && is !== undefined && is > was;
+  };
+}
 
 /**
  * The contract text a unit's decisions may be named in: its own guarantees and examples, plus

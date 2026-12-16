@@ -103,6 +103,7 @@ export default defineConfig({
 | `specgate check`    | Rules below. Writes `.specgate/report.json` (IR), `summary.md` (GitHub Step Summary), `report.sarif`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | yes           |
 | `specgate docs`     | Markdown per source file: what (guarantees ↔ tests), why (`@remarks`), how (ports and operations actually called, extracted from the implementation), plus `index.md` and `vocabulary.md`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | yes           |
 | `specgate mutants`  | Value changes Stryker never makes, at the code units with guarantees own: a number `n` → `n + 1`, a string with a suffix, one element of a literal list, one entry of a module-level object, one word of a regex group removed. Writes `.specgate/mutants.json` for a runner; runs no test. See [Value mutants](#value-mutants).                                                                                                                                                                                                                                                                                                                                                              | yes           |
+| `specgate scope`    | `--since <ref>`: the functions and methods whose lines, helpers or read constants changed since the ref, with their owned line ranges as Stryker `--mutate` ranges and the ids of their value mutants for `specgate-mutate run --only`. `--json` for scripts. See [Reading a mutation report](#reading-a-mutation-report).                                                                                                                                                                                                                                                                                                                                                                    | yes           |
 | `specgate mcp`      | Serves the Model Context Protocol on stdin / stdout for coding agents: tools `check` (findings, filtered), `unit` (what a unit's comment must cover, and its findings), `units` and `rules`. See [Claude Code: MCP server and skill](#claude-code-mcp-server-and-skill).                                                                                                                                                                                                                                                                                                                                                                                                                      | yes           |
 
 ### Rules
@@ -158,6 +159,8 @@ export default defineConfig({
 | `side-effect-undeclared`                          | warn    | With `pure` set: a `pure` unit reaches a `@command` method of a `@port` on a binding that no code span of `@sideEffect` names, or has no `@sideEffect`                                                                                                                       |
 | `side-effect-extra`                               | warn    | With `pure` set: `@sideEffect` names a binding the unit reaches no `@command` method on                                                                                                                                                                                      |
 | `side-effect-partial`                             | warn    | With `pure` set: on some path a `@command` call runs and then an error can leave the unit, outside a `sideEffects.transactions` callback                                                                                                                                     |
+| `pbt-missing`                                     | warn    | With `pbt.require`: a function or method in a matching file that no test running a property (`fc.assert`, `fc.check`) calls                                                                                                                                                  |
+| `mutation-design-leak`                            | warn    | With `pure` set and `mutation.report`: a mutant in a `pure` file ended in Timeout or RuntimeError, a sign of a loop, recursion, timer or I/O the anti-pattern rules missed                                                                                                   |
 | `pure-clock`                                      | warn    | With `pure` set: a `pure` file reads the clock (`Date.now`, `new Date()`, `Date()`, `performance.now`, `process.hrtime`, `Temporal.Now`)                                                                                                                                     |
 | `pure-locale`                                     | warn    | With `pure` set: a `pure` file depends on the machine's time zone or locale (local `Date` getters and setters, `toLocale*` and `Intl` without a locale or `timeZone`, `localeCompare` without a locale, `new Date(y, m, …)`, date strings without an offset)                 |
 | `pure-random`                                     | warn    | With `pure` set: a `pure` file reads a random source (`Math.random`, `crypto.randomUUID`, random exports of `node:crypto`, modules in `pure.random`)                                                                                                                         |
@@ -309,6 +312,21 @@ mutant in common tools (Stryker replaces an element with `""`, which any test th
 list's elements kills), so a deny list missing from its tests keeps the same mutation score;
 `decision-untested` and `test-tautology` stay the check for collections.
 Design: `docs/design/0003-mutation-report.md`.
+
+**The completeness gate (design 0005).** With `pure` set and a baseline report from the same
+revision line, `mutant-survived` becomes a `fail`, whatever its configured severity, for a unit
+that is new or whose implementation changed since the baseline, until a test kills the mutant or
+`@acceptFinding` accepts it. Any other unit fails only when it has more survivors (Survived plus
+NoCoverage) than in the baseline. The gate counts survivors, not a score. A pull request can
+mutate only what it touched:
+
+```bash
+npx specgate scope --since origin/main          # units, Stryker ranges, value-mutant ids
+npx stryker run --mutate "$(npx specgate scope --since origin/main --json | jq -r '.ranges | join(",")')"
+npx specgate check
+```
+
+A scheduled run mutates everything and refreshes the baseline.
 
 ### Value mutants
 

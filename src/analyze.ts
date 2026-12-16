@@ -231,6 +231,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
         cases: testExtraction.cases,
         mocks: testExtraction.mocks,
         ...(structure ? { pureFile: pureFileOf(structure.files) } : {}),
+        ...(config.pbt.require.length > 0 ? { pbtRequired: matchesAny(config.pbt.require) } : {}),
         ...(testResults ? { results: testResults } : {}),
       },
       ...(contract ? { contract } : {}),
@@ -283,6 +284,11 @@ export function exitCodeFor(report: Report, strict = false): number {
 }
 
 /** Whether a path is a surface file of class `pure`; a file outside the surface is not. */
+function matchesAny(globs: readonly string[]): (path: string) => boolean {
+  const patterns = globs.map(globToRegExp);
+  return (path) => patterns.some((re) => re.test(path));
+}
+
 function pureFileOf(files: readonly FileEntry[]): (path: string) => boolean {
   const pure = new Set(files.filter((f) => f.class === "pure").map((f) => f.path));
   return (path) => pure.has(path);

@@ -149,6 +149,12 @@ more. **An older installed version may lack them:** the `rules` tool (or
   then an error can leave the unit: put the commands last, run them in a method listed in
   `sideEffects.transactions`, or return the failure as a value.
 
+- **Completeness** (`pbt-missing`, `mutation-design-leak`, the gate on `mutant-survived`). With
+  a baseline, every surviving mutant in a unit you added or changed is a `fail`: kill it with a
+  test, or accept an equivalent mutant with `@acceptFinding mutant-survived <Mutator> <reason>`.
+  Files in `pbt.require` need a property test (`fc.assert`) for each function. Run
+  `specgate scope --since origin/main` to see which units and lines a change puts in scope.
+
 - **Tests** (`unit-no-test`, `test-failed`, `test-results-unreadable`, `test-expected-from-impl`,
   `test-mocks-pure`, `test-nondeterministic`, `test-no-assertion`). A test is linked to the units
   it calls, not only by its title. Every function and method of a `pure` file needs a test that

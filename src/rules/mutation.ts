@@ -35,13 +35,16 @@ export interface MutationRuleInput {
    * the value, with the match `decision-unspecified` uses (#62).
    */
   namedBy?: (unit: Unit, value: string) => { by: string; text: string } | undefined;
+  /** Whether a file is `pure` (design 0005); absent when `pure` is unset: `mutation-design-leak` does not run. */
+  pureFile?: (path: string) => boolean;
 }
 
 export type MutationRuleId =
   | "mutant-survived"
   | "mutant-contradicts-guarantee"
   | "unit-not-executed"
-  | "mutation-report-unreadable";
+  | "mutation-report-unreadable"
+  | "mutation-design-leak";
 
 export interface MutationDraft {
   message: string;
@@ -154,6 +157,23 @@ export function evaluateMutationRules(
   }
   const mapped = input.result.mapped;
   const excluded = input.excluded ?? (() => false);
+
+  // mutation-design-leak: in a pure file a mutant can only be killed or survive; a hang or a crash
+  // means the code reaches something the anti-pattern rules should have kept out.
+  if (input.pureFile) {
+    const pureFile = input.pureFile;
+    for (const m of mapped) {
+      if ((m.mutant.status !== "Timeout" && m.mutant.status !== "RuntimeError") || !pureFile(m.mutant.file)) continue;
+      const unit = m.units.find((u) => !excluded(u.unit))?.unit;
+      emit("mutation-design-leak", {
+        message: `${unit?.id ?? m.mutant.file}: ${m.mutant.mutator} mutant on line ${m.mutant.line} ended in ${m.mutant.status}; in a pure file that points at an unbounded loop, recursion, a timer or I/O the anti-pattern rules missed`,
+        file: m.mutant.file,
+        line: m.mutant.line,
+        ...(unit !== undefined ? { unit: unit.id } : {}),
+        mutant: mutantOf(m.mutant),
+      });
+    }
+  }
 
   // unit-not-executed: a unit with linked tests whose own lines no test ran.
   const bodyOutcomes = new Map<Unit, string[]>();

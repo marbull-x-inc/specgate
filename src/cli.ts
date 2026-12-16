@@ -4,6 +4,7 @@ import { writeAccepted } from "./accepted.ts";
 import { analyze, exitCodeFor, TOOL } from "./analyze.ts";
 import { initRepo } from "./commands/init.ts";
 import { scaffoldDocs } from "./commands/scaffold.ts";
+import { changedLinesSince, renderScope, scopeOf } from "./commands/scope.ts";
 import { loadConfig } from "./config/load.ts";
 import { renderDocs, writeDocs } from "./docs/index.ts";
 import { generateTests } from "./gen/index.ts";
@@ -21,6 +22,7 @@ Commands
   check      Judge guarantees ↔ tests ↔ implementation; write IR JSON, Step Summary, SARIF
   docs       Render code-derived Markdown from the IR
   mutants    List value changes for a mutation runner (.specgate/mutants.json); runs no test
+  scope      Units changed since --since <ref>, as Stryker --mutate ranges and value-mutant ids
   mcp        Serve the Model Context Protocol on stdin / stdout (tools: check, unit, units, rules)
 
 Options
@@ -33,6 +35,8 @@ Options
                      (default specgate.accepted.json); later runs report them as info
   --no-provenance    check: skip git blame / log
   --baseline <path>  check: previous report.json for change detection (default: .specgate/report.json)
+  --since <ref>      scope: the git ref to compare the working tree with (e.g. origin/main)
+  --json             scope: print JSON instead of text
   --out <dir>        check / mutants: output directory (default: .specgate); docs: docs directory
   --ci               init: also write .github/workflows/specgate.yml
   --claude           init: also write the Claude Code skill (.claude/skills/specgate/SKILL.md)
@@ -59,6 +63,8 @@ export async function main(argv: string[]): Promise<number> {
       "no-provenance": { type: "boolean", default: false },
       baseline: { type: "string" },
       out: { type: "string" },
+      since: { type: "string" },
+      json: { type: "boolean", default: false },
       ci: { type: "boolean", default: false },
       claude: { type: "boolean", default: false },
       lint: { type: "boolean", default: false },
@@ -174,6 +180,24 @@ export async function main(argv: string[]): Promise<number> {
       `mutants: ${list.mutants.length} value change(s) in ${Object.keys(list.files).length} file(s)${kinds ? ` (${kinds})` : ""}`,
     );
     console.log(`wrote ${written}`);
+    return 0;
+  }
+
+  if (command === "scope") {
+    if (!values.since) {
+      console.error("specgate scope: --since <ref> is required");
+      return 1;
+    }
+    const { report, host, testFiles } = await analyze(config, { provenance: false, baseline: null, accepted: false });
+    const list = listValueMutants(
+      report.units,
+      host,
+      config.root,
+      TOOL,
+      testFiles.map((f) => relativeTo(config.root, f)),
+    );
+    const scope = scopeOf(report.units, changedLinesSince(config.root, values.since), list.mutants);
+    process.stdout.write(values.json ? `${JSON.stringify(scope, null, 2)}\n` : renderScope(scope, values.since));
     return 0;
   }
 

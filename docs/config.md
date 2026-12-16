@@ -334,6 +334,28 @@ extra tags are reported. The set is computed from the code:
 
 A call the checker cannot resolve adds nothing; `call-unresolved` reports it.
 
+## `pbt`
+
+| Option    | Default | Meaning                                                                                                                                                                                     |
+| --------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `require` | `[]`    | File globs whose functions and methods need a linked test that runs a property (`fc.assert` or `fc.check`, in the test or a test-file function it calls). `pbt-missing` reports the others. |
+
+## Completeness gate
+
+With `pure` set, `mutation.report` and a baseline report (the default `.specgate/report.json` or
+`--baseline`), `mutant-survived` is a `fail` for a unit that is new or whose `implHash` changed
+since the baseline, and for any unit with more survivors (`survived` plus `noCoverage`) than the
+baseline had. Other survivors keep the configured severity. A stale baseline (`baseline-stale`)
+turns the gate off. An accepted finding (`@acceptFinding`, `--accept-baseline`) stays accepted.
+
+With `pure` set, a mutant in a `pure` file that ends in `Timeout` or `RuntimeError` gives
+`mutation-design-leak`: pure code can only kill or keep a mutant.
+
+`specgate scope --since <ref>` prints the functions and methods whose own lines, helper lines or
+read module-level constants changed since `ref` (`git diff`, plus untracked files), their owned
+line ranges merged per file as Stryker `--mutate` ranges, and the ids of their value mutants for
+`specgate-mutate run --only`. `--json` prints `{ units, ranges, valueMutants }`.
+
 ## Presets
 
 `dddTs` (`import { dddTs } from "@marbull-x-inc/specgate"`): application and domain directories as the

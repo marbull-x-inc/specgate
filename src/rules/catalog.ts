@@ -103,6 +103,10 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
     "Design 0005, with `pure` set: a `pure` file changes a value reached from a parameter (assignment, `++`, `delete`, `push` / `set` / …, `Object.assign`). Return a new value instead.",
   "pure-instance-mutation":
     "Design 0005, with `pure` set: a method in a `pure` file changes `this` outside the constructor. Return a new instance or value instead.",
+  "pbt-missing":
+    "Design 0005: a function or method in a file that `pbt.require` matches is called by no test that runs a property (`fc.assert` or `fc.check`). Add a property-based test for it.",
+  "mutation-design-leak":
+    "Design 0005, with `pure` set and `mutation.report`: a mutant in a `pure` file ended in Timeout or RuntimeError. Pure code can only kill or keep a mutant, so this points at an unbounded loop, recursion, a timer or I/O the anti-pattern rules did not catch.",
   "side-effect-undeclared":
     "Design 0005, with `pure` set: a unit in a `pure` file reaches a `@command` method of a `@port` on a binding (`orders`, `deps.orders`) that no code span of its `@sideEffect` names, or has no `@sideEffect` at all. Name each changed port in `@sideEffect`.",
   "side-effect-extra":
