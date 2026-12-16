@@ -73,6 +73,12 @@ export interface Config {
     arrange?: { sut?: string; port?: string; imports?: string[] };
     /** Most literal values recorded per test (`TestCase.literals`). */
     literalLimit: number;
+    /**
+     * Test results another tool wrote in the same CI job, relative to root, or a list of them:
+     * JUnit XML (Vitest, `bun test --reporter=junit`, jest-junit) or the JSON reporter of Vitest
+     * or Jest. Unset turns `test-failed` off (design 0005).
+     */
+    results?: string | string[];
   };
   /** `deriveThrows`: give `@throws` without an id one (`err.<error-type>`); see surface extraction. */
   ids: { pattern: string; placeholder: string; deriveThrows: boolean };
@@ -389,6 +395,9 @@ function applyInput(config: Config, input: unknown, label: string): void {
     t.number("literalLimit", (v) => {
       config.tests.literalLimit = v;
     });
+    t.stringOrStrings("results", (v) => {
+      config.tests.results = v;
+    });
     t.strings("titlePrefixes", (v) => {
       config.tests.titlePrefixes = v;
     });
@@ -622,6 +631,13 @@ export const RULE_IDS = [
   "imports-composition",
   "pure-package",
   "pure-io-module",
+  "unit-no-test",
+  "test-failed",
+  "test-results-unreadable",
+  "test-expected-from-impl",
+  "test-mocks-pure",
+  "test-nondeterministic",
+  "test-no-assertion",
   "doc-summary",
   "doc-param",
   "doc-returns",
@@ -667,6 +683,13 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "imports-composition": "warn",
   "pure-package": "warn",
   "pure-io-module": "warn",
+  "unit-no-test": "warn",
+  "test-failed": "warn",
+  "test-results-unreadable": "warn",
+  "test-expected-from-impl": "warn",
+  "test-mocks-pure": "warn",
+  "test-nondeterministic": "warn",
+  "test-no-assertion": "warn",
   "doc-summary": "warn",
   "doc-param": "warn",
   "doc-returns": "warn",

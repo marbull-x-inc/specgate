@@ -1,0 +1,29 @@
+import { describe, expect, it, test } from "TESTLIB";
+import { add } from "../src/math.ts";
+
+describe("add", () => {
+  it("adds two numbers", () => {
+    expect(add(1, 2)).toBe(3);
+  });
+  it("fails on purpose", () => {
+    expect(add(1, 2)).toBe(4);
+  });
+  it.skip("is skipped", () => {
+    expect(add(1, 1)).toBe(2);
+  });
+  test.each([
+    [1, 1, 2],
+    [2, 3, 5],
+  ])("add(%i, %i) is %i", (a, b, sum) => {
+    expect(add(a, b)).toBe(sum);
+  });
+  describe("nested", () => {
+    test("deep title", () => {
+      expect(add(0, 0)).toBe(0);
+    });
+  });
+});
+
+test("top level", () => {
+  expect(add(-1, 1)).toBe(0);
+});

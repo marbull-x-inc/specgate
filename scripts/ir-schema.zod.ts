@@ -128,6 +128,12 @@ export const zUnit = z.object({
     .optional()
     .describe("Module-level constants (not functions) the body and its helpers read"),
   mutation: zMutationCounts.optional().describe("Mutants of the unit in the mutation report, when one was read"),
+  tests: z
+    .array(z.string())
+    .optional()
+    .describe(
+      "Tests whose body calls the unit (file:line), directly, through a function of the test file or an each table, resolved by the checker; functions and methods only",
+    ),
   implHash: z.string().describe("sha256 of the implementation body text"),
   guarantees: z.array(zGuarantee),
   examples: z.array(zExample),

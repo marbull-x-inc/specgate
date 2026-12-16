@@ -66,7 +66,7 @@ runner). `check` writes `.specgate/report.json` (the IR), `summary.md` and `repo
 specgate is moving to design 0005 (`docs/design/0005-clean-structure-for-mutation.md` in the
 specgate repository): comments stay natural language; the items a comment must cover are built
 from the code and the types and matched only by exact tokens. The rules below (file classes and
-the documented contract, phases 1 and 3) are on specgate's `main` and ship in the first release
+the documented contract and the test rules, phases 1, 3 and 6) are on specgate's `main` and ship in the first release
 after 0.7.0, as `warn`; they only run when the config sets `pure` (even to `{}`). Later phases add
 more. **An older installed version may lack them:** the `rules` tool (or
 `node_modules/@marbull-x-inc/specgate/tsdoc.json` for tags) lists only what is there.
@@ -133,6 +133,14 @@ more. **An older installed version may lack them:** the `rules` tool (or
   `@sideEffect` is defined and parsed now; the rules that compare it with the side effects the
   code really has (`side-effect-undeclared`, `side-effect-extra`, `side-effect-partial`) come in
   phase 5. Write the tag now so the comment is ready.
+
+- **Tests** (`unit-no-test`, `test-failed`, `test-results-unreadable`, `test-expected-from-impl`,
+  `test-mocks-pure`, `test-nondeterministic`, `test-no-assertion`). A test is linked to the units
+  it calls, not only by its title. Every function and method of a `pure` file needs a test that
+  calls it. Write expected values as literals, not with the module's own constants or functions;
+  call the real `pure` code and fake only ports; pass fixed times and random values in; assert on
+  the result. With `tests.results` set to the runner's JUnit XML or Vitest / Jest JSON, a failed
+  or skipped linked test is `test-failed`.
 
 ## Accepting a finding
 
