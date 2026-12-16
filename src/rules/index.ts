@@ -4,6 +4,7 @@ import type { Decision, Finding, Report, Severity, TestCase, Unit } from "../ir/
 import { applyAcceptTags } from "./accept-tags.ts";
 import { escapeRegExp, evaluateDecisionRules, linkedTestsIndex } from "./decisions.ts";
 import { evaluateMutationRules, type MutationRuleInput } from "./mutation.ts";
+import { evaluateStructureRules, type StructureRuleInput } from "./structure.ts";
 
 /**
  * Deterministic judgement rules.
@@ -35,6 +36,8 @@ export interface RuleContext {
   decisionMeasured?: (unit: Unit, decision: Decision) => boolean;
   /** The mutation report (`mutation.report`), mapped to units; absent when none is configured. */
   mutation?: Omit<MutationRuleInput, "linkedTests">;
+  /** File classes and imports (design 0005); absent when `pure` is unset. */
+  structure?: StructureRuleInput;
 }
 
 /** `downgrade` lowers the configured severity one step (fail → warn, warn → info). */
@@ -60,6 +63,8 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
   const callersOf = new Map<string, string[]>();
   for (const u of ctx.units)
     for (const callee of u.operationCalls) callersOf.set(callee, [...(callersOf.get(callee) ?? []), u.id]);
+
+  if (ctx.structure) evaluateStructureRules(ctx.structure, emit);
 
   for (const m of ctx.docMessages) emit("tsdoc-syntax", { message: m.text, file: m.file, line: m.line });
 

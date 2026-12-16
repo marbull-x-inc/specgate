@@ -260,6 +260,10 @@ export const zReport = z.object({
   tests: z.array(zTestCase),
   findings: z.array(zFinding),
   summary: zSummary,
+  files: z
+    .array(z.object({ path: z.string(), class: z.enum(["pure", "io", "composition"]) }))
+    .optional()
+    .describe("The class of every surface file (design 0005); absent when the structure rules are off"),
 });
 export type Report = z.infer<typeof zReport>;
 

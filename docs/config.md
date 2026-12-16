@@ -189,6 +189,33 @@ file, line, column and description, so a stale report measures nothing, and neit
 | `ignore`            | `[]`    | Tokens never reported as unresolved.                                                                                                                            |
 | `allowProgramTypes` | `true`  | Accept PascalCase and SCREAMING_CASE tokens that name a class, interface, type alias, enum, enum member or string-literal union member anywhere in the program. |
 
+## `files` and `pure`
+
+File classes of design 0005 (`docs/design/0005-clean-structure-for-mutation.md`). The structure
+rules (`pure-imports-io`, `imports-composition`, `pure-io-module`, `pure-package`) run only when
+`pure` is set, even to `{}`; the report then lists every surface file with its class in `files`.
+
+| Option                | Default | Meaning                                                                                                                                                                           |
+| --------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `files.io`            | `[]`    | Globs of surface files that perform I/O: port implementations, database and HTTP clients. They may import anything except `composition` files.                                    |
+| `files.composition`   | `[]`    | Globs of the files that wire `io` implementations into `pure` code (`src/main.ts`). They may import anything; nothing else may import them. `io` wins when both match.            |
+| `pure`                | unset   | Turns the structure rules on. Every surface file that is neither `io` nor `composition` is `pure`.                                                                                |
+| `pure.allow`          | `{}`    | Packages a `pure` file may import values from, keyed by package name (`"zod"`, `"@scope/name"`; a built-in with or without `node:`). Presets' entries are merged with the repo's. |
+| `pure.allow.*.throws` | `{}`    | Error types the package's calls throw (`{ "ZodType.parse": "ZodError" }`). Recorded now; the exception-flow rules of 0005 phase 4 read it.                                        |
+
+An import counts as a value import unless it is `import type`, `export type`, or names only
+`type` specifiers. A side-effect import (`import "x"`), `import()`, `require()` and
+`export * from` are value imports. Specifiers resolve with the program's compiler options, so
+`paths` aliases and workspace packages inside `root` lead to their source file and its class;
+anything under `node_modules` or outside `root` is a package. The I/O built-ins are
+`child_process`, `cluster`, `dgram`, `dns`, `fs`, `http`, `http2`, `https`, `net`, `readline`,
+`tls` and `worker_threads`, with their subpaths (`fs/promises`).
+
+```ts
+files: { io: ["src/infra/**", "**/*.io.ts"], composition: ["src/main.ts"] },
+pure: { allow: { zod: { throws: { "ZodType.parse": "ZodError" } } } },
+```
+
 ## Presets
 
 `dddTs` (`import { dddTs } from "@marbull-x-inc/specgate"`): application and domain directories as the

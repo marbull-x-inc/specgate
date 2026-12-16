@@ -129,6 +129,10 @@ export default defineConfig({
 | `guarantee-known-violation`                       | warn    | A linked test is `test.failing` / `test.fails`: the implementation is known not to keep it                                                                                                |
 | `entry-unmapped`                                  | info    | A `package.json#exports` subpath points only to build output; map it with `surface.entries`                                                                                               |
 | `guarantee-on-non-unit`                           | fail    | A `@guarantee` sits on a declaration that is not a unit (not exported, private, a type, …)                                                                                                |
+| `pure-imports-io`                                 | warn    | With `pure` set: a `pure` file imports a value from an `io` file (design 0005); `import type` of a port is fine                                                                           |
+| `imports-composition`                             | warn    | With `pure` set: a `pure` or `io` file imports a `composition` file, even only its types                                                                                                  |
+| `pure-io-module`                                  | warn    | With `pure` set: a `pure` file imports a built-in that performs I/O (`node:fs`, `node:net`, `node:http`, `node:child_process`, …), statically, by `import()` or `require`                 |
+| `pure-package`                                    | warn    | With `pure` set: a `pure` file imports a value from a package or built-in that `pure.allow` does not list                                                                                 |
 | `surface-empty`                                   | warn    | No unit was extracted (the message lists the usual causes)                                                                                                                                |
 
 Severity per rule is configuration (`fail` / `warn` / `info` / `off`). In `mode: "advisory"` the

@@ -29,6 +29,11 @@ export interface ProgramHost {
   membersOf(node: ts.Node): string[];
   /** Whether a class or interface named `typeName` anywhere in the program declares a public member `member`. */
   hasPublicMember(typeName: string, member: string): boolean;
+  /**
+   * Where an import specifier written in `fromFile` resolves, with the program's compiler
+   * options (paths aliases, workspaces). `external`: resolved inside a package (node_modules).
+   */
+  resolveModule(specifier: string, fromFile: string): { file: string; external: boolean } | undefined;
 }
 
 function parseTsconfig(root: string, tsconfigPath: string): ts.ParsedCommandLine | undefined {
@@ -189,6 +194,14 @@ export function createProgramHost(
     hasPublicMember(typeName, member) {
       publicMembers ??= collectPublicMembers();
       return publicMembers.get(typeName)?.has(member) ?? false;
+    },
+    resolveModule(specifier, fromFile) {
+      const resolved = ts.resolveModuleName(specifier, fromFile, program.getCompilerOptions(), ts.sys).resolvedModule;
+      if (!resolved) return undefined;
+      return {
+        file: resolved.resolvedFileName,
+        external: resolved.isExternalLibraryImport === true || resolved.resolvedFileName.includes("/node_modules/"),
+      };
     },
     membersOf(node) {
       // Only what `keyof T` sees: a class type also lists its private / protected / `#` members

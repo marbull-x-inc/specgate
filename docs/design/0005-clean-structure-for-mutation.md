@@ -58,7 +58,7 @@ Imports between classes:
 | pure → package         | only packages in `pure.allow` | yes              |
 | io → pure              | yes                           | yes              |
 | composition → any      | yes                           | yes              |
-| pure, io → composition | no                            | no               |
+| pure, io → composition | no (`imports-composition`)    | no               |
 
 Classifying files makes "a pure function never reaches I/O" decidable from the import graph
 alone, with no call-graph precision needed. Packages are an allow-list because specgate cannot
@@ -84,7 +84,7 @@ Each is a rule, `fail` by default, reported only in `pure` files.
 | `pure-locale`            | local-time `Date` getters and setters (`getHours`, …), `toLocale*String` / `Intl.DateTimeFormat` without explicit `locale` and `timeZone`, `new Date(<literal>)` with a date-time string that has no offset                                                                                                       | UTC methods, explicit zone    |
 | `pure-random`            | `Math.random`, `crypto.randomUUID`, `crypto.getRandomValues`, `randomBytes`, imports listed in `pure.random` (id generators)                                                                                                                                                                                      | an id or random port          |
 | `pure-env`               | `process.env`, `process.argv`, `process.cwd()`, `import.meta.env`, `Bun.env`, `Deno.env`                                                                                                                                                                                                                          | values as parameters          |
-| `pure-io-module`         | imports of `node:fs`, `node:net`, `node:http`, `node:https`, `node:child_process`, `node:dns`, `node:worker_threads` (with and without `node:`)                                                                                                                                                                   | move to an `io` file          |
+| `pure-io-module`         | imports of `child_process`, `cluster`, `dgram`, `dns`, `fs`, `http`, `http2`, `https`, `net`, `readline`, `tls`, `worker_threads` and their subpaths (with and without `node:`)                                                                                                                                   | move to an `io` file          |
 | `pure-io-global`         | `fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage`, `sessionStorage`, `indexedDB`, `document`, `window`, `navigator`                                                                                                                                                                                          | a port                        |
 | `pure-timer`             | `setTimeout`, `setInterval`, `setImmediate`, `queueMicrotask`, `requestAnimationFrame`                                                                                                                                                                                                                            | a scheduler port              |
 | `pure-log`               | `console.*`, calls into modules listed in `pure.log`                                                                                                                                                                                                                                                              | return values, log in `io`    |
@@ -293,7 +293,8 @@ value mutants to sites, which phase 7 reuses.
 - New `src/extract/classes.ts`: class per source file; value and type imports per file from
   `ts.ImportDeclaration` (`isTypeOnly` on the clause and on each specifier), resolved through the
   program's module resolution (paths aliases and workspaces as today).
-- Rules `pure-imports-io`, `pure-package`, `pure-io-module`.
+- Rules `pure-imports-io`, `imports-composition`, `pure-package`, `pure-io-module`, on only when
+  `pure` is set.
 - IR: `files[]` with `class`.
 - Done: unit tests per import form (default, named, namespace, side-effect import, re-export,
   `import()`), an integration fixture with the three classes.

@@ -111,6 +111,23 @@ export interface Config {
     exclude: string[];
   };
   resolve: { ignore: string[]; allowProgramTypes: boolean };
+  /**
+   * File classes (design 0005). Files of the surface that match `io` perform I/O (port
+   * implementations, I/O libraries); files that match `composition` wire `io` into the rest.
+   * Every other surface file is `pure`. Globs relative to root; `io` wins over `composition`.
+   */
+  files: { io: string[]; composition: string[] };
+  /**
+   * Turns the structure rules on (unset: off). `allow`: the packages a `pure` file may import
+   * values from, keyed by package name (`zod`, `@scope/name`, `node:path`); `throws` declares
+   * the error types their calls throw (`{ "ZodType.parse": "ZodError" }`), read from phase 4 on.
+   */
+  pure?: { allow: Record<string, PureAllowance> };
+}
+
+/** One package a `pure` file may import (`pure.allow`). */
+export interface PureAllowance {
+  throws: Record<string, string>;
 }
 
 /** What a config file or preset may write: every field optional, nested objects partial. */
@@ -130,6 +147,8 @@ export interface ConfigInput {
   decisions?: Partial<Config["decisions"]>;
   mutation?: Partial<Config["mutation"]>;
   resolve?: Partial<Config["resolve"]>;
+  files?: Partial<Config["files"]>;
+  pure?: { allow?: Record<string, Partial<PureAllowance>> };
 }
 
 /** A preset is a partial config; later entries and the repo config override earlier ones. */
@@ -182,6 +201,7 @@ export function defaultConfig(): Config {
       exclude: [],
     },
     resolve: { ignore: [], allowProgramTypes: true },
+    files: { io: [], composition: [] },
   };
 }
 
@@ -269,6 +289,22 @@ class Reader {
         return map(item, path);
       }),
     );
+  }
+  /** `pure.allow`: package name → `{ throws?: Record<string, string> }`. */
+  packages(key: string, apply: (v: Record<string, PureAllowance>) => void): void {
+    const v = this.source[key];
+    if (v === undefined) return;
+    if (!isRecord(v)) throw new ConfigError(this.at(key), "an object of packages", v);
+    const out: Record<string, PureAllowance> = {};
+    for (const [name, entry] of Object.entries(v)) {
+      if (!isRecord(entry)) throw new ConfigError(`${this.at(key)}.${name}`, "an object", entry);
+      const allowance: PureAllowance = { throws: {} };
+      new Reader(entry, `${this.at(key)}.${name}`).stringRecord("throws", (t) => {
+        allowance.throws = t;
+      });
+      out[name] = allowance;
+    }
+    apply(out);
   }
   object(key: string, apply: (reader: Reader) => void): void {
     const v = this.source[key];
@@ -487,6 +523,21 @@ function applyInput(config: Config, input: unknown, label: string): void {
       config.resolve.allowProgramTypes = v;
     });
   });
+  r.object("files", (f) => {
+    f.strings("io", (v) => {
+      config.files.io = v;
+    });
+    f.strings("composition", (v) => {
+      config.files.composition = v;
+    });
+  });
+  r.object("pure", (p) => {
+    const pure = config.pure ?? { allow: {} };
+    p.packages("allow", (v) => {
+      pure.allow = { ...pure.allow, ...v };
+    });
+    config.pure = pure;
+  });
   // Patterns must compile; failing here is clearer than failing inside a rule.
   new RegExp(config.ids.pattern);
   if (config.surface.classPattern !== undefined) new RegExp(config.surface.classPattern);
@@ -567,6 +618,10 @@ export const RULE_IDS = [
   "accept-tag-invalid",
   "accept-tag-unused",
   "baseline-stale",
+  "pure-imports-io",
+  "imports-composition",
+  "pure-package",
+  "pure-io-module",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
@@ -600,6 +655,11 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "accept-tag-invalid": "fail",
   "accept-tag-unused": "warn",
   "baseline-stale": "info",
+  // Design 0005: `warn` until phase 8 removes the guarantee rules.
+  "pure-imports-io": "warn",
+  "imports-composition": "warn",
+  "pure-package": "warn",
+  "pure-io-module": "warn",
 };
 
 export function severityOf(config: Config, rule: RuleId): RuleSeverity {
