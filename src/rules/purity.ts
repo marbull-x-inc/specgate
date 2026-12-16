@@ -24,6 +24,9 @@ const ADVICE: Readonly<Record<PurityRuleId, string>> = {
   "pure-log": "logs; return the information and log it in an io file",
   "pure-module-state": "keeps state in the module; pass state through parameters and results",
   "pure-hidden-injection": "obtains its own implementation; let the caller pass it in",
+  "pure-param-mutation": "mutates an argument; return a new value instead",
+  "pure-instance-mutation": "mutates the instance; return a new instance or value instead",
+  "call-unresolved": "give the callee a type (a declaration, `@types` package or port) so the call can be checked",
   "throw-non-error": "throws a value that is not an Error; throw an Error subclass so its type can be named in @throws",
 };
 

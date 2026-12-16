@@ -78,9 +78,11 @@ more. **An older installed version may lack them:** the `rules` tool (or
   `pure-package`.
 - **Anti-patterns in `pure` files** (`pure-clock`, `pure-locale`, `pure-random`, `pure-env`,
   `pure-io-global`, `pure-timer`, `pure-log`, `pure-module-state`, `pure-hidden-injection`,
-  `throw-non-error`). A `pure` file reads no clock, random source, environment, I/O global or
-  timer, does not log, keeps no module-level state, does not build its own port implementations
-  and throws only `Error` subclasses. Take each of these from a port passed as a parameter, or
+  `pure-param-mutation`, `pure-instance-mutation`, `throw-non-error`, `call-unresolved`). A `pure`
+  file reads no clock, random source, environment, I/O global or timer, does not log, keeps no
+  module-level state, does not build its own port implementations, changes neither its
+  arguments nor `this` outside a constructor (return new values), calls nothing typed `any` and
+  throws only `Error` subclasses. Take each of these from a port passed as a parameter, or
   move the code to an `io` file. With `pure` set, these replace `env-input-direct` in `pure` files.
 - **Documented contract** (`doc-summary`, `doc-param`, `doc-returns`,
   `doc-returns-variant`, `doc-type-property`, `port-method-kind`, `doc-io-file`). For a unit in a

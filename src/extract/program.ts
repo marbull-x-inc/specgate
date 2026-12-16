@@ -44,6 +44,8 @@ export interface ProgramHost {
    * `unknown` for `any` / `unknown` (a rethrown catch binding), `other` otherwise.
    */
   thrownKind(expression: ts.Expression): "error" | "unknown" | "other";
+  /** Whether the checker resolves a call to a declared signature (not a call through `any`). */
+  callResolved(call: ts.CallExpression | ts.NewExpression): boolean;
   /**
    * The result of a callable, awaited: whether it is `void`, and the values a `@returns` comment
    * must name (design 0005, `doc-returns-variant`). `declaration` is the function, method or
@@ -289,6 +291,9 @@ export function createProgramHost(
     },
     isAmbient(identifier) {
       return host.declarationsOf(identifier).every((d) => d.getSourceFile().isDeclarationFile);
+    },
+    callResolved(call) {
+      return checker.getResolvedSignature(call)?.declaration !== undefined;
     },
     thrownKind(expression) {
       const type = checker.getTypeAtLocation(expression);
