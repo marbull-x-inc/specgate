@@ -50,6 +50,8 @@ export interface ParsedDoc {
   remarks: string | undefined;
   params: Map<string, string>;
   returns: string | undefined;
+  /** The code spans (backticks) of `@returns`, verbatim; the only part of its prose specgate matches. */
+  returnsCodeSpans: string[];
   guarantees: DocGuaranteeTag[];
   throws: DocThrowsTag[];
   uses: string[];
@@ -60,6 +62,12 @@ export interface ParsedDoc {
   acceptFindings: Array<{ rule: string; target: string; reason: string; lineOffset: number }>;
   isEntity: boolean;
   isPort: boolean;
+  /** `@query`: a port method that only reads. */
+  isQuery: boolean;
+  /** `@command`: a port method that changes the state behind the port. */
+  isCommand: boolean;
+  /** `@sideEffect` blocks: the prose, and its code spans naming ports. */
+  sideEffects: Array<{ text: string; codeSpans: string[]; lineOffset: number }>;
   examples: DocExample[];
   messages: Array<{ text: string; lineOffset: number }>;
 }
@@ -76,8 +84,11 @@ export function builtinTagDefinitions(): TSDocTagDefinition[] {
     block("@modifies", true),
     block("@supersedes", false),
     block("@acceptFinding", true),
+    block("@sideEffect", true),
     modifier("@entity"),
     modifier("@port"),
+    modifier("@query"),
+    modifier("@command"),
   ];
 }
 
@@ -234,6 +245,12 @@ export function renderText(node: DocNode): string {
   return node instanceof DocParagraph ? `${joined}\n` : joined;
 }
 
+/** The code of every code span under `node`, in order. Code spans are matched as exact tokens. */
+export function codeSpansOf(node: DocNode): string[] {
+  if (node instanceof DocCodeSpan) return [node.code];
+  return node.getChildNodes().flatMap(codeSpansOf);
+}
+
 function blockText(block: DocBlock): string {
   return renderText(block.content).replace(/\s+/g, " ").trim();
 }
@@ -350,6 +367,7 @@ export function parseDocComment(
   const invariants: DocTagged[] = [];
   const examples: DocExample[] = [];
   let supersedes: string | undefined;
+  const sideEffects: ParsedDoc["sideEffects"] = [];
   const acceptFindings: ParsedDoc["acceptFindings"] = [];
 
   for (const block of comment.customBlocks) {
@@ -384,6 +402,9 @@ export function parseDocComment(
         throwsTags.push({ errorType, idToken, text: rest, lineOffset });
         break;
       }
+      case "@SIDEEFFECT":
+        sideEffects.push({ text, codeSpans: codeSpansOf(block.content), lineOffset });
+        break;
       case "@EXAMPLE":
         examples.push(...parseExamples(block, context));
         break;
@@ -407,6 +428,7 @@ export function parseDocComment(
     remarks: comment.remarksBlock ? blockText(comment.remarksBlock) : undefined,
     params,
     returns: comment.returnsBlock ? blockText(comment.returnsBlock) : undefined,
+    returnsCodeSpans: comment.returnsBlock ? codeSpansOf(comment.returnsBlock.content) : [],
     guarantees,
     throws: throwsTags,
     uses,
@@ -416,6 +438,9 @@ export function parseDocComment(
     acceptFindings,
     isEntity: comment.modifierTagSet.hasTagName("@entity"),
     isPort: comment.modifierTagSet.hasTagName("@port"),
+    isQuery: comment.modifierTagSet.hasTagName("@query"),
+    isCommand: comment.modifierTagSet.hasTagName("@command"),
+    sideEffects,
     examples,
     messages,
   };

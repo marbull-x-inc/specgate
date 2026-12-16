@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { applyAccepted, readAccepted } from "./accepted.ts";
 import type { Config } from "./config/schema.ts";
+import { extractContract } from "./extract/contract.ts";
 import { packageEntries } from "./extract/entries.ts";
 import { createProgramHost, type ProgramHost } from "./extract/program.ts";
 import { extractStructure } from "./extract/structure.ts";
@@ -102,6 +103,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
   const { parser, configMessages } = createTsdocParser(config.root);
   const surface = extractSurface(host, config, parser, surfaceFiles, testFiles, entries);
   const structure = config.pure ? extractStructure(host, config, surfaceFiles) : undefined;
+  const contract = config.pure ? extractContract(host, config, parser, surface.units, surfaceFiles) : undefined;
   const knownTargets = new Set(
     surface.units.flatMap((e) => [
       ...(e.unit.target ? [e.unit.target] : []),
@@ -189,6 +191,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       ...(mutation ? { mutation: originals ? { ...mutation, changedValue: valueOfMutant(originals) } : mutation } : {}),
       ...(decisionMeasured ? { decisionMeasured } : {}),
       ...(structure && config.pure ? { structure: { ...structure, allow: config.pure.allow } } : {}),
+      ...(contract ? { contract } : {}),
     }),
     options.accepted === false ? new Set() : readAccepted(config),
   );
