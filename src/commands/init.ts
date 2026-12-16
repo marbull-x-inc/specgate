@@ -20,6 +20,8 @@ import { fileURLToPath } from "node:url";
 export interface InitOptions {
   ci?: boolean;
   claude?: boolean;
+  /** Also write the Biome and ESLint fragments for the single-file checks of design 0005. */
+  lint?: boolean;
   force?: boolean;
   preset?: "ddd-ts" | "none";
   adapter?: "bun" | "vitest" | "jest" | "playwright";
@@ -32,6 +34,46 @@ export interface InitResult {
   /** Existing files a server entry was added to (`.mcp.json`). */
   merged: string[];
 }
+
+export const BIOME_FRAGMENT_TARGET = "specgate.biome.json";
+export const ESLINT_FRAGMENT_TARGET = "specgate.eslint.mjs";
+
+/**
+ * Checks of design 0005 that one file shows and a linter already has: promises nobody awaits,
+ * an empty `catch` that swallows an error, constant conditions (with ESLint also `while (true)`,
+ * which Biome allows), and functions too complex to test case by case. specgate does not repeat them; these fragments turn them on.
+ * The repository's own config extends one of them (`"extends": ["./specgate.biome.json"]`, or
+ * `...specgate` in `eslint.config.js`); `init` never edits an existing linter config.
+ */
+export const BIOME_FRAGMENT = `{
+  "linter": {
+    "rules": {
+      "nursery": { "noFloatingPromises": "error", "noMisusedPromises": "error" },
+      "suspicious": { "noEmptyBlockStatements": "error" },
+      "correctness": { "noConstantCondition": "error" },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 15 } }
+      }
+    }
+  }
+}
+`;
+
+export const ESLINT_FRAGMENT = `// Design 0005 single-file checks, written by \`specgate init --lint\`.
+// Spread into eslint.config.js: \`import specgate from "./specgate.eslint.mjs"; export default [...specgate, ...]\`.
+// no-floating-promises and no-misused-promises need typescript-eslint with type information.
+export default [
+  {
+    rules: {
+      "@typescript-eslint/no-floating-promises": "error",
+      "@typescript-eslint/no-misused-promises": "error",
+      "no-empty": ["error", { allowEmptyCatch: false }],
+      "no-constant-condition": ["error", { checkLoops: "all" }],
+      complexity: ["error", 15],
+    },
+  },
+];
+`;
 
 /** The skill as shipped: `skills/specgate/SKILL.md`, two levels above both `src/commands` and `dist/commands`. */
 export const SKILL_SOURCE = fileURLToPath(new URL("../../skills/specgate/SKILL.md", import.meta.url));
@@ -158,6 +200,10 @@ export function initRepo(root: string, options: InitOptions = {}): InitResult {
   if (format === "ts") place("specgate.config.ts", configTs(options));
   else place("specgate.config.json", configJson(options));
   if (options.ci) place(".github/workflows/specgate.yml", WORKFLOW);
+  if (options.lint) {
+    place(BIOME_FRAGMENT_TARGET, BIOME_FRAGMENT);
+    place(ESLINT_FRAGMENT_TARGET, ESLINT_FRAGMENT);
+  }
   if (options.claude) {
     place(SKILL_TARGET, readFileSync(SKILL_SOURCE, "utf8"));
     addMcpServer(root, options.force === true, result);
