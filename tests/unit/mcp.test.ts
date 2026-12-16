@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import { initRepo, MCP_SERVER_ENTRY, SKILL_SOURCE, SKILL_TARGET } from "../../src/commands/init.ts";
@@ -291,8 +291,37 @@ describe("specgate MCP tools", () => {
 
   test("cwd and config are resolved against the directory the server started in", async () => {
     seen.length = 0;
-    await run("check", { cwd: "packages/a", config: "custom.json" });
-    expect(seen).toEqual([{ cwd: "/base/packages/a", config: "custom.json" }]);
+    await run("check", { cwd: "packages/a", config: "specgate.config.json" });
+    expect(seen).toEqual([{ cwd: "/base/packages/a", config: "/base/packages/a/specgate.config.json" }]);
+  });
+
+  test("cwd and config cannot leave the server's directory, and config must be a specgate config file", async () => {
+    seen.length = 0;
+    for (const args of [
+      { cwd: ".." },
+      { cwd: "/etc" },
+      { config: "../specgate.config.ts" },
+      { cwd: "a", config: "../../elsewhere/specgate.config.ts" },
+      { config: "scripts/evil.ts" },
+      { config: "package.json" },
+    ]) {
+      const result = await run("check", args);
+      expect(result.isError).toBe(true);
+      expect(result.text).toMatch(/must stay inside|must be named/);
+    }
+    const rules = tools.find((t) => t.name === "rules");
+    expect((await rules?.run({ config: "evil.mjs" }))?.isError).toBe(true);
+    expect(seen).toEqual([]);
+  });
+
+  test("a symlink inside the server's directory that points outside it is refused", async () => {
+    const outside = workDir("mcp-outside");
+    const base = workDir("mcp-base");
+    symlinkSync(outside, join(base, "link"));
+    const linked = specgateTools(base, loader).find((t) => t.name === "check");
+    const result = await linked?.run({ cwd: "link" });
+    expect(result?.isError).toBe(true);
+    expect(result?.text).toContain("must stay inside");
   });
 
   test("unit lists what the comment must cover, from the signature", async () => {

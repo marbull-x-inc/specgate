@@ -373,7 +373,9 @@ Use `"command": "bunx"` with the same arguments in a Bun-only setup. To install 
 
 `specgate mcp` serves on stdin / stdout in the directory it is started in (`--cwd` to change it).
 Every tool takes optional `cwd` (relative to that directory) and `config`, runs the same analysis
-as `check` without git provenance, and returns JSON:
+as `check` without git provenance, and returns JSON. Importing a config runs it, so both must stay
+inside the directory the server was started in (symlinks are followed) and `config` must be named
+`specgate.config.{ts,mts,js,mjs,json}`:
 
 | Tool    | Arguments                                                                    | Returns                                                                                                                                                                          |
 | ------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

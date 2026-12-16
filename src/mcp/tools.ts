@@ -1,4 +1,5 @@
-import { resolve } from "node:path";
+import { existsSync, realpathSync } from "node:fs";
+import { basename, isAbsolute, relative, resolve } from "node:path";
 import { analyze, exitCodeFor } from "../analyze.ts";
 import { loadConfig } from "../config/load.ts";
 import { type Config, RULE_IDS, type RuleId, severityOf } from "../config/schema.ts";
@@ -74,12 +75,55 @@ function pathFilter(file: string | undefined): ((path: string | undefined) => bo
   return (path) => path !== undefined && (path === wanted || path.startsWith(wanted) || path.endsWith(`/${wanted}`));
 }
 
+/** The file names `loadConfig` looks for; the only ones the `config` argument may name. */
+const CONFIG_NAMES = [
+  "specgate.config.ts",
+  "specgate.config.mts",
+  "specgate.config.js",
+  "specgate.config.mjs",
+  "specgate.config.json",
+];
+
+/** The real path of `path`, or of its nearest existing ancestor joined with the rest. */
+function realPath(path: string): string {
+  if (existsSync(path)) return realpathSync(path);
+  const parent = resolve(path, "..");
+  return parent === path ? path : resolve(realPath(parent), basename(path));
+}
+
+function inside(root: string, path: string): boolean {
+  const rel = relative(realPath(root), realPath(path));
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+}
+
+/**
+ * Resolves the `cwd` and `config` arguments, refusing anything outside the directory the server
+ * was started in (symlinks followed) and any config file not named like one `loadConfig` would
+ * find: importing a config runs it, so a tool call must not be able to point at arbitrary code.
+ */
+export function locate(baseDir: string, args: Record<string, unknown>): { cwd: string; config: string | undefined } {
+  const cwd = resolve(baseDir, stringArg(args, "cwd") ?? ".");
+  if (!inside(baseDir, cwd)) throw new ArgumentError(`"cwd" must stay inside ${baseDir}`);
+  const configArg = stringArg(args, "config");
+  if (configArg === undefined) return { cwd, config: undefined };
+  const config = resolve(cwd, configArg);
+  if (!inside(baseDir, config)) throw new ArgumentError(`"config" must stay inside ${baseDir}`);
+  if (!CONFIG_NAMES.includes(basename(config)))
+    throw new ArgumentError(`"config" must be named ${CONFIG_NAMES.join(", ")}`);
+  return { cwd, config };
+}
+
 const COMMON_PROPERTIES = {
   cwd: {
     type: "string",
-    description: "Repository root, relative to the directory the server was started in (default: that directory)",
+    description:
+      "Repository root, relative to the directory the server was started in (default: that directory); must stay inside it",
   },
-  config: { type: "string", description: "Config file, relative to cwd (default: specgate.config.{ts,js,json})" },
+  config: {
+    type: "string",
+    description:
+      "Config file named specgate.config.{ts,mts,js,mjs,json}, relative to cwd and inside the server's directory (default: the first found in cwd)",
+  },
 };
 
 /**
@@ -90,8 +134,10 @@ const COMMON_PROPERTIES = {
  * @returns `check`, `unit`, `units` and `rules`
  */
 export function specgateTools(baseDir: string, load: Loader = defaultLoader): McpTool[] {
-  const loadFor = (args: Record<string, unknown>): Promise<Loaded> =>
-    load(resolve(baseDir, stringArg(args, "cwd") ?? "."), stringArg(args, "config"));
+  const loadFor = (args: Record<string, unknown>): Promise<Loaded> => {
+    const { cwd, config } = locate(baseDir, args);
+    return load(cwd, config);
+  };
 
   const guard =
     (run: (args: Record<string, unknown>) => Promise<ToolResult>) =>
@@ -250,10 +296,11 @@ export function specgateTools(baseDir: string, load: Loader = defaultLoader): Mc
       const rule = stringArg(args, "rule");
       if (rule !== undefined && !isRuleId(rule)) return fail(`Unknown rule "${rule}"`);
       // The configured severity needs the config only, not an analysis.
+      const where = locate(baseDir, args);
       let config: Config | undefined;
       let configError: string | undefined;
       try {
-        ({ config } = await loadConfig(resolve(baseDir, stringArg(args, "cwd") ?? "."), stringArg(args, "config")));
+        ({ config } = await loadConfig(where.cwd, where.config));
       } catch (error) {
         configError = error instanceof Error ? error.message : String(error);
       }
