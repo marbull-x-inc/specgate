@@ -432,3 +432,14 @@ no body, to run the function it is given (the rest of issue 14). Before PR #97, 
 to a `useSetAtom` overload signature without `@throws`, so nothing was reported. `useCallback`,
 `useMemo` and `useEffect` store their callback, or run it later. A list of such package functions
 would clear this case.
+
+### Outcome of issue candidate 21
+
+Fixed without a list of package functions. A callee outside `pure` files is still taken to run
+the function it is given, unless its declared signature returns that argument as it is: the
+parameter's type is one of the signature's own type parameters, and the return type is the same
+type parameter. `useCallback<T extends Function>(callback: T, deps): T` matches, so its callback
+no longer counts at the call. `useMemo(factory: () => T, deps): T` and `Array#map(fn: (v: T) =>
+U): U[]` take a function type, so their callbacks still count. With the fix, jotai's run loses
+only the `useResetAtom.ts:10` finding (67 to 66 findings, none new). The verdicts recorded above
+are unchanged.
