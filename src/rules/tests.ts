@@ -122,7 +122,7 @@ export function evaluateTestRules(input: TestRuleInput, emit: (rule: TestRuleId,
     if (!t.hasBody || t.status === "todo") continue;
     if (!t.asserts)
       emit("test-no-assertion", {
-        message: `"${titleOf(t)}" calls no expect, assert or fc.assert; it passes whatever the code does`,
+        message: `"${titleOf(t)}" calls no expect, assert or fc.assert, so it checks no result of the unit; a changed result would not fail it`,
         ...at(t),
       });
     const seen = new Set<string>();

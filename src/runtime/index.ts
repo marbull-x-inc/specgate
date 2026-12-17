@@ -1,5 +1,5 @@
 /**
- * Test-time helpers (`@marbull-x-inc/specgate/runtime`), kept for tests that 0.8's `gen` wrote.
+ * Test-time helpers (`@marbull-x-inc/specgate/runtime`), kept for tests that 0.7's `gen` wrote.
  *
  * @remarks
  * These are deliberately small and framework-free. A stub records calls so that a test can

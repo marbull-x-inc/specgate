@@ -28,7 +28,7 @@ Options
   --accept-baseline  check: record the current fail / warn findings in output.accepted
                      (default specgate.accepted.json); later runs report them as info
   --no-provenance    check: skip git blame / log
-  --baseline <path>  check: previous report.json for change detection (default: .specgate/report.json)
+  --baseline <path>  check: previous report.json for change detection (default: <out>/report.json)
   --since <ref>      scope: the git ref to compare the working tree with (e.g. origin/main)
   --json             scope: print JSON instead of text
   --out <dir>        check / mutants: output directory (default: .specgate); docs: docs directory
@@ -114,6 +114,8 @@ export async function main(argv: string[]): Promise<number> {
     const analyzeOptions = {
       provenance: !values["no-provenance"],
       ...(baselineOption !== undefined ? { baseline: baselineOption } : {}),
+      // The default baseline is the report the previous run wrote, wherever --out put it.
+      ...(values.out !== undefined ? { outDir: values.out } : {}),
     };
     let { report } = await analyze(config, analyzeOptions);
     if (values["accept-baseline"]) {

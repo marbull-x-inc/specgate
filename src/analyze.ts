@@ -34,23 +34,29 @@ export interface Analysis {
 export interface AnalyzeOptions {
   /** Skip git calls (faster; used by tests). */
   provenance?: boolean;
-  /** Previous report for change detection; defaults to `<output.dir>/report.json` when present. */
+  /** Previous report for change detection; defaults to `<outDir>/report.json` when present. */
   baseline?: Report | null;
+  /**
+   * Where this run's report goes (`check --out`), relative to `config.root`; defaults to
+   * `output.dir`. The default baseline is the report a previous run left there.
+   */
+  outDir?: string;
   /** Apply the accepted-findings file (default true). */
   accepted?: boolean;
 }
 
 /**
  * The previous report for change detection. `chosen` is true when someone picked it (`--baseline`,
- * `output.baseline`), false for the default `<output.dir>/report.json` a previous local run left.
+ * `output.baseline`), false for the default `<outDir>/report.json` a previous local run left.
  */
 function loadBaseline(
   config: Config,
   explicit: Report | null | undefined,
+  defaultPath: string,
 ): { report: Report; chosen: boolean } | undefined {
   if (explicit === null) return undefined;
   if (explicit) return { report: explicit, chosen: true };
-  const path = resolve(config.root, config.output.baseline ?? `${config.output.dir}/report.json`);
+  const path = resolve(config.root, config.output.baseline ?? defaultPath);
   if (!fileExists(path)) return undefined;
   const parsed: unknown = JSON.parse(readFileSync(path, "utf8"));
   return isReport(parsed) ? { report: parsed, chosen: config.output.baseline !== undefined } : undefined;
@@ -162,7 +168,8 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
     ...surface.docMessages,
     ...configMessages.map((text) => ({ file: "tsdoc.json", line: 1, text })),
   ];
-  const baseline = loadBaseline(config, options.baseline);
+  const defaultBaseline = `${options.outDir ?? config.output.dir}/report.json`;
+  const baseline = loadBaseline(config, options.baseline, defaultBaseline);
   const revision = readRevision(config.root);
   const configHash = configHashOf(config);
   const stale = staleness(baseline, revision, configHash);
@@ -173,7 +180,7 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       tests: testExtraction.cases,
       docMessages,
       baseline: baseline?.report,
-      ...(stale ? { baselineStale: stale } : {}),
+      ...(stale ? { baselineStale: { ...stale, file: defaultBaseline } } : {}),
       surfaceFileCount: surfaceFiles.length,
       truncatedCollections: surface.truncatedCollections,
       ...(mutation ? { mutation } : {}),

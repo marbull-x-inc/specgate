@@ -35,8 +35,8 @@ export interface RuleContext {
   surfaceFileCount?: number;
   /** Collections whose `member` decisions were cut at `decisions.collectionLimit`. */
   truncatedCollections?: ReadonlyArray<{ name: string; file: string; size: number }>;
-  /** The default baseline came from another revision or config (see `baseline-stale`). */
-  baselineStale?: { baseline: string; current: string };
+  /** The default baseline (`file`) came from another revision or config (see `baseline-stale`). */
+  baselineStale?: { baseline: string; current: string; file?: string };
   /** The mutation report (`mutation.report`), mapped to units; absent when none is configured. */
   mutation?: Omit<MutationRuleInput, "linkedTests" | "pureFile">;
   /** File classes and imports. */
@@ -116,7 +116,7 @@ export function evaluateRules(ctx: RuleContext): Finding[] {
     if (stale)
       emit("baseline-stale", {
         message: `the baseline report was written on ${stale.baseline}, this run is on ${stale.current}; it may come from another branch, so the change-detection findings are one step lower and the completeness gate is off. Pass --baseline to compare on purpose`,
-        file: `${ctx.config.output.dir}/report.json`,
+        file: stale.file ?? `${ctx.config.output.dir}/report.json`,
       });
     evaluateAgainstBaseline(
       ctx,

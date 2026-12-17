@@ -1,0 +1,10 @@
+{
+  "surface": { "mode": "exported", "include": ["src/**/*.ts"] },
+  "tests": { "include": ["tests/**/*.test.ts"], "adapter": "vitest", "results": "reports/junit-empty.xml" },
+  "files": { "io": ["src/infra/**/*.ts"], "composition": ["src/main.ts"] },
+  "mutation": { "report": "reports/mutation-truncated.json" },
+  "pbt": { "require": ["src/domain/rounding.ts"] },
+  "decisions": { "collectionLimit": 50 },
+  "sideEffects": { "transactions": ["TransactionRunner.run"] },
+  "pure": { "locators": ["container.get"] }
+}

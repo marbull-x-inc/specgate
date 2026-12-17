@@ -552,7 +552,7 @@ export const DEFAULT_SEVERITIES: Record<RuleId, RuleSeverity> = {
   "test-results-unreadable": "warn",
   "test-expected-from-impl": "fail",
   "test-mocks-pure": "fail",
-  "test-nondeterministic": "fail",
+  "test-nondeterministic": "warn",
   "test-no-assertion": "fail",
   "doc-summary": "fail",
   "doc-param": "fail",

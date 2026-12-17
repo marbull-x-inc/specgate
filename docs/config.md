@@ -16,7 +16,7 @@ export default defineConfig({ presets: [dddTs] /* overrides */ });
 { "presets": ["ddd-ts"], "surface": { "include": ["src/**/*.ts"] } }
 ```
 
-Keys specgate does not know are ignored without a message, so a config written for 0.8 still
+Keys specgate does not know are ignored without a message, so a config written for 0.7 still
 loads; [migration-0.9.md](migration-0.9.md#config) lists the keys that no longer do anything. A
 key it knows with a value of the wrong shape is an error.
 
@@ -29,6 +29,11 @@ key it knows with a value of the wrong shape is an error.
 | `mode`     | `"advisory"`      | `"advisory"` always exits 0; `"blocking"` exits 1 on any `fail` finding. `check --strict` behaves like blocking for one run.                                                  |
 | `rules`    | `{}`              | Severity per rule id: `"fail"`, `"warn"`, `"info"`, `"off"`. Unlisted rules keep their default (see the README's rule table).                                                 |
 | `presets`  | unset             | Partial configs applied first, in order: preset objects, or in JSON the name of a built-in preset (`"ddd-ts"`). See [Presets](#presets).                                      |
+
+Most rules default to `fail`. `test-nondeterministic` defaults to `warn`: benchmark 0004 found all
+40 reviewed reads of the clock, a random source, a timer or the network real, but in 37 the
+assertion did not depend on the value read. Set `rules: { "test-nondeterministic": "fail" }` to
+make every such read fail.
 
 ## `surface`
 
@@ -77,12 +82,12 @@ with one space, as Jest and Vitest write `fullName`. An `each` title's placehold
 
 ## `output`
 
-| Option     | Default                    | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dir`      | `".specgate"`              | Where `check` writes `report.json`, `summary.md`, `report.sarif`, and `mutants` writes `mutants.json`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `docsDir`  | `"docs/spec"`              | Where `docs` writes Markdown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `baseline` | `<dir>/report.json`        | Previous report used for change detection (`operation-removed`) and the [completeness gate](#completeness-gate). Each report records the commit `.git` points to (`revision`) and a hash of the resolved config (`configHash`). When the default `<dir>/report.json` was written on another revision or under another config, it may come from another branch: `operation-removed` is one step lower, the gate is off and `baseline-stale` (info) names both. A baseline set here or passed with `--baseline` is compared as is. A file here that is not a version 2 report (one written by 0.8, say) is ignored and the run has no baseline; the same file passed with `--baseline` is an error. |
-| `accepted` | `"specgate.accepted.json"` | Findings accepted at adoption, written by `check --accept-baseline` and meant to be committed. Matching findings are reported as `info` with `accepted: true`. For one reviewed finding, prefer an `@acceptFinding <rule-id> <value> <reason>` tag on the unit (see the README); `--accept-baseline` does not record findings a tag accepts.                                                                                                                                                                                                                                                                                                                                                      |
+| Option     | Default                    | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dir`      | `".specgate"`              | Where `check` writes `report.json`, `summary.md`, `report.sarif`, and `mutants` writes `mutants.json`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `docsDir`  | `"docs/spec"`              | Where `docs` writes Markdown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `baseline` | `<dir>/report.json`        | Previous report used for change detection (`operation-removed`) and the [completeness gate](#completeness-gate). The default follows `check --out`: with `--out build/sg` it is `build/sg/report.json`, the report the previous run with the same `--out` wrote. Each report records the commit `.git` points to (`revision`) and a hash of the resolved config (`configHash`). When the default `<dir>/report.json` was written on another revision or under another config, it may come from another branch: `operation-removed` is one step lower, the gate is off and `baseline-stale` (info) names both. A baseline set here or passed with `--baseline` is compared as is. A file here that is not a version 2 report (one written by 0.7, say) is ignored and the run has no baseline; the same file passed with `--baseline` is an error. |
+| `accepted` | `"specgate.accepted.json"` | Findings accepted at adoption, written by `check --accept-baseline` and meant to be committed. Matching findings are reported as `info` with `accepted: true`. For one reviewed finding, prefer an `@acceptFinding <rule-id> <value> <reason>` tag on the unit (see the README); `--accept-baseline` does not record findings a tag accepts.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ## `provenance`
 
@@ -159,8 +164,14 @@ checked.
 | `pure-react-hook`        | a call the checker resolves to a `use*` export of `react`, `react-dom` or `preact` (`useMemo` and `useCallback` included), or to a project function outside `files.io` and `files.composition` that calls one |
 | `call-unresolved`        | a call or `new` the checker resolves to no declared signature (a call through `any`, an untyped package); `super()` and `import()` are not reported                                                           |
 
+For dates, a `timeZone` counts when the options always carry it: written in the call, spread
+from options that carry it, held by a `const` whose initializer carries it, or required by the
+options' type (a `reduce` seed, a `{ timeZone: string }` parameter). An optional `timeZone?:
+string`, or one typed `string | undefined`, is still reported: the zone may be the machine's.
+
 Each finding quotes the expression as written; `@acceptFinding pure-clock "Date.now" <reason>` on
-the enclosing unit accepts it. Single-file checks that need no type information (floating
+the enclosing unit accepts it. A trailing `()` in the tag may be written or left out:
+`"Date.now()"` matches the finding that quotes `"Date.now"`. Single-file checks that need no type information (floating
 promises, swallowed `catch`, unbounded loops, complexity) are left to Biome or ESLint
 (`specgate init --lint` writes the settings).
 
@@ -304,12 +315,12 @@ Elsewhere `0`, `1` and `-1` stay excluded.
 
 ## Completeness gate
 
-With `mutation.report` and a baseline report (the default `.specgate/report.json` or
-`--baseline`), `mutant-survived` is a `fail` for a unit that is new or whose `codeHash` (its body,
-the helpers it reaches and the module-level constants it reads) changed since the baseline
-(`implHash` when the baseline has no `codeHash`), and for any unit with more survivors
-(`survived` plus `noCoverage`) than the baseline had. Other survivors keep the configured
-severity. A stale baseline (`baseline-stale`) turns the gate off. An accepted finding
+With `mutation.report` and a baseline report (the default `<out>/report.json`, which is
+`.specgate/report.json` without `--out`, or `--baseline`), `mutant-survived` is a `fail` for a unit
+that is new or whose `codeHash` (its body, the helpers it reaches and the module-level constants it
+reads) changed since the baseline (`implHash` when the baseline has no `codeHash`), and for any unit
+with more survivors (`survived` plus `noCoverage`) than the baseline had. Other survivors keep the
+configured severity. A stale baseline (`baseline-stale`) turns the gate off. An accepted finding
 (`@acceptFinding`, `--accept-baseline`) stays accepted.
 
 `specgate scope --since <ref>` prints the functions and methods whose own lines, helper lines or

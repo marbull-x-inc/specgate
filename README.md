@@ -19,7 +19,7 @@ layer names, your test-title conventions or your runner. Those come from a prese
 config. Its product is an **IR** (`schema/ir.schema.json`): a language-neutral JSON document
 that dashboards and spec indexes consume without reading your sources.
 
-Upgrading from 0.8? See [docs/migration-0.9.md](docs/migration-0.9.md).
+Upgrading from 0.7? See [docs/migration-0.9.md](docs/migration-0.9.md).
 
 ## How it works
 
@@ -121,7 +121,7 @@ export default defineConfig({
 | Command            | Does                                                                                                                                                                                                                                                                                                                                                    | Deterministic |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `specgate init`    | `tsdoc.json` and a config skeleton; `--ci` a GitHub Actions workflow, `--claude` the Claude Code skill and `.mcp.json` entry, `--lint` Biome and ESLint fragments. `--adapter`, `--format ts\|json`, `--no-preset` (do not extend `ddd-ts`), `--force` (overwrite).                                                                                     | yes           |
-| `specgate check`   | File classes, comments, tests and mutants: the rules below. Writes `.specgate/report.json` (IR), `summary.md` (GitHub Step Summary) and `report.sarif`. `--strict`, `--accept-baseline`, `--baseline <path>`, `--no-provenance`, `--out <dir>`.                                                                                                         | yes           |
+| `specgate check`   | File classes, comments, tests and mutants: the rules below. Writes `.specgate/report.json` (IR), `summary.md` (GitHub Step Summary) and `report.sarif`. `--strict`, `--accept-baseline`, `--baseline <path>`, `--no-provenance`, `--out <dir>` (the next run with the same `--out` reads its baseline there).                                           | yes           |
 | `specgate docs`    | Markdown per source file, from the IR: what (summary, parameters, `@throws` and side effects as computed from the code), why (`@remarks`), how (ports and operations actually called), the tests that call each unit and its mutant counts, plus `index.md` and `ports.md`. `--out <dir>`.                                                              | yes           |
 | `specgate mutants` | Value changes Stryker never makes, in the code that units with a linked test own: a number `n` → `n + 1`, a string with a suffix, one element of a literal list, one entry of a module-level object, one word of a regex group removed. Writes `.specgate/mutants.json` for a runner; runs no test. `--out <dir>`. See [Value mutants](#value-mutants). | yes           |
 | `specgate scope`   | `--since <ref>`: the functions and methods whose lines, helpers or read constants changed since the ref, with their owned line ranges as Stryker `--mutate` ranges and the ids of their value mutants for `specgate-mutate run --only`. `--json` for scripts. See [The completeness gate](#the-completeness-gate).                                      | yes           |
@@ -172,7 +172,7 @@ Every command takes `--cwd <dir>` (repository root) and, except `init` and `mcp`
 | `test-results-unreadable`         | warn    | An input of `tests.results` is missing or not a JUnit XML or Jest / Vitest JSON report, so `test-failed` did not run. Point `tests.results` at the file the runner writes in the same job.                                                                                                                          |
 | `test-expected-from-impl`         | fail    | A test compares a unit's result with a constant or function of the unit's own module, so the expected value moves with the implementation. Write the expected value as a literal in the test.                                                                                                                       |
 | `test-mocks-pure`                 | fail    | A test mocks a `pure` module (`vi.mock`, `jest.mock`, `mock.module`). Call the real code; fake only ports, passed in as parameters.                                                                                                                                                                                 |
-| `test-nondeterministic`           | fail    | A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.                                                                                                                                                     |
+| `test-nondeterministic`           | warn    | A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.                                                                                                                                                     |
 | `test-no-assertion`               | fail    | A test calls no `expect`, `assert` or `fc.assert`, and no Testing Library `getBy*` or `findBy*` query (one throws when nothing matches), in its body or in a function of the test file it calls. Assert on the result.                                                                                              |
 | `test-tautology`                  | warn    | A linked test takes its cases from the collection the unit checks membership in, so removing an element cannot fail it. Write the expected values in the test.                                                                                                                                                      |
 | `pbt-missing`                     | fail    | A function or method in a file that `pbt.require` matches is called by no test that runs a property (`fc.assert` or `fc.check`). Add a property-based test for it.                                                                                                                                                  |
@@ -188,7 +188,7 @@ Every command takes `--cwd <dir>` (repository root) and, except `init` and `mcp`
 | `operation-removed`               | fail    | An operation of the previous report is gone and nothing `@supersedes` it. Add `@supersedes` on the replacement, or accept the removal.                                                                                                                                                                              |
 | `accept-tag-invalid`              | fail    | An `@acceptFinding` tag names an unknown rule, or gives no value or no reason. Write `@acceptFinding <rule-id> <value> <reason>`.                                                                                                                                                                                   |
 | `accept-tag-unused`               | warn    | An `@acceptFinding` tag no longer matches a finding on its unit. Remove it.                                                                                                                                                                                                                                         |
-| `baseline-stale`                  | info    | The default baseline (`.specgate/report.json`) was written on another revision or config, so change-detection findings are one step lower. Pass `--baseline` to compare on purpose.                                                                                                                                 |
+| `baseline-stale`                  | info    | The default baseline (`.specgate/report.json`, or `<out>/report.json` with `--out`) was written on another revision or config, so change-detection findings are one step lower. Pass `--baseline` to compare on purpose.                                                                                            |
 
 Severity per rule is configuration (`fail` / `warn` / `info` / `off`). In `mode: "advisory"` (the
 default) the exit code is always 0; `--strict` or `mode: "blocking"` exits 1 on any `fail`. Every
@@ -197,6 +197,11 @@ rule runs on every check: the rules about `pure` files apply to whatever the con
 `pbt-missing` needs `pbt.require`, and `operation-removed` and the completeness gate need a
 baseline report. `specgate mcp`'s `rules` tool returns the same table with the
 severity your config sets.
+
+`test-nondeterministic` defaults to `warn`. In benchmark 0004 all 40 reviewed findings were real
+reads of the clock, a random source, a timer or the network, but in 37 of them the assertion did
+not depend on the value read, so the test could not fail because of it. Set it to `fail` in
+`rules` if your tests should never read them.
 
 ### Adopting in a repository with history
 
@@ -227,7 +232,8 @@ make the first run useful instead of red:
   ```
 
   `@acceptFinding <rule-id> <value> <reason>`: the value as the finding quotes it (for the doc
-  rules, the item the message quotes), `Mutator` or `Mutator:"replacement"` for
+  rules, the item the message quotes; a trailing `()` may be written or left out, so
+  `"Date.now()"` and `"Date.now"` both match), `Mutator` or `Mutator:"replacement"` for
   `mutant-survived`, or `*` for every finding of the rule on the unit. The matching finding
   becomes `info` with `accepted: true` and `acceptedReason` (in SARIF, an in-source
   suppression). A tag with an unknown rule or no reason is `accept-tag-invalid`; one that no
@@ -432,7 +438,7 @@ prose are fine. A tag that neither TSDoc nor the shipped `tsdoc.json` defines is
 ## Configuration
 
 Every option, with defaults, is in [docs/config.md](docs/config.md). Keys a config sets that
-specgate does not know are ignored, so a config written for 0.8 still loads.
+specgate does not know are ignored, so a config written for 0.7 still loads.
 
 ## Example
 
@@ -465,8 +471,8 @@ run, so it never drifts from the code.
 Version 2 carries the surface files with their class, units (file class, the tests that call
 them, the error types and port bindings computed from the code, mutant counts, provenance),
 ports, tests (with the units each one calls), findings and a summary. Nothing in it refers to
-TypeScript syntax or to a tracker. `schema/ir.schema.v1.json`, the 0.8 schema, is still exported
-for one release; see [docs/migration-0.9.md](docs/migration-0.9.md#ir-version-2).
+TypeScript syntax or to a tracker. `schema/ir.schema.v1.json`, the version 1
+schema that 0.7 emitted, is still exported for one release; see [docs/migration-0.9.md](docs/migration-0.9.md#ir-version-2).
 
 ## Development
 
@@ -484,7 +490,7 @@ Requires Node 24+ (Node 26 is used in CI) or Bun 1.2+.
 
 ## Status
 
-0.9: design 0005 is the whole tool (upgrading from 0.8: see
+0.9: design 0005 is the whole tool (upgrading from 0.7: see
 [docs/migration-0.9.md](docs/migration-0.9.md)). The public API (`analyze`, `defineConfig`,
 `dddTs`) and the IR are expected to change before 1.0.
 

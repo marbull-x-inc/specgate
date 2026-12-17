@@ -1,0 +1,4 @@
+{ "surface": { "include": ["src/*.ts"], "exclude": [], "mode": "exported" },
+  "tests": { "include": ["src/__tests__/**/*.spec.ts"], "adapter": "vitest" },
+  "files": { "io": [], "composition": [] }, "pure": { "allow": {} },
+  "tsdoc": { "jsdoc": true }, "provenance": { "enabled": false }, "mode": "advisory" }
