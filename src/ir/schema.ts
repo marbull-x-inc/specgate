@@ -14,8 +14,6 @@
  */
 export type Severity = "fail" | "warn" | "info";
 
-export type GuaranteeSource = "guarantee" | "throws" | "returns" | "invariant";
-
 export interface ProvenanceCommit {
   commit: string;
   /** ISO 8601 author date */
@@ -29,46 +27,11 @@ export interface Provenance {
   lastChanged?: ProvenanceCommit;
 }
 
-export type ReferenceKind = "param" | "result" | "port" | "entity" | "operation" | "type" | "literal" | "unresolved";
-
-export interface Reference {
-  raw: string;
-  kind: ReferenceKind;
-  /** Unit id or declaration name the token resolved to */
-  target?: string;
-}
-
-export interface Guarantee {
-  /** Guarantee id inside its unit, e.g. ok.recorded */
-  id: string;
-  /** Fully qualified key as tests name it, e.g. Quest#create.ok.recorded */
-  key: string;
-  /** First id segment (ok / err / atomic / frame / idempotent / other) */
-  kind: string;
-  source: GuaranteeSource;
-  text: string;
-  /** sha256 of the normalised text; drives change detection */
-  textHash: string;
-  /** Error type for @throws guarantees */
-  throws?: string;
-  line: number;
-  references: Reference[];
-  /** Keys of tests that name this guarantee */
-  tests: string[];
-  provenance?: Provenance;
-}
-
 export interface Param {
   name: string;
   type: string;
   optional: boolean;
   doc?: string;
-}
-
-export interface Example {
-  expression: string;
-  expected: string;
-  line: number;
 }
 
 export interface PortCall {
@@ -77,21 +40,8 @@ export interface PortCall {
   count: number;
 }
 
-/**
- * `type`: an exported type alias or non-port interface with guarantees (what it accepts or
- * rejects). `entry`: a package entry (`package.json#exports` subpath) whose module has a
- * `@packageDocumentation` comment with guarantees. See docs/design/0001-type-and-entry-units.md.
- */
-export type UnitKind = "function" | "method" | "port" | "type" | "entry";
-
-export interface EntryInfo {
-  /** `package.json#exports` subpath, e.g. "." or "./runtime" */
-  subpath: string;
-  /** Source module the guarantees are written in, relative to root */
-  source: string;
-  /** Export conditions and their targets as written in package.json */
-  conditions: Record<string, string>;
-}
+/** An exported function, a public method of an exported class, or an interface marked `@port`. */
+export type UnitKind = "function" | "method" | "port";
 
 /**
  * Kind of a value the implementation commits to: a `boundary` it compares against, a
@@ -128,10 +78,7 @@ export interface Decision {
    * literal passed with the collection to a call (`useQueryEnum("view", VIEWS, …)`)
    */
   key?: string;
-  /**
-   * `boundary` and `constant` decisions: the value is compared with a `.length` or `.size`, so a
-   * test pins it with an array of that size (`TestCase.lengths`)
-   */
+  /** `boundary` and `constant` decisions: the value is compared with a `.length` or `.size` */
   length?: boolean;
 }
 
@@ -143,6 +90,8 @@ export interface Unit {
   operation: string;
   /** Path relative to root, POSIX separators */
   file: string;
+  /** The class of `file` (design 0005) */
+  fileClass: FileClass;
   line: number;
   endLine: number;
   /** Files outside the defining module that import this unit */
@@ -151,15 +100,12 @@ export interface Unit {
   remarks?: string;
   params: Param[];
   returns: string;
-  uses: string[];
-  modifies: string[];
   injectedPorts: Array<{ member: string; type: string; members: string[] }>;
   /** Ports actually called in the body, by injected member */
   portCalls: PortCall[];
   /** Other surface units called from the body */
   operationCalls: string[];
-  envInputs: Array<{ expression: string; line: number }>;
-  /** Values the implementation (and the helpers it reaches) commits to; see `decision-unspecified` */
+  /** Values the implementation (and the helpers it reaches) commits to; the sites of value mutants */
   decisions: Decision[];
   /**
    * Lines (in `file`) of the private helpers and same-module functions the body reaches; the
@@ -175,33 +121,37 @@ export interface Unit {
   mutation?: MutationCounts;
   /**
    * Tests whose body calls the unit (`file:line`), directly, through a function of the test file
-   * or an `each` table, resolved by the checker (design 0005). Functions and methods only;
-   * absent when no test calls it.
+   * or an `each` table, resolved by the checker. Functions and methods only; absent when no test
+   * calls it.
    */
   tests?: string[];
   /**
-   * Outcomes of the linked tests in `tests.results` (design 0005): a test that failed, one that
-   * was skipped, one that passed, one the results do not name. Absent without `tests.results` or
-   * linked tests.
+   * Outcomes of the linked tests in `tests.results`: a test that failed, one that was skipped, one
+   * that passed, one the results do not name. Absent without `tests.results` or linked tests.
    */
   testOutcomes?: { passed: number; failed: number; skipped: number; missing: number };
   /** Whether a linked test runs a property (`fc.assert`, `fc.check`); absent when no test calls the unit. */
   property?: boolean;
   /**
-   * Port bindings the unit reaches a `@command` method on, computed from the code (design 0005).
-   * Absent when `pure` is unset or the unit is not in a `pure` file; empty when it changes nothing.
+   * Error types that can leave the unit, computed from the code (`throw`, calls into `pure`
+   * files, port `@throws`, built-ins and `pure.allow`). Functions and methods in `pure` files.
+   */
+  throws?: string[];
+  /**
+   * Port bindings the unit reaches a `@command` method on, computed from the code. Functions and
+   * methods in `pure` files; empty when it changes nothing.
    */
   sideEffects?: string[];
+  /** Port bindings the unit's `@sideEffect` names; absent when it has no `@sideEffect`. */
+  declaredSideEffects?: string[];
   /** sha256 of the implementation body text */
   implHash: string;
   /**
    * sha256 of the code the unit owns: its body, the helpers it reaches and the module-level
    * constants it reads (the lines `specgate scope` and the mutant mapping use). Functions and
-   * methods; the completeness gate compares it with the baseline when both have it.
+   * methods; the completeness gate compares it with the baseline.
    */
   codeHash?: string;
-  guarantees: Guarantee[];
-  examples: Example[];
   supersedes?: string;
   /**
    * `@acceptFinding` tags: findings on this unit accepted in the source, with the reason. A field
@@ -209,10 +159,8 @@ export interface Unit {
    */
   accepts?: AcceptTag[];
   hasDoc: boolean;
-  /** `type` units: the declared type text (not expanded) */
-  typeText?: string;
-  /** `entry` units */
-  entry?: EntryInfo;
+  /** The commit that introduced the unit and the one that last changed its lines (`provenance`) */
+  provenance?: Provenance;
 }
 
 /** One `@acceptFinding <rule> <target> <reason>` tag. */
@@ -247,74 +195,42 @@ export interface FindingMutant {
   line: number;
 }
 
-export interface Entity {
-  name: string;
-  file: string;
-  line: number;
-  properties: string[];
-  invariants: Array<{ text: string; textHash: string }>;
-  description: string;
-}
-
 export interface PortDecl {
   name: string;
   file: string;
   line: number;
   members: string[];
-  /** Parameter names of the members; words a guarantee on this port may use. */
-  vocabulary: string[];
   description: string;
 }
 
 /** `failing`: `test.failing` (bun, jest) / `test.fails` (vitest), a test expected to fail. */
 export type TestStatus = "test" | "todo" | "skip" | "each" | "failing";
 
+/** A test, linked to the units its body calls. */
 export interface TestCase {
-  /** Guarantee key the test names, e.g. Quest#create.ok.recorded */
-  key: string;
-  unitId?: string;
-  guaranteeId?: string;
+  /** Relative to root */
   file: string;
   line: number;
-  title: string;
+  /** Enclosing `describe` titles, then the test's own title, as written */
+  titles: string[];
   status: TestStatus;
   bodyHash: string;
   /**
-   * Literal values the test body and its `each` tables use, plus same-file module-level
-   * constants they reference by name (one hop) and the factories of the file's module-level mocks
-   * (`vi.mock`, `jest.mock`, `mock.module`): non-empty strings as written, template parts
-   * with a word character, numbers other than 0, 1 and -1 as `String(n)`. Capped at
-   * `tests.literalLimit`.
+   * Ids of the units the test calls: directly, through a function of the test file, or from an
+   * `each` table, resolved by the checker. Sorted.
    */
-  literals: string[];
-  /**
-   * Identifier and string keys of the object literals the test body and its `each` tables write,
-   * plus those of same-file module-level constants they reference by name (one hop), e.g. `iss`
-   * in `sign({ iss: "https://evil.example" })`. Capped at `tests.literalLimit`.
-   */
-  keys: string[];
-  /**
-   * Lengths of the array literals the test writes (same sources as `literals`). Kept apart from
-   * `literals`; only decisions compared with a `.length` or `.size` read them. Absent when none.
-   */
-  lengths?: number[];
+  calls: string[];
+  /** Whether the test asserts (`expect`, `assert`, `fc.assert`) */
+  asserts: boolean;
+  /** Whether the test runs a property (`fc.assert`, `fc.check`) */
+  properties: boolean;
   /**
    * Imported constants the test takes its cases from (`each` table argument, `for…of`, the
    * receiver of `forEach` / `map` / `every` / `some`, or `new Set(X)` / `[...X]` /
    * `Array.from(X)`), with the module they come from (relative to root when it resolves to a
-   * file, the import specifier otherwise).
+   * file, the import specifier otherwise). Read by `test-tautology`.
    */
   iterates: Array<{ name: string; from: string }>;
-  /**
-   * Functions of project modules the test calls to build its input (`toTargetHref(APP, true)`),
-   * with the literal values in their bodies. Absent when there are none.
-   */
-  builds?: Array<{ name: string; from: string; literals: string[] }>;
-  /**
-   * Values imported from project modules that the test reads without calling them
-   * (`"a".repeat(NAME_MAX)`), with the module they come from. Absent when there are none.
-   */
-  reads?: Array<{ name: string; from: string }>;
   /** Opaque frozen-requirement ids from the file header, if enabled */
   requirementIds: string[];
 }
@@ -326,7 +242,7 @@ export interface Finding {
   file?: string;
   line?: number;
   unit?: string;
-  guarantee?: string;
+  /** The test the finding is about, as `file:line` */
   test?: string;
   /**
    * Accepted: recorded in the accepted-findings file (`check --accept-baseline`) or by an
@@ -335,19 +251,17 @@ export interface Finding {
   accepted?: boolean;
   /** The reason an `@acceptFinding` tag gives; absent for the accepted-findings file. */
   acceptedReason?: string;
-  /** `mutant-survived` and `mutant-contradicts-guarantee`: the mutant the finding is about */
+  /** `mutant-survived` and `mutation-design-leak`: the mutant the finding is about */
   mutant?: FindingMutant;
 }
 
 export interface Summary {
   units: number;
-  unitsWithoutGuarantee: number;
-  guarantees: number;
-  guaranteesWithoutTest: number;
+  /** Functions and methods no test calls */
+  unitsWithoutTest: number;
   tests: number;
-  orphanTests: number;
-  /** Tests whose title names no guarantee key at all */
-  unlinkedTests: number;
+  /** Tests that call no unit */
+  testsWithoutUnit: number;
   findings: { fail: number; warn: number; info: number };
   /** Mutants in the mutation report that map to no unit; absent when no report was read */
   mutantsUnmapped?: number;
@@ -363,7 +277,7 @@ export interface FileEntry {
 
 export interface Report {
   $schema?: string;
-  version: "1";
+  version: "2";
   tool: { name: string; version: string };
   generatedAt: string;
   root: string;
@@ -376,51 +290,27 @@ export interface Report {
   configHash?: string;
   mode: "advisory" | "blocking";
   units: Unit[];
-  vocabulary: { entities: Entity[]; ports: PortDecl[] };
+  ports: PortDecl[];
   tests: TestCase[];
   findings: Finding[];
   summary: Summary;
-  /** The class of every surface file; absent when the structure rules are off (`pure` unset). */
-  files?: FileEntry[];
+  /** The class of every surface file */
+  files: FileEntry[];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isStringArray(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((v) => typeof v === "string");
-}
-
-function isGuarantee(value: unknown): value is Guarantee {
-  return (
-    isRecord(value) &&
-    typeof value["id"] === "string" &&
-    typeof value["key"] === "string" &&
-    typeof value["kind"] === "string" &&
-    typeof value["text"] === "string" &&
-    typeof value["textHash"] === "string" &&
-    typeof value["line"] === "number" &&
-    Array.isArray(value["references"]) &&
-    isStringArray(value["tests"])
-  );
-}
-
 function isUnit(value: unknown): value is Unit {
   return (
     isRecord(value) &&
     typeof value["id"] === "string" &&
-    (value["kind"] === "function" ||
-      value["kind"] === "method" ||
-      value["kind"] === "port" ||
-      value["kind"] === "type" ||
-      value["kind"] === "entry") &&
+    (value["kind"] === "function" || value["kind"] === "method" || value["kind"] === "port") &&
     typeof value["operation"] === "string" &&
     typeof value["file"] === "string" &&
     typeof value["line"] === "number" &&
     typeof value["implHash"] === "string" &&
-    Array.isArray(value["guarantees"]) &&
-    value["guarantees"].every(isGuarantee) &&
     (value["supersedes"] === undefined || typeof value["supersedes"] === "string")
   );
 }
@@ -428,11 +318,10 @@ function isUnit(value: unknown): value is Unit {
 function isTestCase(value: unknown): value is TestCase {
   return (
     isRecord(value) &&
-    typeof value["key"] === "string" &&
     typeof value["file"] === "string" &&
     typeof value["line"] === "number" &&
     typeof value["bodyHash"] === "string" &&
-    typeof value["title"] === "string"
+    Array.isArray(value["calls"])
   );
 }
 
@@ -444,7 +333,7 @@ function isTestCase(value: unknown): value is TestCase {
 export function isReport(value: unknown): value is Report {
   return (
     isRecord(value) &&
-    value["version"] === "1" &&
+    value["version"] === "2" &&
     isRecord(value["tool"]) &&
     typeof value["generatedAt"] === "string" &&
     typeof value["root"] === "string" &&
@@ -454,7 +343,7 @@ export function isReport(value: unknown): value is Report {
     Array.isArray(value["tests"]) &&
     value["tests"].every(isTestCase) &&
     Array.isArray(value["findings"]) &&
-    isRecord(value["vocabulary"]) &&
+    Array.isArray(value["ports"]) &&
     isRecord(value["summary"])
   );
 }

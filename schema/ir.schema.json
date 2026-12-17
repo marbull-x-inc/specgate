@@ -7,7 +7,7 @@
     },
     "version": {
       "type": "string",
-      "const": "1"
+      "const": "2"
     },
     "tool": {
       "type": "object",
@@ -60,9 +60,7 @@
             "enum": [
               "function",
               "method",
-              "port",
-              "type",
-              "entry"
+              "port"
             ]
           },
           "target": {
@@ -74,6 +72,15 @@
           "file": {
             "type": "string",
             "description": "Path relative to root, POSIX separators"
+          },
+          "fileClass": {
+            "type": "string",
+            "enum": [
+              "pure",
+              "io",
+              "composition"
+            ],
+            "description": "The class of file"
           },
           "line": {
             "type": "integer",
@@ -126,18 +133,6 @@
           },
           "returns": {
             "type": "string"
-          },
-          "uses": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "modifies": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "injectedPorts": {
             "type": "array",
@@ -197,27 +192,6 @@
               "type": "string"
             },
             "description": "Other surface units called from the body"
-          },
-          "envInputs": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "expression": {
-                  "type": "string"
-                },
-                "line": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                }
-              },
-              "required": [
-                "expression",
-                "line"
-              ],
-              "additionalProperties": false
-            }
           },
           "decisions": {
             "type": "array",
@@ -445,8 +419,22 @@
             "description": "Whether a linked test runs a property (fc.assert, fc.check)",
             "type": "boolean"
           },
+          "throws": {
+            "description": "Error types that can leave the unit, computed from the code; pure files only",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "sideEffects": {
             "description": "Port bindings the unit reaches a @command method on, computed from the code; pure files only",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "declaredSideEffects": {
+            "description": "Port bindings the unit's @sideEffect names",
             "type": "array",
             "items": {
               "type": "string"
@@ -459,176 +447,6 @@
           "codeHash": {
             "description": "sha256 of the body, the helpers it reaches and the module-level constants it reads",
             "type": "string"
-          },
-          "guarantees": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Guarantee id inside its unit, e.g. ok.recorded"
-                },
-                "key": {
-                  "type": "string",
-                  "description": "Fully qualified key as tests name it, e.g. Quest#create.ok.recorded"
-                },
-                "kind": {
-                  "type": "string",
-                  "description": "First id segment (ok / err / atomic / frame / idempotent / other)"
-                },
-                "source": {
-                  "type": "string",
-                  "enum": [
-                    "guarantee",
-                    "throws",
-                    "returns",
-                    "invariant"
-                  ]
-                },
-                "text": {
-                  "type": "string"
-                },
-                "textHash": {
-                  "type": "string",
-                  "description": "sha256 of the normalised text; drives change detection"
-                },
-                "throws": {
-                  "description": "Error type for @throws guarantees",
-                  "type": "string"
-                },
-                "line": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                },
-                "references": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "raw": {
-                        "type": "string"
-                      },
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "param",
-                          "result",
-                          "port",
-                          "entity",
-                          "operation",
-                          "type",
-                          "literal",
-                          "unresolved"
-                        ]
-                      },
-                      "target": {
-                        "description": "Unit id or declaration name the token resolved to",
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "raw",
-                      "kind"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "tests": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "Keys of tests that name this guarantee"
-                },
-                "provenance": {
-                  "type": "object",
-                  "properties": {
-                    "introduced": {
-                      "type": "object",
-                      "properties": {
-                        "commit": {
-                          "type": "string"
-                        },
-                        "date": {
-                          "type": "string",
-                          "description": "ISO 8601 author date"
-                        },
-                        "pr": {
-                          "description": "Pull request identifier parsed from the commit subject, opaque to the tool",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "commit",
-                        "date"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "lastChanged": {
-                      "type": "object",
-                      "properties": {
-                        "commit": {
-                          "type": "string"
-                        },
-                        "date": {
-                          "type": "string",
-                          "description": "ISO 8601 author date"
-                        },
-                        "pr": {
-                          "description": "Pull request identifier parsed from the commit subject, opaque to the tool",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "commit",
-                        "date"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              },
-              "required": [
-                "id",
-                "key",
-                "kind",
-                "source",
-                "text",
-                "textHash",
-                "line",
-                "references",
-                "tests"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "examples": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "expression": {
-                  "type": "string"
-                },
-                "expected": {
-                  "type": "string"
-                },
-                "line": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                }
-              },
-              "required": [
-                "expression",
-                "expected",
-                "line"
-              ],
-              "additionalProperties": false
-            }
           },
           "supersedes": {
             "type": "string"
@@ -666,35 +484,53 @@
           "hasDoc": {
             "type": "boolean"
           },
-          "typeText": {
-            "description": "type units: the declared type text",
-            "type": "string"
-          },
-          "entry": {
-            "description": "entry units: package.json#exports subpath and the module its guarantees are written in",
+          "provenance": {
+            "description": "The commit that introduced the unit and the one that last changed its lines",
             "type": "object",
             "properties": {
-              "subpath": {
-                "type": "string"
-              },
-              "source": {
-                "type": "string"
-              },
-              "conditions": {
+              "introduced": {
                 "type": "object",
-                "propertyNames": {
-                  "type": "string"
+                "properties": {
+                  "commit": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "ISO 8601 author date"
+                  },
+                  "pr": {
+                    "description": "Pull request identifier parsed from the commit subject, opaque to the tool",
+                    "type": "string"
+                  }
                 },
-                "additionalProperties": {
-                  "type": "string"
-                }
+                "required": [
+                  "commit",
+                  "date"
+                ],
+                "additionalProperties": false
+              },
+              "lastChanged": {
+                "type": "object",
+                "properties": {
+                  "commit": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "ISO 8601 author date"
+                  },
+                  "pr": {
+                    "description": "Pull request identifier parsed from the commit subject, opaque to the tool",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "commit",
+                  "date"
+                ],
+                "additionalProperties": false
               }
             },
-            "required": [
-              "subpath",
-              "source",
-              "conditions"
-            ],
             "additionalProperties": false
           }
         },
@@ -703,149 +539,29 @@
           "kind",
           "operation",
           "file",
+          "fileClass",
           "line",
           "endLine",
           "referencedBy",
           "summary",
           "params",
           "returns",
-          "uses",
-          "modifies",
           "injectedPorts",
           "portCalls",
           "operationCalls",
-          "envInputs",
           "decisions",
           "implHash",
-          "guarantees",
-          "examples",
           "hasDoc"
         ],
         "additionalProperties": false
       }
     },
-    "vocabulary": {
-      "type": "object",
-      "properties": {
-        "entities": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "file": {
-                "type": "string"
-              },
-              "line": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              "properties": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "invariants": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "text": {
-                      "type": "string"
-                    },
-                    "textHash": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "text",
-                    "textHash"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "description": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "name",
-              "file",
-              "line",
-              "properties",
-              "invariants",
-              "description"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "ports": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "file": {
-                "type": "string"
-              },
-              "line": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              "members": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "vocabulary": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "description": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "name",
-              "file",
-              "line",
-              "members",
-              "vocabulary",
-              "description"
-            ],
-            "additionalProperties": false
-          }
-        }
-      },
-      "required": [
-        "entities",
-        "ports"
-      ],
-      "additionalProperties": false
-    },
-    "tests": {
+    "ports": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "key": {
-            "type": "string",
-            "description": "Guarantee key the test names, e.g. Quest#create.ok.recorded"
-          },
-          "unitId": {
-            "type": "string"
-          },
-          "guaranteeId": {
+          "name": {
             "type": "string"
           },
           "file": {
@@ -856,8 +572,45 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "title": {
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
             "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "file",
+          "line",
+          "members",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Enclosing describe titles, then the test's own title, as written"
           },
           "status": {
             "type": "string",
@@ -872,28 +625,20 @@
           "bodyHash": {
             "type": "string"
           },
-          "literals": {
+          "calls": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Literal values the test body, its each tables and same-file fixtures use (capped at tests.literalLimit)"
+            "description": "Ids of the units the test calls, directly, through a function of the test file or from an each table, resolved by the checker; sorted"
           },
-          "keys": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Identifier and string keys of the object literals the test body, its each tables and same-file fixtures write (capped at tests.literalLimit)"
+          "asserts": {
+            "type": "boolean",
+            "description": "Whether the test asserts (expect, assert, fc.assert)"
           },
-          "lengths": {
-            "description": "Lengths of the array literals the test writes",
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "minimum": -9007199254740991,
-              "maximum": 9007199254740991
-            }
+          "properties": {
+            "type": "boolean",
+            "description": "Whether the test runs a property (fc.assert, fc.check)"
           },
           "iterates": {
             "type": "array",
@@ -915,53 +660,6 @@
             },
             "description": "Imported constants the test iterates, with the module they come from"
           },
-          "builds": {
-            "description": "Functions of project modules the test calls to build its input, with the literals in their bodies",
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "from": {
-                  "type": "string"
-                },
-                "literals": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              },
-              "required": [
-                "name",
-                "from",
-                "literals"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "reads": {
-            "description": "Values imported from project modules that the test reads without calling them",
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "from": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "name",
-                "from"
-              ],
-              "additionalProperties": false
-            }
-          },
           "requirementIds": {
             "type": "array",
             "items": {
@@ -971,14 +669,14 @@
           }
         },
         "required": [
-          "key",
           "file",
           "line",
-          "title",
+          "titles",
           "status",
           "bodyHash",
-          "literals",
-          "keys",
+          "calls",
+          "asserts",
+          "properties",
           "iterates",
           "requirementIds"
         ],
@@ -1015,10 +713,8 @@
           "unit": {
             "type": "string"
           },
-          "guarantee": {
-            "type": "string"
-          },
           "test": {
+            "description": "The test the finding is about, as file:line",
             "type": "string"
           },
           "accepted": {
@@ -1030,7 +726,7 @@
             "type": "string"
           },
           "mutant": {
-            "description": "mutant-survived and mutant-contradicts-guarantee: the mutant the finding is about",
+            "description": "mutant-survived and mutation-design-leak: the mutant the finding is about",
             "type": "object",
             "properties": {
               "id": {
@@ -1076,36 +772,22 @@
           "minimum": -9007199254740991,
           "maximum": 9007199254740991
         },
-        "unitsWithoutGuarantee": {
+        "unitsWithoutTest": {
           "type": "integer",
           "minimum": -9007199254740991,
-          "maximum": 9007199254740991
-        },
-        "guarantees": {
-          "type": "integer",
-          "minimum": -9007199254740991,
-          "maximum": 9007199254740991
-        },
-        "guaranteesWithoutTest": {
-          "type": "integer",
-          "minimum": -9007199254740991,
-          "maximum": 9007199254740991
+          "maximum": 9007199254740991,
+          "description": "Functions and methods no test calls"
         },
         "tests": {
           "type": "integer",
           "minimum": -9007199254740991,
           "maximum": 9007199254740991
         },
-        "orphanTests": {
-          "type": "integer",
-          "minimum": -9007199254740991,
-          "maximum": 9007199254740991
-        },
-        "unlinkedTests": {
+        "testsWithoutUnit": {
           "type": "integer",
           "minimum": -9007199254740991,
           "maximum": 9007199254740991,
-          "description": "Tests whose title names no guarantee key at all"
+          "description": "Tests that call no unit"
         },
         "findings": {
           "type": "object",
@@ -1142,18 +824,14 @@
       },
       "required": [
         "units",
-        "unitsWithoutGuarantee",
-        "guarantees",
-        "guaranteesWithoutTest",
+        "unitsWithoutTest",
         "tests",
-        "orphanTests",
-        "unlinkedTests",
+        "testsWithoutUnit",
         "findings"
       ],
       "additionalProperties": false
     },
     "files": {
-      "description": "The class of every surface file (design 0005); absent when the structure rules are off",
       "type": "array",
       "items": {
         "type": "object",
@@ -1175,7 +853,8 @@
           "class"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "The class of every surface file"
     }
   },
   "required": [
@@ -1185,10 +864,11 @@
     "root",
     "mode",
     "units",
-    "vocabulary",
+    "ports",
     "tests",
     "findings",
-    "summary"
+    "summary",
+    "files"
   ],
   "additionalProperties": false
 }

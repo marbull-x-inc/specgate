@@ -5,44 +5,32 @@ import { PACKAGE_ROOT } from "../helpers/paths.ts";
 const { parser } = createTsdocParser(PACKAGE_ROOT);
 
 describe("parseDocComment", () => {
-  test("reads guarantee ids, throws types, uses/modifies and examples", () => {
+  test("reads summary, remarks, params, returns, throws types and side effects", () => {
     const doc = parseDocComment(
       parser,
       `/**
  * Summary line.
  * @remarks Why it is so.
  * @param period - the period
- * @uses Clock, QuestRepository
- * @modifies QuestRepository
- * @throws {@link InvalidPeriodError} err.invalid-period end < start
- * @guarantee ok.within Clock.now ∈ [period.start, period.end] gives result = true
- * @guarantee ok.unbounded period = null gives result = true
- * @example
- * \`\`\`ts
- * isWithinPeriod(null, clock) // => true
- * \`\`\`
+ * @returns \`true\` when inside the period
+ * @throws {@link InvalidPeriodError} end < start
+ * @sideEffect writes through \`QuestRepository\`
  */`,
     );
     expect(doc.summary).toBe("Summary line.");
     expect(doc.remarks).toBe("Why it is so.");
     expect(doc.params.get("period")).toBe("the period");
-    expect(doc.uses).toEqual(["Clock", "QuestRepository"]);
-    expect(doc.modifies).toEqual(["QuestRepository"]);
-    expect(doc.throws).toEqual([
-      { errorType: "InvalidPeriodError", idToken: "err.invalid-period", text: "end < start", lineOffset: 6 },
+    expect(doc.returnsCodeSpans).toEqual(["true"]);
+    expect(doc.throws).toEqual([{ errorType: "InvalidPeriodError", text: "end < start", lineOffset: 5 }]);
+    expect(doc.sideEffects).toEqual([
+      { text: "writes through `QuestRepository`", codeSpans: ["QuestRepository"], lineOffset: 6 },
     ]);
-    expect(doc.guarantees.map((g) => [g.idToken, g.lineOffset])).toEqual([
-      ["ok.within", 7],
-      ["ok.unbounded", 8],
-    ]);
-    expect(doc.examples).toEqual([{ expression: "isWithinPeriod(null, clock)", expected: "true", lineOffset: 10 }]);
     expect(doc.messages).toEqual([]);
   });
 
-  test("a guarantee whose first token is prose has no id", () => {
-    const doc = parseDocComment(parser, "/**\n * @guarantee 成功時に記録が増える\n */");
-    expect(doc.guarantees[0]?.idToken).toBeUndefined();
-    expect(doc.guarantees[0]?.text).toBe("成功時に記録が増える");
+  test("a @throws without a leading link has no error type", () => {
+    const doc = parseDocComment(parser, "/**\n * @throws when the input is empty\n */");
+    expect(doc.throws).toEqual([{ errorType: undefined, text: "when the input is empty", lineOffset: 1 }]);
   });
 
   test("undefined tags are reported, HTML/escape pedantry is not", () => {
@@ -52,9 +40,17 @@ describe("parseDocComment", () => {
     ]);
   });
 
-  test("modifier tags @entity and @port are recognised", () => {
-    expect(parseDocComment(parser, "/** @entity @invariant start <= end */").isEntity).toBe(true);
+  test("removed contract tags such as @guarantee are reported as undefined", () => {
+    const doc = parseDocComment(parser, "/**\n * @guarantee ok.x result = 1\n */");
+    expect(doc.messages.map((m) => m.text)).toEqual([
+      'The TSDoc tag "@guarantee" is not defined in this configuration',
+    ]);
+  });
+
+  test("modifier tags @port, @query and @command are recognised", () => {
     expect(parseDocComment(parser, "/** @port */").isPort).toBe(true);
+    expect(parseDocComment(parser, "/** @query */").isQuery).toBe(true);
+    expect(parseDocComment(parser, "/** @command */").isCommand).toBe(true);
   });
 });
 

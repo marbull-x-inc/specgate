@@ -377,7 +377,7 @@ export function run(f: (n: number) => number, n: number): unknown {
 });
 
 describe("findings", () => {
-  test("carry the unit, can be accepted by a tag, and replace env-input-direct in pure files", async () => {
+  test("carry the unit and can be accepted by a tag, with or without pure in the config", async () => {
     const dir = project({
       "src/time.ts": `/**
  * @acceptFinding pure-clock "Date.now" the audit log records wall time by design
@@ -393,14 +393,14 @@ export function later(): number {
     const report = await reportOf(dir);
     const clock = report.findings.filter((f) => f.rule === "pure-clock");
     expect(clock.map((f) => [f.unit, f.severity, f.accepted ?? false])).toEqual([
-      ["later", "warn", false],
+      ["later", "fail", false],
       ["now", "info", true],
     ]);
-    expect(report.findings.filter((f) => f.rule === "env-input-direct")).toEqual([]);
-
     const config = defineConfig({ root: dir, surface: { include: ["src/**/*.ts"], exclude: [], mode: "exported" } });
     const without = (await analyze({ ...config, root: dir }, { provenance: false, baseline: null })).report;
-    expect(without.findings.filter((f) => f.rule === "env-input-direct")).toHaveLength(2);
-    expect(without.findings.filter((f) => PURITY_RULES.has(f.rule))).toEqual([]);
+    expect(without.findings.filter((f) => f.rule === "pure-clock").map((f) => [f.unit, f.severity])).toEqual([
+      ["later", "fail"],
+      ["now", "info"],
+    ]);
   });
 });

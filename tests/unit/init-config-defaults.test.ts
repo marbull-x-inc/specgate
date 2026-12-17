@@ -15,7 +15,7 @@ describe("init", () => {
     const json: unknown = JSON.parse(readFileSync(join(outside, "specgate.config.json"), "utf8"));
     const config = parseConfig(json);
     expect(config.surface.include).toEqual(["src/**/*.ts"]);
-    expect(config.envInputs.forbid).toContain("crypto.randomUUID"); // from the ddd-ts preset by name
+    expect(config.surface.mode).toBe("referenced"); // from the ddd-ts preset by name
 
     const inside = workDir("init-ts");
     mkdirSync(join(inside, "node_modules", "@marbull-x-inc", "specgate"), { recursive: true });

@@ -7,7 +7,7 @@ import { type ConfigInput, defineConfig } from "../../src/config/schema.ts";
 import type { MutationCounts, Report, Unit } from "../../src/ir/schema.ts";
 import type { MappedMutant } from "../../src/mutation/report.ts";
 import { renderStepSummary } from "../../src/report/index.ts";
-import { evaluateRules } from "../../src/rules/index.ts";
+import { evaluateRules, type RuleContext } from "../../src/rules/index.ts";
 import { workDir } from "../helpers/paths.ts";
 
 /** Design 0005, phase 7: the completeness gate, pbt-missing, mutation-design-leak and scope. */
@@ -18,22 +18,18 @@ function unit(id: string, implHash: string, extra: Partial<Unit> = {}): Unit {
     kind: "function",
     operation: id,
     file: "src/a.ts",
+    fileClass: "pure",
     line: 1,
     endLine: 9,
     referencedBy: [],
     summary: "",
     params: [],
     returns: "void",
-    uses: [],
-    modifies: [],
     injectedPorts: [],
     portCalls: [],
     operationCalls: [],
-    envInputs: [],
     decisions: [],
     implHash,
-    guarantees: [],
-    examples: [],
     hasDoc: true,
     ...extra,
   };
@@ -60,39 +56,48 @@ function survivor(u: Unit, status = "Survived", file = u.file): MappedMutant {
 
 function baselineOf(units: Unit[]): Report {
   return {
-    version: "1",
+    version: "2",
     tool: { name: "specgate", version: "0" },
     generatedAt: "",
     root: "/",
     mode: "advisory",
     units,
-    vocabulary: { entities: [], ports: [] },
+    ports: [],
     tests: [],
     findings: [],
-    summary: {
-      units: 0,
-      unitsWithoutGuarantee: 0,
-      guarantees: 0,
-      guaranteesWithoutTest: 0,
-      tests: 0,
-      orphanTests: 0,
-      unlinkedTests: 0,
-      findings: { fail: 0, warn: 0, info: 0 },
-    },
+    summary: { units: 0, unitsWithoutTest: 0, tests: 0, testsWithoutUnit: 0, findings: { fail: 0, warn: 0, info: 0 } },
+    files: [],
   };
 }
 
-function gate(input: { units: Unit[]; mapped: MappedMutant[]; baseline?: Report; pure?: boolean; stale?: boolean }) {
-  return evaluateRules({
-    config: defineConfig(input.pure === false ? {} : { pure: {} }),
-    units: input.units,
+/** A rule context with every extraction empty. */
+function context(args: Partial<RuleContext> & { pureFile?: (path: string) => boolean }): RuleContext {
+  const { pureFile = () => true, ...rest } = args;
+  return {
+    config: defineConfig({}),
+    units: [],
     tests: [],
-    unlinked: [],
     docMessages: [],
-    baseline: input.baseline,
-    ...(input.stale ? { baselineStale: { baseline: "aaa", current: "bbb" } } : {}),
-    mutation: { path: "reports/mutation.json", result: { mapped: input.mapped } },
-  })
+    baseline: undefined,
+    structure: { files: [], imports: [], allow: {} },
+    testBodies: { mocks: [], pureFile },
+    contract: { units: [], types: [], portMethods: [], ioFiles: [] },
+    exceptions: [],
+    sideEffects: [],
+    purity: { violations: [], pureFiles: new Set() },
+    ...rest,
+  };
+}
+
+function gate(input: { units: Unit[]; mapped: MappedMutant[]; baseline?: Report; stale?: boolean }) {
+  return evaluateRules(
+    context({
+      units: input.units,
+      baseline: input.baseline,
+      ...(input.stale ? { baselineStale: { baseline: "aaa", current: "bbb" } } : {}),
+      mutation: { path: "reports/mutation.json", result: { mapped: input.mapped } },
+    }),
+  )
     .filter((f) => f.rule === "mutant-survived" || f.rule === "mutation-design-leak")
     .map((f) => `${f.severity}:${f.rule}:${f.unit ?? ""}`)
     .sort();
@@ -119,14 +124,13 @@ describe("completeness gate", () => {
     ]);
   });
 
-  test("without pure, a baseline, or with a stale baseline, survivors keep their configured severity", () => {
+  test("without a baseline, or with a stale baseline, survivors keep their configured severity", () => {
     const all = [
       "warn:mutant-survived:added",
       "warn:mutant-survived:changed",
       "warn:mutant-survived:same",
       "warn:mutant-survived:worse",
     ];
-    expect(gate({ units: [changed, added, same, worse], mapped, baseline, pure: false })).toEqual(all);
     expect(gate({ units: [changed, added, same, worse], mapped })).toEqual(all);
     expect(gate({ units: [changed, added, same, worse], mapped, baseline, stale: true })).toEqual(all);
   });
@@ -144,18 +148,16 @@ describe("completeness gate", () => {
   test("mutation-design-leak: Timeout or RuntimeError in a pure file; io files and other statuses are fine", () => {
     const u = unit("loop", "h");
     const io = unit("fetcher", "h", { file: "src/infra/http.ts" });
-    const config = defineConfig({ pure: {}, files: { io: ["src/infra/**"] } });
+    const config = defineConfig({ files: { io: ["src/infra/**"] } });
     const run = (m: MappedMutant[]) =>
-      evaluateRules({
-        config,
-        units: [u, io],
-        tests: [],
-        unlinked: [],
-        docMessages: [],
-        baseline: undefined,
-        mutation: { path: "m.json", result: { mapped: m } },
-        testBodies: { cases: [], mocks: [], pureFile: (p) => !p.startsWith("src/infra/") },
-      })
+      evaluateRules(
+        context({
+          config,
+          units: [u, io],
+          mutation: { path: "m.json", result: { mapped: m } },
+          pureFile: (p) => !p.startsWith("src/infra/"),
+        }),
+      )
         .filter((f) => f.rule === "mutation-design-leak")
         .map((f) => `${f.unit}:${f.mutant?.status}`);
     expect(
@@ -242,7 +244,7 @@ describe("scope", () => {
     endLine: 3,
     constantRanges: [{ name: "TABLE", file: "src/table.ts", line: 1, endLine: 4 }],
   });
-  const k = unit("K", "h", { kind: "type", file: "src/k.ts", line: 1, endLine: 30 });
+  const k = unit("K", "h", { kind: "port", file: "src/k.ts", line: 1, endLine: 30 });
 
   test("a unit is in scope when one of its lines, its helpers or the constants it reads changed", () => {
     const changed: ChangedLines = new Map<string, Set<number> | "all">([
@@ -296,7 +298,7 @@ describe("scope", () => {
 });
 
 describe("Step Summary: completeness by unit", () => {
-  test("tests and outcomes, mutants with accepted, property and side effects; absent without such facts", () => {
+  test("tests and outcomes, mutants with accepted, property and side effects; absent without a function or method", () => {
     const a = unit("place", "h", {
       tests: ["tests/a.test.ts:3", "tests/a.test.ts:9"],
       testOutcomes: { passed: 1, failed: 1, skipped: 0, missing: 0 },
@@ -310,8 +312,9 @@ describe("Step Summary: completeness by unit", () => {
     const summary = renderStepSummary(report);
     expect(summary).toContain("| `place` | 1/2 passed, 1 failed | 4 / 2 / 1 | yes | `orders`, `deps.mail` |");
     expect(summary).toContain("| `pure` | — | — | — | none |");
-    expect(renderStepSummary(baselineOf([unit("plain", "h", { tests: ["t:1"], property: false })]))).not.toContain(
-      "Completeness by unit",
+    expect(renderStepSummary(baselineOf([unit("plain", "h", { tests: ["t:1"], property: false })]))).toContain(
+      "| `plain` | 1 | no | — |",
     );
+    expect(renderStepSummary(baselineOf([unit("Port", "h", { kind: "port" })]))).not.toContain("Completeness by unit");
   });
 });

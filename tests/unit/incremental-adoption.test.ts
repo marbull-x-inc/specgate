@@ -3,7 +3,6 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { writeAccepted } from "../../src/accepted.ts";
 import { analyze, exitCodeFor } from "../../src/analyze.ts";
-import { scaffoldDocs } from "../../src/commands/scaffold.ts";
 import { type ConfigInput, defineConfig } from "../../src/config/schema.ts";
 import { workDir } from "../helpers/paths.ts";
 
@@ -62,44 +61,6 @@ describe("JSDoc-style docs", () => {
       .report;
     expect(lenient.findings.filter((f) => f.rule === "tsdoc-syntax")).toEqual([]);
   });
-
-  test("@throws without an id gets err.<error-type>, numbered when repeated", async () => {
-    const dir = project(JSDOC);
-    const { report } = await analyze(configFor(dir, { tsdoc: { jsdoc: true } }), { provenance: false, baseline: null });
-    const g = report.units[0]?.guarantees ?? [];
-    expect(g.map((x) => [x.id, x.throws, x.text])).toEqual([
-      ["err.range-error", "RangeError", "if amount is not finite"],
-      ["err.type-error", "TypeError", "when date is not a Date"],
-      ["err.error", undefined, "`date` must not be Invalid Date"],
-      ["err.error-2", undefined, "`options.in` must be a function"],
-    ]);
-    expect(report.findings.filter((f) => f.rule.startsWith("guarantee-id"))).toEqual([]);
-    const off = (await analyze(configFor(dir, { ids: { deriveThrows: false } }), { provenance: false, baseline: null }))
-      .report;
-    expect(off.findings.some((f) => f.rule === "guarantee-id-invalid")).toBe(true);
-  });
-});
-
-describe("scaffold drafts from the existing doc", () => {
-  test("@returns seeds the guarantee; no port wording without ports; documented throws are not repeated", async () => {
-    const dir = project(`
-export class NotFound extends Error {}
-/**
- * Finds a user.
- * @returns the user whose id is \`id\`
- */
-export function find(id: string): string {
-  if (id === "") throw new NotFound();
-  return id;
-}
-`);
-    const config = configFor(dir, { ids: { deriveThrows: false } });
-    const { extracted } = await analyze(config, { provenance: false, baseline: null });
-    const [edit] = scaffoldDocs(config, extracted, { dryRun: true }).edits;
-    expect(edit?.text).toContain("@guarantee TODO returns the user whose id is `id`");
-    expect(edit?.text).toContain("@throws {@link NotFound} TODO when NotFound is thrown");
-    expect(edit?.text).not.toMatch(/ports|modifies/);
-  });
 });
 
 describe("accepted findings", () => {
@@ -108,12 +69,20 @@ describe("accepted findings", () => {
     const config = configFor(dir, { mode: "blocking" });
     const first = (await analyze(config, { provenance: false, baseline: null })).report;
     expect(exitCodeFor(first)).toBe(1);
+    expect(first.findings.filter((f) => f.rule === "unit-no-test").map((f) => [f.unit, f.severity])).toEqual([
+      ["a", "fail"],
+    ]);
     const { count } = writeAccepted(config, first.findings);
-    expect(count).toBe(1);
+    expect(count).toBe(first.findings.length);
 
     const accepted = (await analyze(config, { provenance: false, baseline: null })).report;
     expect(exitCodeFor(accepted)).toBe(0);
-    expect(accepted.findings[0]).toMatchObject({ rule: "operation-no-guarantee", severity: "info", accepted: true });
+    expect(accepted.findings.find((f) => f.rule === "unit-no-test")).toMatchObject({
+      unit: "a",
+      severity: "info",
+      accepted: true,
+    });
+    expect(accepted.findings.every((f) => f.severity === "info" && f.accepted === true)).toBe(true);
 
     // a new operation is a new finding; moving the old one (other line) keeps it accepted
     writeFileSync(
@@ -121,7 +90,8 @@ describe("accepted findings", () => {
       "\n\nexport function a(): number { return 1; }\nexport function b(): void {}\n",
     );
     const later = (await analyze(config, { provenance: false, baseline: null })).report;
-    expect(later.findings.filter((f) => f.severity === "fail").map((f) => f.unit)).toEqual(["b"]);
+    expect([...new Set(later.findings.filter((f) => f.severity === "fail").map((f) => f.unit))]).toEqual(["b"]);
+    expect(later.findings.find((f) => f.rule === "unit-no-test" && f.unit === "a")?.severity).toBe("info");
     expect(exitCodeFor(later)).toBe(1);
 
     // a fixed finding drops out of the file when it is rewritten

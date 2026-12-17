@@ -3,7 +3,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig } from "../../src/config/load.ts";
 import { dddTs } from "../../src/config/presets/ddd-ts.ts";
-import { defineConfig, severityOf } from "../../src/config/schema.ts";
+import { defineConfig, parseConfig, severityOf } from "../../src/config/schema.ts";
 import { workDir } from "../helpers/paths.ts";
 
 describe("defineConfig", () => {
@@ -11,17 +11,37 @@ describe("defineConfig", () => {
     const config = defineConfig({
       presets: [dddTs],
       surface: { include: ["lib/**/*.ts"] },
-      rules: { "test-todo": "off" },
+      rules: { "unit-no-test": "off" },
     });
     expect(config.surface.include).toEqual(["lib/**/*.ts"]);
     expect(config.surface.exclude).toEqual(dddTs.surface?.exclude ?? []);
-    expect(config.tests.mirror.to).toBe("tests/unit");
-    expect(severityOf(config, "env-input-direct")).toBe("warn");
-    expect(severityOf(config, "test-todo")).toBe("off");
-    expect(severityOf(config, "guarantee-no-test")).toBe("fail");
+    expect(config.surface.mode).toBe("referenced");
+    expect(config.tests.include).toEqual(dddTs.tests?.include ?? []);
+    expect(severityOf(config, "tsdoc-syntax")).toBe("warn");
+    expect(severityOf(config, "unit-no-test")).toBe("off");
+    expect(severityOf(config, "pure-package")).toBe("fail");
   });
   test("rejects unknown severities", () => {
-    expect(() => defineConfig({ rules: { "test-todo": "loud" as never } })).toThrow();
+    expect(() => defineConfig({ rules: { "unit-no-test": "loud" as never } })).toThrow();
+  });
+  test("pure is always present, with empty defaults", () => {
+    expect(defineConfig({}).pure).toEqual({ allow: {}, random: [], log: [], locators: [] });
+  });
+  test("keys and rules removed in 0.9 are ignored, not errors", () => {
+    const config = parseConfig({
+      ids: { pattern: "^G\\d+$" },
+      envInputs: { forbid: ["Date.now"] },
+      resolve: {},
+      surface: { entries: ["src/main.ts"] },
+      decisions: { ignore: ["x"] },
+      tests: { mirror: { from: "src", to: "tests/unit" }, prefixes: {}, include: ["t/**/*.test.ts"] },
+      rules: { "guarantee-no-test": "off", "pure-package": "warn" },
+    });
+    expect(Object.keys(config)).not.toContain("ids");
+    expect(Object.keys(config)).not.toContain("envInputs");
+    expect(Object.keys(config.tests).sort()).toEqual(["adapter", "include"]);
+    expect(config.tests.include).toEqual(["t/**/*.test.ts"]);
+    expect(severityOf(config, "pure-package")).toBe("warn");
   });
 });
 
@@ -45,10 +65,10 @@ describe("loadConfig", () => {
     const dir = workDir("cfg-ts");
     writeFileSync(
       join(dir, "specgate.config.ts"),
-      `import { defineConfig } from "@marbull-x-inc/specgate";\nexport default defineConfig({ ids: { pattern: "^G[1-9]\\\\d*$" } });\n`,
+      `import { defineConfig } from "@marbull-x-inc/specgate";\nexport default defineConfig({ pure: { random: ["uuid"] } });\n`,
     );
     const { config } = await loadConfig(dir);
-    expect(config.ids.pattern).toBe("^G[1-9]\\d*$");
+    expect(config.pure.random).toEqual(["uuid"]);
   });
   test("an explicit path that does not export an object is an error", async () => {
     const dir = workDir("cfg-bad");

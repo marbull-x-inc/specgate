@@ -3,7 +3,7 @@ import type { Unit } from "../ir/schema.ts";
 import { fullTitle, outcomeOf, type TestResult } from "../tests-report/index.ts";
 
 /**
- * Test completeness rules (design 0005, section 5; phase 6).
+ * Test completeness rules (design 0005, section 5).
  *
  * @remarks
  * Tests are linked to units by call (`TestBody.calls`), not by title. The rules read what a test
@@ -11,11 +11,11 @@ import { fullTitle, outcomeOf, type TestResult } from "../tests-report/index.ts"
  *
  * | Rule                      | Reports                                                                    |
  * | ------------------------- | -------------------------------------------------------------------------- |
- * | `unit-no-test`            | a function or method in a `pure` file that no test calls (`pure` set)      |
+ * | `unit-no-test`            | a function or method in a `pure` file that no test calls                   |
  * | `test-failed`             | a linked test that failed or did not run in `tests.results`                |
  * | `test-results-unreadable` | an input of `tests.results` that could not be read                         |
  * | `test-expected-from-impl` | a test compares against a constant or function of the called unit's module |
- * | `test-mocks-pure`         | a test mocks a `pure` module (`pure` set)                                  |
+ * | `test-mocks-pure`         | a test mocks a `pure` module                                               |
  * | `test-nondeterministic`   | a clock, random, timer or network read in a test                           |
  * | `test-no-assertion`       | a test with no `expect`, `assert` or `fc.assert`                           |
  * | `pbt-missing`             | a unit in `pbt.require` that no property-running test calls                |
@@ -34,13 +34,8 @@ export interface TestRuleInput {
   cases: readonly TestBody[];
   mocks: readonly ModuleMock[];
   units: readonly Unit[];
-  /** Keys of title-linked tests (`file:line`): linked even when they call no unit */
-  titleLinked: ReadonlySet<string>;
-  /**
-   * Whether a path (relative to root) is a surface file of class `pure`. Absent when `pure` is
-   * unset: `unit-no-test` and `test-mocks-pure` do not run.
-   */
-  pureFile?: (path: string) => boolean;
+  /** Whether a path (relative to root) is a surface file of class `pure`. */
+  pureFile: (path: string) => boolean;
   /** Whether a path matches `pbt.require`; absent when it is empty. */
   pbtRequired?: (path: string) => boolean;
   /** `tests.results` as read; absent when unset */
@@ -67,25 +62,23 @@ export function evaluateTestRules(input: TestRuleInput, emit: (rule: TestRuleId,
     test: titleOf(t),
   });
 
-  if (input.pureFile) {
-    const called = new Set(input.cases.flatMap((t) => t.calls));
-    for (const unit of input.units) {
-      if (!CALLABLE.has(unit.kind) || called.has(unit.id) || !input.pureFile(unit.file)) continue;
-      emit("unit-no-test", {
-        message: `${unit.id} is in a pure file but no test calls it (directly, through a function of the test file or an each table)`,
-        file: unit.file,
-        line: unit.line,
-        unit: unit.id,
-      });
-    }
-    for (const mock of input.mocks) {
-      if (mock.target === undefined || !input.pureFile(mock.target)) continue;
-      emit("test-mocks-pure", {
-        message: `${mock.file} mocks "${mock.specifier}" (${mock.target}), a pure module; call the real code and fake only the ports it receives`,
-        file: mock.file,
-        line: mock.line,
-      });
-    }
+  const called = new Set(input.cases.flatMap((t) => t.calls));
+  for (const unit of input.units) {
+    if (!CALLABLE.has(unit.kind) || called.has(unit.id) || !input.pureFile(unit.file)) continue;
+    emit("unit-no-test", {
+      message: `${unit.id} is in a pure file but no test calls it (directly, through a function of the test file or an each table)`,
+      file: unit.file,
+      line: unit.line,
+      unit: unit.id,
+    });
+  }
+  for (const mock of input.mocks) {
+    if (mock.target === undefined || !input.pureFile(mock.target)) continue;
+    emit("test-mocks-pure", {
+      message: `${mock.file} mocks "${mock.specifier}" (${mock.target}), a pure module; call the real code and fake only the ports it receives`,
+      file: mock.file,
+      line: mock.line,
+    });
   }
 
   const results = input.results;
@@ -97,11 +90,10 @@ export function evaluateTestRules(input: TestRuleInput, emit: (rule: TestRuleId,
       });
     if (results.errors.length === 0)
       for (const t of input.cases) {
-        const linked = t.calls.length > 0 || input.titleLinked.has(`${t.file}:${t.line}`);
-        if (!linked) continue;
+        if (t.calls.length === 0) continue;
         const outcome = outcomeOf(results.results, t.file, t.titles);
         if (outcome !== "failed" && outcome !== "skipped") continue;
-        const units = t.calls.length > 0 ? ` (calls ${t.calls.join(", ")})` : "";
+        const units = ` (calls ${t.calls.join(", ")})`;
         emit("test-failed", {
           message:
             outcome === "failed"

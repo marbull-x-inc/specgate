@@ -31,18 +31,9 @@ export interface DocTagged {
   lineOffset: number;
 }
 
-export interface DocGuaranteeTag extends DocTagged {
-  idToken: string | undefined;
-}
-
-export interface DocThrowsTag extends DocGuaranteeTag {
+export interface DocThrowsTag extends DocTagged {
+  /** The type of the leading `{@link X}`, when there is one */
   errorType: string | undefined;
-}
-
-export interface DocExample {
-  expression: string;
-  expected: string;
-  lineOffset: number;
 }
 
 export interface ParsedDoc {
@@ -52,15 +43,10 @@ export interface ParsedDoc {
   returns: string | undefined;
   /** The code spans (backticks) of `@returns`, verbatim; the only part of its prose specgate matches. */
   returnsCodeSpans: string[];
-  guarantees: DocGuaranteeTag[];
   throws: DocThrowsTag[];
-  uses: string[];
-  modifies: string[];
-  invariants: DocTagged[];
   supersedes: string | undefined;
   /** `@acceptFinding <rule-id> <value> <reason>`; fields are empty when missing */
   acceptFindings: Array<{ rule: string; target: string; reason: string; lineOffset: number }>;
-  isEntity: boolean;
   isPort: boolean;
   /** `@query`: a port method that only reads. */
   isQuery: boolean;
@@ -68,7 +54,6 @@ export interface ParsedDoc {
   isCommand: boolean;
   /** `@sideEffect` blocks: the prose, and its code spans naming ports. */
   sideEffects: Array<{ text: string; codeSpans: string[]; lineOffset: number }>;
-  examples: DocExample[];
   messages: Array<{ text: string; lineOffset: number }>;
 }
 
@@ -78,14 +63,9 @@ export function builtinTagDefinitions(): TSDocTagDefinition[] {
     new TSDocTagDefinition({ tagName, syntaxKind: TSDocTagSyntaxKind.BlockTag, allowMultiple });
   const modifier = (tagName: string) => new TSDocTagDefinition({ tagName, syntaxKind: TSDocTagSyntaxKind.ModifierTag });
   return [
-    block("@guarantee", true),
-    block("@invariant", true),
-    block("@uses", true),
-    block("@modifies", true),
     block("@supersedes", false),
     block("@acceptFinding", true),
     block("@sideEffect", true),
-    modifier("@entity"),
     modifier("@port"),
     modifier("@query"),
     modifier("@command"),
@@ -255,16 +235,6 @@ function blockText(block: DocBlock): string {
   return renderText(block.content).replace(/\s+/g, " ").trim();
 }
 
-/** Splits "id rest of text" when the first token looks like an id (no spaces, ASCII, contains no CJK). */
-function splitIdToken(text: string): { idToken: string | undefined; text: string } {
-  const match = /^(\S+)(?:\s+([\s\S]*))?$/.exec(text.trim());
-  if (!match) return { idToken: undefined, text: text.trim() };
-  const token = match[1] ?? "";
-  // An id is ASCII letters, digits, dots and dashes. Anything else is the start of prose.
-  if (!/^[A-Za-z0-9.\-_]+$/.test(token)) return { idToken: undefined, text: text.trim() };
-  return { idToken: token, text: (match[2] ?? "").trim() };
-}
-
 function leadingLinkOf(block: DocBlock): { errorType: string | undefined; rest: DocNode[] } {
   const section = block.content;
   const firstParagraph = section.getChildNodes().find((n) => n instanceof DocParagraph);
@@ -286,39 +256,6 @@ function stripLeadingLink(text: string, errorType: string | undefined): string {
   return text.startsWith(errorType) ? text.slice(errorType.length).trim() : text;
 }
 
-function parseExamples(block: DocBlock, context: ParserContext): DocExample[] {
-  const examples: DocExample[] = [];
-  const baseOffset = lineOffsetAt(context, firstExcerptPos(block));
-  const visit = (node: DocNode): void => {
-    if (node instanceof DocFencedCode) {
-      const codeOffset = lineOffsetAt(context, firstExcerptPos(node));
-      node.code.split("\n").forEach((line, index) => {
-        const ex = parseExampleLine(line, codeOffset + index);
-        if (ex) examples.push(ex);
-      });
-      return;
-    }
-    if (node instanceof DocParagraph) {
-      const text = renderText(node).trim();
-      const ex = parseExampleLine(text, lineOffsetAt(context, firstExcerptPos(node)) || baseOffset);
-      if (ex) examples.push(ex);
-      return;
-    }
-    for (const child of node.getChildNodes()) visit(child);
-  };
-  visit(block.content);
-  return examples;
-}
-
-function parseExampleLine(line: string, lineOffset: number): DocExample | undefined {
-  const idx = line.indexOf("// =>");
-  if (idx < 0) return undefined;
-  const expression = line.slice(0, idx).replace(/^`|`$/g, "").trim();
-  const expected = line.slice(idx + 5).trim();
-  if (!expression || !expected) return undefined;
-  return { expression, expected, lineOffset };
-}
-
 /**
  * `<rule-id> <value> <reason>`. The value is one token; a double-quoted token may hold spaces
  * (`"amount > 100"`, `EqualityOperator:"amount > 100"`).
@@ -329,13 +266,6 @@ export function splitAcceptFinding(text: string): { rule: string; target: string
   const rest = flat.slice(rule.length).trimStart();
   const target = /^(?:[^\s"]|"[^"]*")*/.exec(rest)?.[0] ?? "";
   return { rule, target, reason: rest.slice(target.length).trim() };
-}
-
-function splitIdentifiers(text: string): string[] {
-  return text
-    .split(/[\s,、]+/)
-    .map((t) => t.trim())
-    .filter((t) => t.length > 0 && /^[A-Za-z_$][\w$]*$/.test(t));
 }
 
 const JSDOC_MESSAGE_PREFIXES = ["tsdoc-undefined-tag", "tsdoc-param-tag-", "tsdoc-malformed-inline-tag"];
@@ -360,12 +290,7 @@ export function parseDocComment(
   const params = new Map<string, string>();
   for (const p of comment.params.blocks) params.set(p.parameterName, blockText(p));
 
-  const guarantees: DocGuaranteeTag[] = [];
   const throwsTags: DocThrowsTag[] = [];
-  const uses: string[] = [];
-  const modifies: string[] = [];
-  const invariants: DocTagged[] = [];
-  const examples: DocExample[] = [];
   let supersedes: string | undefined;
   const sideEffects: ParsedDoc["sideEffects"] = [];
   const acceptFindings: ParsedDoc["acceptFindings"] = [];
@@ -375,20 +300,6 @@ export function parseDocComment(
     const lineOffset = lineOffsetAt(context, firstExcerptPos(block));
     const text = blockText(block);
     switch (tag) {
-      case "@GUARANTEE": {
-        const { idToken, text: rest } = splitIdToken(text);
-        guarantees.push({ idToken, text: rest, lineOffset });
-        break;
-      }
-      case "@USES":
-        uses.push(...splitIdentifiers(text));
-        break;
-      case "@MODIFIES":
-        modifies.push(...splitIdentifiers(text));
-        break;
-      case "@INVARIANT":
-        invariants.push({ text, lineOffset });
-        break;
       case "@SUPERSEDES":
         supersedes = text;
         break;
@@ -397,16 +308,11 @@ export function parseDocComment(
         break;
       case "@THROWS": {
         const { errorType } = leadingLinkOf(block);
-        const stripped = stripLeadingLink(text, errorType);
-        const { idToken, text: rest } = splitIdToken(stripped);
-        throwsTags.push({ errorType, idToken, text: rest, lineOffset });
+        throwsTags.push({ errorType, text: stripLeadingLink(text, errorType), lineOffset });
         break;
       }
       case "@SIDEEFFECT":
         sideEffects.push({ text, codeSpans: codeSpansOf(block.content), lineOffset });
-        break;
-      case "@EXAMPLE":
-        examples.push(...parseExamples(block, context));
         break;
       default:
         break;
@@ -429,19 +335,13 @@ export function parseDocComment(
     params,
     returns: comment.returnsBlock ? blockText(comment.returnsBlock) : undefined,
     returnsCodeSpans: comment.returnsBlock ? codeSpansOf(comment.returnsBlock.content) : [],
-    guarantees,
     throws: throwsTags,
-    uses,
-    modifies,
-    invariants,
     supersedes,
     acceptFindings,
-    isEntity: comment.modifierTagSet.hasTagName("@entity"),
     isPort: comment.modifierTagSet.hasTagName("@port"),
     isQuery: comment.modifierTagSet.hasTagName("@query"),
     isCommand: comment.modifierTagSet.hasTagName("@command"),
     sideEffects,
-    examples,
     messages,
   };
 }

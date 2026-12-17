@@ -28,12 +28,9 @@ export function renderStepSummary(report: Report): string {
   const s = report.summary;
   const lines: string[] = [];
   lines.push(`## specgate check (${report.mode})`, "");
-  lines.push("| Units | Without guarantee | Guarantees | Without test | Tests | Orphan tests | Unlinked tests |");
-  lines.push("|---:|---:|---:|---:|---:|---:|---:|");
-  lines.push(
-    `| ${s.units} | ${s.unitsWithoutGuarantee} | ${s.guarantees} | ${s.guaranteesWithoutTest} | ${s.tests} | ${s.orphanTests} | ${s.unlinkedTests} |`,
-    "",
-  );
+  lines.push("| Units | Without test | Tests | Calling no unit |");
+  lines.push("|---:|---:|---:|---:|");
+  lines.push(`| ${s.units} | ${s.unitsWithoutTest} | ${s.tests} | ${s.testsWithoutUnit} |`, "");
   lines.push(
     `Findings: ${ICON.fail} ${s.findings.fail} fail · ${ICON.warn} ${s.findings.warn} warn · ${ICON.info} ${s.findings.info} info`,
     "",
@@ -81,44 +78,25 @@ export function renderStepSummary(report: Report): string {
     lines.push("", "</details>", "");
   }
   lines.push(...completenessTable(report));
-  lines.push("<details><summary>Guarantee matrix</summary>", "");
-  lines.push("| Unit | Guarantee | Kind | Tests |", "|---|---|---|---|");
-  for (const unit of report.units) {
-    if (unit.guarantees.length === 0) {
-      lines.push(`| \`${unit.id}\` | _(none)_ | | |`);
-      continue;
-    }
-    for (const g of unit.guarantees) {
-      lines.push(
-        `| \`${unit.id}\` | \`${g.id}\` ${escapeCell(g.text)} | ${g.kind} | ${g.tests.length === 0 ? "—" : g.tests.length} |`,
-      );
-    }
-  }
-  lines.push("", "</details>", "");
   return `${lines.join("\n")}\n`;
 }
 
 const escapeCell = markdownTableCell;
 
 /**
- * Per unit, what design 0005 asks of its tests: linked tests and their outcomes, mutants killed,
- * surviving and accepted, whether a property test runs, and the bindings it changes. Only units
- * with at least one of these facts; nothing when no unit has any.
+ * Per function and method, what design 0005 asks of its tests: linked tests and their outcomes,
+ * mutants killed, surviving and accepted, whether a property test runs, and the bindings it
+ * changes. Nothing when there is no function or method.
  */
 function completenessTable(report: Report): string[] {
   const accepted = new Map<string, number>();
   for (const f of report.findings)
     if (f.rule === "mutant-survived" && f.accepted && f.unit !== undefined)
       accepted.set(f.unit, (accepted.get(f.unit) ?? 0) + 1);
-  const shown = report.units.some(
-    (u) =>
-      u.mutation !== undefined || u.testOutcomes !== undefined || u.sideEffects !== undefined || u.property === true,
-  );
-  if (!shown) return [];
   const withMutants = report.units.some((u) => u.mutation !== undefined);
   const rows: string[] = [];
   for (const u of report.units) {
-    if (u.tests === undefined && u.mutation === undefined && u.sideEffects === undefined) continue;
+    if (u.kind === "port") continue;
     const o = u.testOutcomes;
     const tests =
       u.tests === undefined
@@ -205,11 +183,10 @@ function toSarifResult(f: Finding): Record<string, unknown> {
           ],
         }
       : {}),
-    ...(f.unit || f.guarantee || f.test
+    ...(f.unit || f.test
       ? {
           properties: {
             ...(f.unit ? { unit: f.unit } : {}),
-            ...(f.guarantee ? { guarantee: f.guarantee } : {}),
             ...(f.test ? { test: f.test } : {}),
           },
         }
@@ -220,7 +197,7 @@ function toSarifResult(f: Finding): Record<string, unknown> {
 export function renderConsole(report: Report): string {
   const s = report.summary;
   const lines = [
-    `specgate check (${report.mode}): ${s.units} units, ${s.guarantees} guarantees, ${s.tests} linked tests`,
+    `specgate check (${report.mode}): ${s.units} units (${s.unitsWithoutTest} without a test), ${s.tests} tests`,
     `  fail ${s.findings.fail} · warn ${s.findings.warn} · info ${s.findings.info}`,
   ];
   for (const f of report.findings) {

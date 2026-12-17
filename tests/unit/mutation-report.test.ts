@@ -41,12 +41,12 @@ const POLICY = `export const BLOCKED = [
   "/blocked/b",
 ];
 
-/** @guarantee ok.blocked a \`path\` in \`BLOCKED\` is blocked */
+/** Whether \`path\` is in \`BLOCKED\`. */
 export function isBlocked(path: string): boolean {
   return BLOCKED.includes(path);
 }
 
-/** @guarantee ok.adult an \`age\` of 18 or more is adult */
+/** Whether an \`age\` of 18 or more is adult. */
 export function isAdult(age: number): boolean {
   return check(age);
 }
@@ -55,7 +55,7 @@ function check(age: number): boolean {
   return age >= 18;
 }
 
-/** @guarantee ok.greets returns a greeting */
+/** Returns a greeting. */
 export function greet(name: string): string {
   const text = \`hi \${name}\`;
   return text;
@@ -65,16 +65,17 @@ export function greet(name: string): string {
 const TESTS = `import { expect, test } from "bun:test";
 import { greet, isAdult, isBlocked } from "../src/policy";
 
-test("isBlocked.ok.blocked", () => {
+test("a blocked path", () => {
   expect(isBlocked("/blocked/a")).toBe(true);
 });
 
-test("isAdult.ok.adult", () => {
+test("an adult", () => {
   expect(isAdult(30)).toBe(true);
 });
 
-test("greet.ok.greets", () => {
-  expect(typeof greet).toBe("function");
+// Calls greet, yet the hand-written report says none of its mutants ran (as when a test stubs it).
+test("greets", () => {
+  expect(greet("a")).toBe("hi a");
 });
 `;
 
@@ -172,7 +173,7 @@ describe("mutation report", () => {
   });
 
   test("the decision on the mutated line is named", async () => {
-    const source = `/** @guarantee ok.adult an \`age\` of 18 or more is adult */
+    const source = `/** Whether an \`age\` of 18 or more is adult. */
 export function isAdult(age: number): boolean {
   return age >= 18;
 }
@@ -190,7 +191,7 @@ export function isAdult(age: number): boolean {
       "src/adult.ts": source,
       "tests/adult.test.ts": `import { expect, test } from "bun:test";
 import { isAdult } from "../src/adult";
-test("isAdult.ok.adult", () => {
+test("an adult", () => {
   expect(isAdult(30)).toBe(true);
 });
 `,
@@ -323,10 +324,12 @@ describe("a report written by Stryker", () => {
       ["mutant-survived", "isBlocked", lineOf(source, '"/blocked/b"'), '""'],
       ["mutant-survived", "isAdult", lineOf(source, "age >= 18"), "true"],
       ["mutant-survived", "isAdult", lineOf(source, "age >= 18"), "age > 18"],
-      ["unit-not-executed", "greet", lineOf(source, "export function greet"), undefined],
       ["mutant-survived", "Pricing#total", lineOf(source, "amount >= 100"), "true"],
       ["mutant-survived", "Pricing#total", lineOf(source, "amount >= 100"), "amount > 100"],
     ]);
+    // The Stryker test only reads `typeof greet`: no test calls greet, so its NoCoverage mutants
+    // are not reported as unexecuted; unit-no-test reports the missing test instead.
+    expect(report.findings.filter((f) => f.rule === "unit-no-test").map((f) => f.unit)).toEqual(["greet"]);
     expect(report.findings.find((f) => f.mutant?.replacement === "amount > 100")?.message).toBe(
       'Pricing#total: EqualityOperator mutant in a helper it calls (the boundary "100"): `amount > 100` survived; no linked test fails when the code changes like this',
     );
@@ -343,8 +346,8 @@ describe("a report written by Stryker", () => {
     const page = docs.find((f) => f.path === "src/policy.md")?.content ?? "";
     expect(page).toContain("5 killed, 2 survived, 0 not run by any test, 0 ignored (score 71%).");
     const index = docs.find((f) => f.path === "index.md")?.content ?? "";
-    expect(index).toContain("| Unit | Guarantees | Without test | Mutant score | File |");
-    expect(index).toContain("| 1 | 0 | 75% | src/policy.ts |");
+    expect(index).toContain("| Unit | Tests | Mutant score | File |");
+    expect(index).toContain("| [`isBlocked`](src/policy.md#isblocked) | 1 | 75% | src/policy.ts |");
   });
 
   test("without a report, neither the summary nor the docs mention mutants", async () => {
@@ -371,9 +374,8 @@ describe("mutation.findings, listLimit and exclude (#41)", () => {
       `isAdult: 2 mutant(s) the linked tests let through (2 survived): line ${lineOf(source, "age >= 18")} ConditionalExpression mutant in a helper it calls (the boundary "18"): \`true\`; and 1 more`,
     );
     expect(survived.every((f) => f.mutant === undefined)).toBe(true);
-    // The counts and unit-not-executed do not change.
+    // The counts do not change.
     expect(report.units.find((u) => u.id === "isAdult")?.mutation?.survived).toBe(2);
-    expect(report.findings.filter((f) => f.rule === "unit-not-executed").map((f) => f.unit)).toEqual(["greet"]);
   });
 
   test("exclude by unit id or file glob keeps the counts and drops the findings", async () => {
@@ -397,8 +399,8 @@ describe("mutation.findings, listLimit and exclude (#41)", () => {
 describe("@acceptFinding on a mutant (#40)", () => {
   test('Mutator:"replacement" accepts that mutant next to the code, and only that one', async () => {
     const tagged = POLICY.replace(
-      "/** @guarantee ok.adult an `age` of 18 or more is adult */",
-      '/**\n * @guarantee ok.adult an `age` of 18 or more is adult\n * @acceptFinding mutant-survived EqualityOperator:"age > 18" ages are whole years and 18 is tested in the caller\n */',
+      "/** Whether an `age` of 18 or more is adult. */",
+      '/**\n * Whether an `age` of 18 or more is adult.\n * @acceptFinding mutant-survived EqualityOperator:"age > 18" ages are whole years and 18 is tested in the caller\n */',
     );
     expect(tagged).not.toBe(POLICY);
     const dir = project({
@@ -420,19 +422,19 @@ describe("mutants in module-level constants a unit reads (#53)", () => {
   const SOURCE = `const HEX = /^#[0-9a-f]{6}$/;
 const UNUSED = /^x$/;
 
-/** @guarantee ok.hex returns true only for \`#\` and 6 lowercase hex digits */
+/** Returns true only for \`#\` and 6 lowercase hex digits. */
 export const isHex = (value: string): boolean => HEX.test(value);
 
-/** @guarantee ok.color returns true for a hex colour */
+/** Returns true for a hex colour. */
 export const isColor = (value: string): boolean => HEX.test(value.trim());
 `;
   const TEST = `import { expect, it } from "bun:test";
 import { isColor, isHex } from "../src/hex";
-it("isHex.ok.hex", () => {
+it("accepts a hex value", () => {
   expect(isHex("#a0b1c2")).toBe(true);
   expect(isHex("red")).toBe(false);
 });
-it("isColor.ok.color", () => {
+it("accepts a padded colour", () => {
   expect(isColor(" #a0b1c2 ")).toBe(true);
 });
 `;
@@ -487,17 +489,17 @@ function verifyImpl(age: number): boolean {
   return age >= 21;
 }
 
-/** @guarantee ok.adult an \`age\` over 18 is adult */
+/** Whether an \`age\` over 18 is adult. */
 export const check = checkImpl as unknown as Check;
 
-/** @guarantee ok.verified an \`age\` of 21 or more is verified */
+/** Whether an \`age\` of 21 or more is verified. */
 export const verify = verifyImpl as Check;
 `;
     const dir = project({
       "src/cast.ts": source,
       "tests/cast.test.ts": `import { test, expect } from "bun:test";
 import { check } from "../src/cast.ts";
-test("check.ok.adult 19 is adult", () => { expect(check(19)).toBe(true); });
+test("19 is adult", () => { expect(check(19)).toBe(true); });
 `,
       "reports/mutation.json": JSON.stringify({
         schemaVersion: "2",

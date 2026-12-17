@@ -1,11 +1,11 @@
 /**
- * Test-time helpers imported by generated tests (`@marbull-x-inc/specgate/runtime`).
+ * Test-time helpers (`@marbull-x-inc/specgate/runtime`), kept for tests that 0.8's `gen` wrote.
  *
  * @remarks
- * These are deliberately small and framework-free. A stub records calls so that frame
- * guarantees ("ports outside `@modifies` are untouched") can be asserted without a contract
- * fake; everything that needs real state (round-trip, atomicity, idempotence) is left to
- * contract-passing fakes the repository provides, and the generated test says so.
+ * These are deliberately small and framework-free. A stub records calls so that a test can
+ * assert which ports were left untouched without a contract fake; everything that needs real
+ * state (round-trip, atomicity, idempotence) is left to contract-passing fakes the repository
+ * provides.
  */
 export interface RecordedCall {
   member: string;

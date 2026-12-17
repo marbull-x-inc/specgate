@@ -5,7 +5,7 @@ _Generated (timestamp omitted)._
 ## addMoney
 
 `addMoney(a: Money, b: Money): Money`  
-src/domain/money.ts:29
+src/domain/money.ts:20
 
 Adds two amounts of the same currency.
 
@@ -17,22 +17,11 @@ Mixing currencies is a programming error, not user input, so it throws instead o
 
 | Name | Type | Constraint |
 |---|---|---|
-| `a` | `Money` | first operand |
-| `b` | `Money` | second operand, must share `a.currency` |
+| `a` | `Money` | First operand. |
+| `b` | `Money` | Second operand; must share `a.currency`. |
 
-### Guarantees
-
-| Id | Kind | Statement | Tests | Since |
-|---|---|---|---|---|
-| `ok.sum` | ok | result.amount = a.amount + b.amount and result.currency = a.currency | `tests/domain/money.test.ts:5` |  |
-| `ok.pure` | ok | a and b are unchanged after the call | `tests/domain/money.test.ts:25` |  |
-| `err.currency-mismatch` | err | throws `RangeError` — a.currency differs from b.currency | `tests/domain/money.test.ts:11` |  |
-
-### Examples
-
-```ts
-addMoney({ amount: 1, currency: "JPY" }, { amount: 2, currency: "JPY" }) // => { amount: 3, currency: "JPY" }
-```
+Throws: `RangeError`  
+Side effects: none  
 
 ### How it runs (extracted from the implementation)
 
@@ -42,7 +31,5 @@ Referenced by: `src/application/place-order.ts`, `src/main.ts`
 
 ### Tests
 
-- `addMoney.ok.sum` — tests/domain/money.test.ts:5
-- `addMoney.err.currency-mismatch` — tests/domain/money.test.ts:11
-- `addMoney.ok.nonexistent` — tests/domain/money.test.ts:14
-- `addMoney.ok.pure` (todo) — tests/domain/money.test.ts:25
+- addMoney › adds amounts of the same currency — tests/domain/money.test.ts:5
+- addMoney › throws RangeError when the currencies differ — tests/domain/money.test.ts:11

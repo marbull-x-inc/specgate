@@ -50,11 +50,9 @@ const DEFAULT_OPTIONS: DecisionOptions = { root: ".", collectionLimit: 500 };
  * matches its input against.
  *
  * @remarks
- * A test can only pin down a value the contract names. When the implementation decides on
- * `86400000` or `"year"` and no guarantee or example mentions it, every test written from the
- * contract passes whether that value is right or wrong — the gate is green while the decision
- * is untested. These points let the `decision-unspecified` rule report such holes statically,
- * without running a single test.
+ * When the implementation decides on `86400000` or `"year"`, a test suite can pass whether that
+ * value is right or wrong. These points are the sites of value mutants (`specgate mutants`): each
+ * value is changed once, and a surviving change shows a decision no test pins.
  *
  * The walk follows what belongs to the operation: private helpers reached through `this.x()`
  * and non-exported functions of the same module called by name (transitively, cycle-safe).
@@ -992,53 +990,4 @@ function unique(values: string[]): string[] {
 function oneLine(text: string): string {
   const flat = text.replace(/\s+/g, " ").trim();
   return flat.length > 80 ? `${flat.slice(0, 77)}...` : flat;
-}
-
-/**
- * Whether the contract text names a decision: one of its values (numbers compared by value,
- * so `86_400_000`, `86,400,000` and `8.64e7` all count; a string where no letter directly
- * precedes or follows it, so `"1d"` names `d` but `"day"` does not; a plural `s` may follow) or one of its constant names written
- * in a code span (names shorter than three characters, such as `d` or `mo`, are ignored: they
- * collide with ordinary words and unit names).
- */
-export function decisionMentioned(decision: Decision, corpus: string, ignore: ReadonlySet<string>): boolean {
-  if (decision.values.some((v) => ignore.has(v)) || decision.names.some((n) => ignore.has(n))) return true;
-  const numbers = numbersIn(corpus);
-  for (const value of decision.values) {
-    const n = Number(value);
-    if (value.trim() !== "" && Number.isFinite(n) && /^-?[\d.e+]+$/i.test(value)) {
-      if (numbers.some((m) => Math.abs(m - n) <= Math.abs(n) * 1e-9)) return true;
-      continue;
-    }
-    // A digit may touch the value ("1d", "2.5hrs"); a letter may not ("d" is not named by "day").
-    // ...and a letter may not follow, except a plural "s" ("years" names "year").
-    const left = /^[\p{L}\p{N}_]/u.test(value) ? "(?<![\\p{L}_])" : "";
-    const right = /[\p{L}]$/u.test(value) ? "(?:(?![\\p{L}])|(?=s(?![\\p{L}])))" : "";
-    if (new RegExp(`${left}${escapeRegExp(value)}${right}`, "u").test(corpus)) return true;
-  }
-  const code = codeSpansIn(corpus);
-  for (const name of decision.names) {
-    if (name.length < 3) continue;
-    const re = new RegExp(`(?<![\\p{L}\\p{N}_$])${escapeRegExp(name)}(?![\\p{L}\\p{N}_$])`, "u");
-    if (code.some((c) => re.test(c))) return true;
-  }
-  return false;
-}
-
-/** Contents of inline code spans; a constant's name counts only there, never as a plain word. */
-function codeSpansIn(text: string): string[] {
-  return [...text.matchAll(/`+([^`]+)`+/g)].map((m) => m[1] ?? "");
-}
-
-function numbersIn(text: string): number[] {
-  const out: number[] = [];
-  for (const m of text.matchAll(/-?\d[\d_,]*(?:\.\d+)?(?:e[+-]?\d+)?/gi)) {
-    const n = Number(m[0].replace(/[_,]/g, ""));
-    if (Number.isFinite(n)) out.push(n);
-  }
-  return out;
-}
-
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

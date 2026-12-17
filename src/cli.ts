@@ -3,11 +3,9 @@ import { parseArgs } from "node:util";
 import { writeAccepted } from "./accepted.ts";
 import { analyze, exitCodeFor, TOOL } from "./analyze.ts";
 import { initRepo } from "./commands/init.ts";
-import { scaffoldDocs } from "./commands/scaffold.ts";
 import { changedLinesSince, renderScope, scopeOf } from "./commands/scope.ts";
 import { loadConfig } from "./config/load.ts";
 import { renderDocs, writeDocs } from "./docs/index.ts";
-import { generateTests } from "./gen/index.ts";
 import { serveStdio, specgateServer } from "./mcp/server.ts";
 import { listValueMutants, writeValueMutants } from "./mutants/index.ts";
 import { renderConsole, writeReportFiles } from "./report/index.ts";
@@ -17,9 +15,7 @@ const USAGE = `specgate <command> [options]
 
 Commands
   init       Write tsdoc.json and specgate.config.ts (and a CI workflow with --ci)
-  scaffold   Add TSDoc skeletons to public operations without guarantees
-  gen        Generate / append tests from guarantees
-  check      Judge guarantees ↔ tests ↔ implementation; write IR JSON, Step Summary, SARIF
+  check      Check file classes, comments, tests and mutants; write IR JSON, Step Summary, SARIF
   docs       Render code-derived Markdown from the IR
   mutants    List value changes for a mutation runner (.specgate/mutants.json); runs no test
   scope      Units changed since --since <ref>, as Stryker --mutate ranges and value-mutant ids
@@ -28,8 +24,6 @@ Commands
 Options
   --cwd <dir>        Repository root (default: current directory)
   --config <path>    Config file (default: specgate.config.{ts,js,json} in cwd)
-  --unit <id>        scaffold / gen: only this unit (Target#operation or Target)
-  --dry-run          scaffold / gen: print instead of writing
   --strict           check: exit 1 on fail findings even in advisory mode
   --accept-baseline  check: record the current fail / warn findings in output.accepted
                      (default specgate.accepted.json); later runs report them as info
@@ -56,8 +50,6 @@ export async function main(argv: string[]): Promise<number> {
     options: {
       cwd: { type: "string" },
       config: { type: "string" },
-      unit: { type: "string" },
-      "dry-run": { type: "boolean", default: false },
       strict: { type: "boolean", default: false },
       "accept-baseline": { type: "boolean", default: false },
       "no-provenance": { type: "boolean", default: false },
@@ -134,33 +126,6 @@ export async function main(argv: string[]): Promise<number> {
     console.log(renderConsole(report));
     console.log(`\nwrote ${files.json}\n      ${files.summary}\n      ${files.sarif}`);
     return exitCodeFor(report, values.strict);
-  }
-
-  if (command === "scaffold") {
-    const { extracted } = await analyze(config, { provenance: false, baseline: null });
-    const result = scaffoldDocs(config, extracted, {
-      dryRun: values["dry-run"],
-      ...(values.unit ? { unitFilter: values.unit } : {}),
-    });
-    if (result.edits.length === 0) console.log("scaffold: every public operation already has guarantee tags");
-    for (const e of result.edits) {
-      console.log(`${values["dry-run"] ? "would " : ""}${e.kind} ${e.unit} (${e.file})`);
-      if (values["dry-run"]) console.log(e.text);
-    }
-    return 0;
-  }
-
-  if (command === "gen") {
-    const { extracted, report } = await analyze(config, { provenance: false, baseline: null });
-    const result = generateTests(config, extracted, report.vocabulary.entities, {
-      dryRun: values["dry-run"],
-      ...(values.unit ? { unitFilter: values.unit } : {}),
-    });
-    for (const w of result.written) {
-      console.log(`${values["dry-run"] ? "would " : ""}${w.action.padEnd(11)} ${w.path}`);
-      if (values["dry-run"] && w.action !== "unchanged") console.log(w.content);
-    }
-    return 0;
   }
 
   if (command === "mutants") {

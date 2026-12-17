@@ -3,11 +3,11 @@ import type { Config } from "../config/schema.ts";
 import type { ProvenanceCommit, Unit } from "../ir/schema.ts";
 
 /**
- * Records, per guarantee, the commit that introduced it and the one that last changed it.
+ * Records, per unit, the commit that introduced it and the one that last changed it.
  *
  * @remarks
  * This is how requirements are linked without writing tracker ids into code: the pull request
- * that introduced a guarantee names the ticket, and the tool only records the commit and the
+ * that introduced or changed a unit names the ticket, and the tool only records the commit and the
  * PR number parsed from the squash-merge subject. Whoever consumes the IR joins PR → ticket →
  * frozen requirement with their own rule, so a tracker migration touches that rule, not the
  * sources. Everything here degrades to `undefined` outside a git checkout.
@@ -69,26 +69,29 @@ function introducedCommit(root: string, file: string, needle: string, prPattern:
   return toCommit({ commit, authorTime: Number(at), summary: summary ?? "" }, prPattern);
 }
 
-/** Fills `guarantee.provenance` in place for every unit. */
+/**
+ * Fills `unit.provenance` in place: `lastChanged` is the newest commit among the unit's lines,
+ * `introduced` the first commit that added its declaration (`git log -S`).
+ */
 export function attachProvenance(config: Config, units: Unit[]): void {
   if (!config.provenance.enabled || !isGitRepository(config.root)) return;
   const prPattern = new RegExp(config.provenance.prPattern);
   const blameCache = new Map<string, Map<number, BlameLine>>();
   for (const unit of units) {
-    if (unit.guarantees.length === 0) continue;
     let blame = blameCache.get(unit.file);
     if (!blame) {
       const porcelain = git(config.root, ["blame", "--porcelain", "--", unit.file]);
       blame = porcelain ? parseBlame(porcelain) : new Map();
       blameCache.set(unit.file, blame);
     }
-    for (const g of unit.guarantees) {
-      if (!g.id) continue;
-      const lastChanged = toCommit(blame.get(g.line), prPattern);
-      const introduced = lastChanged ? introducedCommit(config.root, unit.file, `${g.id} `, prPattern) : undefined;
-      if (lastChanged || introduced) {
-        g.provenance = { ...(introduced ? { introduced } : {}), ...(lastChanged ? { lastChanged } : {}) };
-      }
+    let newest: BlameLine | undefined;
+    for (let line = unit.line; line <= unit.endLine; line++) {
+      const b = blame.get(line);
+      if (b && !/^0{40}$/.test(b.commit) && (!newest || b.authorTime > newest.authorTime)) newest = b;
     }
+    const lastChanged = toCommit(newest, prPattern);
+    const introduced = lastChanged ? introducedCommit(config.root, unit.file, unit.operation, prPattern) : undefined;
+    if (lastChanged || introduced)
+      unit.provenance = { ...(introduced ? { introduced } : {}), ...(lastChanged ? { lastChanged } : {}) };
   }
 }

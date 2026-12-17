@@ -3,7 +3,6 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { analyze } from "../../src/analyze.ts";
 import { defineConfig } from "../../src/config/schema.ts";
-import { generateTests } from "../../src/gen/index.ts";
 import { workDir } from "../helpers/paths.ts";
 
 function project(): string {
@@ -16,10 +15,7 @@ function project(): string {
   mkdirSync(join(dir, "tests"), { recursive: true });
   writeFileSync(
     join(dir, "src", "fmt.ts"),
-    `/**
- * @guarantee ok.sign a negative input gives the positive result with a leading "-"
- * @guarantee frame.inputs the options object is not mutated
- */
+    `/** Formats a duration. */
 export function fmt(ms: number, options: { long: boolean }): string {
   return options.long ? String(ms) : String(Math.round(ms));
 }
@@ -42,26 +38,14 @@ describe("expected failures", () => {
     ["bun", "test.failing"],
     ["vitest", "test.fails"],
   ] as const) {
-    test(`${call} is status "failing" and reported as a known violation`, async () => {
+    test(`${call} is status "failing"`, async () => {
       const dir = project();
-      writeFileSync(join(dir, "tests", "fmt.test.ts"), `${call}("fmt.ok.sign -1.5 rounds like 1.5", () => {});\n`);
+      writeFileSync(
+        join(dir, "tests", "fmt.test.ts"),
+        `import { fmt } from "../src/fmt.ts";\n${call}("-1.5 rounds like 1.5", () => { expect(fmt(-1.5, { long: false })).toBe("-2"); });\n`,
+      );
       const { report } = await analyze(configFor(dir, adapter), { provenance: false, baseline: null });
-      expect(report.tests.map((t) => [t.key, t.status])).toEqual([["fmt.ok.sign", "failing"]]);
-      const known = report.findings.filter((f) => f.rule === "guarantee-known-violation");
-      expect(known.map((f) => [f.test, f.severity])).toEqual([["fmt.ok.sign", "warn"]]);
+      expect(report.tests.map((t) => [t.titles, t.status])).toEqual([[["-1.5 rounds like 1.5"], "failing"]]);
     });
   }
-});
-
-describe("frame for a function without ports", () => {
-  test("gen checks that the arguments are not mutated", async () => {
-    const dir = project();
-    const config = configFor(dir, "bun");
-    const { extracted, report } = await analyze(config, { provenance: false, baseline: null });
-    const out =
-      generateTests(config, extracted, report.vocabulary.entities, { dryRun: true }).written[0]?.content ?? "";
-    expect(out).toContain("const before = structuredClone(args);");
-    expect(out).toContain("fmt(...args);");
-    expect(out).toContain("expect(args).toEqual(before);");
-  });
 });

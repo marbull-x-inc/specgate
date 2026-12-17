@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 /**
- * Test-time helpers for guarantees that no test runner checks by itself.
+ * Test-time helpers for properties that no test runner checks by itself.
  *
  * @remarks
  * bun, ts-jest with `isolatedModules` and vitest outside `--typecheck` run tests without type

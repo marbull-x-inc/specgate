@@ -97,14 +97,18 @@ describe("tsdoc parser: phase 3 tags", () => {
 describe("scope", () => {
   const UNDOCUMENTED = "export function f(a: number): number { return a; }\n";
 
-  test("without pure in the config no contract rule runs", async () => {
+  test("without pure in the config the contract rules still run on every surface file", async () => {
     const dir = project({ "src/f.ts": UNDOCUMENTED });
     const config = defineConfig({ root: dir, surface: { include: ["src/**/*.ts"], exclude: [], mode: "exported" } });
     const report = (await analyze({ ...config, root: dir }, { provenance: false, baseline: null })).report;
-    expect(report.findings.filter((f) => CONTRACT_RULES.includes(f.rule))).toEqual([]);
+    expect(report.findings.filter((f) => CONTRACT_RULES.includes(f.rule)).map((f) => f.rule)).toEqual([
+      "doc-summary",
+      "doc-param",
+      "doc-returns",
+    ]);
   });
 
-  test("units in io and composition files are not checked; the rules default to warn", async () => {
+  test("units in io and composition files are not checked; the rules default to fail", async () => {
     const report = await reportOf(
       project({
         "src/f.ts": UNDOCUMENTED,
@@ -114,7 +118,7 @@ describe("scope", () => {
     );
     const contract = report.findings.filter((f) => CONTRACT_RULES.includes(f.rule));
     expect(contract.map((f) => f.file)).toEqual(["src/f.ts", "src/f.ts", "src/f.ts"]);
-    expect(new Set(contract.map((f) => f.severity))).toEqual(new Set(["warn"]));
+    expect(new Set(contract.map((f) => f.severity))).toEqual(new Set(["fail"]));
   });
 
   test("a fully documented unit has no finding", async () => {

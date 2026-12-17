@@ -70,14 +70,14 @@ describe("file classes", () => {
     ]);
   });
 
-  test("without pure in the config the structure rules are off and the IR has no files", async () => {
+  test("without pure or files in the config every surface file is pure and the structure rules run", async () => {
     const dir = project({
       "src/domain/order.ts": 'import { readFileSync } from "node:fs";\nexport const a = readFileSync;\n',
     });
     const config = defineConfig({ root: dir, surface: { include: ["src/**/*.ts"], exclude: [], mode: "exported" } });
     const report = (await analyze({ ...config, root: dir }, { provenance: false, baseline: null })).report;
-    expect(report.files).toBeUndefined();
-    expect(structureFindings(report)).toEqual([]);
+    expect(report.files).toEqual([{ path: "src/domain/order.ts", class: "pure" }]);
+    expect(structureFindings(report).map(([rule]) => rule)).toEqual(["pure-io-module"]);
   });
 });
 

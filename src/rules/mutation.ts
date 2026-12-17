@@ -6,12 +6,9 @@ import type { MappedMutant, Mutant, MutantPlace } from "../mutation/report.ts";
  * the tests never run.
  *
  * @remarks
- * A surviving mutant is a change to the implementation that no test fails on. The static
- * decision rules guess at these from literals; a mutation report knows. It also sees what is
- * not a value: a flipped condition, a removed call, a reordered route.
- *
- * A survivor on a value the contract names (#62) is a broken promise, not only a gap in the
- * tests: `mutant-contradicts-guarantee` reports it, naming the guarantee or example.
+ * A surviving mutant is a change to the implementation that no test fails on. Value mutants
+ * (`specgate mutants`) change the values a unit commits to; a mutation runner's own mutants also
+ * cover what is not a value: a flipped condition, a removed call, a reordered route.
  */
 export interface MutationRuleInput {
   /** `mutation.report` as configured */
@@ -28,20 +25,12 @@ export interface MutationRuleInput {
   listLimit?: number;
   /** `mutation.exclude`: units whose mutants are counted but give no findings */
   excluded?: (unit: Unit) => boolean;
-  /** The value a `Value` mutant changed, matched to today's sources (#62) */
-  changedValue?: (mutant: Mutant) => string | undefined;
-  /**
-   * The first guarantee or example of the unit (or of a surface unit that calls it) that names
-   * the value, with the match `decision-unspecified` uses (#62).
-   */
-  namedBy?: (unit: Unit, value: string) => { by: string; text: string } | undefined;
-  /** Whether a file is `pure` (design 0005); absent when `pure` is unset: `mutation-design-leak` does not run. */
-  pureFile?: (path: string) => boolean;
+  /** Whether a file is `pure` (design 0005), for `mutation-design-leak` */
+  pureFile: (path: string) => boolean;
 }
 
 export type MutationRuleId =
   | "mutant-survived"
-  | "mutant-contradicts-guarantee"
   | "unit-not-executed"
   | "mutation-report-unreadable"
   | "mutation-design-leak";
@@ -62,24 +51,6 @@ const DEFAULT_LIST_LIMIT = 5;
 function shortened(text: string): string {
   const one = text.replace(/\s+/g, " ").trim();
   return one.length > REPLACEMENT_LENGTH ? `${one.slice(0, REPLACEMENT_LENGTH - 1)}…` : one;
-}
-
-/** Mutators whose change replaces a value, so the value they started from can be named. */
-const STRING_MUTATOR = "StringLiteral";
-
-/**
- * The values a surviving mutant changed: a `Value` mutant's own value, or for a Stryker
- * `StringLiteral` mutant the string values of the decision on its line. Other mutators change
- * an operator or a statement, not a value the contract could name.
- */
-function changedValues(s: Survivor, changedValue: MutationRuleInput["changedValue"]): string[] {
-  const mutant = s.mapped.mutant;
-  if (mutant.mutator === VALUE_MUTATOR) {
-    const value = changedValue?.(mutant);
-    return value === undefined ? [] : [value];
-  }
-  if (mutant.mutator !== STRING_MUTATOR || !s.decision) return [];
-  return s.decision.values.filter((v) => v.trim() !== "" && !/^-?[\d.e+]+$/i.test(v));
 }
 
 /** A mutant the linked tests let through, described for the unit it is reported on. */
@@ -160,19 +131,17 @@ export function evaluateMutationRules(
 
   // mutation-design-leak: in a pure file a mutant can only be killed or survive; a hang or a crash
   // means the code reaches something the anti-pattern rules should have kept out.
-  if (input.pureFile) {
-    const pureFile = input.pureFile;
-    for (const m of mapped) {
-      if ((m.mutant.status !== "Timeout" && m.mutant.status !== "RuntimeError") || !pureFile(m.mutant.file)) continue;
-      const unit = m.units.find((u) => !excluded(u.unit))?.unit;
-      emit("mutation-design-leak", {
-        message: `${unit?.id ?? m.mutant.file}: ${m.mutant.mutator} mutant on line ${m.mutant.line} ended in ${m.mutant.status}; in a pure file that points at an unbounded loop, recursion, a timer or I/O the anti-pattern rules missed`,
-        file: m.mutant.file,
-        line: m.mutant.line,
-        ...(unit !== undefined ? { unit: unit.id } : {}),
-        mutant: mutantOf(m.mutant),
-      });
-    }
+  for (const m of mapped) {
+    if ((m.mutant.status !== "Timeout" && m.mutant.status !== "RuntimeError") || !input.pureFile(m.mutant.file))
+      continue;
+    const unit = m.units.find((u) => !excluded(u.unit))?.unit;
+    emit("mutation-design-leak", {
+      message: `${unit?.id ?? m.mutant.file}: ${m.mutant.mutator} mutant on line ${m.mutant.line} ended in ${m.mutant.status}; in a pure file that points at an unbounded loop, recursion, a timer or I/O the anti-pattern rules missed`,
+      file: m.mutant.file,
+      line: m.mutant.line,
+      ...(unit !== undefined ? { unit: unit.id } : {}),
+      mutant: mutantOf(m.mutant),
+    });
   }
 
   // unit-not-executed: a unit with linked tests whose own lines no test ran.
@@ -210,35 +179,11 @@ export function evaluateMutationRules(
     survivors.push(describeSurvivor(m, unit, place, others));
   }
 
-  // A survivor on a value the contract names: one finding each, whatever `mutation.findings` says.
-  const rest: Survivor[] = [];
-  for (const s of survivors) {
-    const named =
-      s.mapped.outcome === "survived" && input.namedBy
-        ? changedValues(s, input.changedValue)
-            .map((value) => ({ value, by: input.namedBy?.(s.unit, value) }))
-            .find((n) => n.by !== undefined)
-        : undefined;
-    if (!named?.by) {
-      rest.push(s);
-      continue;
-    }
-    const mutant = s.mapped.mutant;
-    const also = s.others.length > 0 ? `; also reached from ${s.others.join(", ")}` : "";
-    emit("mutant-contradicts-guarantee", {
-      message: `${s.unit.id}: ${named.by.by} names \`${named.value}\` ("${shortened(named.by.text)}"), but ${s.what} survived; no linked test fails when the value changes${also}`,
-      file: mutant.file,
-      line: mutant.line,
-      unit: s.unit.id,
-      mutant: mutantOf(mutant),
-    });
-  }
-
   if (input.findings === "unit") {
-    emitPerUnit(rest, input.listLimit ?? DEFAULT_LIST_LIMIT, emit);
+    emitPerUnit(survivors, input.listLimit ?? DEFAULT_LIST_LIMIT, emit);
     return;
   }
-  for (const s of rest) {
+  for (const s of survivors) {
     const mutant = s.mapped.mutant;
     const also = s.others.length > 0 ? `; also reached from ${s.others.join(", ")}` : "";
     const outcome =
