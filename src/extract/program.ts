@@ -46,7 +46,10 @@ export interface ProgramHost {
   thrownKind(expression: ts.Expression): "error" | "unknown" | "other";
   /** Whether the checker resolves a call to a declared signature (not a call through `any`). */
   callResolved(call: ts.CallExpression | ts.NewExpression): boolean;
-  /** The declaration the checker resolves a call or `new` to (the overload it picked), if any. */
+  /**
+   * The declaration the checker resolves a call or `new` to (the overload it picked), if any; for a
+   * `new` of a class with no constructor of its own, the nearest written base constructor or the class.
+   */
   calleeOf(call: ts.CallExpression | ts.NewExpression): ts.Declaration | undefined;
   /** The type of a value; for a thrown expression, the error it throws. */
   typeOf(node: ts.Node): ts.Type;
@@ -222,6 +225,19 @@ export function createProgramHost(
     }
     return checker.getTypeAtLocation(nameNode).getCallSignatures()[0];
   };
+  /**
+   * The declaration of the signature the checker resolves a call or `new` to. A class with no
+   * constructor of its own gets one the checker makes up, with no declaration: a derived class's
+   * forwards to the base constructor, which the checker returns when one is written somewhere up
+   * the chain; otherwise the class itself stands for it.
+   */
+  const calleeDeclarationOf = (call: ts.CallExpression | ts.NewExpression): ts.Declaration | undefined => {
+    const declaration = checker.getResolvedSignature(call)?.declaration;
+    if (declaration !== undefined) return declaration;
+    if (!ts.isNewExpression(call)) return undefined;
+    const klass = checker.getTypeAtLocation(call.expression).getSymbol()?.valueDeclaration;
+    return klass !== undefined && (ts.isClassDeclaration(klass) || ts.isClassExpression(klass)) ? klass : undefined;
+  };
   const isReference = (type: ts.Type): type is ts.TypeReference =>
     checker.isArrayType(type) || checker.isTupleType(type);
   const constituents = (type: ts.Type): readonly ts.Type[] => (type.isUnion() ? type.types : [type]);
@@ -332,7 +348,7 @@ export function createProgramHost(
       return host.declarationsOf(identifier).every((d) => d.getSourceFile().isDeclarationFile);
     },
     calleeOf(call) {
-      return checker.getResolvedSignature(call)?.declaration ?? undefined;
+      return calleeDeclarationOf(call);
     },
     typeOf(node) {
       return checker.getTypeAtLocation(node);
@@ -341,7 +357,7 @@ export function createProgramHost(
       return (type.aliasSymbol ?? type.getSymbol())?.getName();
     },
     callResolved(call) {
-      return checker.getResolvedSignature(call)?.declaration !== undefined;
+      return calleeDeclarationOf(call) !== undefined;
     },
     thrownKind(expression) {
       const type = checker.getTypeAtLocation(expression);

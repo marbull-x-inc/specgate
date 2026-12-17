@@ -439,6 +439,53 @@ export function run(f: (n: number) => number, n: number): unknown {
       report.findings.filter((f) => f.rule === "call-unresolved").map((f) => /"(.*)" /.exec(f.message)?.[1]),
     ).toEqual(["loose.compute", "loose.Thing"]);
   });
+
+  test("new of a class resolves whether its constructor is written, implicit or inherited; new on any does not", async () => {
+    const report = await reportOf(
+      project({
+        "src/shapes.ts": `export class Imported {
+  value(): number {
+    return 3;
+  }
+}
+`,
+        "src/calls.ts": `import { Imported } from "./shapes.ts";
+declare const Loose: any;
+class Plain {
+  value(): number {
+    return 1;
+  }
+}
+class Explicit {
+  constructor() {}
+  value(): number {
+    return 2;
+  }
+}
+class Base {
+  constructor(readonly n: number) {}
+}
+class Derived extends Base {}
+class Deeper extends Plain {}
+const Anonymous = class {};
+export function run(n: number): unknown {
+  return [
+    new Plain().value(),
+    new Explicit().value(),
+    new Derived(n),
+    new Deeper(),
+    new Anonymous(),
+    new Imported().value(),
+    new Loose(),
+  ];
+}
+`,
+      }),
+    );
+    expect(
+      report.findings.filter((f) => f.rule === "call-unresolved").map((f) => /"(.*)" /.exec(f.message)?.[1]),
+    ).toEqual(["Loose"]);
+  });
 });
 
 /** Declaration files standing in for React, Preact and a data library built on hooks. */
