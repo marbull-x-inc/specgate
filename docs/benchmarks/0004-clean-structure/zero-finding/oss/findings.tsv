@@ -1,0 +1,122 @@
+project	rule	where	message
+timeago	pure-clock	src/utils/date.ts:114	diffSec: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+tempo	pure-locale	src/addDay.ts:11	addDay: "d.setDate(d.getDate() + count)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addDay.ts:11	addDay: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addHour.ts:11	addHour: "d.setHours(d.getHours() + count)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addHour.ts:11	addHour: "d.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addMinute.ts:11	addMinute: "d.setMinutes(d.getMinutes() + count)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addMinute.ts:11	addMinute: "d.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addMonth.ts:13	addMonth: "d.setMonth(d.getMonth() + count)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addMonth.ts:13	addMonth: "d.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addYear.ts:15	addYear: "d.setFullYear(d.getFullYear() + count)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/addYear.ts:15	addYear: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/common.ts:231	fill: "d.getTimezoneOffset()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/common.ts:273	src/common.ts: "new Intl.DateTimeFormat( …" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+tempo	doc-returns-variant	src/common.ts:469	@returns of function getOffsetFormat does not name "ZZ" (literal) in a code span; write `"ZZ"`
+tempo	doc-returns-variant	src/common.ts:469	@returns of function getOffsetFormat does not name "Z" (literal) in a code span; write `"Z"`
+tempo	pure-clock	src/date.ts:43	date: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+tempo	pure-locale	src/dayEnd.ts:10	dayEnd: "d.setHours(23, 59, 59, 999)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/dayOfYear.ts:13	dayOfYear: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/dayOfYear.ts:13	dayOfYear: "d.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/dayOfYear.ts:13	dayOfYear: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/dayOfYear.ts:14	dayOfYear: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/dayStart.ts:10	dayStart: "d.setHours(0, 0, 0, 0)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/deviceLocale.ts:6	deviceLocale: "Intl.DateTimeFormat()" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+tempo	pure-locale	src/deviceTZ.ts:7	deviceTZ: "Intl.DateTimeFormat()" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffDays.ts:36	diffDays: "right.getTimezoneOffset()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffDays.ts:36	diffDays: "left.getTimezoneOffset()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:10	src/diffMonths.ts: "d.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:10	src/diffMonths.ts: "d.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:38	diffMonths: "l.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:38	diffMonths: "r.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:38	diffMonths: "l.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:38	diffMonths: "r.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:40	diffMonths: "l.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffMonths.ts:41	diffMonths: "r.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffWeeks.ts:37	diffWeeks: "right.getTimezoneOffset()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/diffWeeks.ts:37	diffWeeks: "left.getTimezoneOffset()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/format.ts:119	src/format.ts: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/format.ts:119	src/format.ts: "d.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/format.ts:119	src/format.ts: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/format.ts:120	src/format.ts: "d.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/format.ts:120	src/format.ts: "d.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-clock	src/fourDigitYear.ts:9	fourDigitYear: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+tempo	pure-locale	src/fourDigitYear.ts:9	fourDigitYear: "new Date().getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/handleDateOverflow.ts:18	handleOverflow: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/handleDateOverflow.ts:20	handleOverflow: "d.setDate(1)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/handleDateOverflow.ts:27	handleOverflow: "d.setDate(daysInMonth < dayOfMonth ? daysInMonth : dayOfMonth)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourEnd.ts:14	hourEnd: "d.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourEnd.ts:18	hourEnd: "shifted.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourEnd.ts:18	hourEnd: "shifted.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourEnd.ts:18	hourEnd: "d.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourEnd.ts:20	hourEnd: "d.setMinutes(59, 59, 999)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourStart.ts:14	hourStart: "d.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourStart.ts:18	hourStart: "shifted.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourStart.ts:18	hourStart: "shifted.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourStart.ts:18	hourStart: "d.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/hourStart.ts:19	hourStart: "d.setMinutes(0, 0, 0)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/monthDays.ts:10	monthDays: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/monthEnd.ts:11	monthEnd: "d.setDate(1)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/monthEnd.ts:12	monthEnd: "d.setMonth(d.getMonth() + 1)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/monthEnd.ts:12	monthEnd: "d.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/monthEnd.ts:13	monthEnd: "d.setDate(0)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/monthStart.ts:10	monthStart: "d.setDate(1)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/monthStart.ts:11	monthStart: "d.setHours(0, 0, 0, 0)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/nearestDay.ts:25	nearestDay: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/nearestDay.ts:26	nearestDay: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/nearestDay.ts:29	nearestDay: "d.getDay()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/nearestDay.ts:30	nearestDay: "d.getDay()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-clock	src/parse.ts:73	parse: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+tempo	pure-locale	src/parse.ts:75	parse: "now.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/parse.ts:76	parse: "now.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/parse.ts:77	parse: "now.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/parts.ts:126	src/parts.ts: "new Intl.DateTimeFormat(locale, options)" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+tempo	pure-locale	src/parts.ts:245	src/parts.ts: "date.setMonth(0 + i)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/parts.ts:246	src/parts.ts: "date.setDate(weekdays[i])" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/parts.ts:249	src/parts.ts: "new Intl.DateTimeFormat( …" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+tempo	pure-clock	src/range.ts:42	range: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+tempo	pure-locale	src/range.ts:42	range: "new Date().getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/relative.ts:38	src/relative.ts: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/relative.ts:38	src/relative.ts: "d.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/relative.ts:38	src/relative.ts: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/relative.ts:40	src/relative.ts: "d.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/relative.ts:40	src/relative.ts: "d.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameDay.ts:23	sameDay: "a.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameDay.ts:23	sameDay: "b.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameDay.ts:24	sameDay: "a.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameDay.ts:24	sameDay: "b.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameDay.ts:25	sameDay: "a.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameDay.ts:25	sameDay: "b.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameHour.ts:22	sameHour: "a.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameHour.ts:22	sameHour: "b.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameMinute.ts:22	sameMinute: "a.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameMinute.ts:22	sameMinute: "b.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameMonth.ts:22	sameMonth: "a.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameMonth.ts:22	sameMonth: "b.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameYear.ts:22	sameYear: "a.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/sameYear.ts:22	sameYear: "b.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/setDayOfMonth.ts:21	setDayOfMonth: "d.setDate(day)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/setHour.ts:11	setHour: "d.setHours(hour)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/setMinutes.ts:11	setMinutes: "d.setMinutes(minute)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/setMonth.ts:15	setMonth: "d.setMonth(month)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/setYear.ts:16	setYear: "d.setFullYear(year)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/tzDate.ts:35	src/tzDate.ts: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/tzDate.ts:35	src/tzDate.ts: "d.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/tzDate.ts:35	src/tzDate.ts: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/tzDate.ts:37	src/tzDate.ts: "d.getHours()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/tzDate.ts:38	src/tzDate.ts: "d.getMinutes()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekEnd.ts:13	weekEnd: "d.setDate(d.getDate() + 6)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekEnd.ts:13	weekEnd: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekEnd.ts:14	weekEnd: "d.setHours(23, 59, 59, 999)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekNumber.ts:28	weekNumber: "new Date(year, 0, firstWeekContainsDate)" builds a date in the local time zone; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekNumber.ts:29	weekNumber: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekStart.ts:13	weekStart: "d.getDay()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekStart.ts:15	weekStart: "d.setDate(d.getDate() + diff)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekStart.ts:15	weekStart: "d.getDate()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/weekStart.ts:16	weekStart: "d.setHours(0, 0, 0, 0)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/yearDays.ts:13	yearDays: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/yearDays.ts:13	yearDays: "d.getFullYear()" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/yearEnd.ts:11	yearEnd: "d.setMonth(11, 31)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/yearEnd.ts:12	yearEnd: "d.setHours(23, 59, 59, 999)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/yearStart.ts:11	yearStart: "d.setMonth(0, 1)" reads or writes local time; depends on the time zone or locale of the machine
+tempo	pure-locale	src/yearStart.ts:12	yearStart: "d.setHours(0, 0, 0, 0)" reads or writes local time; depends on the time zone or locale of the machine

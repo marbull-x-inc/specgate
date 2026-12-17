@@ -1,0 +1,8 @@
+{
+  "surface": { "mode": "exported", "include": ["src/**/*.ts", "before/**/*.ts"], "exclude": ["src/domain/pricing.ts"] },
+  "tests": { "include": ["tests/**/*.test.ts"], "adapter": "vitest" },
+  "files": { "io": ["src/infra/**/*.ts"], "composition": ["src/main.ts"] },
+  "decisions": { "collectionLimit": 50 },
+  "sideEffects": { "transactions": ["TransactionRunner.run"] },
+  "pure": { "locators": ["container.get"] }
+}

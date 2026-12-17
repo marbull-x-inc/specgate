@@ -1,0 +1,5 @@
+{
+  "surface": { "mode": "exported", "include": ["source/**/*.ts"] },
+  "tests": { "include": ["tests/**/*.test.ts"], "adapter": "vitest" },
+  "files": { "io": ["src/infra/**/*.ts"], "composition": ["src/main.ts"] }
+}
