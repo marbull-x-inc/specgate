@@ -41,9 +41,14 @@ interface Thrown {
 
 type ThrownSet = Map<string, Thrown>;
 
-/** Calls to globals that throw, keyed by the call as written (`new URL`) or `Type.method`. */
+/**
+ * Calls to globals that throw, keyed by the call as written (`new URL`) or `Type.method`. For a
+ * call the table names, the table is the source: the `@throws` on its declaration in the default
+ * library is not read as well, so the arguments can clear the entry.
+ */
 const BUILTIN_THROWS: ReadonlyMap<string, readonly string[]> = new Map([
   ["JSON.parse", ["SyntaxError"]],
+  ["JSON.stringify", ["TypeError"]],
   ["new URL", ["TypeError"]],
   ["decodeURIComponent", ["URIError"]],
   ["encodeURIComponent", ["URIError"]],
@@ -345,7 +350,8 @@ export function extractExceptions(
    * the code without data flow: literals, `.length` of a string or array, a `const` bound to one,
    * and for `repeat` a difference `a - b` under a guard that `a >= b` or `a > b` (a ternary or
    * `if` around it, or an earlier `if (…) return` in the same block). A guard is trusted on its
-   * comparison: `Infinity` or `NaN` operands are not followed.
+   * comparison: `Infinity` or `NaN` operands are not followed. For `JSON.stringify`, the types of
+   * the value and the replacer decide.
    */
   const builtinArgumentsSafe = (key: string, args: readonly ts.Expression[]): boolean => {
     const first = args[0];
@@ -359,10 +365,45 @@ export function extractExceptions(
         return first === undefined || literalIn(first, 0, 100);
       case "number.toPrecision":
         return first === undefined || literalIn(first, 1, 100);
+      case "JSON.stringify":
+        // A BigInt or a cycle in the value throws; a replacer function can return either.
+        return (first === undefined || holdsNoObject(first)) && (args[1] === undefined || !mayBeCallable(args[1]));
       default:
         return false;
     }
   };
+
+  /** The constituents of an expression's type: the members of a union, or the type itself. */
+  const constituents = (expression: ts.Expression): readonly ts.Type[] => {
+    const type = host.typeOf(expression);
+    return type.isUnion() ? type.types : [type];
+  };
+
+  /**
+   * Whether every value of an expression's type is a primitive other than a BigInt: strings,
+   * numbers, booleans, enums, `null`, `undefined` and their literals (`never` has no value).
+   * An object type is never taken as safe, since a value of it can carry more properties than it
+   * names.
+   */
+  const holdsNoObject = (expression: ts.Expression): boolean => {
+    const safe =
+      ts.TypeFlags.StringLike |
+      ts.TypeFlags.NumberLike |
+      ts.TypeFlags.BooleanLike |
+      ts.TypeFlags.EnumLike |
+      ts.TypeFlags.Null |
+      ts.TypeFlags.Undefined |
+      ts.TypeFlags.Void |
+      ts.TypeFlags.Never;
+    return constituents(expression).every((t) => (t.flags & safe) !== 0);
+  };
+
+  const mayBeCallable = (expression: ts.Expression): boolean =>
+    constituents(expression).some(
+      (t) =>
+        (t.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown | ts.TypeFlags.TypeParameter)) !== 0 ||
+        t.getCallSignatures().length > 0,
+    );
 
   const mayBeNumber = (expression: ts.Expression): boolean => {
     const type = host.typeOf(expression);
@@ -460,6 +501,8 @@ export function extractExceptions(
 
   const scanCall = (node: ts.CallExpression | ts.NewExpression, set: ThrownSet): void => {
     addNames(set, builtinThrows(node), node);
+    // The table speaks for the calls it names (see `BUILTIN_THROWS`).
+    if (builtinEntry(node).names.length > 0) return;
     // `Promise.reject(new X())` rejects with X.
     if (
       ts.isCallExpression(node) &&

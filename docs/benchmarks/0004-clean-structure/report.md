@@ -278,3 +278,26 @@ this is the source was not checked.
 | --- | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 19  | pure-module-state | A change inside a function nested in a top-level statement is suppressed with the statement (regression) | react-hotkeys-hook `packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:25` |
 | 20  | doc-throws        | New `TypeError` findings, source unconfirmed                                                             | ms `src/index.ts:67`                                                           |
+
+#### Outcome of issue candidate 20
+
+The source is `JSON.stringify`, but not through a table entry. PR #96 taught the doc parser the
+JSDoc form `@throws {TypeError}`, and `lib.es5.d.ts` documents `JSON.stringify` with
+`@throws {TypeError} If a circular reference or a BigInt value is found.` In projects that set
+`tsdoc.jsdoc`, every call to `JSON.stringify` from then on threw `TypeError`, whatever its
+argument. Checked against the sources at the pinned commits:
+
+- ms `ms`, `parse`, `parseStrict` (3, line 51 included): false. Each passes a `string` (in `ms`,
+  a value narrowed to `never`) to `JSON.stringify`, which cannot throw on a string.
+- ufo `encodeQueryItem`, `stringifyQuery` (2): real. `encodeQueryValue` stringifies a
+  `QueryValue`, whose `Record<string, any>` member can hold a `BigInt` or a cycle.
+- hono `secureHeaders` (1): kept as real. It stringifies `ReportToOptions` objects; their declared
+  fields are strings and numbers, but a value of an object type can carry more properties than
+  the type names, so the error cannot be ruled out from the types.
+
+The fix puts `JSON.stringify` in the built-in table, which now speaks alone for the calls it
+names (the library's `@throws` is no longer read on top of it), and clears the entry when the
+value's type has only primitives other than `BigInt` and no replacer function is passed. ms's
+three findings go away; ufo's and hono's stay. A project without `tsdoc.jsdoc` now also gets
+`TypeError` from `JSON.stringify` on an object, which it did not see before. The counts and
+verdicts recorded above are unchanged; the benchmark was not re-run for this.
