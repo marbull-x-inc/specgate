@@ -19,7 +19,7 @@ layer names, your test-title conventions or your runner. Those come from a prese
 config. Its product is an **IR** (`schema/ir.schema.json`): a language-neutral JSON document
 that dashboards and spec indexes consume without reading your sources.
 
-Upgrading from 0.8? See [docs/migration-0.9.md](docs/migration-0.9.md).
+Upgrading from 0.7? See [docs/migration-0.9.md](docs/migration-0.9.md).
 
 ## How it works
 
@@ -437,7 +437,7 @@ prose are fine. A tag that neither TSDoc nor the shipped `tsdoc.json` defines is
 ## Configuration
 
 Every option, with defaults, is in [docs/config.md](docs/config.md). Keys a config sets that
-specgate does not know are ignored, so a config written for 0.8 still loads.
+specgate does not know are ignored, so a config written for 0.7 still loads.
 
 ## Example
 
@@ -470,8 +470,8 @@ run, so it never drifts from the code.
 Version 2 carries the surface files with their class, units (file class, the tests that call
 them, the error types and port bindings computed from the code, mutant counts, provenance),
 ports, tests (with the units each one calls), findings and a summary. Nothing in it refers to
-TypeScript syntax or to a tracker. `schema/ir.schema.v1.json`, the 0.8 schema, is still exported
-for one release; see [docs/migration-0.9.md](docs/migration-0.9.md#ir-version-2).
+TypeScript syntax or to a tracker. `schema/ir.schema.v1.json`, the version 1
+schema that 0.7 emitted, is still exported for one release; see [docs/migration-0.9.md](docs/migration-0.9.md#ir-version-2).
 
 ## Development
 
@@ -489,7 +489,7 @@ Requires Node 24+ (Node 26 is used in CI) or Bun 1.2+.
 
 ## Status
 
-0.9: design 0005 is the whole tool (upgrading from 0.8: see
+0.9: design 0005 is the whole tool (upgrading from 0.7: see
 [docs/migration-0.9.md](docs/migration-0.9.md)). The public API (`analyze`, `defineConfig`,
 `dddTs`) and the IR are expected to change before 1.0.
 
