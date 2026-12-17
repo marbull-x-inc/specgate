@@ -19,6 +19,7 @@ const PURITY_RULES = new Set([
   "throw-non-error",
   "pure-param-mutation",
   "pure-instance-mutation",
+  "pure-react-hook",
 ]);
 
 function project(files: Record<string, string>): string {
@@ -418,6 +419,123 @@ export function run(f: (n: number) => number, n: number): unknown {
     expect(
       report.findings.filter((f) => f.rule === "call-unresolved").map((f) => /"(.*)" /.exec(f.message)?.[1]),
     ).toEqual(["loose.compute", "loose.Thing"]);
+  });
+});
+
+/** Declaration files standing in for React, Preact and a data library built on hooks. */
+const HOOK_PACKAGES: Record<string, string> = {
+  "node_modules/react/package.json": JSON.stringify({ name: "react", types: "index.d.ts" }),
+  "node_modules/react/index.d.ts": `export function useState<S>(initial: S): [S, (next: S) => void];
+export function useEffect(effect: () => void, deps?: readonly unknown[]): void;
+export function useRef<T>(initial: T): { current: T };
+export function useMemo<T>(factory: () => T, deps: readonly unknown[]): T;
+export function useCallback<T>(callback: T, deps: readonly unknown[]): T;
+export function use<T>(value: Promise<T>): T;
+export function memo<T>(component: T): T;
+export function createContext<T>(value: T): { value: T };
+`,
+  "node_modules/preact/package.json": JSON.stringify({ name: "preact" }),
+  "node_modules/preact/hooks/index.d.ts": "export function useState<S>(initial: S): [S, (next: S) => void];\n",
+  "node_modules/querylib/package.json": JSON.stringify({ name: "querylib", types: "index.d.ts" }),
+  "node_modules/querylib/index.d.ts": "export function useQuery(key: string): string;\n",
+};
+
+const HOOK_ALLOW: ConfigInput = { pure: { allow: { react: {}, preact: {}, querylib: {} } } };
+
+describe("pure-react-hook", () => {
+  test("calls that resolve to React and Preact hooks are reported, useMemo and useCallback included", async () => {
+    const found = await purity(
+      {
+        ...HOOK_PACKAGES,
+        "src/counter.ts": `import * as React from "react";
+import { use, useCallback, useEffect, useMemo, useState } from "react";
+import { useState as usePreactState } from "preact/hooks";
+export function counter(): number {
+  const [n] = useState(0);
+  useEffect(() => undefined, []);
+  return n;
+}
+export function memoized(xs: readonly number[]): number {
+  const total = useMemo(() => xs.length, [xs]);
+  const f = useCallback(() => total, [total]);
+  return f();
+}
+export function ref(): number {
+  return React.useRef(1).current;
+}
+export function read(p: Promise<number>): number {
+  return use(p);
+}
+export function preact(): number {
+  return usePreactState(0)[0];
+}
+`,
+      },
+      HOOK_ALLOW,
+    );
+    expect(found).toEqual([
+      ["pure-react-hook", "useState"],
+      ["pure-react-hook", "useEffect"],
+      ["pure-react-hook", "useMemo"],
+      ["pure-react-hook", "useCallback"],
+      ["pure-react-hook", "React.useRef"],
+      ["pure-react-hook", "use"],
+      ["pure-react-hook", "usePreactState"],
+    ]);
+  });
+
+  test("custom hooks are reported where they are called, across pure files", async () => {
+    const found = await purity(
+      {
+        ...HOOK_PACKAGES,
+        "src/use-counter.ts": `import { useState } from "react";
+export const useCounter = (start: number): number => useState(start)[0];
+export function useDouble(start: number): number {
+  return useCounter(start) * 2;
+}
+`,
+        "src/view.ts": `import { useDouble } from "./use-counter.ts";
+export function view(): string {
+  return String(useDouble(1));
+}
+`,
+      },
+      HOOK_ALLOW,
+    );
+    expect(found).toEqual([
+      ["pure-react-hook", "useState"],
+      ["pure-react-hook", "useCounter"],
+      ["pure-react-hook", "useDouble"],
+    ]);
+  });
+
+  test("a use* name alone, other React exports, hooks of other packages and io files are not reported", async () => {
+    const found = await purity(
+      {
+        ...HOOK_PACKAGES,
+        "src/plain.ts": `import { createContext, memo } from "react";
+import { useQuery } from "querylib";
+export const Theme = createContext("light");
+export const Same = memo((x: number): number => x);
+export function useTotal(xs: readonly number[]): number {
+  return xs.reduce((a, b) => a + b, 0);
+}
+export function useTwice(xs: readonly number[]): number {
+  return useTotal(xs) * 2;
+}
+export function user(): string {
+  return useQuery("user");
+}
+`,
+        "src/infra/hooks.ts": `import { useState } from "react";
+export function useFlag(): boolean {
+  return useState(false)[0];
+}
+`,
+      },
+      HOOK_ALLOW,
+    );
+    expect(found).toEqual([]);
   });
 });
 

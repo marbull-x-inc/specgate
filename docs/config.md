@@ -156,6 +156,7 @@ checked.
 | `throw-non-error`        | `throw` of a value whose type lacks `name` and `message` (a string, a plain object); `unknown` and `any` are not reported                                                                                 |
 | `pure-param-mutation`    | assignment, `++`, `delete`, mutating array or collection methods and `Object.assign` on a value reached from a parameter (destructured ones included); rebinding the parameter itself is not reported     |
 | `pure-instance-mutation` | the same changes on `this` in a method, outside the constructor and property initializers                                                                                                                 |
+| `pure-react-hook`        | a call the checker resolves to a `use*` export of `react`, `react-dom` or `preact` (`useMemo` and `useCallback` included), or to a function of a `pure` file that calls one                               |
 | `call-unresolved`        | a call or `new` the checker resolves to no declared signature (a call through `any`, an untyped package); `super()` and `import()` are not reported                                                       |
 
 Each finding quotes the expression as written; `@acceptFinding pure-clock "Date.now" <reason>` on
