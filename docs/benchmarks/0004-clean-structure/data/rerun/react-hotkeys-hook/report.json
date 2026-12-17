@@ -1,0 +1,3432 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T09:31:52.656Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hotkeys-hook",
+  "revision": "0798c4eb1cedb1f868b7570d8e0cc163c5a01b51",
+  "configHash": "a68f83bbb237b071",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "useHotkeysContext",
+      "kind": "function",
+      "operation": "useHotkeysContext",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "fileClass": "pure",
+      "line": 26,
+      "endLine": 28,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/index.ts",
+        "packages/react-hotkeys-hook/src/lib/useHotkeys.ts"
+      ],
+      "summary": "ok.scope-controls It provides `enableScope`, `disableScope` and `toggleScope` to control scopes by name, and `activeScopes` to read the scopes that are currently enabled.",
+      "params": [],
+      "returns": "HotkeysContextType",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "HotkeysContext",
+          "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+          "line": 15,
+          "endLine": 21
+        }
+      ],
+      "implHash": "82be8b5e80d493f6",
+      "hasDoc": true,
+      "tests": [
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:17",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:25",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:36",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:48",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:66",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:88",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:112",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:124",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:135",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:152",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:180",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:197",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:214",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:235",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:6",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:25",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:44",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:63"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "d9e9abefe2457e7f96f0ed5bfca9189322f0fd753a550ece32fe4166d6a267ab"
+    },
+    {
+      "id": "HotkeysProvider",
+      "kind": "function",
+      "operation": "HotkeysProvider",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "fileClass": "pure",
+      "line": 39,
+      "endLine": 88,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/index.ts"
+      ],
+      "summary": "ok.wildcard-default Wrapping the app in `HotkeysProvider` enables the wildcard scope \"*\" by default. ok.initially-active-scopes When `initiallyActiveScopes` is set, the wildcard scope \"*\" is not active unless it is in the array, so [\"scopeA\", \"*\"] activates both.",
+      "params": [
+        {
+          "name": "{ initiallyActiveScopes = ['*'], children }",
+          "type": "Props",
+          "optional": false
+        }
+      ],
+      "returns": "import(\"/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hotkeys-hook/node_modules/@types/react/index\").JSX.Element",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "HotkeysContext",
+          "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+          "line": 15,
+          "endLine": 21
+        }
+      ],
+      "implHash": "6ac302c65b1af209",
+      "hasDoc": true,
+      "tests": [
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:7",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:17",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:25",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:36",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:48",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:66",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:88",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:112",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:124",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:135",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:152",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:180",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:197",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:214",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:235",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:69",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:89",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:109",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:129",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:149",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:175",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1977",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:6",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:25",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:44",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:63"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "e923afec44b742bb79b099ea9fecc6c37de06afbadbeb6e679d511864c2d407a"
+    },
+    {
+      "id": "isReadonlyArray",
+      "kind": "function",
+      "operation": "isReadonlyArray",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "fileClass": "pure",
+      "line": 50,
+      "endLine": 52,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+        "packages/react-hotkeys-hook/src/lib/validators.ts"
+      ],
+      "summary": "",
+      "params": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returns": "value is readonly unknown[]",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "c92abffac65a345a",
+      "hasDoc": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "7fd1ac6eb1c8efb883ca533df2fef0bc1002c4a4d5f7261c0e9bee3b7a556718"
+    },
+    {
+      "id": "isHotkeyPressed",
+      "kind": "function",
+      "operation": "isHotkeyPressed",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "fileClass": "pure",
+      "line": 59,
+      "endLine": 63,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/index.ts",
+        "packages/react-hotkeys-hook/src/lib/validators.ts"
+      ],
+      "summary": "ok.all-keys-pressed When several keys are given, `isHotkeyPressed` returns `true` only if all of them are pressed down, and `false` otherwise. ok.key-forms The `key` argument may be a single keycode such as \"a\", a delimited string such as \"shift,a\", or an array such as [\"shift\", \"a\"]. ok.default-delimiter The `delimiter` used to split multiple keys from a single string is \",\" by default.",
+      "params": [
+        {
+          "name": "key",
+          "type": "string | readonly string[]",
+          "optional": false
+        },
+        {
+          "name": "delimiter",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returns": "boolean",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "key",
+          "member": "split",
+          "count": 1
+        }
+      ],
+      "operationCalls": [
+        "isReadonlyArray"
+      ],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "currentlyPressedKeys",
+          "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+          "line": 47,
+          "endLine": 47
+        }
+      ],
+      "implHash": "92e6ec829b697823",
+      "hasDoc": true,
+      "tests": [
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:5",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:14",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:26",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:36",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:52",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:68",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:86",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:108",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:123",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:143",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:157",
+        "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:167"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "58a41f939d2dc0a4a3c50e3538aa530c9c5965512f2c5b18b1ee75c1df65f20c"
+    },
+    {
+      "id": "pushToCurrentlyPressedKeys",
+      "kind": "function",
+      "operation": "pushToCurrentlyPressedKeys",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "fileClass": "pure",
+      "line": 65,
+      "endLine": 84,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/useHotkeys.ts"
+      ],
+      "summary": "",
+      "params": [
+        {
+          "name": "key",
+          "type": "string | string[]",
+          "optional": false
+        }
+      ],
+      "returns": "void",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "key",
+          "member": "toLowerCase",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "currentlyPressedKeys",
+          "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+          "line": 47,
+          "endLine": 47
+        }
+      ],
+      "implHash": "e1dbbd618fa3d681",
+      "hasDoc": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "07a3c4901b2c2019ff08cde2f06937cef90080fc086552d659aa1bc1156f8b5a"
+    },
+    {
+      "id": "removeFromCurrentlyPressedKeys",
+      "kind": "function",
+      "operation": "removeFromCurrentlyPressedKeys",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "fileClass": "pure",
+      "line": 86,
+      "endLine": 101,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/useHotkeys.ts"
+      ],
+      "summary": "",
+      "params": [
+        {
+          "name": "key",
+          "type": "string | string[]",
+          "optional": false
+        }
+      ],
+      "returns": "void",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "match",
+          "expression": "key === 'meta'",
+          "line": 94,
+          "values": [
+            "meta"
+          ],
+          "names": []
+        }
+      ],
+      "constantRanges": [
+        {
+          "name": "currentlyPressedKeys",
+          "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+          "line": 47,
+          "endLine": 47
+        }
+      ],
+      "implHash": "5605da8383356266",
+      "hasDoc": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "fca8df86429045a01d77dba0565236dd3dc7a5cfc6d470e47b163134536f75ce"
+    },
+    {
+      "id": "useHotkeys",
+      "kind": "function",
+      "operation": "useHotkeys",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "fileClass": "pure",
+      "line": 48,
+      "endLine": 289,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/index.ts"
+      ],
+      "summary": "ok.option-defaults The `options` defaults are `enabled` true, `enableOnFormTags` false, `enableOnContentEditable` false, `splitKey` \"+\", `delimiter` \",\", `scopes` \"*\", `keydown` true, `preventDefault` false, `ignoreModifiers` false, `useKey` false, `sequenceTimeoutMs` 1000 and `sequenceSplitKey` \">\". ok.keyup-only Setting `keyup` to `true` without setting `keydown` listens to `keyup` only; to listen to both, `keydown` and `keyup` must both be `true`. ok.delimiters With the default `delimiter` \",\", the keys \"ctrl+a, shift+b\" listen for either combination, and with the default `splitKey` \"+\", \"shift+a\" fires when Shift and A are pressed together. ok.sequence-timeout With the keys \"g>h>i\" the user must press g, then h, then i in order, and the sequence resets if the next key is not pressed within `sequenceTimeoutMs`, which is 1000 milliseconds by default. ok.case-insensitive The `keys` argument is case-insensitive: \"CTRL+S\", \"Ctrl+s\" and \"ctrl+S\" all listen for the `ctrl` and `s` keys, and an uppercase letter is treated as lowercase. ok.modifiers The modifiers are \"shift\", \"alt\", \"ctrl\", \"meta\" and \"mod\", where \"mod\" triggers when either `ctrl` or `meta` is pressed, and \"alt\" and \"option\" are treated as identical. ok.enabled-modes When `enabled` is the boolean `false` the event listeners are removed, and when `enabled` is a function that returns `false` the listeners stay attached but the callback is skipped. ok.returns-ref It returns a React ref callback; when it is attached to an element, the hotkey fires only when that element or one of its children has focus.",
+      "params": [
+        {
+          "name": "keys",
+          "type": "Keys",
+          "optional": false
+        },
+        {
+          "name": "callback",
+          "type": "HotkeyCallback",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "OptionsOrDependencyArray",
+          "optional": true
+        },
+        {
+          "name": "dependencies",
+          "type": "OptionsOrDependencyArray",
+          "optional": true
+        }
+      ],
+      "returns": "RefCallback<T | null>",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "keys",
+          "member": "join",
+          "count": 1
+        }
+      ],
+      "operationCalls": [
+        "isReadonlyArray",
+        "pushToCurrentlyPressedKeys",
+        "removeFromCurrentlyPressedKeys"
+      ],
+      "decisions": [],
+      "helperRanges": [
+        {
+          "line": 17,
+          "endLine": 21
+        },
+        {
+          "line": 27,
+          "endLine": 36
+        },
+        {
+          "line": 105,
+          "endLine": 208
+        }
+      ],
+      "constantRanges": [
+        {
+          "name": "useSafeLayoutEffect",
+          "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+          "line": 23,
+          "endLine": 23
+        }
+      ],
+      "implHash": "ea9f50cea9edd2d2",
+      "hasDoc": true,
+      "tests": [
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:135",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:152",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:180",
+        "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx:197",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:36",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:48",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:60",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:69",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:89",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:109",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:129",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:149",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:175",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:201",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:212",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:223",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:243",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:274",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:301",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:329",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:340",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:355",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:385",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:420",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:436",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:458",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:483",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:505",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:520",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:549",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:562",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:575",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:599",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:610",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:621",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:636",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:651",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:666",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:677",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:699",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:722",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:744",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:766",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:796",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:826",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:850",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:872",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:894",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:917",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:928",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:939",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:979",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1019",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1027",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1053",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1083",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1129",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1140",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1152",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1174",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1201",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1223",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1245",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1267",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1289",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1311",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1333",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1355",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1371",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1387",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1403",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1419",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1435",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1458",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1469",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1487",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1498",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1517",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1529",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1545",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1563",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1581",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1597",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1610",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1622",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1647",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1672",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1695",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1706",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1723",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1734",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1745",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1761",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1791",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1833",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1850",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1867",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1888",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1915",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1926",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1937",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1948",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1959",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1977",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1991",
+        "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:2015",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:6",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:25",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:44",
+        "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx:63"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "0c6f37b9647421fd29e7f3a715bf460a83c6cb68976732d9dc2b367c77c9cff8"
+    },
+    {
+      "id": "useRecordHotkeys",
+      "kind": "function",
+      "operation": "useRecordHotkeys",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "fileClass": "pure",
+      "line": 12,
+      "endLine": 73,
+      "referencedBy": [
+        "packages/react-hotkeys-hook/src/lib/index.ts"
+      ],
+      "summary": "ok.default-key-codes By default `useKey` is `false` and the hook records key codes, so pressing Shift+1 records \"shift+1\". ok.use-key-true With `useKey` set to `true` the hook records the produced character, so pressing Shift+1 on a US layout records \"!\". ok.blacklist The `blacklist` is empty by default, and keys named in it, such as \"tab\" and \"enter\", are not added to the recorded keys and keep their default behavior. ok.keys-is-set The first returned value is a `Set` of strings in which each recorded key appears only once. ok.controls The second returned value has `start`, `stop`, `resetKeys` and `isRecording`, where `isRecording` is `true` while recording is active and `false` otherwise. ok.reset-keys Calling `resetKeys` clears the recorded keys.",
+      "params": [
+        {
+          "name": "useKey",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "blacklist",
+          "type": "string[]",
+          "optional": true
+        }
+      ],
+      "returns": "readonly [Set<string>, { readonly start: () => void; readonly stop: () => void; readonly resetKeys: () => void; readonly isRecording: boolean; }]",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "blacklist",
+          "member": "map",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "061f35d1179869ed",
+      "hasDoc": true,
+      "tests": [
+        "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx:190"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "2e9390eb1e32b654864f2ff8a88d1ca64b1738f85e31b09fe2af0cd1332e8214"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 7,
+      "titles": [
+        "should render children"
+      ],
+      "status": "test",
+      "bodyHash": "e41ddf3c2414225c",
+      "calls": [
+        "HotkeysProvider"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 17,
+      "titles": [
+        "should default to wildcard scope"
+      ],
+      "status": "test",
+      "bodyHash": "958cc6a9cafa02ca",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 25,
+      "titles": [
+        "should return active scopes and scope modifying functions"
+      ],
+      "status": "test",
+      "bodyHash": "caae3aee4230b107",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 36,
+      "titles": [
+        "should activate scope by calling enableScope"
+      ],
+      "status": "test",
+      "bodyHash": "74a5e0a45815f149",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 48,
+      "titles": [
+        "should return multiple scopes if different scopes are activated"
+      ],
+      "status": "test",
+      "bodyHash": "144e6ef5c84aa280",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 66,
+      "titles": [
+        "should deactivate scope by calling disableScope"
+      ],
+      "status": "test",
+      "bodyHash": "711e67917489ccdf",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 88,
+      "titles": [
+        "should toggle scope by calling toggleScope"
+      ],
+      "status": "test",
+      "bodyHash": "b6b86b22e7abea2a",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 112,
+      "titles": [
+        "should be able to disable wildcard like any other scope"
+      ],
+      "status": "test",
+      "bodyHash": "20dc473d3cb1cdcb",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 124,
+      "titles": [
+        "should return initially set scopes"
+      ],
+      "status": "test",
+      "bodyHash": "4b2212e0e8578500",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 135,
+      "titles": [
+        "should return all bound hotkeys"
+      ],
+      "status": "test",
+      "bodyHash": "5fde9efbe6bf184c",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 152,
+      "titles": [
+        "should update bound hotkeys when useHotkeys changes its scopes"
+      ],
+      "status": "test",
+      "bodyHash": "b8d5812d9ca445a0",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 180,
+      "titles": [
+        "should return bound hotkeys when defined as a string array"
+      ],
+      "status": "test",
+      "bodyHash": "4b1d061811e99d7c",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 197,
+      "titles": [
+        "should return descriptions for bound hotkeys"
+      ],
+      "status": "test",
+      "bodyHash": "3d7db121ad91788c",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 214,
+      "titles": [
+        "should have no active scopes after deactivating all current scopes"
+      ],
+      "status": "test",
+      "bodyHash": "cd77d33b5fd12bcb",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/HotkeysProvider.test.tsx",
+      "line": 235,
+      "titles": [
+        "should not disable other scopes when enabling same scope twice"
+      ],
+      "status": "test",
+      "bodyHash": "1bff4b792e141993",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 5,
+      "titles": [
+        "should return true if hotkey is currently pressed down"
+      ],
+      "status": "test",
+      "bodyHash": "08b36bbd2d99a087",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 14,
+      "titles": [
+        "should return false if hotkey is not pressed down"
+      ],
+      "status": "test",
+      "bodyHash": "f724171c469e6eb8",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 26,
+      "titles": [
+        "should take modifiers into account"
+      ],
+      "status": "skip",
+      "bodyHash": "cdce2a00717bacdd",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 36,
+      "titles": [
+        "should support multiple hotkeys"
+      ],
+      "status": "test",
+      "bodyHash": "457b10f4f33f7118",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 52,
+      "titles": [
+        "should support multiple hotkeys with modifiers"
+      ],
+      "status": "test",
+      "bodyHash": "98cac25ab5ce6333",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 68,
+      "titles": [
+        "should use , as delimiter as default"
+      ],
+      "status": "test",
+      "bodyHash": "95d630a668968c02",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 86,
+      "titles": [
+        "should respect the delimiter option"
+      ],
+      "status": "skip",
+      "bodyHash": "26b9fe57a665386e",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 108,
+      "titles": [
+        "Should clear pressed hotkeys when window blurs"
+      ],
+      "status": "test",
+      "bodyHash": "b582ed3e585d9365",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 123,
+      "titles": [
+        "Should clear pressed hotkeys when document becomes hidden via visibilitychange"
+      ],
+      "status": "test",
+      "bodyHash": "476b06f62d9b01da",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 143,
+      "titles": [
+        "Should clear pressed hotkeys when window regains focus"
+      ],
+      "status": "test",
+      "bodyHash": "bec8cbe1f31cd533",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 157,
+      "titles": [
+        "Should return true for shift and 1 if shift+1 is held down, but not for ! as it is a produced key"
+      ],
+      "status": "test",
+      "bodyHash": "5418593677d2e3a2",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 167,
+      "titles": [
+        "Should clear pressed hotkeys when contextmenu opens"
+      ],
+      "status": "test",
+      "bodyHash": "b2109d0094af37d2",
+      "calls": [
+        "isHotkeyPressed"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 36,
+      "titles": [
+        "should listen to esc modifier for escape key"
+      ],
+      "status": "test",
+      "bodyHash": "c6ff21b449ad3fd3",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 48,
+      "titles": [
+        "should work without a wrapped context provider when not using scopes"
+      ],
+      "status": "test",
+      "bodyHash": "8dc3b7345d4424b9",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 60,
+      "titles": [
+        "should log a warning when trying to set a scope without a wrapped provider"
+      ],
+      "status": "test",
+      "bodyHash": "e4735c7adc828b18",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 69,
+      "titles": [
+        "should call hotkey when scopes are set but activatedScopes includes wildcard scope"
+      ],
+      "status": "test",
+      "bodyHash": "2685d819394d3630",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 89,
+      "titles": [
+        "should not call hotkey when scopes are set but activatedScopes does not include set scope"
+      ],
+      "status": "test",
+      "bodyHash": "a09cafc305223be8",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 109,
+      "titles": [
+        "should call hotkey when scopes are set and activatedScopes does include some set scopes"
+      ],
+      "status": "test",
+      "bodyHash": "b40484b5b271b83c",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 129,
+      "titles": [
+        "should handle multiple scopes"
+      ],
+      "status": "test",
+      "bodyHash": "f019b4d85cd2d478",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 149,
+      "titles": [
+        "should update call behavior when set scopes change"
+      ],
+      "status": "test",
+      "bodyHash": "43497452f0501dd2",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 175,
+      "titles": [
+        "scope should take precedence over enabled flag/function"
+      ],
+      "status": "test",
+      "bodyHash": "5c7c720f914266c9",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 201,
+      "titles": [
+        "should listen to key presses"
+      ],
+      "status": "test",
+      "bodyHash": "8dc3b7345d4424b9",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 212,
+      "titles": [
+        "should ignore unregistered key events"
+      ],
+      "status": "test",
+      "bodyHash": "2e20f3c9f7806eae",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 223,
+      "titles": [
+        "should listen to multiple hotkeys"
+      ],
+      "status": "test",
+      "bodyHash": "57df6ca07801c3a4",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 243,
+      "titles": [
+        "should be able to always output correct keys on multiple hotkeys"
+      ],
+      "status": "test",
+      "bodyHash": "787b0da3db20db53",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 274,
+      "titles": [
+        "should be able to parse first argument as string, array or readonly array"
+      ],
+      "status": "test",
+      "bodyHash": "4b22dae4eeddfb8b",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 301,
+      "titles": [
+        "should listen to combinations with modifiers"
+      ],
+      "status": "test",
+      "bodyHash": "b9a3e435d810eb3f",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 329,
+      "titles": [
+        "should not trigger when combinations are incomplete"
+      ],
+      "status": "test",
+      "bodyHash": "64ac13498d9d50d5",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 340,
+      "titles": [
+        "should trigger on combinations without modifiers"
+      ],
+      "status": "test",
+      "bodyHash": "85fb3716720c2ee5",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 355,
+      "titles": [
+        "should listen to multiple combinations with modifiers"
+      ],
+      "status": "test",
+      "bodyHash": "a24fd8e3cf17ca7b",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 385,
+      "titles": [
+        "should listen to sequences"
+      ],
+      "status": "test",
+      "bodyHash": "b3f65b1510f78e86",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 420,
+      "titles": [
+        "should not trigger when sequence is incomplete"
+      ],
+      "status": "test",
+      "bodyHash": "617dbb0f83484ab5",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 436,
+      "titles": [
+        "should not trigger when sequence and combination are mixed"
+      ],
+      "status": "test",
+      "bodyHash": "31b026f97731bac2",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 458,
+      "titles": [
+        "should work with sequences and other hotkeys together"
+      ],
+      "status": "test",
+      "bodyHash": "e68b4bd810e281ba",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 483,
+      "titles": [
+        "should reset sequence when timeout occurs"
+      ],
+      "status": "test",
+      "bodyHash": "7309d688bde0290a",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 505,
+      "titles": [
+        "should handle component unmount during sequence detection"
+      ],
+      "status": "test",
+      "bodyHash": "d44fd9f722e5d699",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": false,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 520,
+      "titles": [
+        "should reset sequence when incorrect key is pressed"
+      ],
+      "status": "test",
+      "bodyHash": "7381789b68df74f3",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 549,
+      "titles": [
+        "should trigger sequence with useKey"
+      ],
+      "status": "test",
+      "bodyHash": "b7e30de813aa7678",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 562,
+      "titles": [
+        "should not trigger sequence without useKey"
+      ],
+      "status": "test",
+      "bodyHash": "98380af268c071bc",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 575,
+      "titles": [
+        "should reflect set delimiter character"
+      ],
+      "status": "test",
+      "bodyHash": "89fd41ec6ee62b3a",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 599,
+      "titles": [
+        "should listen to + if the splitKey is set to something different then +"
+      ],
+      "status": "test",
+      "bodyHash": "268992671b89477f",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 610,
+      "titles": [
+        "should default to keydown if neither keyup nor keydown is passed"
+      ],
+      "status": "test",
+      "bodyHash": "5772b9e895e35905",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 621,
+      "titles": [
+        "should not listen to keyup if keydown is passed"
+      ],
+      "status": "test",
+      "bodyHash": "1332ef1ded65248b",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 636,
+      "titles": [
+        "should not listen to keydown if keyup is passed"
+      ],
+      "status": "test",
+      "bodyHash": "a6e987e7bde83c16",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 651,
+      "titles": [
+        "should trigger on named keys when keyup is set to true"
+      ],
+      "status": "test",
+      "bodyHash": "c206532475367f42",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 666,
+      "titles": [
+        "should trigger twice if keyup and keydown are passed"
+      ],
+      "status": "test",
+      "bodyHash": "1c211b89966bfd9c",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 677,
+      "titles": [
+        "should be disabled on form tags by default"
+      ],
+      "status": "test",
+      "bodyHash": "7bce49075242306a",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 699,
+      "titles": [
+        "should be disabled on aria form roles by default"
+      ],
+      "status": "test",
+      "bodyHash": "f55634d36235929c",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 722,
+      "titles": [
+        "should be enabled on given form tags"
+      ],
+      "status": "test",
+      "bodyHash": "199a4273601358f9",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 744,
+      "titles": [
+        "should ignore case of form tags"
+      ],
+      "status": "test",
+      "bodyHash": "6be050332b83b03c",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 766,
+      "titles": [
+        "should ignore event when ignoreEventWhen's condition matches"
+      ],
+      "status": "test",
+      "bodyHash": "c39e4dfce3c8641c",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 796,
+      "titles": [
+        "shouldn't ignore event when ignoreEventWhen's condition doesn't match"
+      ],
+      "status": "test",
+      "bodyHash": "cd1400e160b3d2b9",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 826,
+      "titles": [
+        "should call ignoreEventWhen callback only when event is a hotkey match"
+      ],
+      "status": "test",
+      "bodyHash": "d3c2fb9ec4f6af9d",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 850,
+      "titles": [
+        "enabledOnTags should accept boolean"
+      ],
+      "status": "test",
+      "bodyHash": "d8613d977a75c8ac",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 872,
+      "titles": [
+        "should prevent pressed down key propagate to input field when preventDefault is set to true and form tag is enabled"
+      ],
+      "status": "test",
+      "bodyHash": "8c6be0f7d40abef5",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 894,
+      "titles": [
+        "should be disabled on all other tags by default"
+      ],
+      "status": "test",
+      "bodyHash": "35e126b20fa8c76b",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 917,
+      "titles": [
+        "should not bind the event if enabled is set to false"
+      ],
+      "status": "test",
+      "bodyHash": "df85e78c7ca69ccb",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 928,
+      "titles": [
+        "should bind the event and trigger if enabled is set to true"
+      ],
+      "status": "test",
+      "bodyHash": "1408062c6c37ccf0",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 939,
+      "titles": [
+        "should bind the event and execute the callback if enabled is set to a function and returns true"
+      ],
+      "status": "test",
+      "bodyHash": "334ba8281a238f7b",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 979,
+      "titles": [
+        "should dynamically attach and detach listeners when enabled boolean changes"
+      ],
+      "status": "test",
+      "bodyHash": "707bf2664be7b01d",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1019,
+      "titles": [
+        "should return a ref"
+      ],
+      "status": "test",
+      "bodyHash": "e9cccd600d7afb30",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1027,
+      "titles": [
+        "should only trigger when the element is focused if a ref is set"
+      ],
+      "status": "test",
+      "bodyHash": "6b03c1dc766351de",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1053,
+      "titles": [
+        "should preventDefault and stop propagation when ref is not focused"
+      ],
+      "status": "skip",
+      "bodyHash": "b60f24422d8c0c0c",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1083,
+      "titles": [
+        "should trigger when the ref is re-attached to another element"
+      ],
+      "status": "test",
+      "bodyHash": "3d8016f1805893df",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1129,
+      "titles": [
+        "should allow * as a wildcard"
+      ],
+      "status": "test",
+      "bodyHash": "67edeedb02d8904a",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1140,
+      "titles": [
+        "should listen to function keys f1-f16"
+      ],
+      "status": "test",
+      "bodyHash": "811df8923efd1358",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1152,
+      "titles": [
+        "should allow named key %s"
+      ],
+      "status": "each",
+      "bodyHash": "a893ab19a9a67e33",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1171,
+      "titles": [
+        "should trigger when used in portals"
+      ],
+      "status": "skip",
+      "bodyHash": "6e9fd44b50a09f05",
+      "calls": [],
+      "asserts": false,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1174,
+      "titles": [
+        "should parse options and dependencies correctly no matter their position"
+      ],
+      "status": "test",
+      "bodyHash": "2a09fa876c9df447",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1201,
+      "titles": [
+        "should pass keyboard event and hotkey object to callback"
+      ],
+      "status": "test",
+      "bodyHash": "8feb9f3c432c8097",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1223,
+      "titles": [
+        "should set shift to true in hotkey object if listening to shift"
+      ],
+      "status": "test",
+      "bodyHash": "0d4a53928cc14836",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1245,
+      "titles": [
+        "should set ctrl to true in hotkey object if listening to ctrl"
+      ],
+      "status": "test",
+      "bodyHash": "7667aeb791e6a0bc",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1267,
+      "titles": [
+        "should set alt to true in hotkey object if listening to alt"
+      ],
+      "status": "test",
+      "bodyHash": "07fd837546ea3c89",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1289,
+      "titles": [
+        "should set mod to true in hotkey object if listening to mod"
+      ],
+      "status": "test",
+      "bodyHash": "ddf73fbadbf82483",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1311,
+      "titles": [
+        "should set meta to true in hotkey object if listening to meta"
+      ],
+      "status": "test",
+      "bodyHash": "4526f7af1d29c6f0",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1333,
+      "titles": [
+        "should set multiple modifiers to true in hotkey object if listening to multiple modifiers"
+      ],
+      "status": "test",
+      "bodyHash": "ed40909afcd14447",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1355,
+      "titles": [
+        "should not stop propagation when enabled function resolves to false"
+      ],
+      "status": "test",
+      "bodyHash": "4a0cf3ff1892db5f",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1371,
+      "titles": [
+        "should reflect preventDefault option when set"
+      ],
+      "status": "test",
+      "bodyHash": "980e80ccc7110091",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1387,
+      "titles": [
+        "should not prevent default behavior when preventDefault option is not set"
+      ],
+      "status": "test",
+      "bodyHash": "fb18def81b6fcca2",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1403,
+      "titles": [
+        "should prevent default behavior if preventDefault option is set to a function that returns true"
+      ],
+      "status": "test",
+      "bodyHash": "a8d9aaf000876242",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1419,
+      "titles": [
+        "should not prevent default behavior if preventDefault option is set to a function that returns false"
+      ],
+      "status": "test",
+      "bodyHash": "f56cc045c44d921e",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1435,
+      "titles": [
+        "should call preventDefault option function with hotkey and keyboard event"
+      ],
+      "status": "test",
+      "bodyHash": "4a42cf83bd8a5a38",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1458,
+      "titles": [
+        "Should listen to space key"
+      ],
+      "status": "test",
+      "bodyHash": "5ea2e5552b02e23a",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1469,
+      "titles": [
+        "Should map key %s to %s"
+      ],
+      "status": "each",
+      "bodyHash": "af2a443518a0258a",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1487,
+      "titles": [
+        "Should listen to number key %s"
+      ],
+      "status": "each",
+      "bodyHash": "ecaabfa7b9192a4e",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1498,
+      "titles": [
+        "should not call callback if meta is held down but other key is not present in combination is pressed"
+      ],
+      "status": "test",
+      "bodyHash": "488da6798ee8a5e5",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1517,
+      "titles": [
+        "should listen to keydown permanently"
+      ],
+      "status": "test",
+      "bodyHash": "1a29236f188aeb7d",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1529,
+      "titles": [
+        "Should test for modifiers by default"
+      ],
+      "status": "test",
+      "bodyHash": "6e361ecdd91aa0a8",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1545,
+      "titles": [
+        "should not trigger a single-key hotkey while AltGraph is active"
+      ],
+      "status": "test",
+      "bodyHash": "89115680b91a13dc",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1563,
+      "titles": [
+        "should trigger a single-key hotkey with AltGraph when modifiers are ignored"
+      ],
+      "status": "test",
+      "bodyHash": "46eb8827885dddfd",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1581,
+      "titles": [
+        "Should ignore modifiers if option is set"
+      ],
+      "status": "test",
+      "bodyHash": "7ddd4b4c2e0f96f3",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1597,
+      "titles": [
+        "should not trigger callback twice when pressing a key and then a modifier"
+      ],
+      "status": "test",
+      "bodyHash": "d828d29e712d3875",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1610,
+      "titles": [
+        "should not trigger callback when modifier is pressed while holding unrelated key"
+      ],
+      "status": "test",
+      "bodyHash": "14b5fa992da84cde",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1622,
+      "titles": [
+        "should respect dependencies array if they are passed"
+      ],
+      "status": "test",
+      "bodyHash": "4f6129a28d2f496e",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1647,
+      "titles": [
+        "should use updated callback if no dependencies are passed"
+      ],
+      "status": "test",
+      "bodyHash": "0598733ca0841fe4",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1672,
+      "titles": [
+        "Should trigger only callback for combination"
+      ],
+      "status": "test",
+      "bodyHash": "9ef1937d099d33d6",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1695,
+      "titles": [
+        "Should listen to %s on keyup"
+      ],
+      "status": "each",
+      "bodyHash": "d3d24aca8ed50c4e",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1706,
+      "titles": [
+        "Should listen to produced key and not to code"
+      ],
+      "status": "test",
+      "bodyHash": "e95e5a555e25088f",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1723,
+      "titles": [
+        "Should not check produced key if useKey is not set"
+      ],
+      "status": "test",
+      "bodyHash": "33cbb6c3d7dc0015",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1734,
+      "titles": [
+        "Should check produced key if useKey is true"
+      ],
+      "status": "test",
+      "bodyHash": "ac46600ff6729959",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1745,
+      "titles": [
+        "Should match mixed-case keys like PageUp with useKey option"
+      ],
+      "status": "test",
+      "bodyHash": "d0cbdd3e4cc0463c",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1761,
+      "titles": [
+        "Should remove listener on AbortSignal"
+      ],
+      "status": "test",
+      "bodyHash": "9619652d64b7b1f6",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1791,
+      "titles": [
+        "should be disabled on form tags inside custom elements by default"
+      ],
+      "status": "test",
+      "bodyHash": "79cd039c36c14327",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1833,
+      "titles": [
+        "should trigger Enter hotkey inside input with enableOnFormTags true"
+      ],
+      "status": "test",
+      "bodyHash": "1c79d6b2cf4f4827",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1850,
+      "titles": [
+        "should trigger ctrl+s hotkey inside input with enableOnFormTags true"
+      ],
+      "status": "test",
+      "bodyHash": "6cf6fe22edde08b2",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1867,
+      "titles": [
+        "should trigger Enter hotkey inside form input with enableOnFormTags true"
+      ],
+      "status": "test",
+      "bodyHash": "a133850b9019df95",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1888,
+      "titles": [
+        "Should trigger only produced key hotkeys"
+      ],
+      "status": "test",
+      "bodyHash": "a4bc424361b138ea",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1915,
+      "titles": [
+        "Should not fire useKey hotkey with modifiers when only the bare key is pressed"
+      ],
+      "status": "test",
+      "bodyHash": "a9464512a721c954",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1926,
+      "titles": [
+        "Should fire useKey hotkey with modifiers only when all modifiers are pressed"
+      ],
+      "status": "test",
+      "bodyHash": "35e1d09015411092",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1937,
+      "titles": [
+        "Should not fire useKey hotkey when only some modifiers are pressed"
+      ],
+      "status": "test",
+      "bodyHash": "2c3fd865d262e518",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1948,
+      "titles": [
+        "Should not fire useKey hotkey with alt modifier when alt is not pressed"
+      ],
+      "status": "test",
+      "bodyHash": "a04706c9ad3b1394",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1959,
+      "titles": [
+        "Should not disable later-registered handlers when one uses enabled callback returning false"
+      ],
+      "status": "test",
+      "bodyHash": "aa12b56e4804186d",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1977,
+      "titles": [
+        "Should work when both scopes and enabled callback are set"
+      ],
+      "status": "test",
+      "bodyHash": "2ca21dcf9b85c4ee",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1991,
+      "titles": [
+        "Should not re-trigger combo hotkey after visibilitychange clears stuck keys"
+      ],
+      "status": "test",
+      "bodyHash": "c61f721f196f7ac0",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 2015,
+      "titles": [
+        "Should not re-trigger combo hotkey after window focus clears stuck keys"
+      ],
+      "status": "test",
+      "bodyHash": "1dfc17a4690530d9",
+      "calls": [
+        "useHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx",
+      "line": 6,
+      "titles": [
+        "should return hotkey with correct keys"
+      ],
+      "status": "test",
+      "bodyHash": "c02ed8b3e521e804",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx",
+      "line": 25,
+      "titles": [
+        "should return hotkey with correct scope"
+      ],
+      "status": "test",
+      "bodyHash": "2727a62eb5d171f6",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx",
+      "line": 44,
+      "titles": [
+        "should not return hotkey with different scope"
+      ],
+      "status": "test",
+      "bodyHash": "588ec80f6c46d1ab",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeysContext.test.tsx",
+      "line": 63,
+      "titles": [
+        "should return hotkey with correct description and metadata"
+      ],
+      "status": "test",
+      "bodyHash": "901267b6616d061a",
+      "calls": [
+        "HotkeysProvider",
+        "useHotkeys",
+        "useHotkeysContext"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 6,
+      "titles": [
+        "Should set record flag to true if recording is in progress"
+      ],
+      "status": "test",
+      "bodyHash": "c1afd16db1ef79c7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 24,
+      "titles": [
+        "Should record keys"
+      ],
+      "status": "test",
+      "bodyHash": "28d48b70ab53eee8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 45,
+      "titles": [
+        "Should record modifiers"
+      ],
+      "status": "test",
+      "bodyHash": "bc1fa844c7b3cf90",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 64,
+      "titles": [
+        "Should record multiple keys only once"
+      ],
+      "status": "test",
+      "bodyHash": "e877103286c38dbe",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 84,
+      "titles": [
+        "Should not record keys if recording is not in progress"
+      ],
+      "status": "test",
+      "bodyHash": "22b2c48a5ca98e5f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 95,
+      "titles": [
+        "Should reset keys if recording is restarted"
+      ],
+      "status": "test",
+      "bodyHash": "66170739279bbe5a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 118,
+      "titles": [
+        "Should stop recording if recording is in progress and stop is called"
+      ],
+      "status": "test",
+      "bodyHash": "c051019c569991f5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 141,
+      "titles": [
+        "Should record steps, no matter the produced key"
+      ],
+      "status": "test",
+      "bodyHash": "5746c7b74f264bdf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 160,
+      "titles": [
+        "Should handle start being called multiple times"
+      ],
+      "status": "test",
+      "bodyHash": "9748a40da238ba62",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/react-hotkeys-hook/src/test/useRecordHotkeys.test.tsx",
+      "line": 190,
+      "titles": [
+        "Should ignore blacklisted keys while recording"
+      ],
+      "status": "test",
+      "bodyHash": "bab36b38de7e34f8",
+      "calls": [
+        "useRecordHotkeys"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 7,
+      "unit": "useHotkeysContext",
+      "message": "property \"hotkeys\" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 8,
+      "unit": "useHotkeysContext",
+      "message": "property \"activeScopes\" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 9,
+      "unit": "useHotkeysContext",
+      "message": "property \"toggleScope\" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 10,
+      "unit": "useHotkeysContext",
+      "message": "property \"enableScope\" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 11,
+      "unit": "useHotkeysContext",
+      "message": "property \"disableScope\" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 26,
+      "unit": "useHotkeysContext",
+      "message": "function useHotkeysContext returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 39,
+      "unit": "HotkeysProvider",
+      "message": "function HotkeysProvider returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-module-state",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"(() => { …\" runs when the module is imported; keeps state in the module; pass state through parameters and results",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 2,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"document.addEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 4,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"document.addEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 13,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"window.addEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 24,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"window.addEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 28,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"window.addEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 32,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-timer",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"setTimeout\" schedules work on a timer; receive a scheduler port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 34,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: \"document.addEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 41,
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "isReadonlyArray is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 50,
+      "unit": "isReadonlyArray",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 50,
+      "unit": "isReadonlyArray",
+      "message": "function isReadonlyArray has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 50,
+      "unit": "isReadonlyArray",
+      "message": "function isReadonlyArray has no @param for parameter \"value\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 50,
+      "unit": "isReadonlyArray",
+      "message": "function isReadonlyArray returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 59,
+      "unit": "isHotkeyPressed",
+      "message": "function isHotkeyPressed has no @param for parameter \"key\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 59,
+      "unit": "isHotkeyPressed",
+      "message": "function isHotkeyPressed has no @param for parameter \"delimiter\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 59,
+      "unit": "isHotkeyPressed",
+      "message": "function isHotkeyPressed returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "pushToCurrentlyPressedKeys is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 65,
+      "unit": "pushToCurrentlyPressedKeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 65,
+      "unit": "pushToCurrentlyPressedKeys",
+      "message": "function pushToCurrentlyPressedKeys has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 65,
+      "unit": "pushToCurrentlyPressedKeys",
+      "message": "function pushToCurrentlyPressedKeys has no @param for parameter \"key\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-module-state",
+      "message": "pushToCurrentlyPressedKeys: \"currentlyPressedKeys.delete(key.toLowerCase())\" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 76,
+      "unit": "pushToCurrentlyPressedKeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-module-state",
+      "message": "pushToCurrentlyPressedKeys: \"currentlyPressedKeys.add(hotkey.toLowerCase())\" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 82,
+      "unit": "pushToCurrentlyPressedKeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "removeFromCurrentlyPressedKeys is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 86,
+      "unit": "removeFromCurrentlyPressedKeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 86,
+      "unit": "removeFromCurrentlyPressedKeys",
+      "message": "function removeFromCurrentlyPressedKeys has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 86,
+      "unit": "removeFromCurrentlyPressedKeys",
+      "message": "function removeFromCurrentlyPressedKeys has no @param for parameter \"key\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-module-state",
+      "message": "removeFromCurrentlyPressedKeys: \"currentlyPressedKeys.clear()\" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 95,
+      "unit": "removeFromCurrentlyPressedKeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-module-state",
+      "message": "removeFromCurrentlyPressedKeys: \"currentlyPressedKeys.delete(hotkey.toLowerCase())\" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 98,
+      "unit": "removeFromCurrentlyPressedKeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 57,
+      "unit": "useHotkeys",
+      "message": "property \"enabled\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 59,
+      "unit": "useHotkeys",
+      "message": "property \"enableOnFormTags\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 61,
+      "unit": "useHotkeys",
+      "message": "property \"enableOnContentEditable\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 63,
+      "unit": "useHotkeys",
+      "message": "property \"ignoreEventWhen\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 65,
+      "unit": "useHotkeys",
+      "message": "property \"splitKey\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 67,
+      "unit": "useHotkeys",
+      "message": "property \"delimiter\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 69,
+      "unit": "useHotkeys",
+      "message": "property \"scopes\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 71,
+      "unit": "useHotkeys",
+      "message": "property \"keyup\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 73,
+      "unit": "useHotkeys",
+      "message": "property \"keydown\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 75,
+      "unit": "useHotkeys",
+      "message": "property \"preventDefault\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 77,
+      "unit": "useHotkeys",
+      "message": "property \"description\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 79,
+      "unit": "useHotkeys",
+      "message": "property \"document\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 81,
+      "unit": "useHotkeys",
+      "message": "property \"ignoreModifiers\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 83,
+      "unit": "useHotkeys",
+      "message": "property \"eventListenerOptions\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 85,
+      "unit": "useHotkeys",
+      "message": "property \"useKey\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 87,
+      "unit": "useHotkeys",
+      "message": "property \"sequenceTimeoutMs\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 89,
+      "unit": "useHotkeys",
+      "message": "property \"sequenceSplitKey\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/react-hotkeys-hook/src/lib/types.ts",
+      "line": 91,
+      "unit": "useHotkeys",
+      "message": "property \"metadata\" of Options has no doc comment; Options is part of the contract of useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 48,
+      "unit": "useHotkeys",
+      "message": "function useHotkeys has no @param for parameter \"keys\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 48,
+      "unit": "useHotkeys",
+      "message": "function useHotkeys has no @param for parameter \"callback\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 48,
+      "unit": "useHotkeys",
+      "message": "function useHotkeys has no @param for parameter \"options\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 48,
+      "unit": "useHotkeys",
+      "message": "function useHotkeys has no @param for parameter \"dependencies\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 48,
+      "unit": "useHotkeys",
+      "message": "function useHotkeys returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-log",
+      "message": "useHotkeys: \"console.warn\" logs; return the information and log it in an io file",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 131,
+      "unit": "useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-timer",
+      "message": "useHotkeys: \"setTimeout\" schedules work on a timer; receive a scheduler port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 148,
+      "unit": "useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "useHotkeys: \"document\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 238,
+      "unit": "useHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 12,
+      "unit": "useRecordHotkeys",
+      "message": "function useRecordHotkeys has no @param for parameter \"useKey\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 12,
+      "unit": "useRecordHotkeys",
+      "message": "function useRecordHotkeys has no @param for parameter \"blacklist\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 12,
+      "unit": "useRecordHotkeys",
+      "message": "function useRecordHotkeys returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "useRecordHotkeys: \"document.addEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 64,
+      "unit": "useRecordHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "useRecordHotkeys: \"document.removeEventListener\" performs I/O through a global; receive a port as a parameter",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 67,
+      "unit": "useRecordHotkeys",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"Should clear pressed hotkeys when contextmenu opens\" uses setTimeout(); inject a clock, random source, scheduler or port fake instead",
+      "file": "packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx",
+      "line": 180,
+      "test": "Should clear pressed hotkeys when contextmenu opens",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-no-assertion",
+      "message": "\"should handle component unmount during sequence detection\" calls no expect, assert or fc.assert; it passes whatever the code does",
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 505,
+      "test": "should handle component unmount during sequence detection",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-no-assertion",
+      "message": "\"should trigger when used in portals\" calls no expect, assert or fc.assert; it passes whatever the code does",
+      "file": "packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx",
+      "line": 1171,
+      "test": "should trigger when used in portals",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 8,
+    "unitsWithoutTest": 3,
+    "tests": 144,
+    "testsWithoutUnit": 10,
+    "findings": {
+      "fail": 66,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "class": "pure"
+    },
+    {
+      "path": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "class": "pure"
+    },
+    {
+      "path": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "class": "pure"
+    },
+    {
+      "path": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "class": "pure"
+    }
+  ]
+}

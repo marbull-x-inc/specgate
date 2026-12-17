@@ -94,6 +94,7 @@ Each is a rule, `fail` by default, reported only in `pure` files.
 | `pure-package`           | a value import from a package not in `pure.allow`                                                                                                                                                                                                                                                                 | allow it, or move to `io`     |
 | `pure-param-mutation`    | an array or object parameter whose type is not `readonly` (`readonly T[]`, `ReadonlyArray`, `Readonly<T>`, `ReadonlyMap`, `ReadonlySet`); a mutating call (`push`, `splice`, `sort`, `reverse`, `fill`, `copyWithin`, `set`, `delete`, `clear`, `Object.assign` as target) on a value not created in the function | readonly types, return a copy |
 | `pure-instance-mutation` | a class field that is not `readonly`; an assignment to `this.*` outside the constructor                                                                                                                                                                                                                           | return a new instance         |
+| `pure-react-hook`        | a call the checker resolves to a `use*` export of `react`, `react-dom` or `preact` (`useState`, `useEffect`, `useMemo`, …); a call to a function of a `pure` file that calls one                                                                                                                                  | list the file in `files.io`   |
 | `throw-non-error`        | `throw` of something whose type is not assignable to `Error`                                                                                                                                                                                                                                                      | throw an `Error` subclass     |
 | `call-unresolved`        | a call whose target the checker cannot resolve to a declaration (`obj[name]()`, a parameter of a function type without a `@throws` on that type)                                                                                                                                                                  | a declared function type      |
 
@@ -105,6 +106,39 @@ blocks that neither rethrow nor return, unbounded loops, function complexity. `s
 writes the recommended Biome or ESLint settings for them, scoped to `pure` files.
 
 Exceptions use the existing `@acceptFinding <rule> <value> <reason>` next to the code.
+
+#### React hooks
+
+A hook (`useState`, `useEffect`, `useRef`, `useContext`, `useSyncExternalStore`, …) runs only
+while React renders a component: called from a test, it throws "Invalid hook call". A function
+that calls one cannot be called and compared as a plain function; its tests render it
+(`renderHook`) and wait for effects, and its mutants end in Timeout instead of being killed or
+kept. Benchmark 0004 (Q2, issue candidate 18) found 366 such mutants in one project whose hook
+files were `pure` only because `react` was in `pure.allow`. `pure-react-hook` reports them:
+
+- **What counts.** A call the checker resolves to an export named `use` or `use<Upper>` of a
+  declaration file of `react`, `react-dom` or `preact` (`@types/react` counts as `react`), and a
+  call to a function of a `pure` file that calls one, directly or through other such functions
+  (custom hooks built on hooks). The name alone decides nothing: a local `useX` that calls no
+  hook, or a `useX` of another package, is not reported.
+- **`useMemo` and `useCallback` too.** They keep no state the result depends on, but they need the
+  renderer just as `useState` does, so a function that uses only them is still not callable as a
+  plain function. Every hook is reported alike; there is no list of state and effect hooks to
+  keep up to date.
+- **Preact.** `preact/hooks` and `preact/compat` follow React's model and fail the same way.
+  Hooks of other packages (`useQuery` of a data library, hooks of a router) are built on React's
+  and are not seen through: specgate cannot look inside a package, so such packages stay out of
+  `pure.allow`, as section 1 already requires for packages whose behaviour is unknown.
+- **`pure.allow`.** Allowing `react` lets a `pure` file import what is not a hook (`memo`,
+  `forwardRef`, `createContext`, `createElement`); it never makes a hook call `pure`. When `react`
+  is not allowed, the import is also `pure-package`; both findings point the same way.
+- **Instead.** A hook is framework wiring, like an `io` file: list hook files in `files.io`
+  (`src/hooks/**`, `**/use*.ts`), test them with `renderHook` as integration tests, and keep the
+  logic they compute (reducers, validation, formatting) in `pure` functions the hook calls, where
+  mutation testing reaches it.
+- **Linters.** `react-hooks/rules-of-hooks` (ESLint) and `useHookAtTopLevel` (Biome) check that
+  hooks are called correctly; they do not keep hooks out of a class of files, and the transitive
+  case needs the checker. `specgate init --lint` adds nothing for this rule.
 
 ### 3. Documented contract
 
@@ -214,8 +248,16 @@ function of the test file, resolved by the checker. Titles no longer carry ids.
 | `test-nondeterministic`   | a test uses the section 2 sources (a fast-check seed and an injected fake are fine)                                  |
 | `test-no-assertion`       | a test with no `expect`, `assert` or `fc.assert`                                                                     |
 | `mutant-survived`         | (kept) a mutant that the linked tests let through, or that no test ran                                               |
-| `mutation-design-leak`    | a `Timeout` or `RuntimeError` mutant in a `pure` file: a hole in the section 2 rules rather than in the tests        |
+| `mutation-design-leak`    | a `RuntimeError` mutant in a `pure` file: likely a floating promise, possibly a gap in the section 2 rules           |
 | `pbt-missing`             | a unit in `pbt.require` globs with no linked test that calls `fc.assert`                                             |
+
+`mutation-design-leak` first reported `Timeout` mutants too, on the claim that pure code can only
+kill or keep a mutant. Benchmark 0004 (Q2, `docs/benchmarks/0004-clean-structure/report.md`)
+found 400 such mutants in `pure` files with no section 2 finding, and none came from a gap in
+section 2: 379 were test-runner or test-wait time-outs of code that finishes, 17 a mutated loop
+bound or removed size guard, and 4 `RuntimeError`s from promises with no rejection handler. So a
+`Timeout` now counts as detected (as in Stryker and the default `mutation.detected`) and is not
+reported; a `RuntimeError` is, with the floating-promise lint named as the likely cause.
 
 **Gate.** A ratio target makes tests that pin implementation details, so the gate counts
 survivors, not scores:
@@ -387,7 +429,8 @@ value mutants to sites, which phase 7 reuses.
 
 Run the rules on the public projects of benchmarks 0001 and 0003 with a fixed protocol, as 0003
 did. Measure, per rule, the findings and how many are real; and, for projects that pass section
-2, how many `Timeout` / `RuntimeError` mutants remain (the claim of this design is zero). Rules
+2, how many `Timeout` / `RuntimeError` mutants remain (the claim of this design was zero; see
+benchmark 0004, Q2, and section 5 for how `mutation-design-leak` changed). Rules
 with more noise than signal are lowered or dropped before 1.0.
 
 ## Open questions

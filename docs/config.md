@@ -156,6 +156,7 @@ checked.
 | `throw-non-error`        | `throw` of a value whose type lacks `name` and `message` (a string, a plain object); `unknown` and `any` are not reported                                                                                 |
 | `pure-param-mutation`    | assignment, `++`, `delete`, mutating array or collection methods and `Object.assign` on a value reached from a parameter (destructured ones included); rebinding the parameter itself is not reported     |
 | `pure-instance-mutation` | the same changes on `this` in a method, outside the constructor and property initializers                                                                                                                 |
+| `pure-react-hook`        | a call the checker resolves to a `use*` export of `react`, `react-dom` or `preact` (`useMemo` and `useCallback` included), or to a function of a `pure` file that calls one                               |
 | `call-unresolved`        | a call or `new` the checker resolves to no declared signature (a call through `any`, an untyped package); `super()` and `import()` are not reported                                                       |
 
 Each finding quotes the expression as written; `@acceptFinding pure-clock "Date.now" <reason>` on
@@ -254,8 +255,11 @@ A call the checker cannot resolve adds nothing; `call-unresolved` reports it.
 | `listLimit` | `5`                                                     | Survivors listed in a per-unit finding (`findings: "unit"`).                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `exclude`   | `[]`                                                    | Unit ids or file globs whose mutants are counted in `units[].mutation` but give no `mutant-survived` / `unit-not-executed`. Use it for code that tests outside this config exercise.                                                                                                                                                                                                                                                                               |
 
-A mutant in a `pure` file that ends in `Timeout` or `RuntimeError` gives `mutation-design-leak`:
-pure code can only kill or keep a mutant.
+A mutant in a `pure` file that ends in `RuntimeError` gives `mutation-design-leak`. The usual cause
+is a promise with no rejection handler, which a floating-promise lint (`no-floating-promises`)
+catches; it can also be I/O, a timer or module state that the `pure-*` rules missed. A `Timeout`
+mutant is not reported: by default `detected` counts it as caught, because mutated loop bounds and
+the test runner's own limits time out without any gap in the rules (benchmark 0004, Q2).
 
 ## `decisions`
 

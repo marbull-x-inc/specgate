@@ -1,7 +1,7 @@
 import ts from "typescript";
 import type { Config } from "../config/schema.ts";
 import { relativeTo } from "../util/paths.ts";
-import { docCommentOf, lineOf, type ProgramHost } from "./program.ts";
+import { docCommentOf, docCommentsOf, lineOf, type ProgramHost } from "./program.ts";
 import { fileClassifier, packageName } from "./structure.ts";
 import type { ExtractedUnit } from "./surface.ts";
 import { parseDocComment, type TSDocParser } from "./tsdoc-parser.ts";
@@ -140,10 +140,12 @@ export function extractExceptions(
       ts.isVariableDeclaration(declaration) && ts.isVariableDeclarationList(declaration.parent)
         ? declaration.parent.parent
         : declaration;
-    const comment = docCommentOf(sf, owner);
-    if (comment === undefined) return [];
-    const doc = parseDocComment(parser, comment.text, { jsdoc: config.tsdoc.jsdoc });
-    return doc.throws.flatMap((t) => (t.errorType === undefined ? [] : [lastSegment(t.errorType)]));
+    // Every doc comment before the declaration counts, not only the last.
+    return docCommentsOf(sf, owner).flatMap((comment) =>
+      parseDocComment(parser, comment.text, { jsdoc: config.tsdoc.jsdoc }).throws.flatMap((t) =>
+        t.errorType === undefined ? [] : [lastSegment(t.errorType)],
+      ),
+    );
   };
 
   /** `throws` from `pure.allow` for a declaration inside an allowed package. */
@@ -273,9 +275,17 @@ export function extractExceptions(
     return found;
   };
 
-  /** What calling a resolved declaration can throw. */
-  const throwsOfDeclaration = (declaration: ts.Node): ThrownSet => {
+  /**
+   * What calling a resolved declaration can throw. A call to an overload signature in a `pure`
+   * file runs the implementation: its body is scanned, and the `@throws` of the signatures and of
+   * the implementation are not read, as for any function of a `pure` file with a body.
+   */
+  const throwsOfDeclaration = (resolved: ts.Node): ThrownSet => {
     const out: ThrownSet = new Map();
+    const declaration =
+      isPureSource(resolved) && (ts.isFunctionDeclaration(resolved) || ts.isMethodDeclaration(resolved))
+        ? (implementationOf(resolved) ?? resolved)
+        : resolved;
     // Calling a generator only creates it: its body, and what it throws, runs as it is iterated.
     if (isGenerator(declaration)) return out;
     if (isPureSource(declaration)) {

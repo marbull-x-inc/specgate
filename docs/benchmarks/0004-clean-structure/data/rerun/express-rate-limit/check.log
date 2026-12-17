@@ -1,0 +1,14 @@
+specgate check (advisory): 2 units (0 without a test), 172 tests
+  fail 7 · warn 1 · info 0
+  ❌ [doc-io-file] source/ip-key-generator.ts:1 source/ip-key-generator.ts is an io file without a @packageDocumentation comment; say what it connects to
+  ❌ [doc-io-file] source/rate-limit.ts:1 source/rate-limit.ts is an io file without a @packageDocumentation comment; say what it connects to
+  ❌ [test-nondeterministic] test/library/headers-test.ts:34 "headers test should send correct `x-ratelimit-limit`, `x-ratelimit-remaining`, and `x-ratelimit-reset` headers" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] test/library/headers-test.ts:229 "headers test should not attempt to set headers if request.headersSent is true" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] test/library/headers-test.ts:371 "headers test should send RateLimit-Reset header with value 0 when window has just expired for draft-6" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-no-assertion] test/library/options-test.ts:114 "options test should not allow an invalid standardHeaders option" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-nondeterministic] test/library/validation-test.ts:351 "validations tests headersResetTime should not log an error if resetTime is set" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ⚠️ [tsdoc-syntax] source/ip-key-generator.ts:15 The TSDoc tag "@see" is not an inline tag; it must not be enclosed in "{ }" braces
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/express-rate-limit/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/express-rate-limit/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/express-rate-limit/.specgate-0004/report.sarif

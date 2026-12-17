@@ -156,3 +156,13 @@ The drop rule in Configuration catches `tsdoc-syntax` findings that name a remov
 guarantee patch added (`"@yearly"`, `user@domain.com`). They are not the projects' text. They
 were reviewed and given the verdict `config`, so they count toward neither real nor false; the
 one remaining `tsdoc-syntax` finding is the project's own.
+
+### 4. Re-run after PR #96 (2026-12-17, after the report)
+
+PR #96 fixed the extraction causes of the false verdicts (issue candidates 1–17). The 17 projects
+were checked again with specgate `72944cf`, the same clones, patch and configs, to measure the
+effect. The original results are not changed: the re-run writes to `data/rerun/<project>/` (the
+run script took an optional output directory for it), and `scripts/rerun-compare.mjs` matches
+each reviewed finding to the re-run by rule, file, line, unit, test and message, carrying its
+original verdict over. No finding was judged again; new findings are counted, not judged. Results
+are in `report.md`, "Re-run after PR #96".

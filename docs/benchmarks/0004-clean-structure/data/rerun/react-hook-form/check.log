@@ -1,0 +1,146 @@
+specgate check (advisory): 6 units (0 without a test), 1640 tests
+  fail 140 · warn 0 · info 0
+  ❌ [test-no-assertion] src/__tests__/controller.server.test.tsx:9 "Controller with SSR render correctly with as with component" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/form.test.tsx:15 "Form support render with both form tag and headless" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/form.test.tsx:145 "Form validate custom status code" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/form.test.tsx:178 "Form support other request type" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/form.test.tsx:206 "Form support render props for react native" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/formStateSubscribe.server.test.tsx:8 "FormStateSubscribe with SSR render correctly" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/formStateSubscribe.test.tsx:657 "FormStateSubscribe return the latest values with async values" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/formStateSubscribe.test.tsx:695 "FormStateSubscribe reflect disabled state from useForm" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:160 "Throughput handles 500 onChange events on a single field within budget" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:188 "Throughput handles one change per field on a 50-field form within budget" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:208 "Throughput handles 500 onChange events with an active watch(fn) subscriber within budget" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:231 "Throughput runs trigger() on a 50-field form with required validation within budget" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:272 "_getDirty optimization tracks isDirty efficiently when multiple fields stay dirty (O(1) fast path)" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:397 "_setValid optimization skips full re-validation on no-rule fields when form is valid (500 changes within budget)" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:1047 "subscribe form state tracking lifetime stops tracking isValid once the only subscriber unsubscribes" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:1047 "subscribe form state tracking lifetime keeps tracking isValid until the last subscriber unsubscribes" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:1047 "subscribe form state tracking lifetime does not stop tracking isValid when another subscriber opts out of it" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:1047 "subscribe form state tracking lifetime resumes tracking isValid when subscribing again after every subscriber left" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/performance.test.tsx:1047 "subscribe form state tracking lifetime releases tracking when a subscriber unsubscribes inside its own callback" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:19 "not throw type error with path name" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:40 "not throw type error with optional array fields" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:77 "work with optional field with Controller" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:111 "work with useWatch return correct array types" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:138 "type errors correctly with Path generic" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:161 "allow unpackedValue and deep partial unpackValue for reset" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:180 "infer context type into control" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:209 "support optional field errors" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:242 "support nullable field errors" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:275 "work with generic component path assertion" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:293 "infer async default values" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:389 "work for root error type" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:425 "worked for error with type or message keyword" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:462 "provide correct type for validate function with useFieldArray" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:510 "support compute function via useWatch without name prop" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:541 "support compute function via useWatch with string name prop" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:565 "support compute function via useWatch with array name prop" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/type.test.tsx:595 "useWatch correctly select the name from object like param" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useController.test.tsx:21 "useController render input correctly" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-nondeterministic] src/__tests__/useController.test.tsx:113 "useController setting values doesn't cause fields to be unregistered" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-no-assertion] src/__tests__/useController.test.tsx:915 "useController update isValid correctly with strict mode" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useController.test.tsx:985 "useController restore defaultValues with react strict mode double useEffect" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useController.test.tsx:1294 "useController disable the controller input" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useController.test.tsx:1323 "useController disable form input with disabled prop" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useController.test.tsx:2206 "useController can register field array property before field array root" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-nondeterministic] src/__tests__/useFieldArray.test.tsx:1987 "useFieldArray with reset reset with async" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/useFieldArray.test.tsx:4393 "useFieldArray update field array correctly with async invocation" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-no-assertion] src/__tests__/useFieldArray.test.tsx:5255 "useFieldArray with rules keep the root error after append/prepend/insert/remove when triggered before submit" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFieldArray.test.tsx:5305 "useFieldArray with rules keep the root error after swap/move when triggered before submit" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFieldArray.test.tsx:5931 "useFieldArray with nested field array report field array error at the nested useFieldArray level when form submitted" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFieldArray.test.tsx:5990 "useFieldArray with nested field array report field array error at the nested useFieldArray level during field level action" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFieldArray.test.tsx:6054 "useFieldArray update isValid correctly with rules props and inline validation" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFieldArray/remove.test.tsx:883 "remove remove Controller by index without error" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm.test.tsx:2674 "useForm update form values when values updates even with the same values" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm.test.tsx:2762 "useForm keep defaultValues if set keep default values is true on reset option" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm.test.tsx:2802 "useForm change defaultValues if not reset options presented" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/clearErrors.test.tsx:278 "clearErrors be able to clear root error" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/formState.test.tsx:1614 "formState update isDirty with getFieldState at child component" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/formState.test.tsx:2401 "formState return updated value with NaN data type" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-nondeterministic] src/__tests__/useForm/getFieldState.test.tsx:553 "getFieldState with form state and field name supplied when input is primitive data type display isValidating state" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/__tests__/useForm/register.test.tsx:227 "register reset isValid formState after reset with valid value in initial render" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-no-assertion] src/__tests__/useForm/register.test.tsx:1247 "register register valueAs be able to validate against formValues" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/register.test.tsx:1722 "register not throw error when register with non input ref" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-nondeterministic] src/__tests__/useForm/removedOptions.test.tsx:76 "useForm options removed on re-render should go back to the default mode when mode is no longer passed" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-no-assertion] src/__tests__/useForm/reset.test.tsx:252 "reset reset unmountFieldsState value when shouldUnregister set to false" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/reset.test.tsx:264 "reset not reset unmountFieldsState value by default" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/setValue.test.tsx:31 "setValue not setValue for unmounted state with shouldUnregister" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/setValue.test.tsx:355 "setValue set unmountFieldsState value when shouldUnregister is set to false" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/watch.test.tsx:564 "watch not be able to overwrite global watch state" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useForm/watch.test.tsx:654 "watch remain isReady form state for subscription" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFormContext.test.tsx:98 "FormProvider not throw type error" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFormContext.test.tsx:207 "FormProvider report errors correctly" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFormState.test.tsx:802 "useFormState return the latest values with async values" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useFormState.test.tsx:843 "useFormState update form state with disabled state" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useWatch.test.tsx:172 "useWatch keep its own default value for array of inputs after a value change" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useWatch.test.tsx:871 "useWatch update not re-render external component when field name don't match" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useWatch.test.tsx:2234 "useWatch setValue keep set type after set value" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useWatch.test.tsx:2322 "useWatch setValue return field value, not resolver transformed value" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] src/__tests__/useWatch.test.tsx:2354 "useWatch setValue return field value when resolver transformed value is a different shape" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-nondeterministic] src/__tests__/utils/deepEqual.test.ts:19 "deepEqual return false when two sets not match" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [doc-type-property] src/types/controller.ts:40 property "name" of UseControllerProps has no doc comment; UseControllerProps is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:41 property "rules" of UseControllerProps has no doc comment; UseControllerProps is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:45 property "shouldUnregister" of UseControllerProps has no doc comment; UseControllerProps is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:46 property "defaultValue" of UseControllerProps has no doc comment; UseControllerProps is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:47 property "control" of UseControllerProps has no doc comment; UseControllerProps is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:48 property "disabled" of UseControllerProps has no doc comment; UseControllerProps is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:49 property "exact" of UseControllerProps has no doc comment; UseControllerProps is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:56 property "field" of UseControllerReturn has no doc comment; UseControllerReturn is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:57 property "formState" of UseControllerReturn has no doc comment; UseControllerReturn is part of the contract of useController
+  ❌ [doc-type-property] src/types/controller.ts:58 property "fieldState" of UseControllerReturn has no doc comment; UseControllerReturn is part of the contract of useController
+  ❌ [doc-type-property] src/types/fieldArray.ts:13 property "name" of UseFieldArrayProps has no doc comment; UseFieldArrayProps is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:14 property "keyName" of UseFieldArrayProps has no doc comment; UseFieldArrayProps is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:15 property "control" of UseFieldArrayProps has no doc comment; UseFieldArrayProps is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:16 property "rules" of UseFieldArrayProps has no doc comment; UseFieldArrayProps is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:27 property "shouldUnregister" of UseFieldArrayProps has no doc comment; UseFieldArrayProps is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:28 property "disabled" of UseFieldArrayProps has no doc comment; UseFieldArrayProps is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:273 property "swap" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:274 property "move" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:275 property "prepend" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:276 property "append" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:277 property "remove" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:278 property "insert" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:279 property "update" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:280 property "replace" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/fieldArray.ts:281 property "fields" of UseFieldArrayReturn has no doc comment; UseFieldArrayReturn is part of the contract of useFieldArray
+  ❌ [doc-type-property] src/types/form.ts:1003 property "watch" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1004 property "getValues" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1005 property "getErrors" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1006 property "getFieldState" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1007 property "setError" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1008 property "clearErrors" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1009 property "setValue" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1010 property "setValues" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1011 property "trigger" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1012 property "formState" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1013 property "resetField" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1014 property "reset" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1015 property "resetDefaultValues" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1016 property "handleSubmit" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1017 property "unregister" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1018 property "control" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1019 property "register" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1020 property "setFocus" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/form.ts:1021 property "subscribe" of UseFormReturn has no doc comment; UseFormReturn is part of the contract of useForm
+  ❌ [doc-type-property] src/types/watch.ts:9 property "defaultValue" of UseWatchProps has no doc comment; UseWatchProps is part of the contract of useWatch
+  ❌ [doc-type-property] src/types/watch.ts:10 property "disabled" of UseWatchProps has no doc comment; UseWatchProps is part of the contract of useWatch
+  ❌ [doc-type-property] src/types/watch.ts:11 property "name" of UseWatchProps has no doc comment; UseWatchProps is part of the contract of useWatch
+  ❌ [doc-type-property] src/types/watch.ts:15 property "control" of UseWatchProps has no doc comment; UseWatchProps is part of the contract of useWatch
+  ❌ [doc-type-property] src/types/watch.ts:16 property "exact" of UseWatchProps has no doc comment; UseWatchProps is part of the contract of useWatch
+  ❌ [doc-type-property] src/types/watch.ts:17 property "compute" of UseWatchProps has no doc comment; UseWatchProps is part of the contract of useWatch
+  ❌ [doc-param] src/useController.ts:47 function useController has no @param for parameter "props"
+  ❌ [doc-returns] src/useController.ts:47 function useController returns a value but has no @returns
+  ❌ [doc-param] src/useFieldArray.ts:66 function useFieldArray has no @param for parameter "props"
+  ❌ [doc-returns] src/useFieldArray.ts:66 function useFieldArray returns a value but has no @returns
+  ❌ [doc-param] src/useForm.ts:55 function useForm has no @param for parameter "props"
+  ❌ [doc-returns] src/useForm.ts:55 function useForm returns a value but has no @returns
+  ❌ [pure-module-state] src/useFormContext.tsx:12 src/useFormContext.tsx: "HookFormContext.displayName = 'HookFormContext';" runs when the module is imported; keeps state in the module; pass state through parameters and results
+  ❌ [doc-returns] src/useFormContext.tsx:28 function useFormContext returns a value but has no @returns
+  ❌ [doc-returns] src/useFormContext.tsx:52 function FormProvider returns a value but has no @returns
+  ❌ [doc-param] src/useWatch.ts:30 function useWatch has no @param for parameter "props"
+  ❌ [doc-returns] src/useWatch.ts:30 function useWatch returns a value but has no @returns
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hook-form/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hook-form/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hook-form/.specgate-0004/report.sarif

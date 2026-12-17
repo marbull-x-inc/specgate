@@ -69,7 +69,8 @@ keeps no module-level state, does not build its own port implementations, change
 arguments nor `this` outside a constructor (return new values), calls nothing typed `any` and
 throws only `Error` subclasses (`pure-clock`, `pure-locale`, `pure-random`, `pure-env`,
 `pure-io-global`, `pure-timer`, `pure-log`, `pure-module-state`, `pure-hidden-injection`,
-`pure-param-mutation`, `pure-instance-mutation`, `throw-non-error`, `call-unresolved`). Take
+`pure-param-mutation`, `pure-instance-mutation`, `throw-non-error`, `call-unresolved`), and
+calls no React hook (`pure-react-hook`: a hook file belongs in `files.io`). Take
 each of these from a port passed as a parameter, or move the code to an `io` file. If a file
 flagged this way really performs I/O, it belongs in `files.io`: tell the user rather than
 changing the config yourself.
