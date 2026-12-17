@@ -1,0 +1,21 @@
+{
+  "mutants": 1,
+  "aligned": 1,
+  "byClass": {
+    "pure": 1
+  },
+  "inCleanPure": 1,
+  "rows": [
+    {
+      "id": "168",
+      "file": "src/vanilla/shallow.ts",
+      "line": 38,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    }
+  ]
+}

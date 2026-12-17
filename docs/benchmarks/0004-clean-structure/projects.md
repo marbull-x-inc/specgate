@@ -1,0 +1,34 @@
+# Projects
+
+The projects of 0001 and 0003 that produced a Stryker report, cloned shallow at their recorded pins
+in a scratch directory outside this repository on 2026-12-17. Each clone's `HEAD` was checked
+against the pin after the clone. Dependencies were installed with the project's own lockfile and
+the package manager it declares (`packageManager`, through `npx pnpm@<version>` or
+`corepack yarn`), lifecycle scripts off (`--ignore-scripts`, `YARN_ENABLE_SCRIPTS=0`); Yarn
+projects with `YARN_NODE_LINKER=node-modules`. A pnpm project that declares no version used pnpm
+10. Every install succeeded. The committed guarantee patch of 0001 / 0003 was applied to each
+clone (doc comments only), and all 586 recorded `Timeout` / `RuntimeError` mutants were found at
+their recorded positions (`q2.json#aligned`).
+
+| Project            | Origin | Commit                                     | Install  | Tests  | Scope files | `files.io`                                       | `pure.allow`                                                                                                                     | `check` (ms) |
+| ------------------ | ------ | ------------------------------------------ | -------- | ------ | ----------: | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | -----------: |
+| ms                 | 0001   | `4ff48cec099f0514c3e9bbca18706c9c21122bfb` | pnpm 10  | jest   |           1 | —                                                | —                                                                                                                                |          597 |
+| scule              | 0001   | `5bc68048caad7c0e7de35842c83a510e8e1a7c4f` | pnpm 9   | vitest |           1 | —                                                | —                                                                                                                                |          517 |
+| ufo                | 0001   | `f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6` | pnpm 10  | vitest |           2 | —                                                | —                                                                                                                                |          599 |
+| zustand            | 0001   | `382d29c485e67018c06e75ec7235130d0968522c` | pnpm 11  | vitest |           3 | —                                                | `@types/react`, `immer`, `react`, `use-sync-external-store`                                                                      |        1,097 |
+| mantine hooks      | 0001   | `82fb128c43f9927c1370a2732cd5aa9e6663ca11` | yarn 4   | jest   |           6 | —                                                | `react`                                                                                                                          |        4,101 |
+| ahooks             | 0001   | `a0c33c21caefda40753fe4b3cbb3b1efbabd1a79` | pnpm 10  | vitest |           3 | —                                                | `@babel/runtime`, `dayjs`, `js-cookie`, `lodash`, `react`, `react-dom`, `react-fast-compare`, `resize-observer-polyfill`, `screenfull`, `tslib` |        1,297 |
+| hono               | 0001   | `eb754bd5ef22c63f1634a4c374a86be086f85710` | pnpm 12  | vitest |           4 | —                                                | —                                                                                                                                |          585 |
+| es-toolkit         | 0003   | `4fb8c4e1e89c9009b887e5d917d65e42a9a16626` | yarn 4   | vitest |          17 | —                                                | —                                                                                                                                |        2,726 |
+| defu               | 0003   | `82632b66f5914e9946edce300e10633a3d5c0cb7` | pnpm 10  | vitest |           1 | —                                                | —                                                                                                                                |          443 |
+| valibot            | 0003   | `d72f76fcf70ccfa0a5ca341b80da1d440ac60b11` | pnpm 11  | vitest |          15 | —                                                | `typescript`                                                                                                                     |        2,263 |
+| cron-parser        | 0003   | `ab3c04abb57d9c08646a96adf5b5e6c1422380ae` | npm      | jest   |           4 | `src/CronFileParser.ts`                          | `luxon`                                                                                                                          |        1,033 |
+| neverthrow         | 0003   | `5ef3a018bda74fb960e44b68fc3672635ee8037d` | npm      | vitest |           1 | —                                                | —                                                                                                                                |          640 |
+| jotai              | 0003   | `c4e3bc34c4e53fb331cfc68c94b2b7a8ad7aa465` | pnpm 11  | vitest |          10 | —                                                | `@types/react`, `react`                                                                                                          |        1,123 |
+| react-hook-form    | 0003   | `7e65ad5271daf8db8b123fdd0f8edad9d2b4416f` | pnpm 10  | jest   |           5 | —                                                | `@types/react`, `react`                                                                                                          |        2,315 |
+| react-hotkeys-hook | 0003   | `0798c4eb1cedb1f868b7570d8e0cc163c5a01b51` | npm      | vitest |           4 | —                                                | `react`, `react-dom`                                                                                                             |          586 |
+| express-rate-limit | 0003   | `b0d0c1f7cfaf44b8c73d6f82cbff0ce09bb3dffb` | pnpm 10  | jest   |           3 | `source/rate-limit.ts`, `source/ip-key-generator.ts` | `debug`, `express`, `ip-address`                                                                                             |        1,194 |
+| cac                | 0003   | `12a5e8278719dfd9a4b7197a6690e7bf01b20b07` | pnpm 12  | vitest |           3 | —                                                | —                                                                                                                                |          611 |
+
+Scope, test globs, adapter and `tsconfig` are 0001's / 0003's; the configs are in
+`scripts/config/<project>/specgate.config.json`, generated by `scripts/gen-config.mjs`.

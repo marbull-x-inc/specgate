@@ -102,12 +102,43 @@ function parseTsconfig(root: string, tsconfigPath: string): ts.ParsedCommandLine
 }
 
 /**
+ * The options with a module resolution that finds a directory's `index.ts`.
+ *
+ * @remarks
+ * Without `moduleResolution`, TypeScript falls back to Classic for every `module` but CommonJS,
+ * Node16, NodeNext and Preserve. Classic resolves no `import "../src"` barrel, so a repository
+ * whose tsconfig says `module: "ESNext"` alone (it builds with a bundler, not tsc) would link no
+ * test to any unit. Such a tsconfig gets Bundler (Node10 for AMD, UMD and System, which Bundler
+ * refuses); a `moduleResolution` the tsconfig writes is kept.
+ */
+export function withModuleResolution(options: ts.CompilerOptions): ts.CompilerOptions {
+  if (options.moduleResolution !== undefined) return options;
+  const module = options.module;
+  if (
+    module === ts.ModuleKind.CommonJS ||
+    module === ts.ModuleKind.Node16 ||
+    module === ts.ModuleKind.Node18 ||
+    module === ts.ModuleKind.NodeNext ||
+    module === ts.ModuleKind.Preserve
+  )
+    return options;
+  // With neither set, `target` decides `module`: CommonJS below ES2015, which resolves as Node10.
+  if (module === undefined && (options.target ?? ts.ScriptTarget.ES5) < ts.ScriptTarget.ES2015) return options;
+  const legacy = module === ts.ModuleKind.AMD || module === ts.ModuleKind.UMD || module === ts.ModuleKind.System;
+  return {
+    ...options,
+    moduleResolution: legacy ? ts.ModuleResolutionKind.Node10 : ts.ModuleResolutionKind.Bundler,
+  };
+}
+
+/**
  * The compiler options of the repo's tsconfig, for module resolution outside the program (test
  * files' imports). `undefined` without a tsconfig.
  */
 export function compilerOptionsOf(root: string, tsconfigPath: string): ts.CompilerOptions | undefined {
   try {
-    return parseTsconfig(root, tsconfigPath)?.options;
+    const options = parseTsconfig(root, tsconfigPath)?.options;
+    return options === undefined ? undefined : withModuleResolution(options);
   } catch {
     return undefined;
   }
@@ -124,15 +155,17 @@ export function createProgramHost(
   extraRootFiles: readonly string[] = [],
 ): ProgramHost {
   const parsed = parseTsconfig(root, tsconfigPath);
-  const options: ts.CompilerOptions = parsed?.options ?? {
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
-    strict: true,
-    allowJs: false,
-    skipLibCheck: true,
-    noEmit: true,
-  };
+  const options: ts.CompilerOptions = parsed
+    ? withModuleResolution(parsed.options)
+    : {
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.ESNext,
+        moduleResolution: ts.ModuleResolutionKind.Bundler,
+        strict: true,
+        allowJs: false,
+        skipLibCheck: true,
+        noEmit: true,
+      };
   const rootNames = Array.from(new Set([...(parsed?.fileNames ?? []), ...extraRootFiles]));
   const { tsBuildInfoFile: _ignoredBuildInfo, ...baseOptions } = options;
   const program = ts.createProgram({
@@ -441,17 +474,25 @@ export function lineOf(sf: ts.SourceFile, pos: number): number {
 
 /** The `/** ... *\/` comment immediately preceding `node`, if any. */
 export function docCommentOf(sf: ts.SourceFile, node: ts.Node): { pos: number; end: number; text: string } | undefined {
+  const all = docCommentsOf(sf, node);
+  return all[all.length - 1];
+}
+
+/**
+ * Every `/** ... *\/` comment before `node`, in source order. TypeScript attaches them all to
+ * the declaration, not only the last.
+ */
+export function docCommentsOf(sf: ts.SourceFile, node: ts.Node): Array<{ pos: number; end: number; text: string }> {
   const ranges = ts.getLeadingCommentRanges(sf.text, node.getFullStart()) ?? [];
-  for (let i = ranges.length - 1; i >= 0; i--) {
-    const range = ranges[i];
-    if (!range) continue;
+  const out: Array<{ pos: number; end: number; text: string }> = [];
+  for (const range of ranges) {
     const text = sf.text.slice(range.pos, range.end);
     // A module's @packageDocumentation comment precedes its first statement but documents the
     // module (an entry unit), never that statement.
     if (/@packageDocumentation\b/.test(text)) continue;
-    if (text.startsWith("/**") && !text.startsWith("/***")) return { pos: range.pos, end: range.end, text };
+    if (text.startsWith("/**") && !text.startsWith("/***")) out.push({ pos: range.pos, end: range.end, text });
   }
-  return undefined;
+  return out;
 }
 
 export function projectDir(root: string, tsconfigPath: string): string {

@@ -1,0 +1,32 @@
+{
+  "surface": {
+    "include": ["src/vanilla.ts", "src/vanilla/shallow.ts", "src/middleware/persist.ts"],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
+    "adapter": "vitest"
+  },
+  "files": {
+    "io": [],
+    "composition": []
+  },
+  "pure": {
+    "allow": {
+      "@types/react": {},
+      "immer": {},
+      "react": {},
+      "use-sync-external-store": {}
+    }
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

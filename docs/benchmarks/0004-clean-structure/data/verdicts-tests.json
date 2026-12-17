@@ -1,0 +1,1105 @@
+{
+  "reviewer": "tests",
+  "verdicts": [
+    {
+      "project": "cron-parser",
+      "index": 52,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value is an exported error-message constant used with toThrow; comparing against the module's own message constant is common practice, so the finding is low-value."
+    },
+    {
+      "project": "cron-parser",
+      "index": 53,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value is an exported error-message constant used with toThrow; comparing against the module's own message constant is common practice, so the finding is low-value."
+    },
+    {
+      "project": "cron-parser",
+      "index": 54,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value is an exported error-message constant used with toThrow; comparing against the module's own message constant is common practice, so the finding is low-value."
+    },
+    {
+      "project": "cron-parser",
+      "index": 55,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value is an exported error-message constant used with toThrow; comparing against the module's own message constant is common practice, so the finding is low-value."
+    },
+    {
+      "project": "cron-parser",
+      "index": 56,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value is an exported error-message constant used with toThrow; comparing against the module's own message constant is common practice, so the finding is low-value."
+    },
+    {
+      "project": "cron-parser",
+      "index": 57,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value is an exported error-message constant used with toThrow; comparing against the module's own message constant is common practice, so the finding is low-value."
+    },
+    {
+      "project": "cron-parser",
+      "index": 58,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value is an exported error-message constant used with toThrow; comparing against the module's own message constant is common practice, so the finding is low-value."
+    },
+    {
+      "project": "neverthrow",
+      "index": 104,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value built with the module's own factory (ok(12) / err(true)); idiomatic for Result libraries."
+    },
+    {
+      "project": "neverthrow",
+      "index": 105,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "err is only called inside an uninvoked vitest.fn callback; its result is not compared with ok(12) — specgate pairs every unit the test calls with every expected name in the test",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 106,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected is errVal._unsafeUnwrapErr() (computed by the implementation) because the test checks pass-through/mapping relative to the original; self-referential by design."
+    },
+    {
+      "project": "neverthrow",
+      "index": 107,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "isErr()'s result is compared with the literal true; the err-derived expected belongs to a different expect in the same test (unit-to-expected pairing is per test, not per assertion)",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 108,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected is errVal._unsafeUnwrapErr() (computed by the implementation) because the test checks pass-through/mapping relative to the original; self-referential by design."
+    },
+    {
+      "project": "neverthrow",
+      "index": 109,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "The receiver is an Err at runtime; Ok#_unsafeUnwrapErr is linked only because the method is called on a Result union type and never runs here",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 110,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "isErr()'s result is compared with the literal true; the err-derived expected belongs to a different expect in the same test (unit-to-expected pairing is per test, not per assertion); also Ok#isErr only links through the Result union and does not run",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 111,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected is errVal._unsafeUnwrapErr() (computed by the implementation) because the test checks pass-through/mapping relative to the original; self-referential by design."
+    },
+    {
+      "project": "neverthrow",
+      "index": 112,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "isErr()'s result is compared with the literal true; the err-derived expected belongs to a different expect in the same test (unit-to-expected pairing is per test, not per assertion)",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 113,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected is errVal._unsafeUnwrapErr() (computed by the implementation) because the test checks pass-through/mapping relative to the original; self-referential by design."
+    },
+    {
+      "project": "neverthrow",
+      "index": 114,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "The receiver is an Err at runtime; Ok#_unsafeUnwrapErr is linked only because the method is called on a Result union type and never runs here",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 115,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "isErr()'s result is compared with the literal true; the err-derived expected belongs to a different expect in the same test (unit-to-expected pairing is per test, not per assertion); also Ok#isErr only links through the Result union and does not run",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 116,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected is errVal._unsafeUnwrapErr() (computed by the implementation) because the test checks pass-through/mapping relative to the original; self-referential by design."
+    },
+    {
+      "project": "neverthrow",
+      "index": 117,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected is errVal._unsafeUnwrapErr() (computed by the implementation) because the test checks pass-through/mapping relative to the original; self-referential by design."
+    },
+    {
+      "project": "neverthrow",
+      "index": 118,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "isErr()'s result is compared with the literal true; the err-derived expected belongs to a different expect in the same test (unit-to-expected pairing is per test, not per assertion)",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 119,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "The receiver is an Err at runtime; Ok#_unsafeUnwrapErr is linked only because the method is called on a Result union type and never runs here",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 120,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "isErr()'s result is compared with the literal true; the err-derived expected belongs to a different expect in the same test (unit-to-expected pairing is per test, not per assertion); also Ok#isErr only links through the Result union and does not run",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 121,
+      "rule": "test-expected-from-impl",
+      "verdict": "real",
+      "note": "Expected value built with the module's own factory (ok(12) / err(true)); idiomatic for Result libraries."
+    },
+    {
+      "project": "neverthrow",
+      "index": 122,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "The value is an Ok at runtime (Err#_unsafeUnwrap is linked through the Result union type and never runs), and the unit result sits in the expected slot (expect args swapped) against independent hello() output",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 123,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "Ok#_unsafeUnwrap's result is the expect argument (actual/expected swapped) and is compared with the test-local hello() output, not with a value from the implementation",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 124,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "The value is an Ok at runtime (Err#_unsafeUnwrap is linked through the Result union type and never runs), and the unit result sits in the expected slot (expect args swapped) against independent hello() output",
+      "extraction": true
+    },
+    {
+      "project": "neverthrow",
+      "index": 125,
+      "rule": "test-expected-from-impl",
+      "verdict": "false",
+      "reason": "Ok#_unsafeUnwrap's result is the expect argument (actual/expected swapped) and is compared with the test-local hello() output, not with a value from the implementation",
+      "extraction": true
+    },
+    {
+      "project": "react-hook-form",
+      "index": 34,
+      "rule": "test-no-assertion",
+      "verdict": "real",
+      "note": "Compile-time type test: it only renders a component to typecheck useWatch's compute signature; 'passes whatever the code does' overstates it (a render crash still fails)."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 68,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts implicitly with screen.getByText(...), which throws when the text is absent, so it does not pass whatever the code does (Testing Library query-as-assertion not recognized)"
+    },
+    {
+      "project": "valibot",
+      "index": 1151,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1132,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 528,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1159,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 417,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1448,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1452,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 943,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1557,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1477,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1554,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 343,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 509,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 812,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 873,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1506,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 125,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 780,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 641,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 732,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 48,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 762,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 823,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 442,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 367,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 938,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1102,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 885,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 293,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 413,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1316,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 401,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1143,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 634,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 874,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1514,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1324,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "valibot",
+      "index": 1346,
+      "rule": "test-no-assertion",
+      "verdict": "false",
+      "reason": "The test asserts through an imported valibot/vitest helper (expectSchemaIssue / expectActionIssue / expectNo*Issue[Async]) that calls expect; specgate follows only functions of the test file",
+      "extraction": true
+    },
+    {
+      "project": "ahooks",
+      "index": 18,
+      "rule": "test-nondeterministic",
+      "verdict": "real"
+    },
+    {
+      "project": "ahooks",
+      "index": 13,
+      "rule": "test-nondeterministic",
+      "verdict": "real"
+    },
+    {
+      "project": "es-toolkit",
+      "index": 62,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 13,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 61,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 38,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 14,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 9,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 54,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 20,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 24,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 55,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 72,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 6,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 34,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 32,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 18,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 78,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 29,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 21,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 65,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 68,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 80,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 26,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 41,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 2,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "The test is it.skip (marked flaky); real timers in a skipped test."
+    },
+    {
+      "project": "express-rate-limit",
+      "index": 6,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 0,
+      "rule": "test-nondeterministic",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 17,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "Math.random() only makes each onChange value distinct; the asserted call count does not depend on it."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 15,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "Math.random() only makes each onChange value distinct; the asserted call count does not depend on it."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 16,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "Math.random() only makes each onChange value distinct; the asserted call count does not depend on it."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 12,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "performance.now() timing in a performance test; read is real."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 45,
+      "rule": "test-nondeterministic",
+      "verdict": "real"
+    },
+    {
+      "project": "valibot",
+      "index": 541,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "valibot",
+      "index": 423,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "valibot",
+      "index": 485,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "valibot",
+      "index": 612,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "valibot",
+      "index": 992,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "valibot",
+      "index": 1009,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "valibot",
+      "index": 1010,
+      "rule": "test-nondeterministic",
+      "verdict": "real",
+      "note": "new Date() is read, but the assertion does not depend on the current time (used as a Date instance or as a relative base); nondeterminism of the outcome is nil, so a lower severity fits."
+    },
+    {
+      "project": "cac",
+      "index": 92,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called directly, but exercised internally by cli.parse() in tests (e.g. 'throw on unknown options')."
+    },
+    {
+      "project": "cac",
+      "index": 47,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 18,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 85,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 79,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called directly, but exercised internally by cli.parse() in tests (e.g. 'throw on unknown options')."
+    },
+    {
+      "project": "cac",
+      "index": 77,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called directly, but exercised internally by cli.parse() in tests (e.g. 'throw on unknown options')."
+    },
+    {
+      "project": "cac",
+      "index": 64,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 23,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 95,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called directly, but exercised internally by cli.parse() in tests (e.g. 'throw on unknown options')."
+    },
+    {
+      "project": "cac",
+      "index": 81,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 70,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 88,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called directly, but exercised internally by cli.parse() in tests (e.g. 'throw on unknown options')."
+    },
+    {
+      "project": "cac",
+      "index": 1,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 45,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called directly, but exercised internally by cli.parse() in tests (e.g. 'throw on unknown options')."
+    },
+    {
+      "project": "cac",
+      "index": 51,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 27,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 13,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cac",
+      "index": 58,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Not called by any in-process test; exercised only via examples/*.ts run as subprocesses in snapshot tests."
+    },
+    {
+      "project": "cron-parser",
+      "index": 26,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "tests/CronExpressionParser.test.ts:359 calls interval[Symbol.iterator]() directly (and :390 iterates with for..of); computed-symbol element-access calls are not linked",
+      "extraction": true
+    },
+    {
+      "project": "cron-parser",
+      "index": 48,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Only called internally by CronFieldCollection#stringify, which is tested."
+    },
+    {
+      "project": "hono",
+      "index": 10,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Tests pass NONCE as a CSP option value to secureHeaders, which invokes it (index.test.ts:417); exercised but never called by the test itself."
+    },
+    {
+      "project": "hono",
+      "index": 0,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "body-limit/index.test.ts:28 and :110 call bodyLimit(...) in beforeEach shared by the tests; calls in setup hooks / describe scope are not linked to tests",
+      "extraction": true
+    },
+    {
+      "project": "hono",
+      "index": 7,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "request-id/index.test.ts:9 calls requestId() in the describe body shared by the tests; calls in setup hooks / describe scope are not linked to tests",
+      "extraction": true
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 26,
+      "rule": "unit-no-test",
+      "verdict": "real"
+    },
+    {
+      "project": "neverthrow",
+      "index": 20,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Tests call orTee only on Err values (Err#orTee is linked)."
+    },
+    {
+      "project": "neverthrow",
+      "index": 99,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Alias const of Result.fromThrowable; tests call Result.fromThrowable and only compare the alias by identity (index.test.ts:535)."
+    },
+    {
+      "project": "neverthrow",
+      "index": 50,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "tests/safe-try.test.ts:247 runs `yield* res` on an Ok inside the generator passed to safeTry, which invokes Ok#[Symbol.iterator] via the iterator protocol; yield* is not treated as a call",
+      "extraction": true
+    },
+    {
+      "project": "react-hook-form",
+      "index": 141,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "Tests render <FormProvider ...> in JSX (e.g. src/__tests__/form.test.tsx); JSX elements are not linked as calls of the component",
+      "extraction": true
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 30,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Internal helper exercised only through useHotkeys keyboard events."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 35,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Internal helper exercised only through useHotkeys keyboard events."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 6,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "Tests render <HotkeysProvider> in JSX and pass it as renderHook wrapper (test/HotkeysProvider.test.tsx:9,19); JSX / component references are not linked",
+      "extraction": true
+    },
+    {
+      "project": "scule",
+      "index": 0,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Only used internally by splitByCase."
+    },
+    {
+      "project": "ufo",
+      "index": 15,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "test/parse.test.ts:194 calls parseHost directly; ufo's tsconfig has module ESNext with no moduleResolution (Classic), so the barrel import \"../src\" does not resolve in specgate's program and no ufo test links to any unit (all 54 tests have calls: [])",
+      "extraction": true
+    },
+    {
+      "project": "ufo",
+      "index": 14,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "No test calls it directly (used internally); note that the project-wide \"../src\" resolution failure would hide a call anyway."
+    },
+    {
+      "project": "ufo",
+      "index": 16,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "test/utilities.test.ts:130 calls stringifyParsedURL directly; ufo's tsconfig has module ESNext with no moduleResolution (Classic), so the barrel import \"../src\" does not resolve in specgate's program and no ufo test links to any unit (all 54 tests have calls: [])",
+      "extraction": true
+    },
+    {
+      "project": "ufo",
+      "index": 19,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "Called only in test/types.test-d.ts (outside tests.include) and internally by getQuery; even if called, the unresolved \"../src\" import would hide it."
+    },
+    {
+      "project": "ufo",
+      "index": 28,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "No test calls it directly (used internally); note that the project-wide \"../src\" resolution failure would hide a call anyway."
+    },
+    {
+      "project": "ufo",
+      "index": 17,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "test/parse.test.ts:286 calls parseFilename directly; ufo's tsconfig has module ESNext with no moduleResolution (Classic), so the barrel import \"../src\" does not resolve in specgate's program and no ufo test links to any unit (all 54 tests have calls: [])",
+      "extraction": true
+    },
+    {
+      "project": "ufo",
+      "index": 13,
+      "rule": "unit-no-test",
+      "verdict": "false",
+      "reason": "test/utilities.test.ts:131 calls parsePath directly; ufo's tsconfig has module ESNext with no moduleResolution (Classic), so the barrel import \"../src\" does not resolve in specgate's program and no ufo test links to any unit (all 54 tests have calls: [])",
+      "extraction": true
+    },
+    {
+      "project": "ufo",
+      "index": 23,
+      "rule": "unit-no-test",
+      "verdict": "real",
+      "note": "No test calls it directly (used internally); note that the project-wide \"../src\" resolution failure would hide a call anyway."
+    }
+  ]
+}

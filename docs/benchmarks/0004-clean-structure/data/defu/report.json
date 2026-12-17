@@ -1,0 +1,737 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T04:19:44.402Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu",
+  "revision": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+  "configHash": "1df3cbc39ced5045",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "createDefu",
+      "kind": "function",
+      "operation": "createDefu",
+      "file": "src/defu.ts",
+      "fileClass": "pure",
+      "line": 49,
+      "endLine": 53,
+      "referencedBy": [],
+      "summary": "ok.custom-merger The `merger` function accepts `obj` (the source object), `key` and `value` (the current value) and returns `true` when it applied a custom merge. ok.sum-example A function created with `createDefu` whose merger adds numbers gives 25 for \"cost\" in `ext({ cost: 15 }, { cost: 10 })`.",
+      "params": [
+        {
+          "name": "merger",
+          "type": "Merger",
+          "optional": true
+        }
+      ],
+      "returns": "DefuFunction",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "match",
+          "expression": "key === \"__proto__\"",
+          "line": 13,
+          "values": [
+            "__proto__"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "key === \"constructor\"",
+          "line": 13,
+          "values": [
+            "constructor"
+          ],
+          "names": []
+        }
+      ],
+      "helperRanges": [
+        {
+          "line": 5,
+          "endLine": 42
+        }
+      ],
+      "implHash": "47502071c6b5465e",
+      "hasDoc": true,
+      "tests": [
+        "test/defu.test.ts:187",
+        "test/defu.test.ts:239"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "3a9dbaf8edcb91b15ee703a2581258f9151351b88c59edb16bd7d2297ba18633"
+    },
+    {
+      "id": "defu",
+      "kind": "function",
+      "operation": "defu",
+      "file": "src/defu.ts",
+      "fileClass": "pure",
+      "line": 64,
+      "endLine": 64,
+      "referencedBy": [],
+      "summary": "ok.nested-defaults \"defu({ a: { b: 2 } }, { a: { b: 1, c: 3 } })\" gives \"{ a: { b: 2, c: 3 } }\". ok.leftmost-priority The leftmost arguments have more priority when assigning defaults. ok.array-concat \"defu({ array: [\"b\", \"c\"] }, { array: [\"a\"] })\" gives \"{ array: [\"b\", \"c\", \"a\"] }\", so array values are concatenated with the object's items first when the default property is defined. ok.no-mutation The `object` and the `defaults` arguments are not modified. ok.skip-nullish Nullish values (`null` and `undefined`) are skipped. ok.skip-proto-keys Assignment of the \"__proto__\" and \"constructor\" keys is skipped to prevent object pollution.",
+      "params": [
+        {
+          "name": "source",
+          "type": "Source | import(\"/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu/src/types\").IgnoredInput",
+          "optional": false
+        },
+        {
+          "name": "defaults",
+          "type": "Defaults",
+          "optional": true
+        }
+      ],
+      "returns": "import(\"/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu/src/types\").Defu<Source, Defaults>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "168667cc8b866735",
+      "hasDoc": true,
+      "tests": [
+        "test/defu.test.ts:10",
+        "test/defu.test.ts:16",
+        "test/defu.test.ts:26",
+        "test/defu.test.ts:34",
+        "test/defu.test.ts:42",
+        "test/defu.test.ts:52",
+        "test/defu.test.ts:61",
+        "test/defu.test.ts:68",
+        "test/defu.test.ts:78",
+        "test/defu.test.ts:84",
+        "test/defu.test.ts:90",
+        "test/defu.test.ts:104",
+        "test/defu.test.ts:119",
+        "test/defu.test.ts:138",
+        "test/defu.test.ts:145",
+        "test/defu.test.ts:165",
+        "test/defu.test.ts:258"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "3e161dc7b6625b5dccb89b893e8fd461f5a0c102117a61c3d2f1999338e0e35e"
+    },
+    {
+      "id": "defuFn",
+      "kind": "function",
+      "operation": "defuFn",
+      "file": "src/defu.ts",
+      "fileClass": "pure",
+      "line": 73,
+      "endLine": 78,
+      "referencedBy": [],
+      "summary": "ok.function-called-with-default If the user provides a function for a key, it is called with the default value instead of being merged. ok.fn-example \"defuFn\" with `ignore` as a filter dropping \"dist\" and `count` as `count + 20`, over defaults `ignore` [\"node_modules\", \"dist\"] and `count` 10, gives `ignore` [\"node_modules\"] and `count` 30. ok.fn-undefined-default If the default value is not defined, the function is not called and is kept as the value.",
+      "params": [
+        {
+          "name": "source",
+          "type": "Source",
+          "optional": false
+        },
+        {
+          "name": "defaults",
+          "type": "Defaults",
+          "optional": true
+        }
+      ],
+      "returns": "import(\"/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu/src/types\").Defu<Source, Defaults>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "e54cfa1593474403",
+      "hasDoc": true,
+      "tests": [
+        "test/defu.test.ts:197"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "45ca3c16c3bf16f56afb9e1d5884634e388db2174802866cac814794fa6ee62f"
+    },
+    {
+      "id": "defuArrayFn",
+      "kind": "function",
+      "operation": "defuArrayFn",
+      "file": "src/defu.ts",
+      "fileClass": "pure",
+      "line": 86,
+      "endLine": 91,
+      "referencedBy": [],
+      "summary": "ok.array-only A function is called only when the value defined in the defaults is an array. ok.array-fn-example \"defuArrayFn\" with `ignore` as a filter dropping \"dist\" over the default [\"node_modules\", \"dist\"] gives `ignore` [\"node_modules\"]. ok.non-array-kept With `count` as a function and the default `count` 10 (not an array), the function is not called and is kept as the value.",
+      "params": [
+        {
+          "name": "source",
+          "type": "Source",
+          "optional": false
+        },
+        {
+          "name": "defaults",
+          "type": "Defaults",
+          "optional": true
+        }
+      ],
+      "returns": "import(\"/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu/src/types\").Defu<Source, Defaults>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "dbc614c49b3f1a05",
+      "hasDoc": true,
+      "tests": [
+        "test/defu.test.ts:219"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "cd8bcfe8e39dac800baedb821204a715257be0d81747f8a65c35163ea0a62c00"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "test/defu.test.ts",
+      "line": 10,
+      "titles": [
+        "defu",
+        "should copy only missing properties defaults"
+      ],
+      "status": "test",
+      "bodyHash": "00f85b28e0e8f3d4",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 16,
+      "titles": [
+        "defu",
+        "should fill in values that are null"
+      ],
+      "status": "test",
+      "bodyHash": "b41a2dda22403ffa",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 26,
+      "titles": [
+        "defu",
+        "should copy nested values"
+      ],
+      "status": "test",
+      "bodyHash": "a87c964268e749d0",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 34,
+      "titles": [
+        "defu",
+        "should concat array values by default"
+      ],
+      "status": "test",
+      "bodyHash": "624ab6f8849f3e37",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 42,
+      "titles": [
+        "defu",
+        "should correctly type differing array values"
+      ],
+      "status": "test",
+      "bodyHash": "a6a729578d6bd2bf",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 52,
+      "titles": [
+        "defu",
+        "should avoid merging objects with custom constructor"
+      ],
+      "status": "test",
+      "bodyHash": "a6dd418c698ae10a",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 61,
+      "titles": [
+        "defu",
+        "should assign date properly"
+      ],
+      "status": "test",
+      "bodyHash": "f4acf16b9885e5c6",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 68,
+      "titles": [
+        "defu",
+        "should correctly merge different object types"
+      ],
+      "status": "test",
+      "bodyHash": "0ddc5b56037761a6",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 78,
+      "titles": [
+        "defu",
+        "should handle non object first param"
+      ],
+      "status": "test",
+      "bodyHash": "f722ec48da820860",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 84,
+      "titles": [
+        "defu",
+        "should handle non object second param"
+      ],
+      "status": "test",
+      "bodyHash": "c85e2fc363274560",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 90,
+      "titles": [
+        "defu",
+        "multi defaults"
+      ],
+      "status": "test",
+      "bodyHash": "a59ea29df475e4a7",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 104,
+      "titles": [
+        "defu",
+        "should not override Object prototype"
+      ],
+      "status": "test",
+      "bodyHash": "082d93ea794151b5",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 119,
+      "titles": [
+        "defu",
+        "should ignore inherited enumerable properties"
+      ],
+      "status": "test",
+      "bodyHash": "452aab45a43269ee",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 138,
+      "titles": [
+        "defu",
+        "should ignore non-object arguments"
+      ],
+      "status": "test",
+      "bodyHash": "57399381cd65ef29",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 145,
+      "titles": [
+        "defu",
+        "should merge types of more than two objects"
+      ],
+      "status": "test",
+      "bodyHash": "37350c6a8fc111f4",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 165,
+      "titles": [
+        "defu",
+        "should allow partials within merge chain"
+      ],
+      "status": "test",
+      "bodyHash": "7cde86a43c869e37",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 187,
+      "titles": [
+        "defu",
+        "custom merger"
+      ],
+      "status": "test",
+      "bodyHash": "566e10d83ac99adf",
+      "calls": [
+        "createDefu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 197,
+      "titles": [
+        "defu",
+        "defuFn()"
+      ],
+      "status": "test",
+      "bodyHash": "da27c2c47d9e60a5",
+      "calls": [
+        "defuFn"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 219,
+      "titles": [
+        "defu",
+        "defuArrayFn()"
+      ],
+      "status": "test",
+      "bodyHash": "962d0115eaf3940e",
+      "calls": [
+        "defuArrayFn"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 239,
+      "titles": [
+        "defu",
+        "custom merger with namespace"
+      ],
+      "status": "test",
+      "bodyHash": "e45fc53088e538ed",
+      "calls": [
+        "createDefu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/defu.test.ts",
+      "line": 258,
+      "titles": [
+        "defu",
+        "works with asterisk-import"
+      ],
+      "status": "test",
+      "bodyHash": "2eec53d41e7560c6",
+      "calls": [
+        "defu"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utils.test.ts",
+      "line": 6,
+      "titles": [
+        "isPlainObject",
+        "plain objects"
+      ],
+      "status": "test",
+      "bodyHash": "bb4600a25a74fdab",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utils.test.ts",
+      "line": 14,
+      "titles": [
+        "isPlainObject",
+        "non plain objects"
+      ],
+      "status": "test",
+      "bodyHash": "7d1e28406ab53be2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-param",
+      "file": "src/defu.ts",
+      "line": 49,
+      "unit": "createDefu",
+      "message": "function createDefu has no @param for parameter \"merger\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/defu.ts",
+      "line": 49,
+      "unit": "createDefu",
+      "message": "function createDefu returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/defu.ts",
+      "line": 64,
+      "unit": "defu",
+      "message": "function defu has no @param for parameter \"source\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/defu.ts",
+      "line": 64,
+      "unit": "defu",
+      "message": "function defu has no @param for parameter \"defaults\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/defu.ts",
+      "line": 64,
+      "unit": "defu",
+      "message": "function defu returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/defu.ts",
+      "line": 73,
+      "unit": "defuFn",
+      "message": "function defuFn has no @param for parameter \"source\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/defu.ts",
+      "line": 73,
+      "unit": "defuFn",
+      "message": "function defuFn has no @param for parameter \"defaults\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/defu.ts",
+      "line": 73,
+      "unit": "defuFn",
+      "message": "function defuFn returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "defuFn: \"currentValue\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/defu.ts",
+      "line": 75,
+      "unit": "defuFn",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-param-mutation",
+      "message": "defuFn: \"object[key] = currentValue(object[key])\" changes the caller's `object`; mutates an argument; return a new value instead",
+      "file": "src/defu.ts",
+      "line": 75,
+      "unit": "defuFn",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/defu.ts",
+      "line": 86,
+      "unit": "defuArrayFn",
+      "message": "function defuArrayFn has no @param for parameter \"source\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/defu.ts",
+      "line": 86,
+      "unit": "defuArrayFn",
+      "message": "function defuArrayFn has no @param for parameter \"defaults\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/defu.ts",
+      "line": 86,
+      "unit": "defuArrayFn",
+      "message": "function defuArrayFn returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "defuArrayFn: \"currentValue\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/defu.ts",
+      "line": 88,
+      "unit": "defuArrayFn",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-param-mutation",
+      "message": "defuArrayFn: \"object[key] = currentValue(object[key])\" changes the caller's `object`; mutates an argument; return a new value instead",
+      "file": "src/defu.ts",
+      "line": 88,
+      "unit": "defuArrayFn",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"isPlainObject non plain objects\" uses new Date(); inject a clock, random source, scheduler or port fake instead",
+      "file": "test/utils.test.ts",
+      "line": 37,
+      "test": "isPlainObject non plain objects",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 4,
+    "unitsWithoutTest": 0,
+    "tests": 23,
+    "testsWithoutUnit": 2,
+    "findings": {
+      "fail": 16,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/defu.ts",
+      "class": "pure"
+    }
+  ]
+}

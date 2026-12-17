@@ -1,0 +1,32 @@
+{
+  "surface": {
+    "include": [
+      "src/middleware/cors/index.ts",
+      "src/middleware/secure-headers/secure-headers.ts",
+      "src/middleware/body-limit/index.ts",
+      "src/middleware/request-id/request-id.ts"
+    ],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": ["src/middleware/{cors,secure-headers,body-limit,request-id}/*.test.ts"],
+    "adapter": "vitest"
+  },
+  "files": {
+    "io": [],
+    "composition": []
+  },
+  "pure": {
+    "allow": {}
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

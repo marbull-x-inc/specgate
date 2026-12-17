@@ -1,0 +1,27 @@
+{
+  "surface": {
+    "include": ["src/parse.ts", "src/query.ts"],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": ["test/**/*.test.ts"],
+    "adapter": "vitest"
+  },
+  "files": {
+    "io": [],
+    "composition": []
+  },
+  "pure": {
+    "allow": {}
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

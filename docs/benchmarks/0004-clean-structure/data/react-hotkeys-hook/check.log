@@ -1,0 +1,82 @@
+specgate check (advisory): 8 units (4 without a test), 144 tests
+  fail 76 · warn 0 · info 0
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:7 property "hotkeys" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:8 property "activeScopes" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:9 property "toggleScope" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:10 property "enableScope" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:11 property "disableScope" of HotkeysContextType has no doc comment; HotkeysContextType is part of the contract of useHotkeysContext
+  ❌ [doc-returns] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:26 function useHotkeysContext returns a value but has no @returns
+  ❌ [unit-no-test] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:39 HotkeysProvider is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-returns] packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx:39 function HotkeysProvider returns a value but has no @returns
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:2 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "(() => { …" runs when the module is imported; keeps state in the module; pass state through parameters and results
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:3 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "document" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:4 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "document.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:13 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "document.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:23 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "window" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:24 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "window.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:25 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "currentlyPressedKeys.clear()" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:28 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "window.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:29 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "currentlyPressedKeys.clear()" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:32 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "window.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-timer] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:34 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "setTimeout" schedules work on a timer; receive a scheduler port as a parameter
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:35 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "currentlyPressedKeys.clear()" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:40 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "document" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:41 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "document.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:42 packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts: "currentlyPressedKeys.clear()" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [unit-no-test] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:50 isReadonlyArray is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:50 function isReadonlyArray has no doc comment; write one with a summary
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:50 function isReadonlyArray has no @param for parameter "value"
+  ❌ [doc-returns] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:50 function isReadonlyArray returns a value but has no @returns
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:59 function isHotkeyPressed has no @param for parameter "key"
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:59 function isHotkeyPressed has no @param for parameter "delimiter"
+  ❌ [doc-returns] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:59 function isHotkeyPressed returns a value but has no @returns
+  ❌ [unit-no-test] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:65 pushToCurrentlyPressedKeys is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:65 function pushToCurrentlyPressedKeys has no doc comment; write one with a summary
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:65 function pushToCurrentlyPressedKeys has no @param for parameter "key"
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:76 pushToCurrentlyPressedKeys: "currentlyPressedKeys.delete(key.toLowerCase())" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:82 pushToCurrentlyPressedKeys: "currentlyPressedKeys.add(hotkey.toLowerCase())" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [unit-no-test] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:86 removeFromCurrentlyPressedKeys is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:86 function removeFromCurrentlyPressedKeys has no doc comment; write one with a summary
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:86 function removeFromCurrentlyPressedKeys has no @param for parameter "key"
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:95 removeFromCurrentlyPressedKeys: "currentlyPressedKeys.clear()" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [pure-module-state] packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:98 removeFromCurrentlyPressedKeys: "currentlyPressedKeys.delete(hotkey.toLowerCase())" changes the module-level `currentlyPressedKeys`; keeps state in the module; pass state through parameters and results
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:57 property "enabled" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:59 property "enableOnFormTags" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:61 property "enableOnContentEditable" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:63 property "ignoreEventWhen" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:65 property "splitKey" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:67 property "delimiter" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:69 property "scopes" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:71 property "keyup" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:73 property "keydown" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:75 property "preventDefault" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:77 property "description" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:79 property "document" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:81 property "ignoreModifiers" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:83 property "eventListenerOptions" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:85 property "useKey" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:87 property "sequenceTimeoutMs" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:89 property "sequenceSplitKey" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [doc-type-property] packages/react-hotkeys-hook/src/lib/types.ts:91 property "metadata" of Options has no doc comment; Options is part of the contract of useHotkeys
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:23 packages/react-hotkeys-hook/src/lib/useHotkeys.ts: "window" performs I/O through a global; receive a port as a parameter
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:48 function useHotkeys has no @param for parameter "keys"
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:48 function useHotkeys has no @param for parameter "callback"
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:48 function useHotkeys has no @param for parameter "options"
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:48 function useHotkeys has no @param for parameter "dependencies"
+  ❌ [doc-returns] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:48 function useHotkeys returns a value but has no @returns
+  ❌ [pure-log] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:131 useHotkeys: "console.warn" logs; return the information and log it in an io file
+  ❌ [pure-timer] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:148 useHotkeys: "setTimeout" schedules work on a timer; receive a scheduler port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/useHotkeys.ts:238 useHotkeys: "document" performs I/O through a global; receive a port as a parameter
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts:12 function useRecordHotkeys has no @param for parameter "useKey"
+  ❌ [doc-param] packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts:12 function useRecordHotkeys has no @param for parameter "blacklist"
+  ❌ [doc-returns] packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts:12 function useRecordHotkeys returns a value but has no @returns
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts:63 useRecordHotkeys: "document" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts:64 useRecordHotkeys: "document.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts:67 useRecordHotkeys: "document.removeEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [test-nondeterministic] packages/react-hotkeys-hook/src/test/isHotkeyPressed.test.tsx:180 "Should clear pressed hotkeys when contextmenu opens" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-no-assertion] packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:505 "should handle component unmount during sequence detection" calls no expect, assert or fc.assert; it passes whatever the code does
+  ❌ [test-no-assertion] packages/react-hotkeys-hook/src/test/useHotkeys.test.tsx:1171 "should trigger when used in portals" calls no expect, assert or fc.assert; it passes whatever the code does
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hotkeys-hook/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hotkeys-hook/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/react-hotkeys-hook/.specgate-0004/report.sarif

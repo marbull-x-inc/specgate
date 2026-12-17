@@ -1,0 +1,104 @@
+specgate check (advisory): 28 units (21 without a test), 19 tests
+  fail 98 · warn 0 · info 0
+  ❌ [pure-package] src/cac.ts:1 src/cac.ts imports a value from "mri", which pure.allow does not list; add it if it performs no I/O, or move that code to an io file
+  ❌ [unit-no-test] src/cac.ts:69 CAC#usage is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/cac.ts:69 method CAC#usage has no @param for parameter "text"
+  ❌ [doc-returns] src/cac.ts:69 method CAC#usage returns a value but has no @returns
+  ❌ [doc-param] src/cac.ts:83 method CAC#command has no @param for parameter "rawName"
+  ❌ [doc-param] src/cac.ts:83 method CAC#command has no @param for parameter "description"
+  ❌ [doc-param] src/cac.ts:83 method CAC#command has no @param for parameter "config"
+  ❌ [doc-returns] src/cac.ts:83 method CAC#command returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/cac.ts:90 CAC#command: "this.commands.push(command)" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-param] src/cac.ts:106 method CAC#option has no @param for parameter "rawName"
+  ❌ [doc-param] src/cac.ts:106 method CAC#option has no @param for parameter "description"
+  ❌ [doc-param] src/cac.ts:106 method CAC#option has no @param for parameter "config"
+  ❌ [doc-returns] src/cac.ts:106 method CAC#option returns a value but has no @returns
+  ❌ [unit-no-test] src/cac.ts:117 CAC#help is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/cac.ts:117 method CAC#help has no @param for parameter "callback"
+  ❌ [doc-returns] src/cac.ts:117 method CAC#help returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/cac.ts:119 CAC#help: "this.globalCommand.helpCallback = callback" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/cac.ts:120 CAC#help: "this.showHelpOnExit = true" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/cac.ts:131 CAC#version is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/cac.ts:131 method CAC#version has no @param for parameter "version"
+  ❌ [doc-param] src/cac.ts:131 method CAC#version has no @param for parameter "customFlags"
+  ❌ [doc-returns] src/cac.ts:131 method CAC#version returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/cac.ts:133 CAC#version: "this.showVersionOnExit = true" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/cac.ts:142 CAC#example is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/cac.ts:142 method CAC#example has no @param for parameter "example"
+  ❌ [doc-returns] src/cac.ts:142 method CAC#example returns a value but has no @returns
+  ❌ [doc-throws] src/cac.ts:147 CAC#outputHelp can throw "RangeError" but no @throws {@link RangeError} names it
+  ❌ [unit-no-test] src/cac.ts:154 CAC#outputHelp is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [unit-no-test] src/cac.ts:166 CAC#outputVersion is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [pure-instance-mutation] src/cac.ts:175 src/cac.ts: "this.args = args" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/cac.ts:176 src/cac.ts: "this.options = options" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/cac.ts:178 src/cac.ts: "this.matchedCommand = matchedCommand" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/cac.ts:181 src/cac.ts: "this.matchedCommandName = matchedCommandName" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/cac.ts:186 CAC#unsetMatchedCommand is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/cac.ts:186 method CAC#unsetMatchedCommand has no doc comment; write one with a summary
+  ❌ [pure-instance-mutation] src/cac.ts:187 CAC#unsetMatchedCommand: "this.matchedCommand = undefined" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/cac.ts:188 CAC#unsetMatchedCommand: "this.matchedCommandName = undefined" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-throws] src/cac.ts:191 CAC#parse can throw "CACError" but no @throws {@link CACError} names it
+  ❌ [doc-throws] src/cac.ts:191 CAC#parse can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/cac.ts:191 CAC#parse can throw "RangeError" but no @throws {@link RangeError} names it
+  ❌ [doc-param] src/cac.ts:198 method CAC#parse has no @param for parameter "argv"
+  ❌ [doc-returns] src/cac.ts:198 method CAC#parse returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/cac.ts:217 CAC#parse: "this.rawArgs = argv" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/cac.ts:219 CAC#parse: "this.name = argv[1] ? getFileName(argv[1]) : 'cli'" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-throws] src/cac.ts:366 CAC#runMatchedCommand can throw "CACError" but no @throws {@link CACError} names it
+  ❌ [unit-no-test] src/cac.ts:369 CAC#runMatchedCommand is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-returns] src/cac.ts:369 method CAC#runMatchedCommand returns a value but has no @returns
+  ❌ [unit-no-test] src/command.ts:71 Command#usage is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/command.ts:71 method Command#usage has no @param for parameter "text"
+  ❌ [doc-returns] src/command.ts:71 method Command#usage returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:72 Command#usage: "this.usageText = text" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/command.ts:80 Command#allowUnknownOptions is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-returns] src/command.ts:80 method Command#allowUnknownOptions returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:81 Command#allowUnknownOptions: "this.config.allowUnknownOptions = true" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/command.ts:85 Command#ignoreOptionDefaultValue is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/command.ts:85 method Command#ignoreOptionDefaultValue has no doc comment; write one with a summary
+  ❌ [doc-returns] src/command.ts:85 method Command#ignoreOptionDefaultValue returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:86 Command#ignoreOptionDefaultValue: "this.config.ignoreOptionDefaultValue = true" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/command.ts:90 Command#version is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/command.ts:90 method Command#version has no doc comment; write one with a summary
+  ❌ [doc-param] src/command.ts:90 method Command#version has no @param for parameter "version"
+  ❌ [doc-param] src/command.ts:90 method Command#version has no @param for parameter "customFlags"
+  ❌ [doc-returns] src/command.ts:90 method Command#version returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:91 Command#version: "this.versionNumber = version" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/command.ts:100 Command#example is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/command.ts:100 method Command#example has no @param for parameter "example"
+  ❌ [doc-returns] src/command.ts:100 method Command#example returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:101 Command#example: "this.examples.push(example)" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-returns] src/command.ts:113 method Command#option returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:115 Command#option: "this.options.push(option)" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/command.ts:123 Command#alias is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/command.ts:123 method Command#alias has no @param for parameter "name"
+  ❌ [doc-returns] src/command.ts:123 method Command#alias returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:124 Command#alias: "this.aliasNames.push(name)" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-param] src/command.ts:132 method Command#action has no @param for parameter "callback"
+  ❌ [doc-returns] src/command.ts:132 method Command#action returns a value but has no @returns
+  ❌ [pure-instance-mutation] src/command.ts:133 Command#action: "this.commandAction = callback" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/command.ts:141 Command#isMatched is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-returns] src/command.ts:141 method Command#isMatched returns a value but has no @returns
+  ❌ [unit-no-test] src/command.ts:157 Command#hasOption is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-returns] src/command.ts:157 method Command#hasOption returns a value but has no @returns; it must name `undefined`
+  ❌ [unit-no-test] src/command.ts:164 Command#outputHelp is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/command.ts:164 method Command#outputHelp has no doc comment; write one with a summary
+  ❌ [doc-throws] src/command.ts:164 Command#outputHelp can throw "RangeError" but no @throws {@link RangeError} names it
+  ❌ [pure-log] src/command.ts:260 Command#outputHelp: "console.info" logs; return the information and log it in an io file
+  ❌ [unit-no-test] src/command.ts:271 Command#outputVersion is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/command.ts:271 method Command#outputVersion has no doc comment; write one with a summary
+  ❌ [pure-log] src/command.ts:275 Command#outputVersion: "console.info" logs; return the information and log it in an io file
+  ❌ [unit-no-test] src/command.ts:279 Command#checkRequiredArgs is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/command.ts:279 method Command#checkRequiredArgs has no doc comment; write one with a summary
+  ❌ [doc-throws] src/command.ts:279 Command#checkRequiredArgs can throw "CACError" but no @throws {@link CACError} names it
+  ❌ [doc-throws] src/command.ts:289 Command#checkUnknownOptions can throw "CACError" but no @throws {@link CACError} names it
+  ❌ [unit-no-test] src/command.ts:294 Command#checkUnknownOptions is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-throws] src/command.ts:312 Command#checkOptionValue can throw "CACError" but no @throws {@link CACError} names it
+  ❌ [doc-throws] src/command.ts:332 Command#checkUnusedArgs can throw "CACError" but no @throws {@link CACError} names it
+  ❌ [unit-no-test] src/command.ts:335 Command#checkUnusedArgs is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/index.ts:9 the doc comment of function cac has no summary; start it with what the function does
+  ❌ [doc-returns] src/index.ts:9 function cac returns a value but has no @returns
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/cac/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/cac/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/cac/.specgate-0004/report.sarif

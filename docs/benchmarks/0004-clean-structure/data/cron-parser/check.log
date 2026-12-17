@@ -1,0 +1,74 @@
+specgate check (advisory): 19 units (2 without a test), 357 tests
+  fail 59 · warn 9 · info 0
+  ❌ [doc-type-property] src/CronExpression.ts:6 property "currentDate" of CronExpressionOptions has no doc comment; CronExpressionOptions is part of the contract of CronExpression#fieldsToExpression
+  ❌ [doc-type-property] src/CronExpression.ts:7 property "endDate" of CronExpressionOptions has no doc comment; CronExpressionOptions is part of the contract of CronExpression#fieldsToExpression
+  ❌ [doc-type-property] src/CronExpression.ts:8 property "startDate" of CronExpressionOptions has no doc comment; CronExpressionOptions is part of the contract of CronExpression#fieldsToExpression
+  ❌ [doc-type-property] src/CronExpression.ts:9 property "tz" of CronExpressionOptions has no doc comment; CronExpressionOptions is part of the contract of CronExpression#fieldsToExpression
+  ❌ [doc-type-property] src/CronExpression.ts:10 property "expression" of CronExpressionOptions has no doc comment; CronExpressionOptions is part of the contract of CronExpression#fieldsToExpression
+  ❌ [doc-type-property] src/CronExpression.ts:11 property "hashSeed" of CronExpressionOptions has no doc comment; CronExpressionOptions is part of the contract of CronExpression#fieldsToExpression
+  ❌ [doc-type-property] src/CronExpression.ts:12 property "strict" of CronExpressionOptions has no doc comment; CronExpressionOptions is part of the contract of CronExpression#fieldsToExpression
+  ❌ [doc-throws] src/CronExpression.ts:80 CronExpression#fieldsToExpression can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/CronExpression.ts:80 CronExpression#fieldsToExpression can throw "function valueOf() { [native code] }" but no @throws {@link function valueOf() { [native code] }} names it
+  ❌ [pure-instance-mutation] src/CronExpression.ts:140 src/CronExpression.ts: "this.#dstTransitionDayKey = key" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/CronExpression.ts:141 src/CronExpression.ts: "this.#isDstTransitionDay = startOfDay.getUTCOffset() !== endOfDay.getUTCOffset()" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-throws] src/CronExpression.ts:229 CronExpression#next can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/CronExpression.ts:229 CronExpression#next can throw "function valueOf() { [native code] }" but no @throws {@link function valueOf() { [native code] }} names it
+  ❌ [doc-throws] src/CronExpression.ts:241 CronExpression#prev can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/CronExpression.ts:241 CronExpression#prev can throw "function valueOf() { [native code] }" but no @throws {@link function valueOf() { [native code] }} names it
+  ❌ [pure-instance-mutation] src/CronExpression.ts:266 CronExpression#hasNext: "this.#currentDate = current" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [pure-instance-mutation] src/CronExpression.ts:285 CronExpression#hasPrev: "this.#currentDate = current" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-param] src/CronExpression.ts:297 method CronExpression#take has no @param for parameter "limit"
+  ❌ [doc-param] src/CronExpression.ts:297 method CronExpression#take documents @param "steps", but has no parameter of that name
+  ❌ [doc-throws] src/CronExpression.ts:319 CronExpression#reset can throw "Error" but no @throws {@link Error} names it
+  ❌ [pure-instance-mutation] src/CronExpression.ts:326 CronExpression#reset: "this.#currentDate = newDate ? new CronDate(newDate, this.#tz) : this.#initialDate" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [doc-throws] src/CronExpression.ts:329 CronExpression#stringify can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/CronExpression.ts:341 CronExpression#includesDate can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/CronExpression.ts:368 CronExpression#toString can throw "Error" but no @throws {@link Error} names it
+  ❌ [pure-param-mutation] src/CronExpression.ts:458 src/CronExpression.ts: "currentDate.dstEnd = null" changes the caller's `currentDate`; mutates an argument; return a new value instead
+  ❌ [pure-instance-mutation] src/CronExpression.ts:572 src/CronExpression.ts: "this.#currentDate = currentDate" changes the instance outside its constructor; mutates the instance; return a new instance or value instead
+  ❌ [unit-no-test] src/CronExpression.ts:583 CronExpression#[Symbol.iterator] is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-throws] src/CronExpressionParser.ts:96 CronExpressionParser#parse can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/CronExpressionParser.ts:96 CronExpressionParser#parse can throw "function valueOf() { [native code] }" but no @throws {@link function valueOf() { [native code] }} names it
+  ❌ [doc-param] src/CronExpressionParser.ts:113 method CronExpressionParser#parse documents @param "", but has no parameter of that name
+  ❌ [doc-type-property] src/CronFieldCollection.ts:15 property "start" of FieldRange has no doc comment; FieldRange is part of the contract of CronFieldCollection#compactField
+  ❌ [doc-type-property] src/CronFieldCollection.ts:16 property "count" of FieldRange has no doc comment; FieldRange is part of the contract of CronFieldCollection#compactField
+  ❌ [doc-type-property] src/CronFieldCollection.ts:17 property "end" of FieldRange has no doc comment; FieldRange is part of the contract of CronFieldCollection#compactField
+  ❌ [doc-type-property] src/CronFieldCollection.ts:18 property "step" of FieldRange has no doc comment; FieldRange is part of the contract of CronFieldCollection#compactField
+  ❌ [doc-type-property] src/CronFieldCollection.ts:31 property "second" of CronFieldOverride has no doc comment; CronFieldOverride is part of the contract of CronFieldCollection#from
+  ❌ [doc-type-property] src/CronFieldCollection.ts:32 property "minute" of CronFieldOverride has no doc comment; CronFieldOverride is part of the contract of CronFieldCollection#from
+  ❌ [doc-type-property] src/CronFieldCollection.ts:33 property "hour" of CronFieldOverride has no doc comment; CronFieldOverride is part of the contract of CronFieldCollection#from
+  ❌ [doc-type-property] src/CronFieldCollection.ts:34 property "dayOfMonth" of CronFieldOverride has no doc comment; CronFieldOverride is part of the contract of CronFieldCollection#from
+  ❌ [doc-type-property] src/CronFieldCollection.ts:35 property "month" of CronFieldOverride has no doc comment; CronFieldOverride is part of the contract of CronFieldCollection#from
+  ❌ [doc-type-property] src/CronFieldCollection.ts:36 property "dayOfWeek" of CronFieldOverride has no doc comment; CronFieldOverride is part of the contract of CronFieldCollection#from
+  ❌ [doc-type-property] src/CronFieldCollection.ts:40 property "second" of SerializedCronFields has no doc comment; SerializedCronFields is part of the contract of CronFieldCollection#serialize
+  ❌ [doc-type-property] src/CronFieldCollection.ts:41 property "minute" of SerializedCronFields has no doc comment; SerializedCronFields is part of the contract of CronFieldCollection#serialize
+  ❌ [doc-type-property] src/CronFieldCollection.ts:42 property "hour" of SerializedCronFields has no doc comment; SerializedCronFields is part of the contract of CronFieldCollection#serialize
+  ❌ [doc-type-property] src/CronFieldCollection.ts:43 property "dayOfMonth" of SerializedCronFields has no doc comment; SerializedCronFields is part of the contract of CronFieldCollection#serialize
+  ❌ [doc-type-property] src/CronFieldCollection.ts:44 property "month" of SerializedCronFields has no doc comment; SerializedCronFields is part of the contract of CronFieldCollection#serialize
+  ❌ [doc-type-property] src/CronFieldCollection.ts:45 property "dayOfWeek" of SerializedCronFields has no doc comment; SerializedCronFields is part of the contract of CronFieldCollection#serialize
+  ❌ [doc-throws] src/CronFieldCollection.ts:60 CronFieldCollection#from can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/CronFieldCollection.ts:382 CronFieldCollection#stringifyField can throw "Error" but no @throws {@link Error} names it
+  ❌ [unit-no-test] src/CronFieldCollection.ts:388 CronFieldCollection#stringifyField is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-throws] src/CronFieldCollection.ts:418 CronFieldCollection#stringify can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-io-file] src/CronFileParser.ts:1 src/CronFileParser.ts is an io file without a @packageDocumentation comment; say what it connects to
+  ❌ [test-nondeterministic] tests/CronDate.test.ts:381 "CronDate parse cron date formats with local timezone undefined date" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-expected-from-impl] tests/CronExpression.test.ts:345 "CronExpression next schedule bounds validation should throw an error if the current date is after end date" compares CronExpression#next against TIME_SPAN_OUT_OF_BOUNDS_ERROR_MESSAGE from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/CronExpression.test.ts:354 "CronExpression next schedule bounds validation should throw an error if the current date is before start date" compares CronExpression#prev against TIME_SPAN_OUT_OF_BOUNDS_ERROR_MESSAGE from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/CronExpression.test.ts:363 "CronExpression next schedule bounds validation should throw when the previous occurrence would land inside a sub-second start date" compares CronExpression#prev against TIME_SPAN_OUT_OF_BOUNDS_ERROR_MESSAGE from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/CronExpression.test.ts:373 "CronExpression next schedule bounds validation should throw when no occurrence exists within the loop limit" compares CronExpression#next against LOOPS_LIMIT_EXCEEDED_ERROR_MESSAGE from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/CronExpressionParser.test.ts:1327 "CronExpressionParser the Unix epoch as a date option endDate: 0 is applied as the upper bound" compares CronExpression#next against TIME_SPAN_OUT_OF_BOUNDS_ERROR_MESSAGE from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/CronExpressionParser.test.ts:1478 "CronExpressionParser timezones and DST tests It works on DST start" compares CronExpression#next against TIME_SPAN_OUT_OF_BOUNDS_ERROR_MESSAGE from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/CronExpressionParser.test.ts:1643 "CronExpressionParser timezones and DST tests works on DST end 2016-10-30 00:00:01 - 0 * * * * DST offset via ISO 8601 format" compares CronExpression#next against TIME_SPAN_OUT_OF_BOUNDS_ERROR_MESSAGE from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:104 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:104 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:104 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:104 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:104 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:104 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:104 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:105 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/CronExpressionParser.ts:105 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/cron-parser/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/cron-parser/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/cron-parser/.specgate-0004/report.sarif

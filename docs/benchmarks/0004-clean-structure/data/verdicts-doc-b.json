@@ -1,0 +1,748 @@
+{
+  "reviewer": "doc-b",
+  "verdicts": [
+    {
+      "project": "cron-parser",
+      "index": 50,
+      "rule": "doc-io-file",
+      "verdict": "real",
+      "reason": "src/CronFileParser.ts reads files with require('fs') / require('fs/promises') and has no @packageDocumentation comment."
+    },
+    {
+      "project": "express-rate-limit",
+      "index": 0,
+      "rule": "doc-io-file",
+      "verdict": "config",
+      "reason": "ip-key-generator.ts is io only because the mechanical files.io rule matched its `import { isIPv6 } from 'node:net'`; isIPv6 is a pure string check and the file performs no I/O."
+    },
+    {
+      "project": "express-rate-limit",
+      "index": 1,
+      "rule": "doc-io-file",
+      "verdict": "real",
+      "reason": "rate-limit.ts (Express middleware talking to a store, writing headers) has only // header comments, no @packageDocumentation."
+    },
+    {
+      "project": "cac",
+      "index": 26,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The only RangeError source is ' '.repeat(length - str.length) in padRight (utils.ts:93), guarded by str.length >= length and fed the longest name length, so the count is always a positive finite integer; the built-in table treats string.repeat as always throwing regardless of its argument."
+    },
+    {
+      "project": "cac",
+      "index": 37,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "parse -> runMatchedCommand -> Command#check* throw new CACError (command.ts:283-345); parse has no @throws."
+    },
+    {
+      "project": "cac",
+      "index": 38,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "parse throws new Error at cac.ts:210 when no argv is available; no @throws."
+    },
+    {
+      "project": "cac",
+      "index": 39,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "RangeError reaches parse only via outputHelp -> padRight's ' '.repeat, whose count is guarded positive (utils.ts:93); built-in table is argument-insensitive."
+    },
+    {
+      "project": "cac",
+      "index": 44,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "runMatchedCommand calls checkUnknownOptions/checkOptionValue/checkRequiredArgs/checkUnusedArgs, which throw CACError."
+    },
+    {
+      "project": "cac",
+      "index": 83,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The only RangeError source is ' '.repeat(length - str.length) in padRight (utils.ts:93), guarded by str.length >= length and fed the longest name length, so the count is always a positive finite integer; the built-in table treats string.repeat as always throwing regardless of its argument."
+    },
+    {
+      "project": "cac",
+      "index": 90,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "The method body throws new CACError and its doc has no @throws."
+    },
+    {
+      "project": "cac",
+      "index": 91,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "The method body throws new CACError and its doc has no @throws."
+    },
+    {
+      "project": "cac",
+      "index": 93,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "The method body throws new CACError and its doc has no @throws."
+    },
+    {
+      "project": "cac",
+      "index": 94,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "The method body throws new CACError and its doc has no @throws."
+    },
+    {
+      "project": "cron-parser",
+      "index": 7,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "fieldsToExpression -> new CronExpression -> new CronDate, which throws new Error on an invalid timestamp (CronDate.ts:60)."
+    },
+    {
+      "project": "cron-parser",
+      "index": 8,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The error name \"function valueOf() { [native code] }\" comes from packageThrows looking up allowance.throws['valueOf'] (luxon DateTime#valueOf call, CronDate.ts:363) on a plain object, which returns Object.prototype.valueOf; no such error exists."
+    },
+    {
+      "project": "cron-parser",
+      "index": 11,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "next -> #findSchedule throws Error (time span / loop limit, CronExpression.ts:511-569); next has no @throws."
+    },
+    {
+      "project": "cron-parser",
+      "index": 12,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The error name \"function valueOf() { [native code] }\" comes from packageThrows looking up allowance.throws['valueOf'] (luxon DateTime#valueOf call, CronDate.ts:363) on a plain object, which returns Object.prototype.valueOf; no such error exists."
+    },
+    {
+      "project": "cron-parser",
+      "index": 13,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "prev -> #findSchedule(true) throws Error; prev has no @throws."
+    },
+    {
+      "project": "cron-parser",
+      "index": 14,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The error name \"function valueOf() { [native code] }\" comes from packageThrows looking up allowance.throws['valueOf'] (luxon DateTime#valueOf call, CronDate.ts:363) on a plain object, which returns Object.prototype.valueOf; no such error exists."
+    },
+    {
+      "project": "cron-parser",
+      "index": 19,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "reset(newDate) calls new CronDate, which throws Error on an invalid date."
+    },
+    {
+      "project": "cron-parser",
+      "index": 21,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "stringify -> CronFieldCollection#stringify -> stringifyField -> #handleMultipleRanges throws Error ('Unexpected range ...').",
+      "note": "The throws are defensive branches marked istanbul ignore and practically unreachable; a fail-severity finding here asks to document an impossible error."
+    },
+    {
+      "project": "cron-parser",
+      "index": 22,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "includesDate calls new CronDate(date, tz), which throws Error on an invalid date."
+    },
+    {
+      "project": "cron-parser",
+      "index": 23,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "toString -> stringify(true) reaches the throw new Error branches of #handleMultipleRanges.",
+      "note": "Same defensive, practically unreachable throws as stringify."
+    },
+    {
+      "project": "cron-parser",
+      "index": 27,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "parse throws new Error on invalid expressions (CronExpressionParser.ts:122-600); its JSDoc has no @throws."
+    },
+    {
+      "project": "cron-parser",
+      "index": 28,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The error name \"function valueOf() { [native code] }\" comes from packageThrows looking up allowance.throws['valueOf'] (luxon DateTime#valueOf call, CronDate.ts:363) on a plain object, which returns Object.prototype.valueOf; no such error exists."
+    },
+    {
+      "project": "cron-parser",
+      "index": 46,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "from -> new CronFieldCollection, whose constructor throws Error on validation failure (CronFieldCollection.ts:145-168)."
+    },
+    {
+      "project": "cron-parser",
+      "index": 47,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "stringifyField -> #handleMultipleRanges contains throw new Error branches.",
+      "note": "Defensive istanbul-ignored throws."
+    },
+    {
+      "project": "cron-parser",
+      "index": 49,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "stringify calls stringifyField, which reaches the throw new Error branches.",
+      "note": "Defensive istanbul-ignored throws."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 94,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "trim -> trimStart/trimEnd throw new Error when chars is a string of length != 1; trim has no @throws."
+    },
+    {
+      "project": "jotai",
+      "index": 16,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The throw new Error is inside the write callback passed to atom(); it runs when the atom is written, not when atomWithRefresh is called, but the scan treats every function argument of a call as running at the call."
+    },
+    {
+      "project": "ms",
+      "index": 1,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "ms's doc has `@throws Error if value is not a non-empty string or a number`; the parser only reads a leading {@link X} so a plain-text/JSDoc-style @throws naming Error is not seen.",
+      "note": "If the {@link} form is intended as the only accepted form, the message should say the existing @throws is in the wrong form instead of saying none names it."
+    },
+    {
+      "project": "ms",
+      "index": 2,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "parse throws new Error on invalid input (index.ts:69, 155); no @throws."
+    },
+    {
+      "project": "ms",
+      "index": 3,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "parseStrict calls parse, which throws Error; no @throws."
+    },
+    {
+      "project": "ms",
+      "index": 4,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "format throws new Error for a non-finite number; no @throws."
+    },
+    {
+      "project": "neverthrow",
+      "index": 88,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The throw is inside a generator function expression; calling safeUnwrap only creates the generator, the error is thrown when a consumer iterates it, so it cannot leave safeUnwrap itself (generator semantics not handled)."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 129,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The only RangeError source is new Array(data.length) in cloneObject (utils/cloneObject.ts:27), where data is an array so its length is always a valid array length; the built-in table counts any one-argument new Array as throwing."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 132,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The only RangeError source is new Array(data.length) in cloneObject (utils/cloneObject.ts:27), where data is an array so its length is always a valid array length; the built-in table counts any one-argument new Array as throwing."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 135,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The only RangeError source is new Array(data.length) in cloneObject (utils/cloneObject.ts:27), where data is an array so its length is always a valid array length; the built-in table counts any one-argument new Array as throwing."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 145,
+      "rule": "doc-throws",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The only RangeError source is new Array(data.length) in cloneObject (utils/cloneObject.ts:27), where data is an array so its length is always a valid array length; the built-in table counts any one-argument new Array as throwing."
+    },
+    {
+      "project": "ufo",
+      "index": 22,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "encodeQueryItem -> encodeQueryKey/encodeQueryValue -> encode -> encodeURI, which throws URIError on lone surrogates; no @throws."
+    },
+    {
+      "project": "ufo",
+      "index": 27,
+      "rule": "doc-throws",
+      "verdict": "real",
+      "reason": "stringifyQuery -> encodeQueryItem -> encodeURI, which throws URIError on lone surrogates."
+    },
+    {
+      "project": "ahooks",
+      "index": 1,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "ahooks",
+      "index": 6,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "cron-parser",
+      "index": 39,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "cron-parser",
+      "index": 6,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "cron-parser",
+      "index": 32,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "cron-parser",
+      "index": 5,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "cron-parser",
+      "index": 41,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "cron-parser",
+      "index": 2,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "hono",
+      "index": 6,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "jotai",
+      "index": 23,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "AsyncStorage.removeItem has no doc comment; AsyncStorage is the return type of a createJSONStorage overload.",
+      "note": "createJSONStorage reads window.localStorage, so calling it pure is questionable, but files.io follows the import-line rule."
+    },
+    {
+      "project": "jotai",
+      "index": 5,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "jotai",
+      "index": 21,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "AsyncStorage.getItem has no doc comment; AsyncStorage is the return type of a createJSONStorage overload."
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 2,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 8,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 16,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 5,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 88,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 91,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 125,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 122,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 119,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 112,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 116,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 128,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 83,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 89,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 87,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 97,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 93,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 45,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "Only a // line comment precedes the property, not a doc comment; Options is a parameter of useHotkeys.",
+      "note": "The property is documented with a // comment; the message could say a // comment does not count."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 55,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "Only a // line comment precedes the property, not a doc comment; Options is a parameter of useHotkeys.",
+      "note": "Documented with a // comment; message could say // comments do not count."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 57,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "Only a // line comment precedes the property, not a doc comment; Options is a parameter of useHotkeys.",
+      "note": "Documented with a // comment; message could say // comments do not count."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 1,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 53,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "Only a // line comment precedes the property, not a doc comment; Options is a parameter of useHotkeys.",
+      "note": "Documented with a // comment; message could say // comments do not count."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 47,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "Only a // line comment precedes the property, not a doc comment; Options is a parameter of useHotkeys.",
+      "note": "Documented with a // comment; message could say // comments do not count."
+    },
+    {
+      "project": "ufo",
+      "index": 11,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "ufo",
+      "index": 8,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "ufo",
+      "index": 1,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "zustand",
+      "index": 14,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "zustand",
+      "index": 2,
+      "rule": "doc-type-property",
+      "verdict": "real",
+      "reason": "The property declaration has no /** */ doc comment and the type is a parameter or return type of the cited unit in a file classified pure."
+    },
+    {
+      "project": "cron-parser",
+      "index": 59,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 60,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 61,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 62,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 63,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 64,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 65,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 66,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "cron-parser",
+      "index": 67,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' is in quoted cron aliases (\"@yearly\", \"@weekdays\", ...) inside a @guarantee line that the benchmark's guarantee patch added; the project's own comment does not contain it.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 96,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 97,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 98,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 99,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 100,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 101,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 102,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 103,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "es-toolkit",
+      "index": 104,
+      "rule": "tsdoc-syntax",
+      "verdict": "config",
+      "reason": "The '@' (user@domain.com, !!@@hello@@!!, [\"!\", \"@\"]) is inside a @guarantee line added by the benchmark's guarantee patch, not the project's own doc text.",
+      "note": "Should be dropped like the findings from the patch's removed tags."
+    },
+    {
+      "project": "express-rate-limit",
+      "index": 7,
+      "rule": "tsdoc-syntax",
+      "verdict": "real",
+      "reason": "The project's own comment writes {@see Options.ipv6Subnet}; @see is a block tag, not an inline tag (the inline form is {@link})."
+    }
+  ]
+}

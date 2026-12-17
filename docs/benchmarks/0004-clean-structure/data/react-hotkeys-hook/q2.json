@@ -1,0 +1,76 @@
+{
+  "mutants": 6,
+  "aligned": 6,
+  "byClass": {
+    "pure": 6
+  },
+  "inCleanPure": 0,
+  "rows": [
+    {
+      "id": "99",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 32,
+      "mutator": "BlockStatement",
+      "status": "RuntimeError",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "98",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 32,
+      "mutator": "StringLiteral",
+      "status": "RuntimeError",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "102",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 35,
+      "mutator": "CallExpression",
+      "status": "RuntimeError",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "101",
+      "file": "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "line": 34,
+      "mutator": "BlockStatement",
+      "status": "RuntimeError",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "207",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 106,
+      "mutator": "OptionalChaining",
+      "status": "RuntimeError",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "349",
+      "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "line": 233,
+      "mutator": "OptionalChaining",
+      "status": "RuntimeError",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    }
+  ]
+}

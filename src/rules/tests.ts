@@ -136,20 +136,19 @@ export function evaluateTestRules(input: TestRuleInput, emit: (rule: TestRuleId,
         test: titleOf(t),
       });
     }
-    for (const id of t.calls) {
-      // Overloads share an id and a module; one is enough.
-      const unit = unitsById.get(id)?.[0];
-      if (unit)
-        for (const e of t.expected) {
-          if (e.from !== unit.file || e.name === unit.operation || e.name === unit.target) continue;
-          emit("test-expected-from-impl", {
-            message: `"${titleOf(t)}" compares ${unit.id} against ${e.name} from the unit's own module, so the expected value changes with the implementation; write it as a literal`,
-            file: t.file,
-            line: e.line,
-            unit: unit.id,
-            test: titleOf(t),
-          });
-        }
-    }
+    // Paired per assertion: a unit only with what its own result is compared against.
+    for (const e of t.expected)
+      for (const id of e.units) {
+        // Overloads share an id and a module; one is enough.
+        const unit = unitsById.get(id)?.[0];
+        if (!unit || e.from !== unit.file || e.name === unit.operation || e.name === unit.target) continue;
+        emit("test-expected-from-impl", {
+          message: `"${titleOf(t)}" compares ${unit.id} against ${e.name} from the unit's own module, so the expected value changes with the implementation; write it as a literal`,
+          file: t.file,
+          line: e.line,
+          unit: unit.id,
+          test: titleOf(t),
+        });
+      }
   }
 }
