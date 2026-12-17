@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Runs specgate check on one project of benchmark 0004 (protocol, Runs, step 1).
 #
-#   scripts/run.sh <project> <work-dir> <specgate-repo>
+#   scripts/run.sh <project> <work-dir> <specgate-repo> [<out-dir>]
+#
+# <out-dir> defaults to data/; the re-run after PR #96 writes to data/rerun/.
 set -uo pipefail
 project="$1"; work="$2"; repo="$3"
 here="$(cd "$(dirname "$0")" && pwd)"; bench="$(dirname "$here")"
-data="$bench/data/$project"; dir="$work/$project"
+out="${4:-$bench/data}"; data="$out/$project"; dir="$work/$project"
 mkdir -p "$data"
 cp "$here/config/$project/specgate.config.json" "$dir/specgate.config.json"
 start=$(node -e "console.log(Date.now())")

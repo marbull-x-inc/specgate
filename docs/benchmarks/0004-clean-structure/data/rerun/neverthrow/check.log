@@ -1,0 +1,101 @@
+specgate check (advisory): 40 units (2 without a test), 117 tests
+  fail 95 · warn 0 · info 0
+  ❌ [doc-type-property] src/_internals/error.ts:4 property "withStackTrace" of ErrorConfig has no doc comment; ErrorConfig is part of the contract of Ok#_unsafeUnwrap
+  ❌ [doc-param] src/result.ts:68 function ok has no @param for parameter "value"
+  ❌ [doc-returns] src/result.ts:68 function ok returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:78 function err has no @param for parameter "err"
+  ❌ [doc-returns] src/result.ts:78 function err returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:326 method Ok#isOk returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:333 method Ok#isErr returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:340 method Ok#map has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:340 method Ok#map returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:348 method Ok#mapErr has no @param for parameter "_f"
+  ❌ [doc-returns] src/result.ts:348 method Ok#mapErr returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:357 method Ok#andThen has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:357 method Ok#andThen returns a value but has no @returns
+  ❌ [call-unresolved] src/result.ts:363 Ok#andThen: "f" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [doc-param] src/result.ts:369 method Ok#andThrough has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:369 method Ok#andThrough returns a value but has no @returns
+  ❌ [call-unresolved] src/result.ts:373 Ok#andThrough: "f(this.value).map" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [call-unresolved] src/result.ts:373 Ok#andThrough: "f" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [doc-param] src/result.ts:379 method Ok#andTee has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:379 method Ok#andTee returns a value but has no @returns
+  ❌ [unit-no-test] src/result.ts:388 Ok#orTee is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/result.ts:388 method Ok#orTee has no @param for parameter "_f"
+  ❌ [doc-param] src/result.ts:388 method Ok#orTee documents @param "f", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:388 method Ok#orTee returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:392 method Ok#orElse has no @param for parameter "_f"
+  ❌ [doc-param] src/result.ts:392 method Ok#orElse documents @param "f", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:392 method Ok#orElse returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:401 method Ok#asyncAndThen returns a value but has no @returns
+  ❌ [doc-summary] src/result.ts:405 method Ok#asyncAndThrough has no doc comment; write one with a summary
+  ❌ [doc-param] src/result.ts:405 method Ok#asyncAndThrough has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:405 method Ok#asyncAndThrough returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:414 method Ok#asyncMap returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:422 method Ok#unwrapOr has no @param for parameter "_v"
+  ❌ [doc-returns] src/result.ts:422 method Ok#unwrapOr returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:430 method Ok#match has no @param for parameter "ok"
+  ❌ [doc-param] src/result.ts:430 method Ok#match has no @param for parameter "_err"
+  ❌ [doc-returns] src/result.ts:430 method Ok#match returns a value but has no @returns
+  ❌ [doc-summary] src/result.ts:434 the doc comment of method Ok#safeUnwrap has no summary; start it with what the method does
+  ❌ [doc-returns] src/result.ts:434 method Ok#safeUnwrap returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:442 method Ok#_unsafeUnwrap has no @param for parameter "_"
+  ❌ [doc-param] src/result.ts:442 method Ok#_unsafeUnwrap documents @param "config", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:442 method Ok#_unsafeUnwrap returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:446 method Ok#_unsafeUnwrapErr returns a value but has no @returns
+  ❌ [throw-non-error] src/result.ts:447 Ok#_unsafeUnwrapErr: "createNeverThrowError('Called `_unsafeUnwrapErr` on an Ok', this, config)" throws a value that is not an Error; throw an Error subclass so its type can be named in @throws
+  ❌ [doc-summary] src/result.ts:451 method Ok#[Symbol.iterator] has no doc comment; write one with a summary
+  ❌ [doc-returns] src/result.ts:451 method Ok#[Symbol.iterator] returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:462 method Err#isOk returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:469 method Err#isErr returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:477 method Err#map has no @param for parameter "_f"
+  ❌ [doc-returns] src/result.ts:477 method Err#map returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:484 method Err#mapErr has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:484 method Err#mapErr returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:488 method Err#andThrough has no @param for parameter "_f"
+  ❌ [doc-param] src/result.ts:488 method Err#andThrough documents @param "f", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:488 method Err#andThrough returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:492 method Err#andTee has no @param for parameter "_f"
+  ❌ [doc-param] src/result.ts:492 method Err#andTee documents @param "f", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:492 method Err#andTee returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:499 method Err#orTee has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:499 method Err#orTee returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:511 method Err#andThen has no @param for parameter "_f"
+  ❌ [doc-returns] src/result.ts:511 method Err#andThen returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:523 method Err#orElse has no @param for parameter "f"
+  ❌ [doc-returns] src/result.ts:523 method Err#orElse returns a value but has no @returns
+  ❌ [call-unresolved] src/result.ts:529 Err#orElse: "f" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [doc-param] src/result.ts:533 method Err#asyncAndThen has no @param for parameter "_f"
+  ❌ [doc-param] src/result.ts:533 method Err#asyncAndThen documents @param "f", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:533 method Err#asyncAndThen returns a value but has no @returns
+  ❌ [doc-summary] src/result.ts:537 method Err#asyncAndThrough has no doc comment; write one with a summary
+  ❌ [doc-param] src/result.ts:537 method Err#asyncAndThrough has no @param for parameter "_f"
+  ❌ [doc-returns] src/result.ts:537 method Err#asyncAndThrough returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:542 method Err#asyncMap has no @param for parameter "_f"
+  ❌ [doc-param] src/result.ts:542 method Err#asyncMap documents @param "f", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:542 method Err#asyncMap returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:549 method Err#unwrapOr has no @param for parameter "v"
+  ❌ [doc-returns] src/result.ts:549 method Err#unwrapOr returns a value but has no @returns
+  ❌ [doc-param] src/result.ts:556 method Err#match has no @param for parameter "_ok"
+  ❌ [doc-param] src/result.ts:556 method Err#match has no @param for parameter "err"
+  ❌ [doc-returns] src/result.ts:556 method Err#match returns a value but has no @returns
+  ❌ [doc-summary] src/result.ts:560 the doc comment of method Err#safeUnwrap has no summary; start it with what the method does
+  ❌ [doc-returns] src/result.ts:560 method Err#safeUnwrap returns a value but has no @returns
+  ❌ [doc-returns] src/result.ts:569 method Err#_unsafeUnwrap returns a value but has no @returns
+  ❌ [throw-non-error] src/result.ts:570 Err#_unsafeUnwrap: "createNeverThrowError('Called `_unsafeUnwrap` on an Err', this, config)" throws a value that is not an Error; throw an Error subclass so its type can be named in @throws
+  ❌ [doc-param] src/result.ts:573 method Err#_unsafeUnwrapErr has no @param for parameter "_"
+  ❌ [doc-param] src/result.ts:573 method Err#_unsafeUnwrapErr documents @param "config", but has no parameter of that name
+  ❌ [doc-returns] src/result.ts:573 method Err#_unsafeUnwrapErr returns a value but has no @returns
+  ❌ [doc-summary] src/result.ts:577 method Err#[Symbol.iterator] has no doc comment; write one with a summary
+  ❌ [doc-returns] src/result.ts:577 method Err#[Symbol.iterator] returns a value but has no @returns
+  ❌ [unit-no-test] src/result.ts:587 fromThrowable is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-returns] src/result.ts:587 function fromThrowable returns a value but has no @returns
+  ❌ [test-expected-from-impl] tests/index.test.ts:226 "Result.Ok orElse Skips orElse on an Ok value" compares Ok#orElse against ok from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/index.test.ts:324 "Result.Err Skips `map`" compares Err#map against err from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/index.test.ts:336 "Result.Err Maps over an Err" compares Err#mapErr against err from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/index.test.ts:429 "Result.Err Does not invoke callback within `asyncMap`" compares Err#asyncMap against err from the unit's own module, so the expected value changes with the implementation; write it as a literal
+  ❌ [test-expected-from-impl] tests/index.test.ts:472 "Result.Err orElse invokes the orElse callback on an Err value" compares Err#orElse against err from the unit's own module, so the expected value changes with the implementation; write it as a literal
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/neverthrow/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/neverthrow/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/neverthrow/.specgate-0004/report.sarif

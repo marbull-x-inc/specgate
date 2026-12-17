@@ -1,0 +1,1812 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T09:31:41.551Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/hono",
+  "revision": "eb754bd5ef22c63f1634a4c374a86be086f85710",
+  "configHash": "3d20af2c56d7244c",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "bodyLimit",
+      "kind": "function",
+      "operation": "bodyLimit",
+      "file": "src/middleware/body-limit/index.ts",
+      "fileClass": "pure",
+      "line": 53,
+      "endLine": 114,
+      "referencedBy": [],
+      "summary": "Body Limit Middleware for Hono.",
+      "params": [
+        {
+          "name": "options",
+          "type": "BodyLimitOptions",
+          "optional": false,
+          "doc": "The options for the body limit middleware."
+        }
+      ],
+      "returns": "MiddlewareHandler",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "ERROR_MESSAGE",
+          "file": "src/middleware/body-limit/index.ts",
+          "line": 10,
+          "endLine": 10
+        }
+      ],
+      "implHash": "d9bd46ce29caf525",
+      "hasDoc": true,
+      "tests": [
+        "src/middleware/body-limit/index.test.ts:36",
+        "src/middleware/body-limit/index.test.ts:46",
+        "src/middleware/body-limit/index.test.ts:54",
+        "src/middleware/body-limit/index.test.ts:67",
+        "src/middleware/body-limit/index.test.ts:84",
+        "src/middleware/body-limit/index.test.ts:122",
+        "src/middleware/body-limit/index.test.ts:143",
+        "src/middleware/body-limit/index.test.ts:171",
+        "src/middleware/body-limit/index.test.ts:179",
+        "src/middleware/body-limit/index.test.ts:255",
+        "src/middleware/body-limit/index.test.ts:261",
+        "src/middleware/body-limit/index.test.ts:267"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "f0d23dd17053d951fbf62de3984fbb2222a0721dab8c8baa40f3bed1b5db9f68"
+    },
+    {
+      "id": "cors",
+      "kind": "function",
+      "operation": "cors",
+      "file": "src/middleware/cors/index.ts",
+      "fileClass": "pure",
+      "line": 73,
+      "endLine": 174,
+      "referencedBy": [],
+      "summary": "CORS Middleware for Hono.",
+      "params": [
+        {
+          "name": "options",
+          "type": "CORSOptions",
+          "optional": true,
+          "doc": "The options for the CORS middleware."
+        }
+      ],
+      "returns": "MiddlewareHandler",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "match",
+          "expression": "optsOrigin === '*'",
+          "line": 87,
+          "values": [
+            "*"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "c.req.method === 'OPTIONS'",
+          "line": 128,
+          "values": [
+            "OPTIONS"
+          ],
+          "names": [],
+          "key": "method"
+        },
+        {
+          "kind": "match",
+          "expression": "opts.origin !== '*'",
+          "line": 129,
+          "values": [
+            "*"
+          ],
+          "names": [],
+          "key": "origin"
+        },
+        {
+          "kind": "output",
+          "expression": "'No Content'",
+          "line": 163,
+          "values": [
+            "No Content"
+          ],
+          "names": []
+        }
+      ],
+      "helperRanges": [
+        {
+          "line": 111,
+          "endLine": 113
+        }
+      ],
+      "implHash": "7bbc05da728e1005",
+      "hasDoc": true,
+      "tests": [
+        "src/middleware/cors/index.test.ts:139",
+        "src/middleware/cors/index.test.ts:147",
+        "src/middleware/cors/index.test.ts:174",
+        "src/middleware/cors/index.test.ts:181",
+        "src/middleware/cors/index.test.ts:207",
+        "src/middleware/cors/index.test.ts:216",
+        "src/middleware/cors/index.test.ts:244",
+        "src/middleware/cors/index.test.ts:256",
+        "src/middleware/cors/index.test.ts:268",
+        "src/middleware/cors/index.test.ts:280",
+        "src/middleware/cors/index.test.ts:308",
+        "src/middleware/cors/index.test.ts:330",
+        "src/middleware/cors/index.test.ts:352",
+        "src/middleware/cors/index.test.ts:359",
+        "src/middleware/cors/index.test.ts:369",
+        "src/middleware/cors/index.test.ts:391",
+        "src/middleware/cors/index.test.ts:413",
+        "src/middleware/cors/index.test.ts:424",
+        "src/middleware/cors/index.test.ts:440",
+        "src/middleware/cors/index.test.ts:454",
+        "src/middleware/cors/index.test.ts:462",
+        "src/middleware/cors/index.test.ts:474",
+        "src/middleware/cors/index.test.ts:483",
+        "src/middleware/cors/index.test.ts:496",
+        "src/middleware/cors/index.test.ts:515"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "c790338ff80b9d03a411a21ede3f8dd9efc97e9d91df71b18d848e0b51f2f47a"
+    },
+    {
+      "id": "requestId",
+      "kind": "function",
+      "operation": "requestId",
+      "file": "src/middleware/request-id/request-id.ts",
+      "fileClass": "pure",
+      "line": 45,
+      "endLine": 63,
+      "referencedBy": [
+        "src/middleware/request-id/index.ts"
+      ],
+      "summary": "Request ID Middleware for Hono.",
+      "params": [
+        {
+          "name": "{\n  limitLength = 255,\n  headerName = 'X-Request-Id',\n  generator = () => crypto.randomUUID(),\n}",
+          "type": "RequestIdOptions",
+          "optional": true
+        }
+      ],
+      "returns": "MiddlewareHandler",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "8b879366669d324e",
+      "hasDoc": true,
+      "tests": [
+        "src/middleware/request-id/index.test.ts:12",
+        "src/middleware/request-id/index.test.ts:20",
+        "src/middleware/request-id/index.test.ts:32",
+        "src/middleware/request-id/index.test.ts:45",
+        "src/middleware/request-id/index.test.ts:75",
+        "src/middleware/request-id/index.test.ts:83",
+        "src/middleware/request-id/index.test.ts:107",
+        "src/middleware/request-id/index.test.ts:118",
+        "src/middleware/request-id/index.test.ts:129",
+        "src/middleware/request-id/index.test.ts:149",
+        "src/middleware/request-id/index.test.ts:161"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "fc646c71f5d9764c145ce14a3657a9905c3f45be5cf1d27a9989234bbbb6cf58"
+    },
+    {
+      "id": "NONCE",
+      "kind": "function",
+      "operation": "NONCE",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "fileClass": "pure",
+      "line": 140,
+      "endLine": 148,
+      "referencedBy": [
+        "src/middleware/secure-headers/index.ts"
+      ],
+      "summary": "ok.value returns a CSP source of the form \"'nonce-<value>'\" and stores the value as `secureHeadersNonce` on the context",
+      "params": [
+        {
+          "name": "ctx",
+          "type": "Context<any, any, {}>",
+          "optional": false
+        }
+      ],
+      "returns": "string",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "ctx",
+          "member": "get",
+          "count": 1
+        },
+        {
+          "port": "ctx",
+          "member": "set",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "output",
+          "expression": "`'nonce-${nonce}'`",
+          "line": 147,
+          "values": [
+            "'nonce-"
+          ],
+          "names": []
+        }
+      ],
+      "helperRanges": [
+        {
+          "line": 131,
+          "endLine": 135
+        }
+      ],
+      "implHash": "ccce2ad9b55d0327",
+      "hasDoc": true,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "bc695f53f48845ef961a10c857b5aabd7ae14e8896eff7e4bc7221f1a0e6cdf2"
+    },
+    {
+      "id": "secureHeaders",
+      "kind": "function",
+      "operation": "secureHeaders",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "fileClass": "pure",
+      "line": 192,
+      "endLine": 248,
+      "referencedBy": [
+        "src/middleware/secure-headers/index.ts"
+      ],
+      "summary": "Secure Headers Middleware for Hono.",
+      "params": [
+        {
+          "name": "customOptions",
+          "type": "SecureHeadersOptions",
+          "optional": true,
+          "doc": "The options for the secure headers middleware."
+        }
+      ],
+      "returns": "MiddlewareHandler",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "match",
+          "expression": "value[0] === '*'",
+          "line": 320,
+          "values": [
+            "*"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "value[0] === 'none'",
+          "line": 323,
+          "values": [
+            "none"
+          ],
+          "names": []
+        },
+        {
+          "kind": "member",
+          "expression": "['self', 'src'].includes(item)",
+          "line": 326,
+          "values": [
+            "self"
+          ],
+          "names": [
+            "inline list at line 326"
+          ],
+          "collection": {
+            "name": "inline list at line 326",
+            "file": "src/middleware/secure-headers/secure-headers.ts",
+            "line": 326,
+            "endLine": 326
+          },
+          "probe": "exact"
+        },
+        {
+          "kind": "member",
+          "expression": "['self', 'src'].includes(item)",
+          "line": 326,
+          "values": [
+            "src"
+          ],
+          "names": [
+            "inline list at line 326"
+          ],
+          "collection": {
+            "name": "inline list at line 326",
+            "file": "src/middleware/secure-headers/secure-headers.ts",
+            "line": 326,
+            "endLine": 326
+          },
+          "probe": "exact"
+        }
+      ],
+      "helperRanges": [
+        {
+          "line": 250,
+          "endLine": 257
+        },
+        {
+          "line": 259,
+          "endLine": 305
+        },
+        {
+          "line": 307,
+          "endLine": 334
+        },
+        {
+          "line": 336,
+          "endLine": 338
+        },
+        {
+          "line": 340,
+          "endLine": 344
+        },
+        {
+          "line": 346,
+          "endLine": 348
+        },
+        {
+          "line": 350,
+          "endLine": 354
+        }
+      ],
+      "constantRanges": [
+        {
+          "name": "HEADERS_MAP",
+          "file": "src/middleware/secure-headers/secure-headers.ts",
+          "line": 94,
+          "endLine": 107
+        },
+        {
+          "name": "DEFAULT_OPTIONS",
+          "file": "src/middleware/secure-headers/secure-headers.ts",
+          "line": 109,
+          "endLine": 124
+        }
+      ],
+      "implHash": "04f3126d20692c79",
+      "hasDoc": true,
+      "tests": [
+        "src/middleware/secure-headers/index.test.ts:14",
+        "src/middleware/secure-headers/index.test.ts:43",
+        "src/middleware/secure-headers/index.test.ts:87",
+        "src/middleware/secure-headers/index.test.ts:114",
+        "src/middleware/secure-headers/index.test.ts:130",
+        "src/middleware/secure-headers/index.test.ts:148",
+        "src/middleware/secure-headers/index.test.ts:167",
+        "src/middleware/secure-headers/index.test.ts:200",
+        "src/middleware/secure-headers/index.test.ts:236",
+        "src/middleware/secure-headers/index.test.ts:268",
+        "src/middleware/secure-headers/index.test.ts:287",
+        "src/middleware/secure-headers/index.test.ts:299",
+        "src/middleware/secure-headers/index.test.ts:411",
+        "src/middleware/secure-headers/index.test.ts:433",
+        "src/middleware/secure-headers/index.test.ts:457",
+        "src/middleware/secure-headers/index.test.ts:488",
+        "src/middleware/secure-headers/index.test.ts:512",
+        "src/middleware/secure-headers/index.test.ts:536",
+        "src/middleware/secure-headers/index.test.ts:564",
+        "src/middleware/secure-headers/index.test.ts:582",
+        "src/middleware/secure-headers/index.test.ts:600",
+        "src/middleware/secure-headers/index.test.ts:619",
+        "src/middleware/secure-headers/index.test.ts:639",
+        "src/middleware/secure-headers/index.test.ts:655"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [
+        "TypeError"
+      ],
+      "codeHash": "f513f0e5fefc5f8a9e2c90938c3db074ca5ab20ecc3901a134aec18c6446a57a"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 36,
+      "titles": [
+        "Body Limit Middleware",
+        "GET request",
+        "should return 200 response"
+      ],
+      "status": "test",
+      "bodyHash": "865178588cd21133",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 46,
+      "titles": [
+        "Body Limit Middleware",
+        "POST request",
+        "string body",
+        "should return 200 response"
+      ],
+      "status": "test",
+      "bodyHash": "882c4099e71ab552",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 54,
+      "titles": [
+        "Body Limit Middleware",
+        "POST request",
+        "string body",
+        "should return 413 response"
+      ],
+      "status": "test",
+      "bodyHash": "f2378f86a87842bc",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 67,
+      "titles": [
+        "Body Limit Middleware",
+        "POST request",
+        "ReadableStream body",
+        "should return 200 response"
+      ],
+      "status": "test",
+      "bodyHash": "040b2ab1e68e4c69",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 84,
+      "titles": [
+        "Body Limit Middleware",
+        "POST request",
+        "ReadableStream body",
+        "should return 413 response"
+      ],
+      "status": "test",
+      "bodyHash": "d61ab6d4e805ca61",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 122,
+      "titles": [
+        "Body Limit Middleware",
+        "custom error handler",
+        "should return the custom error handler"
+      ],
+      "status": "test",
+      "bodyHash": "49ecdee0930ae9a6",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 143,
+      "titles": [
+        "Body Limit Middleware",
+        "Transfer-Encoding and Content-Length headers",
+        "should prioritize Transfer-Encoding over Content-Length"
+      ],
+      "status": "test",
+      "bodyHash": "fc71ddff71031b48",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 171,
+      "titles": [
+        "Body Limit Middleware",
+        "Transfer-Encoding and Content-Length headers",
+        "should handle only Content-Length header correctly"
+      ],
+      "status": "test",
+      "bodyHash": "7966a7d7bf80e0da",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 179,
+      "titles": [
+        "Body Limit Middleware",
+        "Transfer-Encoding and Content-Length headers",
+        "should handle only Transfer-Encoding header correctly"
+      ],
+      "status": "test",
+      "bodyHash": "aa74e8ae7869ed3e",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 255,
+      "titles": [
+        "Body Limit Middleware",
+        "chunked body bypass scenarios",
+        "should reject when handler does not read the body"
+      ],
+      "status": "test",
+      "bodyHash": "3daed22bfa91483f",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 261,
+      "titles": [
+        "Body Limit Middleware",
+        "chunked body bypass scenarios",
+        "should reject when handler reads only the first chunk"
+      ],
+      "status": "test",
+      "bodyHash": "e5d08ea6fd4a9ccc",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "line": 267,
+      "titles": [
+        "Body Limit Middleware",
+        "chunked body bypass scenarios",
+        "should reject when handler swallows body read errors"
+      ],
+      "status": "test",
+      "bodyHash": "25aa9d31fbf4cac2",
+      "calls": [
+        "bodyLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 139,
+      "titles": [
+        "CORS by Middleware",
+        "GET default"
+      ],
+      "status": "test",
+      "bodyHash": "3924e01c223b4188",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 147,
+      "titles": [
+        "CORS by Middleware",
+        "Preflight default"
+      ],
+      "status": "test",
+      "bodyHash": "f9b4d038a699b2d6",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 174,
+      "titles": [
+        "CORS by Middleware",
+        "Preflight handles a large Access-Control-Request-Headers value"
+      ],
+      "status": "test",
+      "bodyHash": "3ba73fa7a43292fd",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 181,
+      "titles": [
+        "CORS by Middleware",
+        "Preflight with options"
+      ],
+      "status": "test",
+      "bodyHash": "ceaf23bb52320827",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 207,
+      "titles": [
+        "CORS by Middleware",
+        "Disallow an unmatched origin"
+      ],
+      "status": "test",
+      "bodyHash": "1eef180e142def42",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 216,
+      "titles": [
+        "CORS by Middleware",
+        "Allow multiple origins"
+      ],
+      "status": "test",
+      "bodyHash": "cc6e63e0f9606ae1",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 244,
+      "titles": [
+        "CORS by Middleware",
+        "Set \"Origin\" to Vary header"
+      ],
+      "status": "test",
+      "bodyHash": "1ea0be72dd7b8d58",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 256,
+      "titles": [
+        "CORS by Middleware",
+        "Keep original Vary header"
+      ],
+      "status": "test",
+      "bodyHash": "6d935a1117ee3496",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 268,
+      "titles": [
+        "CORS by Middleware",
+        "Append \"Origin\" to Vary header, if response has some Vary header"
+      ],
+      "status": "test",
+      "bodyHash": "0c469468599cabed",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 280,
+      "titles": [
+        "CORS by Middleware",
+        "Append \"Origin\" to Vary header on OPTIONS preflight, if response has some Vary header"
+      ],
+      "status": "test",
+      "bodyHash": "cd1dc077ff59b18e",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 308,
+      "titles": [
+        "CORS by Middleware",
+        "Allow origins by function"
+      ],
+      "status": "test",
+      "bodyHash": "c801404970017003",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 330,
+      "titles": [
+        "CORS by Middleware",
+        "Allow origins by promise returning function"
+      ],
+      "status": "test",
+      "bodyHash": "63c0008b70bc9b89",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 352,
+      "titles": [
+        "CORS by Middleware",
+        "With raw Response object"
+      ],
+      "status": "test",
+      "bodyHash": "a3d851cffd8d0037",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 359,
+      "titles": [
+        "CORS by Middleware",
+        "Should not return duplicate header values"
+      ],
+      "status": "test",
+      "bodyHash": "8482e9adae5ec178",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 369,
+      "titles": [
+        "CORS by Middleware",
+        "Allow methods by function"
+      ],
+      "status": "test",
+      "bodyHash": "cee519506674b3a8",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 391,
+      "titles": [
+        "CORS by Middleware",
+        "Allow methods by promise returning function"
+      ],
+      "status": "test",
+      "bodyHash": "09997abd7c84e1b9",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 413,
+      "titles": [
+        "CORS by Middleware",
+        "Does not set allow methods when function returns an empty array"
+      ],
+      "status": "test",
+      "bodyHash": "96d1510ccb3c7c5f",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 424,
+      "titles": [
+        "CORS by Middleware",
+        "Emits the wildcard, not the reflected origin, when credentials is true with wildcard origin"
+      ],
+      "status": "test",
+      "bodyHash": "483534ea0e0bffb6",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 440,
+      "titles": [
+        "CORS by Middleware",
+        "Preflight emits the wildcard, not the reflected origin, when credentials is true with wildcard origin"
+      ],
+      "status": "test",
+      "bodyHash": "16813df5e9f251ca",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 454,
+      "titles": [
+        "CORS by Middleware",
+        "Emits the wildcard with no Origin header when credentials is true with wildcard origin"
+      ],
+      "status": "test",
+      "bodyHash": "d24e2e9414a4dca0",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 462,
+      "titles": [
+        "CORS by Middleware",
+        "Emits the wildcard for every origin (never reflects) when credentials is true with wildcard origin"
+      ],
+      "status": "test",
+      "bodyHash": "5b465377ef160029",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 474,
+      "titles": [
+        "CORS by Middleware",
+        "Origin: null gets the wildcard, not a reflected null origin, with credentials"
+      ],
+      "status": "test",
+      "bodyHash": "81c42ad7b1b0530d",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 483,
+      "titles": [
+        "CORS by Middleware",
+        "Should not reflect an arbitrary Origin when credentials is true with default origin"
+      ],
+      "status": "test",
+      "bodyHash": "e147a320d12a119e",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 496,
+      "titles": [
+        "CORS by Middleware",
+        "Preflight should not approve an arbitrary Origin when credentials is true with default origin"
+      ],
+      "status": "test",
+      "bodyHash": "d5dc82b8765ce792",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/cors/index.test.ts",
+      "line": 515,
+      "titles": [
+        "CORS by Middleware",
+        "Options without origin fall back to wildcard default"
+      ],
+      "status": "test",
+      "bodyHash": "db44208f4e39210b",
+      "calls": [
+        "cors"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 12,
+      "titles": [
+        "Request ID Middleware",
+        "Should return random request id"
+      ],
+      "status": "test",
+      "bodyHash": "4e26de9dd93f23b1",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 20,
+      "titles": [
+        "Request ID Middleware",
+        "Should return custom request id"
+      ],
+      "status": "test",
+      "bodyHash": "1678e7e13302dec4",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 32,
+      "titles": [
+        "Request ID Middleware",
+        "Should return custom request id with all valid characters"
+      ],
+      "status": "test",
+      "bodyHash": "bed6b4a3a94eb98a",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 45,
+      "titles": [
+        "Request ID Middleware",
+        "Should return random request id without using request header"
+      ],
+      "status": "test",
+      "bodyHash": "98f017c4b9b82150",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 75,
+      "titles": [
+        "Request ID Middleware with custom generator",
+        "Should return custom request id"
+      ],
+      "status": "test",
+      "bodyHash": "3dc80c53f9f4f16d",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 83,
+      "titles": [
+        "Request ID Middleware with custom generator",
+        "Should return complex request id"
+      ],
+      "status": "test",
+      "bodyHash": "17e4ee0cd667b114",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 107,
+      "titles": [
+        "Request ID Middleware with limit length",
+        "Should return custom request id"
+      ],
+      "status": "test",
+      "bodyHash": "5cd10c952b770b72",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 118,
+      "titles": [
+        "Request ID Middleware with limit length",
+        "Should return random request id without using request header"
+      ],
+      "status": "test",
+      "bodyHash": "513a13d3bf921826",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 129,
+      "titles": [
+        "Request ID Middleware with limit length",
+        "Should return custom request id with 256 characters"
+      ],
+      "status": "test",
+      "bodyHash": "96e2e8514ea9b212",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 149,
+      "titles": [
+        "Request ID Middleware with custom header",
+        "Should return custom request id"
+      ],
+      "status": "test",
+      "bodyHash": "a2a23c95e53dd7f6",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/request-id/index.test.ts",
+      "line": 161,
+      "titles": [
+        "Request ID Middleware with custom header",
+        "Should not return request id"
+      ],
+      "status": "test",
+      "bodyHash": "8a15803ed2113a55",
+      "calls": [
+        "requestId"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 14,
+      "titles": [
+        "Secure Headers Middleware",
+        "default middleware"
+      ],
+      "status": "test",
+      "bodyHash": "aab38522178498ea",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 43,
+      "titles": [
+        "Secure Headers Middleware",
+        "all headers enabled"
+      ],
+      "status": "test",
+      "bodyHash": "40606269c2ce412e",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 87,
+      "titles": [
+        "Secure Headers Middleware",
+        "specific headers disabled"
+      ],
+      "status": "test",
+      "bodyHash": "8fc1762a6d2a1b22",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 114,
+      "titles": [
+        "Secure Headers Middleware",
+        "should remove x-powered-by header"
+      ],
+      "status": "test",
+      "bodyHash": "4bef46f8a816c463",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 130,
+      "titles": [
+        "Secure Headers Middleware",
+        "should override Strict-Transport-Security header after middleware"
+      ],
+      "status": "test",
+      "bodyHash": "4fe6d9f29ecf8e8a",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 148,
+      "titles": [
+        "Secure Headers Middleware",
+        "should use custom value when overridden"
+      ],
+      "status": "test",
+      "bodyHash": "356a5d5beee897b4",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 167,
+      "titles": [
+        "Secure Headers Middleware",
+        "should set Permission-Policy header correctly"
+      ],
+      "status": "test",
+      "bodyHash": "ac2c602c65b97a90",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 200,
+      "titles": [
+        "Secure Headers Middleware",
+        "Remove X-Powered-By"
+      ],
+      "status": "test",
+      "bodyHash": "3a32b15c161bfa11",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 236,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP Setting ($cspSettingName)",
+        "CSP Setting"
+      ],
+      "status": "test",
+      "bodyHash": "aea8a6e728f379da",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 268,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP Setting ($cspSettingName)",
+        "CSP Setting one only"
+      ],
+      "status": "test",
+      "bodyHash": "46cd7e14aadb7bcb",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 287,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP Setting ($cspSettingName)",
+        "No CSP Setting"
+      ],
+      "status": "test",
+      "bodyHash": "93f9345206ef4777",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 299,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP Setting ($cspSettingName)",
+        "CSP with reportTo"
+      ],
+      "status": "test",
+      "bodyHash": "799c132abbdb171f",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 411,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP Setting ($cspSettingName)",
+        "CSP nonce for script-src"
+      ],
+      "status": "test",
+      "bodyHash": "23cb2aafb98661bc",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 433,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP Setting ($cspSettingName)",
+        "CSP nonce for script-src and style-src"
+      ],
+      "status": "test",
+      "bodyHash": "8fb3d75b602f180b",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 457,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP Setting ($cspSettingName)",
+        "CSP nonce by app own function"
+      ],
+      "status": "test",
+      "bodyHash": "7c7dce4c6b650ae2",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 488,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP with combined modes",
+        "keeps the enforced policy when report-only uses a nonce"
+      ],
+      "status": "test",
+      "bodyHash": "7a5c16238f888a1f",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 512,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP with combined modes",
+        "keeps the report-only policy when the enforced policy uses a nonce"
+      ],
+      "status": "test",
+      "bodyHash": "f32920904308c10f",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 536,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP with combined modes",
+        "supports nonces in both policies"
+      ],
+      "status": "test",
+      "bodyHash": "45af9b268ad112a1",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 564,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP report-uri directive",
+        "should set report-uri with single endpoint"
+      ],
+      "status": "test",
+      "bodyHash": "e5041c3c17f37b33",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 582,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP report-uri directive",
+        "should set report-uri with multiple endpoints"
+      ],
+      "status": "test",
+      "bodyHash": "e89014c7cdd82be6",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 600,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP report-uri directive",
+        "should work with report-to and report-uri together"
+      ],
+      "status": "test",
+      "bodyHash": "7736fe004339fc15",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 619,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP report-uri directive",
+        "should work with Content-Security-Policy-Report-Only"
+      ],
+      "status": "test",
+      "bodyHash": "a1e07142ba59c282",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 639,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP report-uri directive",
+        "should not output report-uri when reportUri is not set"
+      ],
+      "status": "test",
+      "bodyHash": "369193c224fff6c2",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/middleware/secure-headers/index.test.ts",
+      "line": 655,
+      "titles": [
+        "Secure Headers Middleware",
+        "CSP report-uri directive",
+        "should not output report-uri in Report-Only when reportUri is not set"
+      ],
+      "status": "test",
+      "bodyHash": "eb1b6729b280dca8",
+      "calls": [
+        "secureHeaders"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "pure-param-mutation",
+      "message": "bodyLimit: \"c.req.raw = new Request(c.req.raw, requestInit as RequestInit)\" changes the caller's `c`; mutates an argument; return a new value instead",
+      "file": "src/middleware/body-limit/index.ts",
+      "line": 110,
+      "unit": "bodyLimit",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/middleware/request-id/request-id.ts",
+      "line": 14,
+      "unit": "requestId",
+      "message": "property \"limitLength\" of RequestIdOptions has no doc comment; RequestIdOptions is part of the contract of requestId",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/middleware/request-id/request-id.ts",
+      "line": 15,
+      "unit": "requestId",
+      "message": "property \"headerName\" of RequestIdOptions has no doc comment; RequestIdOptions is part of the contract of requestId",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/middleware/request-id/request-id.ts",
+      "line": 16,
+      "unit": "requestId",
+      "message": "property \"generator\" of RequestIdOptions has no doc comment; RequestIdOptions is part of the contract of requestId",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-random",
+      "message": "requestId: \"crypto.randomUUID\" reads a random source; receive the value, or an id or random port, as a parameter",
+      "file": "src/middleware/request-id/request-id.ts",
+      "line": 48,
+      "unit": "requestId",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-random",
+      "message": "src/middleware/secure-headers/secure-headers.ts: \"crypto.getRandomValues\" reads a random source; receive the value, or an id or random port, as a parameter",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "line": 133,
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "NONCE is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "line": 140,
+      "unit": "NONCE",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "line": 140,
+      "unit": "NONCE",
+      "message": "function NONCE has no @param for parameter \"ctx\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "line": 140,
+      "unit": "NONCE",
+      "message": "function NONCE returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "secureHeaders can throw \"TypeError\" but no @throws {@link TypeError} names it",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "line": 192,
+      "unit": "secureHeaders",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "src/middleware/secure-headers/secure-headers.ts: \"value\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "line": 273,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-param-mutation",
+      "message": "src/middleware/secure-headers/secure-headers.ts: \"values[index] = value(ctx, directive)\" changes the caller's `values`; mutates an argument; return a new value instead",
+      "file": "src/middleware/secure-headers/secure-headers.ts",
+      "line": 273,
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 5,
+    "unitsWithoutTest": 1,
+    "tests": 72,
+    "testsWithoutUnit": 0,
+    "findings": {
+      "fail": 12,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/middleware/body-limit/index.ts",
+      "class": "pure"
+    },
+    {
+      "path": "src/middleware/cors/index.ts",
+      "class": "pure"
+    },
+    {
+      "path": "src/middleware/request-id/request-id.ts",
+      "class": "pure"
+    },
+    {
+      "path": "src/middleware/secure-headers/secure-headers.ts",
+      "class": "pure"
+    }
+  ]
+}

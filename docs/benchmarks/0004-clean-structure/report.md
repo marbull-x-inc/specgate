@@ -19,6 +19,9 @@ none changing a rule or a threshold. Data: `data/summary.json` (all numbers belo
   test-harness time-outs of code that does finish, and 4 are `RuntimeError`s from floating
   promises. `mutation-design-leak`'s premise has to change.
 - **Time.** `specgate check` took 0.4–4.1 s per project (median 1.0 s).
+- **Re-run after PR #96** (added; last section). Of the reviewed findings, 104 of 110 false ones
+  are gone and 328 of 337 real ones remain. Of the 9 real ones gone, 4 are a regression in
+  `pure-module-state` (issue candidate 19); the rest are intended or narrower attributions.
 
 ## Q1: per-rule verdicts
 
@@ -152,6 +155,11 @@ Extraction causes of false verdicts, with the count in the sample and an example
 Smaller notes: `pure-param-mutation` reports jotai `splitAtom.ts` one line low (12 for 11);
 `pure-module-state` reports react-hook-form's `displayName` assignment twice.
 
+**Correction (after PR #96).** The splitAtom note above is wrong: line 12 is right. In jotai
+`c4e3bc3`, `src/vanilla/utils/splitAtom.ts` has `(m.has(k) ? m : m.set(k, c())).get(k) as T` on
+line 12, so `pure-param-mutation` points at `m.set(k, c())` correctly. The verdict (`real`) stands;
+its note in `data/verdicts.json` (jotai, index 56, "off by one") is left as recorded.
+
 ## Threats to validity
 
 - One reviewer per rule group (Claude subagents, briefed with the protocol's oracle); no second
@@ -162,3 +170,111 @@ Smaller notes: `pure-param-mutation` reports jotai `splitAtom.ts` one line low (
   clock, random, I/O, timer or module-state use for a mutant to reach.
 - `files.io` and `pure.allow` are mechanical (protocol). Two config verdicts came from that, and
   the react-hook-form classification above.
+
+## Re-run after PR #96
+
+PR #96 fixed issue candidates 1–17 and checked each fix only with a minimal reproduction. The 17
+projects were checked again with specgate `72944cf` (main after PR #96), the same clones, patch
+and configs (protocol, deviation 4). Data: `data/rerun/<project>/`, and `data/rerun/compare.json`
+from `scripts/rerun-compare.mjs`. No finding was judged again: each of the 467 reviewed findings
+was matched to the re-run by its fields, and its original verdict was carried over.
+
+A reviewed finding is **still reported** when the re-run has a finding with the same rule, file,
+line, unit, test and message (325), or the same but on another line (1, cron-parser: the same
+test's first `toThrow` instead of its second) or with another message (3, below). It is **gone**
+otherwise.
+
+| Original verdict | Reviewed | Still reported | Gone |
+| ---------------- | -------: | -------------: | ---: |
+| real             |      337 |            328 |    9 |
+| false            |      110 |              6 |  104 |
+| config           |       20 |             20 |    0 |
+
+The expected result holds: 104 of 110 false findings are gone, and 328 of 337 real ones remain.
+All findings: 2,443 before, 826 after (valibot's `test-no-assertion` alone goes from 1,529 to 0).
+`specgate check` took 0.5–4.6 s per project (median 0.9 s).
+
+### Per rule
+
+`Before` and `After` count all findings of the rule. `Real` and `False` are the reviewed findings
+with that verdict: still reported / gone. `New` counts re-run findings that match no finding of
+the original run; they are not judged. Rules whose reviewed findings all remain and have no new
+finding are summed in the last row.
+
+| Rule                    | Before | After | Real    | False  | New |
+| ----------------------- | -----: | ----: | ------- | ------ | --: |
+| test-no-assertion       |  1,595 |    66 | 1 / 0   | 1 / 38 |   0 |
+| test-expected-from-impl |     29 |    12 | 12 / 3  | 0 / 14 |   0 |
+| doc-summary             |     31 |    18 | 18 / 0  | 0 / 13 |   0 |
+| doc-throws              |     38 |    30 | 24 / 0  | 1 / 13 |   5 |
+| unit-no-test            |     46 |    34 | 30 / 0  | 0 / 10 |   0 |
+| doc-param               |    161 |   140 | 29 / 0  | 3 / 8  |   8 |
+| pure-io-global          |     26 |    18 | 18 / 0  | 0 / 8  |   0 |
+| pure-module-state       |     11 |     6 | 6 / 5   | —      |   0 |
+| doc-returns             |    118 |   114 | 38 / 1  | 1 / 0  |   0 |
+| 13 other rules          |    388 |   388 | 152 / 0 | —      |   0 |
+
+The 13 other rules: call-unresolved, doc-io-file, doc-type-property, pure-env,
+pure-instance-mutation, pure-log, pure-package, pure-param-mutation, pure-random, pure-timer,
+test-nondeterministic, throw-non-error, tsdoc-syntax. Their 20 `config` findings all remain.
+
+On the reviewed findings that remain, `test-no-assertion` has 1 real and 1 false, so it no longer
+meets the demotion test; its other 64 findings were never reviewed, so the rule should be sampled
+again before its severity changes.
+
+### Real findings that are gone (9)
+
+- **react-hotkeys-hook, `pure-module-state`, `isHotkeyPressed.ts` lines 25, 29, 35, 42 (4): a
+  regression.** Each is `currentlyPressedKeys.clear()` inside an event listener that a top-level
+  IIFE registers. PR #96 stopped reporting a module-state change inside a top-level statement
+  that is already reported as running on import (for react-hook-form's `displayName`), but the
+  check (`inImportStatement` in `src/extract/purity.ts`) also covers functions nested in that
+  statement, which run later. The IIFE itself is still reported (line 2), so the file is not
+  clean, but these four changes are no longer named. The check should stop at a function
+  boundary.
+- **react-hook-form, `pure-module-state`, `useFormContext.tsx:12` (1): intended.** This is the
+  duplicate of the `displayName` assignment (smaller notes above). The other finding on the same
+  line remains.
+- **neverthrow, `test-expected-from-impl`, `tests/index.test.ts` lines 324, 336, 429 (3):
+  narrower attribution.** The original run paired each assertion with two units,
+  `Err#_unsafeUnwrapErr` and `Err#map` (or `mapErr`, `asyncMap`); both were judged real. The
+  actual side calls `_unsafeUnwrapErr()` on a `Result`, a union of `Ok | Err`, and since PR #96 a
+  method call on a union pairs with no unit. The same assertions are still reported under
+  `Err#map`, `Err#mapErr` and `Err#asyncMap`.
+- **es-toolkit, `doc-returns`, `kebabCase.ts:24` (1): the fix for issue 16.** `kebabCase` has two
+  doc comments, the project's (with `@returns`) and the patch's `@guarantee` block; specgate now
+  reads both. The same function's `doc-param` finding was judged false for this reason (issue
+  16), so the `real` verdict here looks like a review error. It is left as recorded.
+
+### False findings that remain (6)
+
+- neverthrow `doc-param` (`Ok#andThen`, `Err#mapErr`, `Err#orElse`) and `doc-returns`
+  (`Ok#isErr`) (4): these methods carry a doc comment of their own, the `@guarantee` block the
+  patch added, so the doc on `IResult` is not inherited. Without the patch they would inherit. Like
+  deviation 3, the cause is the patch, not the project.
+- react-hook-form `test-no-assertion`, `watch.test.tsx:654` (1): Testing Library's `getByText`
+  throws on a miss; not among the 17 causes.
+- ms `doc-throws`, `index.ts:51` (1, reworded): the false claim (`Error`, issue 17) is gone; the
+  finding at that place now names `TypeError` (below).
+
+The other two reworded findings are real ones: neverthrow `Ok#safeUnwrap` and `Err#safeUnwrap`
+went from "has no doc comment" to "the doc comment has no summary", because they now inherit
+`IResult#safeUnwrap`'s doc, which opens with tags.
+
+### New findings (13, not judged)
+
+| Rule       | New | Where and what                                                                                                                                                          |
+| ---------- | --: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| doc-param  |   8 | neverthrow `src/result.ts`: methods that now inherit `IResult`'s `@param f` while their own parameter is `_f` ("documents @param f, but has no parameter of that name") |
+| doc-throws |   5 | `TypeError` not named: ms `parse`, `parseStrict`; ufo `encodeQueryItem`, `stringifyQuery`; hono `secureHeaders`                                                         |
+
+The `TypeError` findings (with ms `ms`, reworded) are new since PR #96. ms's three functions build
+their error message with `JSON.stringify`, which throws `TypeError` on a `BigInt` or a cycle; that
+this is the source was not checked.
+
+### Issue candidates from the re-run
+
+| #   | Rule              | Cause                                                                                                    | Example                                                                        |
+| --- | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 19  | pure-module-state | A change inside a function nested in a top-level statement is suppressed with the statement (regression) | react-hotkeys-hook `packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts:25` |
+| 20  | doc-throws        | New `TypeError` findings, source unconfirmed                                                             | ms `src/index.ts:67`                                                           |

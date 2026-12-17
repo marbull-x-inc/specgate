@@ -1,0 +1,30 @@
+specgate check (advisory): 4 units (0 without a test), 228 tests
+  fail 24 · warn 0 · info 0
+  ❌ [doc-type-property] src/middleware/persist.ts:19 property "getItem" of PersistStorage has no doc comment; PersistStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/middleware/persist.ts:22 property "setItem" of PersistStorage has no doc comment; PersistStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/middleware/persist.ts:23 property "removeItem" of PersistStorage has no doc comment; PersistStorage is part of the contract of createJSONStorage
+  ❌ [doc-param] src/middleware/persist.ts:35 function createJSONStorage has no @param for parameter "getStorage"
+  ❌ [doc-param] src/middleware/persist.ts:35 function createJSONStorage has no @param for parameter "options"
+  ❌ [doc-returns] src/middleware/persist.ts:35 function createJSONStorage returns a value but has no @returns; it must name `undefined`
+  ❌ [pure-io-global] src/middleware/persist.ts:194 src/middleware/persist.ts: "window.localStorage" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-log] src/middleware/persist.ts:215 src/middleware/persist.ts: "console.warn" logs; return the information and log it in an io file
+  ❌ [pure-param-mutation] src/middleware/persist.ts:235 src/middleware/persist.ts: "api.setState = (...args) => { …" changes the caller's `api`; mutates an argument; return a new value instead
+  ❌ [pure-param-mutation] src/middleware/persist.ts:249 src/middleware/persist.ts: "api.getInitialState = () => configResult" changes the caller's `api`; mutates an argument; return a new value instead
+  ❌ [pure-log] src/middleware/persist.ts:291 src/middleware/persist.ts: "console.error" logs; return the information and log it in an io file
+  ❌ [doc-param] src/middleware/persist.ts:418 function persist has no @param for parameter "initializer"
+  ❌ [doc-param] src/middleware/persist.ts:418 function persist has no @param for parameter "options"
+  ❌ [doc-returns] src/middleware/persist.ts:418 function persist returns a value but has no @returns
+  ❌ [doc-type-property] src/vanilla.ts:10 property "setState" of StoreApi has no doc comment; StoreApi is part of the contract of createStore
+  ❌ [doc-type-property] src/vanilla.ts:11 property "getState" of StoreApi has no doc comment; StoreApi is part of the contract of createStore
+  ❌ [doc-type-property] src/vanilla.ts:12 property "getInitialState" of StoreApi has no doc comment; StoreApi is part of the contract of createStore
+  ❌ [doc-type-property] src/vanilla.ts:13 property "subscribe" of StoreApi has no doc comment; StoreApi is part of the contract of createStore
+  ❌ [doc-param] src/vanilla.ts:107 function createStore has no @param for parameter "createState"
+  ❌ [doc-returns] src/vanilla.ts:107 function createStore returns a value but has no @returns
+  ❌ [doc-param] src/vanilla/shallow.ts:56 function shallow has no @param for parameter "valueA"
+  ❌ [doc-param] src/vanilla/shallow.ts:56 function shallow has no @param for parameter "valueB"
+  ❌ [doc-returns] src/vanilla/shallow.ts:56 function shallow returns a value but has no @returns
+  ❌ [test-nondeterministic] tests/types.test.tsx:90 "can use exposed types" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/zustand/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/zustand/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/zustand/.specgate-0004/report.sarif

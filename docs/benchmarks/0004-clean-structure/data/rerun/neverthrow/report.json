@@ -1,0 +1,5364 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T09:31:49.327Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/neverthrow",
+  "revision": "5ef3a018bda74fb960e44b68fc3672635ee8037d",
+  "configHash": "c4836600bbf6e996",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "ok",
+      "kind": "function",
+      "operation": "ok",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 68,
+      "endLine": 72,
+      "referencedBy": [
+        "src/_internals/utils.ts",
+        "src/index.ts"
+      ],
+      "summary": "ok.constructs-ok `ok(value)` constructs an `Ok` variant of `Result`. ok.is-ok-true `ok({ myData: \"test\" }).isOk()` is `true` and `.isErr()` is `false`.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returns": "Ok<T, E>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "c002cc5c57f67b5b",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:21",
+        "tests/index.test.ts:29",
+        "tests/index.test.ts:37",
+        "tests/index.test.ts:45",
+        "tests/index.test.ts:50",
+        "tests/index.test.ts:61",
+        "tests/index.test.ts:71",
+        "tests/index.test.ts:85",
+        "tests/index.test.ts:106",
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:138",
+        "tests/index.test.ts:148",
+        "tests/index.test.ts:188",
+        "tests/index.test.ts:200",
+        "tests/index.test.ts:222",
+        "tests/index.test.ts:231",
+        "tests/index.test.ts:236",
+        "tests/index.test.ts:254",
+        "tests/index.test.ts:280",
+        "tests/index.test.ts:291",
+        "tests/index.test.ts:297",
+        "tests/index.test.ts:352",
+        "tests/index.test.ts:364",
+        "tests/index.test.ts:542",
+        "tests/index.test.ts:551",
+        "tests/index.test.ts:565",
+        "tests/index.test.ts:581",
+        "tests/index.test.ts:650",
+        "tests/index.test.ts:659",
+        "tests/index.test.ts:673",
+        "tests/index.test.ts:689",
+        "tests/index.test.ts:947",
+        "tests/index.test.ts:963",
+        "tests/index.test.ts:1018",
+        "tests/index.test.ts:1050",
+        "tests/index.test.ts:1118",
+        "tests/safe-try.test.ts:18",
+        "tests/safe-try.test.ts:52",
+        "tests/safe-try.test.ts:96",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:243",
+        "tests/safe-try.test.ts:255",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "53293f69fd102e10ad06bc50284e38ce81f164860dbe7398a5a8ba67a5cfc408"
+    },
+    {
+      "id": "err",
+      "kind": "function",
+      "operation": "err",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 78,
+      "endLine": 83,
+      "referencedBy": [
+        "src/_internals/utils.ts",
+        "src/index.ts"
+      ],
+      "summary": "ok.constructs-err `err(error)` constructs an `Err` variant of `Result`. ok.is-err-true `err(\"Oh noooo\").isOk()` is `false` and `.isErr()` is `true`.",
+      "params": [
+        {
+          "name": "err",
+          "type": "E",
+          "optional": false
+        }
+      ],
+      "returns": "Err<T, E>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "051f1ff494c68acb",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:85",
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:163",
+        "tests/index.test.ts:173",
+        "tests/index.test.ts:222",
+        "tests/index.test.ts:310",
+        "tests/index.test.ts:318",
+        "tests/index.test.ts:323",
+        "tests/index.test.ts:335",
+        "tests/index.test.ts:347",
+        "tests/index.test.ts:352",
+        "tests/index.test.ts:364",
+        "tests/index.test.ts:376",
+        "tests/index.test.ts:388",
+        "tests/index.test.ts:402",
+        "tests/index.test.ts:416",
+        "tests/index.test.ts:442",
+        "tests/index.test.ts:453",
+        "tests/index.test.ts:461",
+        "tests/index.test.ts:468",
+        "tests/index.test.ts:551",
+        "tests/index.test.ts:659",
+        "tests/index.test.ts:1034",
+        "tests/index.test.ts:1129",
+        "tests/index.test.ts:1139",
+        "tests/safe-try.test.ts:26",
+        "tests/safe-try.test.ts:52",
+        "tests/safe-try.test.ts:96",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:255",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:318"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "747997db2685f19391031d5e2042175c19d0100ea481032aa97da91906b1fdb5"
+    },
+    {
+      "id": "safeTry",
+      "kind": "function",
+      "operation": "safeTry",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 96,
+      "endLine": 140,
+      "referencedBy": [
+        "src/index.ts"
+      ],
+      "summary": "Evaluates the given generator to a Result returned or an Err yielded from it, whichever comes first. This function is intended to emulate Rust's ? operator. See `/tests/safeTry.test.ts` for examples.",
+      "params": [
+        {
+          "name": "body",
+          "type": "| (() => Generator<Err<never, E>, Result<T, E>>)\n    | (() => AsyncGenerator<Err<never, E>, Result<T, E>>)",
+          "optional": false,
+          "doc": "What is evaluated. In body, `yield* result` works as Rust's `result?` expression."
+        }
+      ],
+      "returns": "Result<T, E> | ResultAsync<T, E>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "8aef8922d7861471",
+      "hasDoc": true,
+      "tests": [
+        "tests/safe-try.test.ts:18",
+        "tests/safe-try.test.ts:26",
+        "tests/safe-try.test.ts:34",
+        "tests/safe-try.test.ts:42",
+        "tests/safe-try.test.ts:52",
+        "tests/safe-try.test.ts:74",
+        "tests/safe-try.test.ts:96",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:243",
+        "tests/safe-try.test.ts:255",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "fc411a5ab03d29bc91b7b4860596a4dec3a0608788b7e1070067654002317aab"
+    },
+    {
+      "id": "Ok#isOk",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "isOk",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 326,
+      "endLine": 328,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.true-for-ok `isOk` returns `true` when the result is an `Ok` variant.",
+      "params": [],
+      "returns": "this is Ok<T, E>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "85e15b30fcd346bd",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:21",
+        "tests/index.test.ts:29",
+        "tests/index.test.ts:37",
+        "tests/index.test.ts:50",
+        "tests/index.test.ts:61",
+        "tests/index.test.ts:71",
+        "tests/index.test.ts:85",
+        "tests/index.test.ts:106",
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:138",
+        "tests/index.test.ts:148",
+        "tests/index.test.ts:188",
+        "tests/index.test.ts:200",
+        "tests/index.test.ts:236",
+        "tests/index.test.ts:254",
+        "tests/index.test.ts:516",
+        "tests/index.test.ts:542",
+        "tests/index.test.ts:598",
+        "tests/index.test.ts:650",
+        "tests/index.test.ts:705",
+        "tests/index.test.ts:790",
+        "tests/index.test.ts:814",
+        "tests/index.test.ts:831",
+        "tests/index.test.ts:847",
+        "tests/index.test.ts:913",
+        "tests/index.test.ts:931",
+        "tests/index.test.ts:947",
+        "tests/index.test.ts:981",
+        "tests/index.test.ts:1018",
+        "tests/index.test.ts:1068",
+        "tests/index.test.ts:1078",
+        "tests/index.test.ts:1187",
+        "tests/index.test.ts:1219",
+        "tests/index.test.ts:1273",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "aab7df774cab40e343cd0c3d2603d58b32a50572656d0e122eb6a908e6fe5f14"
+    },
+    {
+      "id": "Ok#isErr",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "isErr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 333,
+      "endLine": 335,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.false-for-ok `isErr` returns `false` when the result is an `Ok` variant.",
+      "params": [],
+      "returns": "this is Err<T, E>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "Ok#isOk"
+      ],
+      "decisions": [],
+      "implHash": "dad322e93225436c",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:21",
+        "tests/index.test.ts:29",
+        "tests/index.test.ts:37",
+        "tests/index.test.ts:163",
+        "tests/index.test.ts:173",
+        "tests/index.test.ts:297",
+        "tests/index.test.ts:323",
+        "tests/index.test.ts:335",
+        "tests/index.test.ts:352",
+        "tests/index.test.ts:364",
+        "tests/index.test.ts:376",
+        "tests/index.test.ts:388",
+        "tests/index.test.ts:416",
+        "tests/index.test.ts:516",
+        "tests/index.test.ts:551",
+        "tests/index.test.ts:611",
+        "tests/index.test.ts:659",
+        "tests/index.test.ts:714",
+        "tests/index.test.ts:752",
+        "tests/index.test.ts:790",
+        "tests/index.test.ts:863",
+        "tests/index.test.ts:881",
+        "tests/index.test.ts:897",
+        "tests/index.test.ts:963",
+        "tests/index.test.ts:1002",
+        "tests/index.test.ts:1034",
+        "tests/index.test.ts:1050",
+        "tests/index.test.ts:1093",
+        "tests/index.test.ts:1103",
+        "tests/index.test.ts:1203",
+        "tests/index.test.ts:1229",
+        "tests/index.test.ts:1242",
+        "tests/index.test.ts:1255",
+        "tests/index.test.ts:1286",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "cb759b097b0e4d2d10f95e90415c9e8918b32fb19b34124fa4fc96b4750bdc16"
+    },
+    {
+      "id": "Ok#map",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "map",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 340,
+      "endLine": 342,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.applies-callback `map` applies the callback to the contained `Ok` value and returns a `Result` holding the callback's return value as `Ok`.",
+      "params": [
+        {
+          "name": "f",
+          "type": "(t: T) => A",
+          "optional": false
+        }
+      ],
+      "returns": "Result<A, E>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "ok"
+      ],
+      "decisions": [],
+      "implHash": "f07076e565ecff28",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:50"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "d4ae2c718e7496779ee6bdfc72607c30544ea02fd6949ae611f53aa3187faba8"
+    },
+    {
+      "id": "Ok#mapErr",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "mapErr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 348,
+      "endLine": 350,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.leaves-ok `mapErr` leaves an `Ok` value untouched.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(e: E) => U",
+          "optional": false
+        }
+      ],
+      "returns": "Result<T, U>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "ok"
+      ],
+      "decisions": [],
+      "implHash": "c893b037aabd02ad",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:61",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "09d7e250bcdbaa317bd0bb1d05b523dac94b567d74433e55aff45c7ab07ccc3f"
+    },
+    {
+      "id": "Ok#andThen",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "andThen",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 357,
+      "endLine": 364,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.chains-results `andThen` calls the callback with the `Ok` value and returns the `Result` the callback returns. ok.chain-examples With `sq` returning `ok(n ** 2)`, `ok(2).andThen(sq).andThen(sq)` is `Ok(16)`, `ok(2).andThen(sq).andThen(err)` is `Err(4)` and `ok(2).andThen(err).andThen(sq)` is `Err(2)`. ok.flattens-nested `ok(ok(1234)).andThen` with a callback returning its argument gives `Ok(1234)`.",
+      "params": [
+        {
+          "name": "f",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": "any",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "315f6d8c8d94c674",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:71",
+        "tests/index.test.ts:85",
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:200"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "82794a2b74d16f819c8cde6e31ac2be65cc59bd2621e871662590acf05914656"
+    },
+    {
+      "id": "Ok#andThrough",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "andThrough",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 369,
+      "endLine": 374,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.passes-error-along When the function passed to `andThrough` returns an error, that error is passed along.",
+      "params": [
+        {
+          "name": "f",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": "any",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "8ad083f507d40a6f",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:106"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "af936d8b2be3a2254386452f9e8533b7d473800f29bb13519f0f2b18f781d60a"
+    },
+    {
+      "id": "Ok#andTee",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "andTee",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 379,
+      "endLine": 386,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.passes-through `andTee` lets the original `Ok` result pass through regardless of the result of the passed-in function.",
+      "params": [
+        {
+          "name": "f",
+          "type": "(t: T) => unknown",
+          "optional": false
+        }
+      ],
+      "returns": "Result<T, E>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "ok"
+      ],
+      "decisions": [],
+      "implHash": "112a455b23eb12cd",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:138",
+        "tests/index.test.ts:148"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "d3079d677c9e52d57ede63f903c7b981ccea93f91f25978a559a18282b2b4689"
+    },
+    {
+      "id": "Ok#orTee",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "orTee",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 388,
+      "endLine": 390,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "This \"tee\"s the current `Err` value to an passed-in computation such as side effect functions but still returns the same `Err` value as the result. This is useful when you want to pass the current `Err` value to your side-track work such as logging but want to continue error-track work after that. This method does not care about the result of the passed in computation.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(t: E) => unknown",
+          "optional": false
+        }
+      ],
+      "returns": "Result<T, E>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "ok"
+      ],
+      "decisions": [],
+      "implHash": "bf0e09e930f409de",
+      "hasDoc": true,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "c4d28adf84b4b9155507dc1c0228fb85fb9493cf11ce55a936853effed8be616"
+    },
+    {
+      "id": "Ok#orElse",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "orElse",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 392,
+      "endLine": 399,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "Takes an `Err` value and maps it to a `Result<T, SomeNewType>`. This is useful for error recovery.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": "any",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "ok"
+      ],
+      "decisions": [],
+      "implHash": "c893b037aabd02ad",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:222"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "09d7e250bcdbaa317bd0bb1d05b523dac94b567d74433e55aff45c7ab07ccc3f"
+    },
+    {
+      "id": "Ok#asyncAndThen",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "asyncAndThen",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 401,
+      "endLine": 403,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "Similar to `map` Except you must return a new `Result`. This is useful for when you need to do a subsequent async computation using the inner `T` value, but that computation might fail. Must return a ResultAsync",
+      "params": [
+        {
+          "name": "f",
+          "type": "(t: T) => ResultAsync<U, F>",
+          "optional": false,
+          "doc": "The function that returns a `ResultAsync` to apply to the current value"
+        }
+      ],
+      "returns": "ResultAsync<U, E | F>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "315f6d8c8d94c674",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:200",
+        "tests/index.test.ts:236"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "82794a2b74d16f819c8cde6e31ac2be65cc59bd2621e871662590acf05914656"
+    },
+    {
+      "id": "Ok#asyncAndThrough",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "asyncAndThrough",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 405,
+      "endLine": 412,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "",
+      "params": [
+        {
+          "name": "f",
+          "type": "(t: T) => ResultAsync<unknown, unknown>",
+          "optional": false
+        }
+      ],
+      "returns": "any",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "56582df63960724f",
+      "hasDoc": false,
+      "tests": [
+        "tests/index.test.ts:188"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "13a2274c7983b9f50c6016ba84774dd2ea284655ad047b03855948d21b1c3701"
+    },
+    {
+      "id": "Ok#asyncMap",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "asyncMap",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 414,
+      "endLine": 416,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "Maps a `Result<T, E>` to `ResultAsync<U, E>` by applying an async function to a contained `Ok` value, leaving an `Err` value untouched.",
+      "params": [
+        {
+          "name": "f",
+          "type": "(t: T) => Promise<U>",
+          "optional": false,
+          "doc": "An async function to apply an `OK` value"
+        }
+      ],
+      "returns": "ResultAsync<U, E>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "c210e9c202cdd867",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:254"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "b0c191edb511781c5c65954cb369063651256d22611dd94468f15b1ed372f6a9"
+    },
+    {
+      "id": "Ok#unwrapOr",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "unwrapOr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 422,
+      "endLine": 424,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.unwraps-value `unwrapOr` returns the `Ok` value, not the default.",
+      "params": [
+        {
+          "name": "_v",
+          "type": "A",
+          "optional": false
+        }
+      ],
+      "returns": "T | A",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "7decf71b4971c9f6",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:231"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "ce8479c425e45fca815a6a80c8fb8b5c3c5faa5aec876c143de6bb03ecd8bd2d"
+    },
+    {
+      "id": "Ok#match",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "match",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 430,
+      "endLine": 432,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.runs-ok-callback `match` executes the first function (the `Ok` callback) with the value and returns its return value, without requiring it to return a `Result`.",
+      "params": [
+        {
+          "name": "ok",
+          "type": "(t: T) => A",
+          "optional": false
+        },
+        {
+          "name": "_err",
+          "type": "(e: E) => B",
+          "optional": false
+        }
+      ],
+      "returns": "A | B",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "c893b037aabd02ad",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:280"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "09d7e250bcdbaa317bd0bb1d05b523dac94b567d74433e55aff45c7ab07ccc3f"
+    },
+    {
+      "id": "Ok#safeUnwrap",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "safeUnwrap",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 434,
+      "endLine": 440,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "",
+      "params": [],
+      "returns": "Generator<Err<never, E>, T>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "fefed71fd7af5fd4",
+      "hasDoc": true,
+      "tests": [
+        "tests/safe-try.test.ts:52",
+        "tests/safe-try.test.ts:96",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:221"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "10e997848d142686d4e508cc108b757fa4924a4cd8d4856de02ce82e11956870"
+    },
+    {
+      "id": "Ok#_unsafeUnwrap",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "_unsafeUnwrap",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 442,
+      "endLine": 444,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "**This method is unsafe, and should only be used in a test environments** Takes a `Result<T, E>` and returns a `T` when the result is an `Ok`, otherwise it throws a custom object.",
+      "params": [
+        {
+          "name": "_",
+          "type": "ErrorConfig",
+          "optional": true
+        }
+      ],
+      "returns": "T",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "7decf71b4971c9f6",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:29",
+        "tests/index.test.ts:37",
+        "tests/index.test.ts:50",
+        "tests/index.test.ts:71",
+        "tests/index.test.ts:106",
+        "tests/index.test.ts:138",
+        "tests/index.test.ts:148",
+        "tests/index.test.ts:188",
+        "tests/index.test.ts:236",
+        "tests/index.test.ts:254",
+        "tests/index.test.ts:291",
+        "tests/index.test.ts:479",
+        "tests/index.test.ts:491",
+        "tests/index.test.ts:542",
+        "tests/index.test.ts:565",
+        "tests/index.test.ts:581",
+        "tests/index.test.ts:598",
+        "tests/index.test.ts:625",
+        "tests/index.test.ts:650",
+        "tests/index.test.ts:673",
+        "tests/index.test.ts:689",
+        "tests/index.test.ts:705",
+        "tests/index.test.ts:728",
+        "tests/index.test.ts:752",
+        "tests/index.test.ts:769",
+        "tests/index.test.ts:814",
+        "tests/index.test.ts:831",
+        "tests/index.test.ts:847",
+        "tests/index.test.ts:913",
+        "tests/index.test.ts:931",
+        "tests/index.test.ts:947",
+        "tests/index.test.ts:981",
+        "tests/index.test.ts:1018",
+        "tests/index.test.ts:1068",
+        "tests/index.test.ts:1078",
+        "tests/index.test.ts:1187",
+        "tests/index.test.ts:1219",
+        "tests/index.test.ts:1273",
+        "tests/safe-try.test.ts:18",
+        "tests/safe-try.test.ts:34",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:243",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "ce8479c425e45fca815a6a80c8fb8b5c3c5faa5aec876c143de6bb03ecd8bd2d"
+    },
+    {
+      "id": "Ok#_unsafeUnwrapErr",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "_unsafeUnwrapErr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 446,
+      "endLine": 448,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "**This method is unsafe, and should only be used in a test environments** takes a `Result<T, E>` and returns a `E` when the result is an `Err`, otherwise it throws a custom object.",
+      "params": [
+        {
+          "name": "config",
+          "type": "ErrorConfig",
+          "optional": true,
+          "doc": ""
+        }
+      ],
+      "returns": "E",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "23085b978dac9187",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:163",
+        "tests/index.test.ts:173",
+        "tests/index.test.ts:200",
+        "tests/index.test.ts:323",
+        "tests/index.test.ts:335",
+        "tests/index.test.ts:388",
+        "tests/index.test.ts:402",
+        "tests/index.test.ts:416",
+        "tests/index.test.ts:502",
+        "tests/index.test.ts:516",
+        "tests/index.test.ts:551",
+        "tests/index.test.ts:611",
+        "tests/index.test.ts:659",
+        "tests/index.test.ts:714",
+        "tests/index.test.ts:769",
+        "tests/index.test.ts:863",
+        "tests/index.test.ts:881",
+        "tests/index.test.ts:897",
+        "tests/index.test.ts:963",
+        "tests/index.test.ts:1002",
+        "tests/index.test.ts:1034",
+        "tests/index.test.ts:1050",
+        "tests/index.test.ts:1093",
+        "tests/index.test.ts:1103",
+        "tests/index.test.ts:1203",
+        "tests/index.test.ts:1229",
+        "tests/index.test.ts:1242",
+        "tests/index.test.ts:1255",
+        "tests/index.test.ts:1286",
+        "tests/safe-try.test.ts:26",
+        "tests/safe-try.test.ts:42",
+        "tests/safe-try.test.ts:52",
+        "tests/safe-try.test.ts:74",
+        "tests/safe-try.test.ts:96",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:255",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "3b843f937eb11a1d6e0aa700c66244d86ac8c56e0d97b1fbf464a4cfaf299be7"
+    },
+    {
+      "id": "Ok#[Symbol.iterator]",
+      "kind": "method",
+      "target": "Ok",
+      "operation": "[Symbol.iterator]",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 451,
+      "endLine": 453,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "",
+      "params": [],
+      "returns": "Generator<Err<never, E>, T>",
+      "injectedPorts": [
+        {
+          "member": "value",
+          "type": "T",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "7decf71b4971c9f6",
+      "hasDoc": false,
+      "tests": [
+        "tests/safe-try.test.ts:243",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "ce8479c425e45fca815a6a80c8fb8b5c3c5faa5aec876c143de6bb03ecd8bd2d"
+    },
+    {
+      "id": "Err#isOk",
+      "kind": "method",
+      "target": "Err",
+      "operation": "isOk",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 462,
+      "endLine": 464,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.false-for-err `isOk` returns `false` when the result is an `Err` variant.",
+      "params": [],
+      "returns": "this is Ok<T, E>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "6720c17c8e50a1ac",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:50",
+        "tests/index.test.ts:61",
+        "tests/index.test.ts:71",
+        "tests/index.test.ts:85",
+        "tests/index.test.ts:106",
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:138",
+        "tests/index.test.ts:148",
+        "tests/index.test.ts:188",
+        "tests/index.test.ts:200",
+        "tests/index.test.ts:236",
+        "tests/index.test.ts:254",
+        "tests/index.test.ts:310",
+        "tests/index.test.ts:516",
+        "tests/index.test.ts:542",
+        "tests/index.test.ts:598",
+        "tests/index.test.ts:650",
+        "tests/index.test.ts:705",
+        "tests/index.test.ts:790",
+        "tests/index.test.ts:831",
+        "tests/index.test.ts:847",
+        "tests/index.test.ts:913",
+        "tests/index.test.ts:931",
+        "tests/index.test.ts:947",
+        "tests/index.test.ts:981",
+        "tests/index.test.ts:1018",
+        "tests/index.test.ts:1068",
+        "tests/index.test.ts:1078",
+        "tests/index.test.ts:1187",
+        "tests/index.test.ts:1219",
+        "tests/index.test.ts:1273",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "0b5b6213e69527664f7c069b30f1ade4ae637d3a144bd25bb96a323f0373941b"
+    },
+    {
+      "id": "Err#isErr",
+      "kind": "method",
+      "target": "Err",
+      "operation": "isErr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 469,
+      "endLine": 471,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.true-for-err `isErr` returns `true` when the result is an `Err` variant.",
+      "params": [],
+      "returns": "this is Err<T, E>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "Err#isOk"
+      ],
+      "decisions": [],
+      "implHash": "dad322e93225436c",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:163",
+        "tests/index.test.ts:173",
+        "tests/index.test.ts:297",
+        "tests/index.test.ts:310",
+        "tests/index.test.ts:323",
+        "tests/index.test.ts:335",
+        "tests/index.test.ts:352",
+        "tests/index.test.ts:364",
+        "tests/index.test.ts:376",
+        "tests/index.test.ts:388",
+        "tests/index.test.ts:416",
+        "tests/index.test.ts:516",
+        "tests/index.test.ts:551",
+        "tests/index.test.ts:611",
+        "tests/index.test.ts:659",
+        "tests/index.test.ts:714",
+        "tests/index.test.ts:752",
+        "tests/index.test.ts:790",
+        "tests/index.test.ts:863",
+        "tests/index.test.ts:881",
+        "tests/index.test.ts:897",
+        "tests/index.test.ts:963",
+        "tests/index.test.ts:1002",
+        "tests/index.test.ts:1034",
+        "tests/index.test.ts:1050",
+        "tests/index.test.ts:1093",
+        "tests/index.test.ts:1103",
+        "tests/index.test.ts:1203",
+        "tests/index.test.ts:1229",
+        "tests/index.test.ts:1242",
+        "tests/index.test.ts:1255",
+        "tests/index.test.ts:1286",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "cb759b097b0e4d2d10f95e90415c9e8918b32fb19b34124fa4fc96b4750bdc16"
+    },
+    {
+      "id": "Err#map",
+      "kind": "method",
+      "target": "Err",
+      "operation": "map",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 477,
+      "endLine": 479,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.leaves-err `map` leaves an `Err` value untouched and does not apply the callback.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(t: T) => A",
+          "optional": false
+        }
+      ],
+      "returns": "Result<A, E>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "err"
+      ],
+      "decisions": [],
+      "implHash": "1c48daa116f11460",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:323"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "4092554008eec4beab24663b12f3bb6346999bc1d0dbe60cc549257c0a702f8e"
+    },
+    {
+      "id": "Err#mapErr",
+      "kind": "method",
+      "target": "Err",
+      "operation": "mapErr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 484,
+      "endLine": 486,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.applies-callback `mapErr` applies the callback to the contained `Err` value and returns a `Result` holding the callback's return value as `Err`.",
+      "params": [
+        {
+          "name": "f",
+          "type": "(e: E) => U",
+          "optional": false
+        }
+      ],
+      "returns": "Result<T, U>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "err"
+      ],
+      "decisions": [],
+      "implHash": "a2d7cc06cf324dfe",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:335",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "674121497be0852ab7330dbb852fafaa731754a3214fe976c6db96b70e07b993"
+    },
+    {
+      "id": "Err#andThrough",
+      "kind": "method",
+      "target": "Err",
+      "operation": "andThrough",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 488,
+      "endLine": 490,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "Similar to `andTee` except error result of the computation will be passed to the downstream in case of an error. This version is useful when you want to make side-effects but in case of an error, you want to pass the error to the downstream.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(t: T) => Result<unknown, F>",
+          "optional": false
+        }
+      ],
+      "returns": "Result<T, E | F>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "err"
+      ],
+      "decisions": [],
+      "implHash": "1c48daa116f11460",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:364"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "4092554008eec4beab24663b12f3bb6346999bc1d0dbe60cc549257c0a702f8e"
+    },
+    {
+      "id": "Err#andTee",
+      "kind": "method",
+      "target": "Err",
+      "operation": "andTee",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 492,
+      "endLine": 494,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "This \"tee\"s the current value to an passed-in computation such as side effect functions but still returns the same current value as the result. This is useful when you want to pass the current result to your side-track work such as logging but want to continue main-track work after that. This method does not care about the result of the passed in computation.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(t: T) => unknown",
+          "optional": false
+        }
+      ],
+      "returns": "Result<T, E>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "err"
+      ],
+      "decisions": [],
+      "implHash": "1c48daa116f11460",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:376"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "4092554008eec4beab24663b12f3bb6346999bc1d0dbe60cc549257c0a702f8e"
+    },
+    {
+      "id": "Err#orTee",
+      "kind": "method",
+      "target": "Err",
+      "operation": "orTee",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 499,
+      "endLine": 506,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.passes-through `orTee` lets the original `Err` result pass through regardless of the result of the passed-in function.",
+      "params": [
+        {
+          "name": "f",
+          "type": "(t: E) => unknown",
+          "optional": false
+        }
+      ],
+      "returns": "Result<T, E>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "err"
+      ],
+      "decisions": [],
+      "implHash": "637bfa371b4e8c56",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:163",
+        "tests/index.test.ts:173"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "a719922a8356a03677a3d900e5cd065e4202b0276f00e3e34078182aa84210c9"
+    },
+    {
+      "id": "Err#andThen",
+      "kind": "method",
+      "target": "Err",
+      "operation": "andThen",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 511,
+      "endLine": 518,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.keeps-err With `sq` returning `ok(n ** 2)`, `err(3).andThen(sq).andThen(sq)` is `Err(3)`.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": "any",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "err"
+      ],
+      "decisions": [],
+      "implHash": "1c48daa116f11460",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:85",
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:200",
+        "tests/index.test.ts:352"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "4092554008eec4beab24663b12f3bb6346999bc1d0dbe60cc549257c0a702f8e"
+    },
+    {
+      "id": "Err#orElse",
+      "kind": "method",
+      "target": "Err",
+      "operation": "orElse",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 523,
+      "endLine": 530,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.recovers `orElse` takes the `Err` value and maps it to the `Result` returned by the callback, so a callback returning `ok(\"User does not exist\")` recovers the error into an `Ok`.",
+      "params": [
+        {
+          "name": "f",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returns": "any",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "c87ed26c72976dda",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:468"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "20788537b0172271d47705a63316209b2468b7a203d31e5bb48154cf33aae98b"
+    },
+    {
+      "id": "Err#asyncAndThen",
+      "kind": "method",
+      "target": "Err",
+      "operation": "asyncAndThen",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 533,
+      "endLine": 535,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "Similar to `map` Except you must return a new `Result`. This is useful for when you need to do a subsequent async computation using the inner `T` value, but that computation might fail. Must return a ResultAsync",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(t: T) => ResultAsync<U, F>",
+          "optional": false
+        }
+      ],
+      "returns": "ResultAsync<U, E | F>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "c7c434b5991a1d74",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:402"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "6d7d6d20a9b1b750809629b3973e14a2529a4b193954260f1d41784d23bf5b11"
+    },
+    {
+      "id": "Err#asyncAndThrough",
+      "kind": "method",
+      "target": "Err",
+      "operation": "asyncAndThrough",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 537,
+      "endLine": 539,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(t: T) => ResultAsync<unknown, F>",
+          "optional": false
+        }
+      ],
+      "returns": "ResultAsync<T, E | F>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "e8773477e45893f8",
+      "hasDoc": false,
+      "tests": [
+        "tests/index.test.ts:388"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "879b8af6cc5f3a3c44133f691a71cdafb90e4c62baf33c8c077cc9c1a68294c6"
+    },
+    {
+      "id": "Err#asyncMap",
+      "kind": "method",
+      "target": "Err",
+      "operation": "asyncMap",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 542,
+      "endLine": 544,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "Maps a `Result<T, E>` to `ResultAsync<U, E>` by applying an async function to a contained `Ok` value, leaving an `Err` value untouched.",
+      "params": [
+        {
+          "name": "_f",
+          "type": "(t: T) => Promise<U>",
+          "optional": false
+        }
+      ],
+      "returns": "ResultAsync<U, E>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "c7c434b5991a1d74",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:416"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "6d7d6d20a9b1b750809629b3973e14a2529a4b193954260f1d41784d23bf5b11"
+    },
+    {
+      "id": "Err#unwrapOr",
+      "kind": "method",
+      "target": "Err",
+      "operation": "unwrapOr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 549,
+      "endLine": 551,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.returns-default `unwrapOr` returns the given default when the result is an `Err`, so `err(\"Oh noooo\").map(multiply).unwrapOr(10)` gives 10.",
+      "params": [
+        {
+          "name": "v",
+          "type": "A",
+          "optional": false
+        }
+      ],
+      "returns": "T | A",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "e6df26f2b1695aeb",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:347"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "2d07fb5559b90aa443a69c8a632fd93eaf307900179d2fb8ed0b4c01e2440494"
+    },
+    {
+      "id": "Err#match",
+      "kind": "method",
+      "target": "Err",
+      "operation": "match",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 556,
+      "endLine": 558,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "ok.runs-err-callback `match` executes the second function (the `Err` callback) with the error and returns its return value, without requiring it to return a `Result`.",
+      "params": [
+        {
+          "name": "_ok",
+          "type": "(t: T) => A",
+          "optional": false
+        },
+        {
+          "name": "err",
+          "type": "(e: E) => B",
+          "optional": false
+        }
+      ],
+      "returns": "A | B",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "1c48daa116f11460",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:442"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "4092554008eec4beab24663b12f3bb6346999bc1d0dbe60cc549257c0a702f8e"
+    },
+    {
+      "id": "Err#safeUnwrap",
+      "kind": "method",
+      "target": "Err",
+      "operation": "safeUnwrap",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 560,
+      "endLine": 567,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "",
+      "params": [],
+      "returns": "Generator<Err<never, E>, T>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [
+        "err"
+      ],
+      "decisions": [],
+      "implHash": "72a65fff4e03cabd",
+      "hasDoc": true,
+      "tests": [
+        "tests/safe-try.test.ts:52",
+        "tests/safe-try.test.ts:96",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:221"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "e8ad6568fc07b0b7a712bf6e7e91442f5621c7c75dbcdff143c17e6db5073252"
+    },
+    {
+      "id": "Err#_unsafeUnwrap",
+      "kind": "method",
+      "target": "Err",
+      "operation": "_unsafeUnwrap",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 569,
+      "endLine": 571,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "**This method is unsafe, and should only be used in a test environments** Takes a `Result<T, E>` and returns a `T` when the result is an `Ok`, otherwise it throws a custom object.",
+      "params": [
+        {
+          "name": "config",
+          "type": "ErrorConfig",
+          "optional": true,
+          "doc": ""
+        }
+      ],
+      "returns": "T",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "03a00f1466c2f057",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:50",
+        "tests/index.test.ts:71",
+        "tests/index.test.ts:106",
+        "tests/index.test.ts:138",
+        "tests/index.test.ts:148",
+        "tests/index.test.ts:188",
+        "tests/index.test.ts:236",
+        "tests/index.test.ts:254",
+        "tests/index.test.ts:453",
+        "tests/index.test.ts:479",
+        "tests/index.test.ts:491",
+        "tests/index.test.ts:542",
+        "tests/index.test.ts:565",
+        "tests/index.test.ts:581",
+        "tests/index.test.ts:598",
+        "tests/index.test.ts:625",
+        "tests/index.test.ts:650",
+        "tests/index.test.ts:673",
+        "tests/index.test.ts:689",
+        "tests/index.test.ts:705",
+        "tests/index.test.ts:728",
+        "tests/index.test.ts:752",
+        "tests/index.test.ts:769",
+        "tests/index.test.ts:831",
+        "tests/index.test.ts:847",
+        "tests/index.test.ts:913",
+        "tests/index.test.ts:931",
+        "tests/index.test.ts:947",
+        "tests/index.test.ts:981",
+        "tests/index.test.ts:1018",
+        "tests/index.test.ts:1068",
+        "tests/index.test.ts:1078",
+        "tests/index.test.ts:1187",
+        "tests/index.test.ts:1219",
+        "tests/index.test.ts:1273",
+        "tests/safe-try.test.ts:18",
+        "tests/safe-try.test.ts:34",
+        "tests/safe-try.test.ts:161",
+        "tests/safe-try.test.ts:221",
+        "tests/safe-try.test.ts:243",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "226774efef525ccf0923a0a56b0eb85da29614b6be40cb71b588961c4522896c"
+    },
+    {
+      "id": "Err#_unsafeUnwrapErr",
+      "kind": "method",
+      "target": "Err",
+      "operation": "_unsafeUnwrapErr",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 573,
+      "endLine": 575,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "**This method is unsafe, and should only be used in a test environments** takes a `Result<T, E>` and returns a `E` when the result is an `Err`, otherwise it throws a custom object.",
+      "params": [
+        {
+          "name": "_",
+          "type": "ErrorConfig",
+          "optional": true
+        }
+      ],
+      "returns": "E",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "46f0c102289a48f7",
+      "hasDoc": true,
+      "tests": [
+        "tests/index.test.ts:116",
+        "tests/index.test.ts:163",
+        "tests/index.test.ts:173",
+        "tests/index.test.ts:200",
+        "tests/index.test.ts:323",
+        "tests/index.test.ts:335",
+        "tests/index.test.ts:352",
+        "tests/index.test.ts:364",
+        "tests/index.test.ts:376",
+        "tests/index.test.ts:388",
+        "tests/index.test.ts:402",
+        "tests/index.test.ts:416",
+        "tests/index.test.ts:461",
+        "tests/index.test.ts:502",
+        "tests/index.test.ts:516",
+        "tests/index.test.ts:551",
+        "tests/index.test.ts:611",
+        "tests/index.test.ts:659",
+        "tests/index.test.ts:714",
+        "tests/index.test.ts:769",
+        "tests/index.test.ts:863",
+        "tests/index.test.ts:881",
+        "tests/index.test.ts:897",
+        "tests/index.test.ts:963",
+        "tests/index.test.ts:1002",
+        "tests/index.test.ts:1034",
+        "tests/index.test.ts:1050",
+        "tests/index.test.ts:1093",
+        "tests/index.test.ts:1103",
+        "tests/index.test.ts:1203",
+        "tests/index.test.ts:1229",
+        "tests/index.test.ts:1242",
+        "tests/index.test.ts:1255",
+        "tests/index.test.ts:1286",
+        "tests/safe-try.test.ts:26",
+        "tests/safe-try.test.ts:42",
+        "tests/safe-try.test.ts:52",
+        "tests/safe-try.test.ts:74",
+        "tests/safe-try.test.ts:96",
+        "tests/safe-try.test.ts:141",
+        "tests/safe-try.test.ts:181",
+        "tests/safe-try.test.ts:201",
+        "tests/safe-try.test.ts:255",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "2bf3d75d527dca213440fd35410e18c0a26121713de5ea08f1d87a765536e84b"
+    },
+    {
+      "id": "Err#[Symbol.iterator]",
+      "kind": "method",
+      "target": "Err",
+      "operation": "[Symbol.iterator]",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 577,
+      "endLine": 584,
+      "referencedBy": [
+        "src/index.ts",
+        "src/result-async.ts"
+      ],
+      "summary": "",
+      "params": [],
+      "returns": "Generator<Err<never, E>, T>",
+      "injectedPorts": [
+        {
+          "member": "error",
+          "type": "E",
+          "members": []
+        }
+      ],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "d8504313bd4ffc52",
+      "hasDoc": false,
+      "tests": [
+        "tests/safe-try.test.ts:255",
+        "tests/safe-try.test.ts:289",
+        "tests/safe-try.test.ts:304",
+        "tests/safe-try.test.ts:318",
+        "tests/safe-try.test.ts:332",
+        "tests/safe-try.test.ts:348"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "09a6da5cd6b88f73091dbd0b1fdf3ba30ee771906e21cb1dec2b0783762bf400"
+    },
+    {
+      "id": "fromThrowable",
+      "kind": "function",
+      "operation": "fromThrowable",
+      "file": "src/result.ts",
+      "fileClass": "pure",
+      "line": 587,
+      "endLine": 587,
+      "referencedBy": [
+        "src/index.ts"
+      ],
+      "summary": "Wraps a function with a try catch, creating a new function with the same arguments but returning `Ok` if successful, `Err` if the function throws",
+      "params": [
+        {
+          "name": "fn",
+          "type": "Fn",
+          "optional": false
+        },
+        {
+          "name": "errorFn",
+          "type": "((e: unknown) => E) | undefined",
+          "optional": true
+        }
+      ],
+      "returns": "(...args: Parameters<Fn>) => Result<ReturnType<Fn>, E>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "6ce282aeeb3c06b4",
+      "hasDoc": true,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "486a7703de736d894d92c5c25dd3fb0c8b2f1fc5f43480f3c9f3664b3e35a015"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "tests/index.test.ts",
+      "line": 21,
+      "titles": [
+        "Result.Ok",
+        "Creates an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "bb525096109059c9",
+      "calls": [
+        "Ok#isErr",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 29,
+      "titles": [
+        "Result.Ok",
+        "Creates an Ok value with null"
+      ],
+      "status": "test",
+      "bodyHash": "91cddc277d8322f0",
+      "calls": [
+        "Ok#_unsafeUnwrap",
+        "Ok#isErr",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 37,
+      "titles": [
+        "Result.Ok",
+        "Creates an Ok value with undefined"
+      ],
+      "status": "test",
+      "bodyHash": "6b033942ca13f4c4",
+      "calls": [
+        "Ok#_unsafeUnwrap",
+        "Ok#isErr",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 45,
+      "titles": [
+        "Result.Ok",
+        "Is comparable"
+      ],
+      "status": "test",
+      "bodyHash": "a3e02e2904808244",
+      "calls": [
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 50,
+      "titles": [
+        "Result.Ok",
+        "Maps over an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "565837a021c06218",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "Ok#map",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 61,
+      "titles": [
+        "Result.Ok",
+        "Skips `mapErr`"
+      ],
+      "status": "test",
+      "bodyHash": "64abe4c9ae9d042b",
+      "calls": [
+        "Err#isOk",
+        "Ok#isOk",
+        "Ok#mapErr",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 71,
+      "titles": [
+        "Result.Ok",
+        "andThen",
+        "Maps to an Ok"
+      ],
+      "status": "test",
+      "bodyHash": "92d80a833d4b5632",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#andThen",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 85,
+      "titles": [
+        "Result.Ok",
+        "andThen",
+        "Maps to an Err"
+      ],
+      "status": "test",
+      "bodyHash": "1ac0b8912cf3f70e",
+      "calls": [
+        "Err#andThen",
+        "Err#isOk",
+        "Ok#andThen",
+        "Ok#isOk",
+        "err",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 106,
+      "titles": [
+        "Result.Ok",
+        "andThrough",
+        "Calls the passed function but returns an original ok"
+      ],
+      "status": "test",
+      "bodyHash": "eb3151153b79f287",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#andThrough",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 116,
+      "titles": [
+        "Result.Ok",
+        "andThrough",
+        "Maps to an Err"
+      ],
+      "status": "test",
+      "bodyHash": "594524349b0eb478",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#andThen",
+        "Err#isOk",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#andThen",
+        "Ok#isOk",
+        "err",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 138,
+      "titles": [
+        "Result.Ok",
+        "andTee",
+        "Calls the passed function but returns an original ok"
+      ],
+      "status": "test",
+      "bodyHash": "8055075717e81c13",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#andTee",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 148,
+      "titles": [
+        "Result.Ok",
+        "andTee",
+        "returns an original ok even when the passed function fails"
+      ],
+      "status": "test",
+      "bodyHash": "be80f72e0b08998d",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#andTee",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 163,
+      "titles": [
+        "Result.Ok",
+        "orTee",
+        "Calls the passed function but returns an original err"
+      ],
+      "status": "test",
+      "bodyHash": "75553cce55f9a155",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#orTee",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 173,
+      "titles": [
+        "Result.Ok",
+        "orTee",
+        "returns an original err even when the passed function fails"
+      ],
+      "status": "test",
+      "bodyHash": "416dc0d59c43ac1a",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#orTee",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 188,
+      "titles": [
+        "Result.Ok",
+        "asyncAndThrough",
+        "Calls the passed function but returns an original ok as Async"
+      ],
+      "status": "test",
+      "bodyHash": "a10f45b6e2e8cbf2",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#asyncAndThrough",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 200,
+      "titles": [
+        "Result.Ok",
+        "asyncAndThrough",
+        "Maps to an Err"
+      ],
+      "status": "test",
+      "bodyHash": "5dc1fd1213822db9",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#andThen",
+        "Err#isOk",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#andThen",
+        "Ok#asyncAndThen",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 222,
+      "titles": [
+        "Result.Ok",
+        "orElse",
+        "Skips orElse on an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "6777e482c22b0a47",
+      "calls": [
+        "Ok#orElse",
+        "err",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 231,
+      "titles": [
+        "Result.Ok",
+        "unwrapOr and return the Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "45d768c67ea2cf21",
+      "calls": [
+        "Ok#unwrapOr",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 236,
+      "titles": [
+        "Result.Ok",
+        "Maps to a ResultAsync"
+      ],
+      "status": "test",
+      "bodyHash": "77e1c3a7303bfd75",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#asyncAndThen",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 254,
+      "titles": [
+        "Result.Ok",
+        "Maps to a promise"
+      ],
+      "status": "test",
+      "bodyHash": "60f83ddc9e16f942",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#asyncMap",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 280,
+      "titles": [
+        "Result.Ok",
+        "Matches on an Ok"
+      ],
+      "status": "test",
+      "bodyHash": "8434f7091d9659a2",
+      "calls": [
+        "Ok#match",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 291,
+      "titles": [
+        "Result.Ok",
+        "Unwraps without issue"
+      ],
+      "status": "test",
+      "bodyHash": "5be8481f3edf28d3",
+      "calls": [
+        "Ok#_unsafeUnwrap",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 297,
+      "titles": [
+        "Result.Ok",
+        "Can read the value after narrowing"
+      ],
+      "status": "test",
+      "bodyHash": "083741d5765b92e1",
+      "calls": [
+        "Err#isErr",
+        "Ok#isErr",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 310,
+      "titles": [
+        "Result.Err",
+        "Creates an Err value"
+      ],
+      "status": "test",
+      "bodyHash": "3aae29efe2d4e060",
+      "calls": [
+        "Err#isErr",
+        "Err#isOk",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 318,
+      "titles": [
+        "Result.Err",
+        "Is comparable"
+      ],
+      "status": "test",
+      "bodyHash": "9453e76c3972a44f",
+      "calls": [
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 323,
+      "titles": [
+        "Result.Err",
+        "Skips `map`"
+      ],
+      "status": "test",
+      "bodyHash": "6a1018a5bd91b2a9",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#map",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 335,
+      "titles": [
+        "Result.Err",
+        "Maps over an Err"
+      ],
+      "status": "test",
+      "bodyHash": "5eec8f25186401a5",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#mapErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 347,
+      "titles": [
+        "Result.Err",
+        "unwrapOr and return the default value"
+      ],
+      "status": "test",
+      "bodyHash": "28dc5a4674188ff4",
+      "calls": [
+        "Err#unwrapOr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 352,
+      "titles": [
+        "Result.Err",
+        "Skips over andThen"
+      ],
+      "status": "test",
+      "bodyHash": "0f7259ae94d5038b",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#andThen",
+        "Err#isErr",
+        "Ok#isErr",
+        "err",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 364,
+      "titles": [
+        "Result.Err",
+        "Skips over andThrough"
+      ],
+      "status": "test",
+      "bodyHash": "a7610bc12f45597b",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#andThrough",
+        "Err#isErr",
+        "Ok#isErr",
+        "err",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 376,
+      "titles": [
+        "Result.Err",
+        "Skips over andTee"
+      ],
+      "status": "test",
+      "bodyHash": "dd967e6b9ab77d58",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#andTee",
+        "Err#isErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 388,
+      "titles": [
+        "Result.Err",
+        "Skips over asyncAndThrough but returns ResultAsync instead"
+      ],
+      "status": "test",
+      "bodyHash": "0343edcd0bc4becf",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#asyncAndThrough",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 402,
+      "titles": [
+        "Result.Err",
+        "Transforms error into ResultAsync within `asyncAndThen`"
+      ],
+      "status": "test",
+      "bodyHash": "c6baabf40d41efbe",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#asyncAndThen",
+        "Ok#_unsafeUnwrapErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 416,
+      "titles": [
+        "Result.Err",
+        "Does not invoke callback within `asyncMap`"
+      ],
+      "status": "test",
+      "bodyHash": "673545d7bbe12ae9",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#asyncMap",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 442,
+      "titles": [
+        "Result.Err",
+        "Matches on an Err"
+      ],
+      "status": "test",
+      "bodyHash": "be70fd1f47be6285",
+      "calls": [
+        "Err#match",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 453,
+      "titles": [
+        "Result.Err",
+        "Throws when you unwrap an Err"
+      ],
+      "status": "test",
+      "bodyHash": "ef611ee69c151f28",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 461,
+      "titles": [
+        "Result.Err",
+        "Unwraps without issue"
+      ],
+      "status": "test",
+      "bodyHash": "3be4fe09f6c3fcf3",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 468,
+      "titles": [
+        "Result.Err",
+        "orElse",
+        "invokes the orElse callback on an Err value"
+      ],
+      "status": "test",
+      "bodyHash": "40d94ab1e6a89b7a",
+      "calls": [
+        "Err#orElse",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 479,
+      "titles": [
+        "Result.fromThrowable",
+        "Creates a function that returns an OK result when the inner function does not throw"
+      ],
+      "status": "test",
+      "bodyHash": "91ad5cf0bcf91d52",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 491,
+      "titles": [
+        "Result.fromThrowable",
+        "Accepts an inner function which takes arguments"
+      ],
+      "status": "test",
+      "bodyHash": "967b1db1a88e954e",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 502,
+      "titles": [
+        "Result.fromThrowable",
+        "Creates a function that returns an err when the inner function throws"
+      ],
+      "status": "test",
+      "bodyHash": "105c739c1daf5c3b",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Ok#_unsafeUnwrapErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 516,
+      "titles": [
+        "Result.fromThrowable",
+        "Accepts an error handler as a second argument"
+      ],
+      "status": "test",
+      "bodyHash": "babdaaff9d188b24",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#isOk",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 534,
+      "titles": [
+        "Result.fromThrowable",
+        "has a top level export"
+      ],
+      "status": "test",
+      "bodyHash": "a83dfe8b421663f4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 542,
+      "titles": [
+        "Utils",
+        "`Result.combine`",
+        "Synchronous `combine`",
+        "Combines a list of results into an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "3afcdd359f51e6fc",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 551,
+      "titles": [
+        "Utils",
+        "`Result.combine`",
+        "Synchronous `combine`",
+        "Combines a list of results into an Err value"
+      ],
+      "status": "test",
+      "bodyHash": "c6141134644c4bd9",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 565,
+      "titles": [
+        "Utils",
+        "`Result.combine`",
+        "Synchronous `combine`",
+        "Combines heterogeneous lists"
+      ],
+      "status": "test",
+      "bodyHash": "e42f0fd9ae6fafc4",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 581,
+      "titles": [
+        "Utils",
+        "`Result.combine`",
+        "Synchronous `combine`",
+        "Does not destructure / concatenate arrays"
+      ],
+      "status": "test",
+      "bodyHash": "12df942d8b17fee2",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 598,
+      "titles": [
+        "Utils",
+        "`Result.combine`",
+        "`ResultAsync.combine`",
+        "Combines a list of async results into an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "3d9892a9de4a8a30",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 611,
+      "titles": [
+        "Utils",
+        "`Result.combine`",
+        "`ResultAsync.combine`",
+        "Combines a list of results into an Err value"
+      ],
+      "status": "test",
+      "bodyHash": "cda06502613f9fcc",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 625,
+      "titles": [
+        "Utils",
+        "`Result.combine`",
+        "`ResultAsync.combine`",
+        "Combines heterogeneous lists"
+      ],
+      "status": "test",
+      "bodyHash": "484c9c2f7e937715",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 650,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "Synchronous `combineWithAllErrors`",
+        "Combines a list of results into an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "2ada655130b3c535",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 659,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "Synchronous `combineWithAllErrors`",
+        "Combines a list of results into an Err value"
+      ],
+      "status": "test",
+      "bodyHash": "5844cbac2e7da6fc",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 673,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "Synchronous `combineWithAllErrors`",
+        "Combines heterogeneous lists"
+      ],
+      "status": "test",
+      "bodyHash": "30f34a4b9194443d",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 689,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "Synchronous `combineWithAllErrors`",
+        "Does not destructure / concatenate arrays"
+      ],
+      "status": "test",
+      "bodyHash": "0c510a9edd38cc82",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 705,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "`ResultAsync.combineWithAllErrors`",
+        "Combines a list of async results into an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "313293ebc3eb2543",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 714,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "`ResultAsync.combineWithAllErrors`",
+        "Combines a list of results into an Err value"
+      ],
+      "status": "test",
+      "bodyHash": "c363a2ac2afcb376",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 728,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "`ResultAsync.combineWithAllErrors`",
+        "Combines heterogeneous lists"
+      ],
+      "status": "test",
+      "bodyHash": "21f6efbbfa069d2d",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 752,
+      "titles": [
+        "Utils",
+        "`Result.combineWithAllErrors`",
+        "testdouble `ResultAsync.combine`",
+        "Combines `testdouble` proxies from mocks generated via interfaces"
+      ],
+      "status": "test",
+      "bodyHash": "9e41bf25c5297363",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isErr",
+        "Ok#_unsafeUnwrap",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 769,
+      "titles": [
+        "ResultAsync",
+        "Is awaitable to a Result"
+      ],
+      "status": "test",
+      "bodyHash": "9e71b7443ca281e6",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#_unsafeUnwrapErr",
+        "Ok#_unsafeUnwrap",
+        "Ok#_unsafeUnwrapErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 790,
+      "titles": [
+        "ResultAsync",
+        "acting as a Promise<Result>",
+        "Is chainable like any Promise"
+      ],
+      "status": "test",
+      "bodyHash": "a4c8981193f0b419",
+      "calls": [
+        "Err#isErr",
+        "Err#isOk",
+        "Ok#isErr",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 814,
+      "titles": [
+        "ResultAsync",
+        "acting as a Promise<Result>",
+        "Can be used with Promise.all"
+      ],
+      "status": "test",
+      "bodyHash": "1192e24a7b87aa5b",
+      "calls": [
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 824,
+      "titles": [
+        "ResultAsync",
+        "acting as a Promise<Result>",
+        "rejects if the underlying promise is rejected"
+      ],
+      "status": "test",
+      "bodyHash": "63c4bd251c0f0994",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 831,
+      "titles": [
+        "ResultAsync",
+        "map",
+        "Maps a value using a synchronous function"
+      ],
+      "status": "test",
+      "bodyHash": "ff1857999711b134",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 847,
+      "titles": [
+        "ResultAsync",
+        "map",
+        "Maps a value using an asynchronous function"
+      ],
+      "status": "test",
+      "bodyHash": "05189ce6d3dc27bf",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 863,
+      "titles": [
+        "ResultAsync",
+        "map",
+        "Skips an error"
+      ],
+      "status": "test",
+      "bodyHash": "84d75e93b358b836",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 881,
+      "titles": [
+        "ResultAsync",
+        "mapErr",
+        "Maps an error using a synchronous function"
+      ],
+      "status": "test",
+      "bodyHash": "be441faffe38d9d6",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 897,
+      "titles": [
+        "ResultAsync",
+        "mapErr",
+        "Maps an error using an asynchronous function"
+      ],
+      "status": "test",
+      "bodyHash": "537ee6f8c3fc0785",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 913,
+      "titles": [
+        "ResultAsync",
+        "mapErr",
+        "Skips a value"
+      ],
+      "status": "test",
+      "bodyHash": "a4a538a5d7dbad2c",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 931,
+      "titles": [
+        "ResultAsync",
+        "andThen",
+        "Maps a value using a function returning a ResultAsync"
+      ],
+      "status": "test",
+      "bodyHash": "1472d0a7bae3a65b",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 947,
+      "titles": [
+        "ResultAsync",
+        "andThen",
+        "Maps a value using a function returning a Result"
+      ],
+      "status": "test",
+      "bodyHash": "f4b8dd87f49e78d5",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 963,
+      "titles": [
+        "ResultAsync",
+        "andThen",
+        "Skips an Error"
+      ],
+      "status": "test",
+      "bodyHash": "d95e8926b5150309",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 981,
+      "titles": [
+        "ResultAsync",
+        "andThrough",
+        "Returns the original value when map function returning ResultAsync succeeds"
+      ],
+      "status": "test",
+      "bodyHash": "8e1f2c1e653d6737",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1002,
+      "titles": [
+        "ResultAsync",
+        "andThrough",
+        "Maps to an error when map function returning ResultAsync fails"
+      ],
+      "status": "test",
+      "bodyHash": "87a189430fa98582",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1018,
+      "titles": [
+        "ResultAsync",
+        "andThrough",
+        "Returns the original value when map function returning Result succeeds"
+      ],
+      "status": "test",
+      "bodyHash": "a00a9763f0b965c6",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1034,
+      "titles": [
+        "ResultAsync",
+        "andThrough",
+        "Maps to an error when map function returning Result fails"
+      ],
+      "status": "test",
+      "bodyHash": "190483ac872c99fa",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1050,
+      "titles": [
+        "ResultAsync",
+        "andThrough",
+        "Skips an Error"
+      ],
+      "status": "test",
+      "bodyHash": "871e1c61b07cc5f2",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1068,
+      "titles": [
+        "ResultAsync",
+        "andTee",
+        "Calls the passed function but returns an original ok"
+      ],
+      "status": "test",
+      "bodyHash": "3bcd21f2f2ef03c2",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1078,
+      "titles": [
+        "ResultAsync",
+        "andTee",
+        "returns an original ok even when the passed function fails"
+      ],
+      "status": "test",
+      "bodyHash": "6bebac966e583698",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1093,
+      "titles": [
+        "ResultAsync",
+        "orTee",
+        "Calls the passed function but returns an original err"
+      ],
+      "status": "test",
+      "bodyHash": "68f1c7b49c6f48af",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1103,
+      "titles": [
+        "ResultAsync",
+        "orTee",
+        "returns an original err even when the passed function fails"
+      ],
+      "status": "test",
+      "bodyHash": "0f68e3a5e02d3ae3",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1118,
+      "titles": [
+        "ResultAsync",
+        "orElse",
+        "Skips orElse on an Ok value"
+      ],
+      "status": "test",
+      "bodyHash": "c5dc15a453aad326",
+      "calls": [
+        "ok"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1129,
+      "titles": [
+        "ResultAsync",
+        "orElse",
+        "Invokes the orElse callback on an Err value"
+      ],
+      "status": "test",
+      "bodyHash": "c0187f9a7622140f",
+      "calls": [
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1139,
+      "titles": [
+        "ResultAsync",
+        "orElse",
+        "Accepts a regular Result in the callback"
+      ],
+      "status": "test",
+      "bodyHash": "35a530f72c025beb",
+      "calls": [
+        "err"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1151,
+      "titles": [
+        "ResultAsync",
+        "match",
+        "Matches on an Ok"
+      ],
+      "status": "test",
+      "bodyHash": "24b7175f28d2e154",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1162,
+      "titles": [
+        "ResultAsync",
+        "match",
+        "Matches on an Error"
+      ],
+      "status": "test",
+      "bodyHash": "f6c45fc3ddccaf7a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1175,
+      "titles": [
+        "ResultAsync",
+        "unwrapOr",
+        "returns a promise to the result value on an Ok"
+      ],
+      "status": "test",
+      "bodyHash": "94b6b407e6eaf5dc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1180,
+      "titles": [
+        "ResultAsync",
+        "unwrapOr",
+        "returns a promise to the provided default value on an Error"
+      ],
+      "status": "test",
+      "bodyHash": "fdd50efea7a6a097",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1187,
+      "titles": [
+        "ResultAsync",
+        "fromSafePromise",
+        "Creates a ResultAsync from a Promise"
+      ],
+      "status": "test",
+      "bodyHash": "b9704928488112a9",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1197,
+      "titles": [
+        "ResultAsync",
+        "fromSafePromise",
+        "has a top level export"
+      ],
+      "status": "test",
+      "bodyHash": "ec11421c4af74552",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1203,
+      "titles": [
+        "ResultAsync",
+        "fromPromise",
+        "Accepts an error handler as a second argument"
+      ],
+      "status": "test",
+      "bodyHash": "468793fb51c902ae",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1213,
+      "titles": [
+        "ResultAsync",
+        "fromPromise",
+        "has a top level export"
+      ],
+      "status": "test",
+      "bodyHash": "46dab1cc656d2482",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1219,
+      "titles": [
+        "ResultAsync",
+        "ResultAsync.fromThrowable",
+        "creates a new function that returns a ResultAsync"
+      ],
+      "status": "test",
+      "bodyHash": "d07ee430c85ec829",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1229,
+      "titles": [
+        "ResultAsync",
+        "ResultAsync.fromThrowable",
+        "handles synchronous errors"
+      ],
+      "status": "test",
+      "bodyHash": "fe868bef0ded66ef",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1242,
+      "titles": [
+        "ResultAsync",
+        "ResultAsync.fromThrowable",
+        "handles asynchronous errors"
+      ],
+      "status": "test",
+      "bodyHash": "ed334d8db4547500",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1255,
+      "titles": [
+        "ResultAsync",
+        "ResultAsync.fromThrowable",
+        "Accepts an error handler as a second argument"
+      ],
+      "status": "test",
+      "bodyHash": "178d96b36c53ccde",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1267,
+      "titles": [
+        "ResultAsync",
+        "ResultAsync.fromThrowable",
+        "has a top level export"
+      ],
+      "status": "test",
+      "bodyHash": "5d6752dc127ca957",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1273,
+      "titles": [
+        "ResultAsync",
+        "okAsync",
+        "Creates a ResultAsync that resolves to an Ok"
+      ],
+      "status": "test",
+      "bodyHash": "44422896e2d3dca3",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/index.test.ts",
+      "line": 1286,
+      "titles": [
+        "ResultAsync",
+        "errAsync",
+        "Creates a ResultAsync that resolves to an Err"
+      ],
+      "status": "test",
+      "bodyHash": "d106edb7c3a041f2",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 18,
+      "titles": [
+        "Returns what is returned from the generator function",
+        "With synchronous Ok"
+      ],
+      "status": "test",
+      "bodyHash": "7e7aa70504d152bb",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 26,
+      "titles": [
+        "Returns what is returned from the generator function",
+        "With synchronous Err"
+      ],
+      "status": "test",
+      "bodyHash": "cca3ae3d40549d43",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Ok#_unsafeUnwrapErr",
+        "err",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 34,
+      "titles": [
+        "Returns what is returned from the generator function",
+        "With async Ok"
+      ],
+      "status": "test",
+      "bodyHash": "50f323210632d83c",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 42,
+      "titles": [
+        "Returns what is returned from the generator function",
+        "With async Err"
+      ],
+      "status": "test",
+      "bodyHash": "e08eb53842375532",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Ok#_unsafeUnwrapErr",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 52,
+      "titles": [
+        "Returns the first occurence of Err instance as yiled*'s operand",
+        "With synchronous results"
+      ],
+      "status": "test",
+      "bodyHash": "f866f1928e81be68",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#safeUnwrap",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#safeUnwrap",
+        "err",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 74,
+      "titles": [
+        "Returns the first occurence of Err instance as yiled*'s operand",
+        "With async results"
+      ],
+      "status": "test",
+      "bodyHash": "d788dcb094e6ca3b",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Ok#_unsafeUnwrapErr",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 96,
+      "titles": [
+        "Returns the first occurence of Err instance as yiled*'s operand",
+        "Mix results of synchronous and async in AsyncGenerator"
+      ],
+      "status": "test",
+      "bodyHash": "e1415e52555327ce",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#safeUnwrap",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#safeUnwrap",
+        "err",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 141,
+      "titles": [
+        "Tests if README's examples work",
+        "mayFail2 error"
+      ],
+      "status": "test",
+      "bodyHash": "dc15c42c6c199853",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#mapErr",
+        "Err#safeUnwrap",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "Ok#mapErr",
+        "Ok#safeUnwrap",
+        "err",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 161,
+      "titles": [
+        "Tests if README's examples work",
+        "all ok"
+      ],
+      "status": "test",
+      "bodyHash": "e33d198bfc117700",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Err#mapErr",
+        "Err#safeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "Ok#mapErr",
+        "Ok#safeUnwrap",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 181,
+      "titles": [
+        "Tests if README's examples work",
+        "async mayFail1 error"
+      ],
+      "status": "test",
+      "bodyHash": "74685b23f0084dc4",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#mapErr",
+        "Err#safeUnwrap",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "Ok#mapErr",
+        "Ok#safeUnwrap",
+        "err",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 201,
+      "titles": [
+        "Tests if README's examples work",
+        "async mayFail2 error"
+      ],
+      "status": "test",
+      "bodyHash": "3f795ed67fcc48af",
+      "calls": [
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#mapErr",
+        "Err#safeUnwrap",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "Ok#mapErr",
+        "Ok#safeUnwrap",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 221,
+      "titles": [
+        "Tests if README's examples work",
+        "promise async all ok"
+      ],
+      "status": "test",
+      "bodyHash": "f9077aa92ad319b9",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Err#mapErr",
+        "Err#safeUnwrap",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "Ok#mapErr",
+        "Ok#safeUnwrap",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 243,
+      "titles": [
+        "it yields and works without safeUnwrap",
+        "With synchronous Ok"
+      ],
+      "status": "test",
+      "bodyHash": "1beb9195e00876b9",
+      "calls": [
+        "Err#_unsafeUnwrap",
+        "Ok#[Symbol.iterator]",
+        "Ok#_unsafeUnwrap",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 255,
+      "titles": [
+        "it yields and works without safeUnwrap",
+        "With synchronous Err"
+      ],
+      "status": "test",
+      "bodyHash": "0158736c93898546",
+      "calls": [
+        "Err#[Symbol.iterator]",
+        "Err#_unsafeUnwrapErr",
+        "Ok#_unsafeUnwrapErr",
+        "err",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 289,
+      "titles": [
+        "it yields and works without safeUnwrap",
+        "mayFail2 error"
+      ],
+      "status": "test",
+      "bodyHash": "4a022c80183cd731",
+      "calls": [
+        "Err#[Symbol.iterator]",
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#mapErr",
+        "Ok#[Symbol.iterator]",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "Ok#mapErr",
+        "err",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 304,
+      "titles": [
+        "it yields and works without safeUnwrap",
+        "all ok"
+      ],
+      "status": "test",
+      "bodyHash": "467be32ae2a86e9a",
+      "calls": [
+        "Err#[Symbol.iterator]",
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Err#mapErr",
+        "Ok#[Symbol.iterator]",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "Ok#mapErr",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 318,
+      "titles": [
+        "it yields and works without safeUnwrap",
+        "async mayFail1 error"
+      ],
+      "status": "test",
+      "bodyHash": "c9e55c2b42c3b07f",
+      "calls": [
+        "Err#[Symbol.iterator]",
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#mapErr",
+        "Ok#[Symbol.iterator]",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "Ok#mapErr",
+        "err",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 332,
+      "titles": [
+        "it yields and works without safeUnwrap",
+        "async mayFail2 error"
+      ],
+      "status": "test",
+      "bodyHash": "cbd08b4b8f786b31",
+      "calls": [
+        "Err#[Symbol.iterator]",
+        "Err#_unsafeUnwrapErr",
+        "Err#isErr",
+        "Err#mapErr",
+        "Ok#[Symbol.iterator]",
+        "Ok#_unsafeUnwrapErr",
+        "Ok#isErr",
+        "Ok#mapErr",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/safe-try.test.ts",
+      "line": 348,
+      "titles": [
+        "it yields and works without safeUnwrap",
+        "promise async all ok"
+      ],
+      "status": "test",
+      "bodyHash": "542a120a14be1213",
+      "calls": [
+        "Err#[Symbol.iterator]",
+        "Err#_unsafeUnwrap",
+        "Err#isOk",
+        "Err#mapErr",
+        "Ok#[Symbol.iterator]",
+        "Ok#_unsafeUnwrap",
+        "Ok#isOk",
+        "Ok#mapErr",
+        "ok",
+        "safeTry"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-type-property",
+      "file": "src/_internals/error.ts",
+      "line": 4,
+      "unit": "Ok#_unsafeUnwrap",
+      "message": "property \"withStackTrace\" of ErrorConfig has no doc comment; ErrorConfig is part of the contract of Ok#_unsafeUnwrap",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 68,
+      "unit": "ok",
+      "message": "function ok has no @param for parameter \"value\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 68,
+      "unit": "ok",
+      "message": "function ok returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 78,
+      "unit": "err",
+      "message": "function err has no @param for parameter \"err\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 78,
+      "unit": "err",
+      "message": "function err returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 326,
+      "unit": "Ok#isOk",
+      "message": "method Ok#isOk returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 333,
+      "unit": "Ok#isErr",
+      "message": "method Ok#isErr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 340,
+      "unit": "Ok#map",
+      "message": "method Ok#map has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 340,
+      "unit": "Ok#map",
+      "message": "method Ok#map returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 348,
+      "unit": "Ok#mapErr",
+      "message": "method Ok#mapErr has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 348,
+      "unit": "Ok#mapErr",
+      "message": "method Ok#mapErr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 357,
+      "unit": "Ok#andThen",
+      "message": "method Ok#andThen has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 357,
+      "unit": "Ok#andThen",
+      "message": "method Ok#andThen returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "Ok#andThen: \"f\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/result.ts",
+      "line": 363,
+      "unit": "Ok#andThen",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 369,
+      "unit": "Ok#andThrough",
+      "message": "method Ok#andThrough has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 369,
+      "unit": "Ok#andThrough",
+      "message": "method Ok#andThrough returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "Ok#andThrough: \"f(this.value).map\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/result.ts",
+      "line": 373,
+      "unit": "Ok#andThrough",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "Ok#andThrough: \"f\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/result.ts",
+      "line": 373,
+      "unit": "Ok#andThrough",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 379,
+      "unit": "Ok#andTee",
+      "message": "method Ok#andTee has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 379,
+      "unit": "Ok#andTee",
+      "message": "method Ok#andTee returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "Ok#orTee is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/result.ts",
+      "line": 388,
+      "unit": "Ok#orTee",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 388,
+      "unit": "Ok#orTee",
+      "message": "method Ok#orTee has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 388,
+      "unit": "Ok#orTee",
+      "message": "method Ok#orTee documents @param \"f\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 388,
+      "unit": "Ok#orTee",
+      "message": "method Ok#orTee returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 392,
+      "unit": "Ok#orElse",
+      "message": "method Ok#orElse has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 392,
+      "unit": "Ok#orElse",
+      "message": "method Ok#orElse documents @param \"f\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 392,
+      "unit": "Ok#orElse",
+      "message": "method Ok#orElse returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 401,
+      "unit": "Ok#asyncAndThen",
+      "message": "method Ok#asyncAndThen returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "src/result.ts",
+      "line": 405,
+      "unit": "Ok#asyncAndThrough",
+      "message": "method Ok#asyncAndThrough has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 405,
+      "unit": "Ok#asyncAndThrough",
+      "message": "method Ok#asyncAndThrough has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 405,
+      "unit": "Ok#asyncAndThrough",
+      "message": "method Ok#asyncAndThrough returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 414,
+      "unit": "Ok#asyncMap",
+      "message": "method Ok#asyncMap returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 422,
+      "unit": "Ok#unwrapOr",
+      "message": "method Ok#unwrapOr has no @param for parameter \"_v\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 422,
+      "unit": "Ok#unwrapOr",
+      "message": "method Ok#unwrapOr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 430,
+      "unit": "Ok#match",
+      "message": "method Ok#match has no @param for parameter \"ok\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 430,
+      "unit": "Ok#match",
+      "message": "method Ok#match has no @param for parameter \"_err\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 430,
+      "unit": "Ok#match",
+      "message": "method Ok#match returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "src/result.ts",
+      "line": 434,
+      "unit": "Ok#safeUnwrap",
+      "message": "the doc comment of method Ok#safeUnwrap has no summary; start it with what the method does",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 434,
+      "unit": "Ok#safeUnwrap",
+      "message": "method Ok#safeUnwrap returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 442,
+      "unit": "Ok#_unsafeUnwrap",
+      "message": "method Ok#_unsafeUnwrap has no @param for parameter \"_\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 442,
+      "unit": "Ok#_unsafeUnwrap",
+      "message": "method Ok#_unsafeUnwrap documents @param \"config\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 442,
+      "unit": "Ok#_unsafeUnwrap",
+      "message": "method Ok#_unsafeUnwrap returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 446,
+      "unit": "Ok#_unsafeUnwrapErr",
+      "message": "method Ok#_unsafeUnwrapErr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "throw-non-error",
+      "message": "Ok#_unsafeUnwrapErr: \"createNeverThrowError('Called `_unsafeUnwrapErr` on an Ok', this, config)\" throws a value that is not an Error; throw an Error subclass so its type can be named in @throws",
+      "file": "src/result.ts",
+      "line": 447,
+      "unit": "Ok#_unsafeUnwrapErr",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "src/result.ts",
+      "line": 451,
+      "unit": "Ok#[Symbol.iterator]",
+      "message": "method Ok#[Symbol.iterator] has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 451,
+      "unit": "Ok#[Symbol.iterator]",
+      "message": "method Ok#[Symbol.iterator] returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 462,
+      "unit": "Err#isOk",
+      "message": "method Err#isOk returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 469,
+      "unit": "Err#isErr",
+      "message": "method Err#isErr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 477,
+      "unit": "Err#map",
+      "message": "method Err#map has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 477,
+      "unit": "Err#map",
+      "message": "method Err#map returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 484,
+      "unit": "Err#mapErr",
+      "message": "method Err#mapErr has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 484,
+      "unit": "Err#mapErr",
+      "message": "method Err#mapErr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 488,
+      "unit": "Err#andThrough",
+      "message": "method Err#andThrough has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 488,
+      "unit": "Err#andThrough",
+      "message": "method Err#andThrough documents @param \"f\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 488,
+      "unit": "Err#andThrough",
+      "message": "method Err#andThrough returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 492,
+      "unit": "Err#andTee",
+      "message": "method Err#andTee has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 492,
+      "unit": "Err#andTee",
+      "message": "method Err#andTee documents @param \"f\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 492,
+      "unit": "Err#andTee",
+      "message": "method Err#andTee returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 499,
+      "unit": "Err#orTee",
+      "message": "method Err#orTee has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 499,
+      "unit": "Err#orTee",
+      "message": "method Err#orTee returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 511,
+      "unit": "Err#andThen",
+      "message": "method Err#andThen has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 511,
+      "unit": "Err#andThen",
+      "message": "method Err#andThen returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 523,
+      "unit": "Err#orElse",
+      "message": "method Err#orElse has no @param for parameter \"f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 523,
+      "unit": "Err#orElse",
+      "message": "method Err#orElse returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "Err#orElse: \"f\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/result.ts",
+      "line": 529,
+      "unit": "Err#orElse",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 533,
+      "unit": "Err#asyncAndThen",
+      "message": "method Err#asyncAndThen has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 533,
+      "unit": "Err#asyncAndThen",
+      "message": "method Err#asyncAndThen documents @param \"f\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 533,
+      "unit": "Err#asyncAndThen",
+      "message": "method Err#asyncAndThen returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "src/result.ts",
+      "line": 537,
+      "unit": "Err#asyncAndThrough",
+      "message": "method Err#asyncAndThrough has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 537,
+      "unit": "Err#asyncAndThrough",
+      "message": "method Err#asyncAndThrough has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 537,
+      "unit": "Err#asyncAndThrough",
+      "message": "method Err#asyncAndThrough returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 542,
+      "unit": "Err#asyncMap",
+      "message": "method Err#asyncMap has no @param for parameter \"_f\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 542,
+      "unit": "Err#asyncMap",
+      "message": "method Err#asyncMap documents @param \"f\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 542,
+      "unit": "Err#asyncMap",
+      "message": "method Err#asyncMap returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 549,
+      "unit": "Err#unwrapOr",
+      "message": "method Err#unwrapOr has no @param for parameter \"v\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 549,
+      "unit": "Err#unwrapOr",
+      "message": "method Err#unwrapOr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 556,
+      "unit": "Err#match",
+      "message": "method Err#match has no @param for parameter \"_ok\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 556,
+      "unit": "Err#match",
+      "message": "method Err#match has no @param for parameter \"err\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 556,
+      "unit": "Err#match",
+      "message": "method Err#match returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "src/result.ts",
+      "line": 560,
+      "unit": "Err#safeUnwrap",
+      "message": "the doc comment of method Err#safeUnwrap has no summary; start it with what the method does",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 560,
+      "unit": "Err#safeUnwrap",
+      "message": "method Err#safeUnwrap returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 569,
+      "unit": "Err#_unsafeUnwrap",
+      "message": "method Err#_unsafeUnwrap returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "throw-non-error",
+      "message": "Err#_unsafeUnwrap: \"createNeverThrowError('Called `_unsafeUnwrap` on an Err', this, config)\" throws a value that is not an Error; throw an Error subclass so its type can be named in @throws",
+      "file": "src/result.ts",
+      "line": 570,
+      "unit": "Err#_unsafeUnwrap",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 573,
+      "unit": "Err#_unsafeUnwrapErr",
+      "message": "method Err#_unsafeUnwrapErr has no @param for parameter \"_\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/result.ts",
+      "line": 573,
+      "unit": "Err#_unsafeUnwrapErr",
+      "message": "method Err#_unsafeUnwrapErr documents @param \"config\", but has no parameter of that name",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 573,
+      "unit": "Err#_unsafeUnwrapErr",
+      "message": "method Err#_unsafeUnwrapErr returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "src/result.ts",
+      "line": 577,
+      "unit": "Err#[Symbol.iterator]",
+      "message": "method Err#[Symbol.iterator] has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 577,
+      "unit": "Err#[Symbol.iterator]",
+      "message": "method Err#[Symbol.iterator] returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "fromThrowable is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/result.ts",
+      "line": 587,
+      "unit": "fromThrowable",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/result.ts",
+      "line": 587,
+      "unit": "fromThrowable",
+      "message": "function fromThrowable returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-expected-from-impl",
+      "message": "\"Result.Ok orElse Skips orElse on an Ok value\" compares Ok#orElse against ok from the unit's own module, so the expected value changes with the implementation; write it as a literal",
+      "file": "tests/index.test.ts",
+      "line": 226,
+      "unit": "Ok#orElse",
+      "test": "Result.Ok orElse Skips orElse on an Ok value",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-expected-from-impl",
+      "message": "\"Result.Err Skips `map`\" compares Err#map against err from the unit's own module, so the expected value changes with the implementation; write it as a literal",
+      "file": "tests/index.test.ts",
+      "line": 324,
+      "unit": "Err#map",
+      "test": "Result.Err Skips `map`",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-expected-from-impl",
+      "message": "\"Result.Err Maps over an Err\" compares Err#mapErr against err from the unit's own module, so the expected value changes with the implementation; write it as a literal",
+      "file": "tests/index.test.ts",
+      "line": 336,
+      "unit": "Err#mapErr",
+      "test": "Result.Err Maps over an Err",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-expected-from-impl",
+      "message": "\"Result.Err Does not invoke callback within `asyncMap`\" compares Err#asyncMap against err from the unit's own module, so the expected value changes with the implementation; write it as a literal",
+      "file": "tests/index.test.ts",
+      "line": 429,
+      "unit": "Err#asyncMap",
+      "test": "Result.Err Does not invoke callback within `asyncMap`",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-expected-from-impl",
+      "message": "\"Result.Err orElse invokes the orElse callback on an Err value\" compares Err#orElse against err from the unit's own module, so the expected value changes with the implementation; write it as a literal",
+      "file": "tests/index.test.ts",
+      "line": 472,
+      "unit": "Err#orElse",
+      "test": "Result.Err orElse invokes the orElse callback on an Err value",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 40,
+    "unitsWithoutTest": 2,
+    "tests": 117,
+    "testsWithoutUnit": 9,
+    "findings": {
+      "fail": 95,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/result.ts",
+      "class": "pure"
+    }
+  ]
+}
