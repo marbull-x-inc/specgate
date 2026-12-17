@@ -117,8 +117,8 @@ rule quieter, set its severity in `rules`.
 Two rules behave differently from what 0.8 users may expect:
 
 - **`pure-react-hook` (new, `fail`).** A `pure` file that calls a hook of `react`, `react-dom` or
-  `preact` (`useMemo` and `useCallback` included), or a function of a `pure` file that calls one,
-  is reported. In 0.8 a hook file could be `pure` as long as `react` was in `pure.allow`; it no
+  `preact` (`useMemo` and `useCallback` included), or a project function outside `files.io` and `files.composition` that
+  calls one, is reported. In 0.8 a hook file could be `pure` as long as `react` was in `pure.allow`; it no
   longer can, because a hook runs only while a component renders and its tests cannot call it as a
   plain function. List hook files in `files.io` and keep the logic they compute in `pure`
   functions; or set `rules: { "pure-react-hook": "warn" }` while you move them. `react` in `pure.allow` still lets a

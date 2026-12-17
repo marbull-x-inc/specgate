@@ -22,6 +22,7 @@ none changing a rule or a threshold. Data: `data/summary.json` (all numbers belo
 - **Re-run after PR #96** (added; last section). Of the reviewed findings, 104 of 110 false ones
   are gone and 328 of 337 real ones remain. Of the 9 real ones gone, 4 are a regression in
   `pure-module-state` (issue candidate 19); the rest are intended or narrower attributions.
+- **Per-rule precision and severity proposals** after the re-runs: `rule-review.md`.
 
 ## Q1: per-rule verdicts
 
@@ -432,3 +433,14 @@ no body, to run the function it is given (the rest of issue 14). Before PR #97, 
 to a `useSetAtom` overload signature without `@throws`, so nothing was reported. `useCallback`,
 `useMemo` and `useEffect` store their callback, or run it later. A list of such package functions
 would clear this case.
+
+### Outcome of issue candidate 21
+
+Fixed without a list of package functions. A callee outside `pure` files is still taken to run
+the function it is given, unless its declared signature returns that argument as it is: the
+parameter's type is one of the signature's own type parameters, and the return type is the same
+type parameter. `useCallback<T extends Function>(callback: T, deps): T` matches, so its callback
+no longer counts at the call. `useMemo(factory: () => T, deps): T` and `Array#map(fn: (v: T) =>
+U): U[]` take a function type, so their callbacks still count. With the fix, jotai's run loses
+only the `useResetAtom.ts:10` finding (67 to 66 findings, none new). The verdicts recorded above
+are unchanged.

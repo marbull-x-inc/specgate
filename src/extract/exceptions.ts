@@ -217,14 +217,16 @@ export function extractExceptions(
    * Whether a call runs a function passed to it as `argument`. Only a callee whose implementation
    * is in a `pure` file is read: there, the argument runs when the parameter it binds is called
    * (`fn()`, `fn.call(…)`) or passed on to another call; a parameter only stored (`config.write =
-   * write`) or returned does not run. A callee the checker cannot resolve, or one outside `pure`
-   * files (`Array#map`, a package), is taken to run it.
+   * write`) or returned does not run. A callee outside `pure` files (`Array#map`, a package) is
+   * taken to run it, unless its declared signature hands the argument back (`returnsArgument`). A
+   * callee the checker cannot resolve is taken to run it.
    */
   const runsAtCall = (call: ts.CallExpression, argument: ts.Expression): boolean => {
     const callee = host.calleeOf(call);
     if (callee === undefined) return true;
     const implementation = implementationOf(callee);
-    if (implementation === undefined || !isPureSource(implementation)) return true;
+    if (implementation === undefined || !isPureSource(implementation))
+      return !returnsArgument(callee, call.arguments.indexOf(argument));
     if (isGenerator(implementation)) return false;
     const fn = functionOf(implementation);
     if (fn === undefined || fn.body === undefined) return true;
@@ -233,6 +235,43 @@ export function extractExceptions(
     if (parameter === undefined || parameter.dotDotDotToken !== undefined || !ts.isIdentifier(parameter.name))
       return true;
     return invokesParameter(fn.body, parameter.name.text);
+  };
+
+  /**
+   * Whether a declared signature returns its argument at `index` as it is: the parameter's type is
+   * one of the signature's own type parameters and the return type is that same type parameter
+   * (`useCallback<T extends Function>(callback: T, deps): T`). Such a callee stores the function
+   * or hands it back; nothing in the signature lets it call the function to make its result.
+   * A callback typed as a function (`map(fn: (v: T) => U): U[]`, `useMemo(factory: () => T): T`)
+   * stays taken to run.
+   */
+  const returnsArgument = (declaration: ts.Declaration, index: number): boolean => {
+    const signature = signatureOf(declaration);
+    if (signature === undefined || signature.type === undefined) return false;
+    const parameter = signature.parameters[index];
+    if (parameter === undefined || parameter.dotDotDotToken !== undefined || parameter.type === undefined) return false;
+    const typeParameterName = (type: ts.TypeNode): string | undefined => {
+      if (!ts.isTypeReferenceNode(type) || !ts.isIdentifier(type.typeName) || type.typeArguments !== undefined)
+        return undefined;
+      const name = type.typeName.text;
+      return (signature.typeParameters ?? []).some((t) => t.name.text === name) ? name : undefined;
+    };
+    const parameterType = typeParameterName(parameter.type);
+    return parameterType !== undefined && typeParameterName(signature.type) === parameterType;
+  };
+
+  /** The call signature a declaration is or holds (`const f: <T>(x: T) => T`), if any. */
+  const signatureOf = (declaration: ts.Declaration): ts.SignatureDeclaration | undefined => {
+    if (ts.isFunctionLike(declaration)) return declaration;
+    if (
+      ts.isVariableDeclaration(declaration) ||
+      ts.isPropertySignature(declaration) ||
+      ts.isPropertyDeclaration(declaration)
+    ) {
+      if (declaration.type !== undefined && ts.isFunctionTypeNode(declaration.type)) return declaration.type;
+      return functionOf(declaration);
+    }
+    return undefined;
   };
 
   /** The declaration with the body of an overloaded function or method, or the declaration itself. */
