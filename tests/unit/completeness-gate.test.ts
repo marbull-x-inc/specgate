@@ -5,7 +5,7 @@ import { analyze } from "../../src/analyze.ts";
 import { type ChangedLines, renderScope, scopeOf } from "../../src/commands/scope.ts";
 import { type ConfigInput, defineConfig } from "../../src/config/schema.ts";
 import type { MutationCounts, Report, Unit } from "../../src/ir/schema.ts";
-import type { MappedMutant } from "../../src/mutation/report.ts";
+import { countMutants, type MappedMutant, mapMutants, mutationScore } from "../../src/mutation/report.ts";
 import { renderStepSummary } from "../../src/report/index.ts";
 import { evaluateRules, type RuleContext } from "../../src/rules/index.ts";
 import { workDir } from "../helpers/paths.ts";
@@ -145,7 +145,7 @@ describe("completeness gate", () => {
     );
   });
 
-  test("mutation-design-leak: Timeout or RuntimeError in a pure file; io files and other statuses are fine", () => {
+  test("mutation-design-leak: RuntimeError in a pure file; Timeout, io files and other statuses are fine", () => {
     const u = unit("loop", "h");
     const io = unit("fetcher", "h", { file: "src/infra/http.ts" });
     const config = defineConfig({ files: { io: ["src/infra/**"] } });
@@ -157,12 +157,41 @@ describe("completeness gate", () => {
           mutation: { path: "m.json", result: { mapped: m } },
           pureFile: (p) => !p.startsWith("src/infra/"),
         }),
-      )
-        .filter((f) => f.rule === "mutation-design-leak")
-        .map((f) => `${f.unit}:${f.mutant?.status}`);
-    expect(
-      run([survivor(u, "Timeout"), survivor(u, "RuntimeError"), survivor(u, "CompileError"), survivor(io, "Timeout")]),
-    ).toEqual(["loop:Timeout", "loop:RuntimeError"]);
+      ).filter((f) => f.rule === "mutation-design-leak");
+    const found = run([
+      survivor(u, "Timeout"),
+      survivor(u, "RuntimeError"),
+      survivor(u, "CompileError"),
+      survivor(io, "Timeout"),
+      survivor(io, "RuntimeError"),
+    ]);
+    expect(found.map((f) => `${f.unit}:${f.mutant?.status}`)).toEqual(["loop:RuntimeError"]);
+    // Benchmark 0004 (Q2): the RuntimeErrors came from floating promises, so the message names that
+    // first and does not claim a gap in the anti-pattern rules.
+    expect(found[0]?.message).toContain("no-floating-promises");
+    expect(found[0]?.message).not.toContain("points at");
+  });
+
+  test("a Timeout mutant in a pure file is not reported and counts as killed", () => {
+    const u = unit("loop", "h");
+    const timeout = {
+      id: "t",
+      mutator: "ConditionalExpression",
+      status: "Timeout",
+      file: u.file,
+      line: u.line + 1,
+      endLine: u.line + 1,
+    };
+    const mapped = mapMutants([u], [timeout], defineConfig({}).mutation.detected);
+    expect(mapped.map((m) => m.outcome)).toEqual(["killed"]);
+    const c = countMutants(mapped).get(u);
+    expect(c).toEqual({ killed: 1, survived: 0, noCoverage: 0, ignored: 0 });
+    expect(c ? mutationScore(c) : undefined).toBe(100);
+    const rules = evaluateRules(context({ units: [u], mutation: { path: "m.json", result: { mapped } } })).map(
+      (f) => f.rule,
+    );
+    expect(rules).not.toContain("mutation-design-leak");
+    expect(rules).not.toContain("mutant-survived");
   });
 });
 

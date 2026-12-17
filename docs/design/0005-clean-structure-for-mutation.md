@@ -214,8 +214,16 @@ function of the test file, resolved by the checker. Titles no longer carry ids.
 | `test-nondeterministic`   | a test uses the section 2 sources (a fast-check seed and an injected fake are fine)                                  |
 | `test-no-assertion`       | a test with no `expect`, `assert` or `fc.assert`                                                                     |
 | `mutant-survived`         | (kept) a mutant that the linked tests let through, or that no test ran                                               |
-| `mutation-design-leak`    | a `Timeout` or `RuntimeError` mutant in a `pure` file: a hole in the section 2 rules rather than in the tests        |
+| `mutation-design-leak`    | a `RuntimeError` mutant in a `pure` file: likely a floating promise, possibly a gap in the section 2 rules           |
 | `pbt-missing`             | a unit in `pbt.require` globs with no linked test that calls `fc.assert`                                             |
+
+`mutation-design-leak` first reported `Timeout` mutants too, on the claim that pure code can only
+kill or keep a mutant. Benchmark 0004 (Q2, `docs/benchmarks/0004-clean-structure/report.md`)
+found 400 such mutants in `pure` files with no section 2 finding, and none came from a gap in
+section 2: 379 were test-runner or test-wait time-outs of code that finishes, 17 a mutated loop
+bound or removed size guard, and 4 `RuntimeError`s from promises with no rejection handler. So a
+`Timeout` now counts as detected (as in Stryker and the default `mutation.detected`) and is not
+reported; a `RuntimeError` is, with the floating-promise lint named as the likely cause.
 
 **Gate.** A ratio target makes tests that pin implementation details, so the gate counts
 survivors, not scores:
@@ -387,7 +395,8 @@ value mutants to sites, which phase 7 reuses.
 
 Run the rules on the public projects of benchmarks 0001 and 0003 with a fixed protocol, as 0003
 did. Measure, per rule, the findings and how many are real; and, for projects that pass section
-2, how many `Timeout` / `RuntimeError` mutants remain (the claim of this design is zero). Rules
+2, how many `Timeout` / `RuntimeError` mutants remain (the claim of this design was zero; see
+benchmark 0004, Q2, and section 5 for how `mutation-design-leak` changed). Rules
 with more noise than signal are lowered or dropped before 1.0.
 
 ## Open questions
