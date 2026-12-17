@@ -94,7 +94,7 @@ Each is a rule, `fail` by default, reported only in `pure` files.
 | `pure-package`           | a value import from a package not in `pure.allow`                                                                                                                                                                                                                                                                 | allow it, or move to `io`     |
 | `pure-param-mutation`    | an array or object parameter whose type is not `readonly` (`readonly T[]`, `ReadonlyArray`, `Readonly<T>`, `ReadonlyMap`, `ReadonlySet`); a mutating call (`push`, `splice`, `sort`, `reverse`, `fill`, `copyWithin`, `set`, `delete`, `clear`, `Object.assign` as target) on a value not created in the function | readonly types, return a copy |
 | `pure-instance-mutation` | a class field that is not `readonly`; an assignment to `this.*` outside the constructor                                                                                                                                                                                                                           | return a new instance         |
-| `pure-react-hook`        | a call the checker resolves to a `use*` export of `react`, `react-dom` or `preact` (`useState`, `useEffect`, `useMemo`, …); a call to a function of a `pure` file that calls one                                                                                                                                  | list the file in `files.io`   |
+| `pure-react-hook`        | a call the checker resolves to a `use*` export of `react`, `react-dom` or `preact` (`useState`, `useEffect`, `useMemo`, …); a call to a project function outside `files.io` and `files.composition` that calls one                                                                                                | list the file in `files.io`   |
 | `throw-non-error`        | `throw` of something whose type is not assignable to `Error`                                                                                                                                                                                                                                                      | throw an `Error` subclass     |
 | `call-unresolved`        | a call whose target the checker cannot resolve to a declaration (`obj[name]()`, a parameter of a function type without a `@throws` on that type)                                                                                                                                                                  | a declared function type      |
 
@@ -118,9 +118,17 @@ files were `pure` only because `react` was in `pure.allow`. `pure-react-hook` re
 
 - **What counts.** A call the checker resolves to an export named `use` or `use<Upper>` of a
   declaration file of `react`, `react-dom` or `preact` (`@types/react` counts as `react`), and a
-  call to a function of a `pure` file that calls one, directly or through other such functions
-  (custom hooks built on hooks). The name alone decides nothing: a local `useX` that calls no
-  hook, or a `useX` of another package, is not reported.
+  call to a function that calls one, directly or through other such functions (custom hooks
+  built on hooks). The name alone decides nothing: a local `useX` that calls no hook, or a `useX`
+  of another package, is not reported.
+- **Which functions are followed.** Those of project files in class `pure` by the globs, whether
+  or not they are in the surface: a `pure` file may value-import any of them without a finding,
+  so a hook behind one (jotai's `useResetAtom` calling `useSetAtom` from a file outside the
+  surface, in benchmark 0004's re-run) would otherwise go unreported. Functions of `io` and
+  `composition` files are not followed, because the import that reaches them is already
+  `pure-imports-io` or `imports-composition`; nor are those of packages, as below. A call to an
+  overload signature is followed into the implementation (`useSetAtom` has three). The walk reads
+  only the files reached from `pure` files, not the whole program.
 - **`useMemo` and `useCallback` too.** They keep no state the result depends on, but they need the
   renderer just as `useState` does, so a function that uses only them is still not callable as a
   plain function. Every hook is reported alike; there is no list of state and effect hooks to

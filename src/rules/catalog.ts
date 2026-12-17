@@ -71,7 +71,7 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
   "pure-instance-mutation":
     "A method in a `pure` file changes `this` outside the constructor. Return a new instance or value instead.",
   "pure-react-hook":
-    "A `pure` file calls a React or Preact hook (`useState`, `useEffect`, `useMemo`, …, resolved by the checker), or a function of a `pure` file that calls one. A hook runs only while a component renders, so the function cannot be called and compared as a plain function. List the file in `files.io` and keep the logic in pure functions the hook calls.",
+    "A `pure` file calls a React or Preact hook (`useState`, `useEffect`, `useMemo`, …, resolved by the checker), or a project function outside `files.io` and `files.composition` that calls one. A hook runs only while a component renders, so the function cannot be called and compared as a plain function. List the file in `files.io` and keep the logic in pure functions the hook calls.",
   "pbt-missing":
     "A function or method in a file that `pbt.require` matches is called by no test that runs a property (`fc.assert` or `fc.check`). Add a property-based test for it.",
   "mutation-design-leak":
