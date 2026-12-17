@@ -17,9 +17,9 @@ real holes that no Stryker survivor expressed, 48 of its 57 green changes being 
 
 ## Decision
 
-specgate still never runs tests (0002, 0003). It decides **which** value changes to make and how
-to report them. A runner outside the published package applies them, runs the tests, and writes
-a mutation-testing-report-schema report. That report goes through 0003's path
+The static commands still never run tests (0002, 0003). specgate decides **which** value changes
+to make and how to report them. A runner applies them, runs the tests, and writes a
+mutation-testing-report-schema report; only `specgate mutate`, invoked on purpose, runs it. That report goes through 0003's path
 (`mutation.report`, `mutant-survived`) with no new rule.
 
 ```
@@ -133,19 +133,30 @@ It reads the same config as `check` and runs the same extraction; it never runs 
 
 ### The runner
 
-The runner is a separate package, `@marbull-x-inc/specgate-mutate` (`packages/specgate-mutate`),
-not part of specgate's: it runs tests, which specgate never does. Its command
-`specgate-mutate` runs `specgate mutants`, the runner and `specgate check` in one go
-(`list` and `run` do the first two alone). The runner takes the list, a test command and,
-optionally, a Stryker report:
+The runner is `specgate mutate` (`src/mutate/runner.ts`, `src/commands/mutate.ts`). It runs
+`specgate mutants`, the runner and `specgate check` in one go (`list` and `run` do the first two
+alone). The runner takes the list, a test command and, optionally, a Stryker report:
 
 ```bash
-npx specgate-mutate run --mutants .specgate/mutants.json \
+npx specgate mutate run --mutants .specgate/mutants.json \
   --command "npx vitest run --bail=1 {files}" --stryker reports/mutation/mutation.json \
   --out reports/mutation/value.json
 ```
 
-(Benchmark 0003 ran it as `scripts/value-mutants/run.ts`, which now forwards to the package.)
+(Benchmark 0003 ran it as `scripts/value-mutants/run.ts`, which now forwards to
+`src/mutate/runner.ts`.)
+
+What stays static is every other command: `check`, `mutants`, `scope`, `docs` and the MCP server
+read the code, the tests and the reports, are deterministic, and never run a test or a user
+command. `mutate` is the one command that runs the user's test command, and only when it is
+invoked by name; nothing else calls it.
+
+Through 0.9.0 the runner was a separate package, `@marbull-x-inc/specgate-mutate`
+(`packages/specgate-mutate`), kept apart because it runs tests. It was never published to npm,
+so the documented `npx specgate-mutate` could not run, and the unscoped name `specgate-mutate`
+was open for anyone to claim. It uses only Node built-ins, so bundling it adds no runtime
+dependency, and the property worth keeping is that the static commands never run anything, not
+which package the runner ships in.
 
 For each mutant it:
 

@@ -11,8 +11,9 @@ comment cover what its code determines, and would the tests notice if the code c
 
 specgate never interprets prose. The items a comment must cover (each parameter, each value of a
 union result, each error type that can leave the unit, each port it changes) are built from the
-code and the type checker, and the comment is matched against them only by exact tokens. It never
-runs tests or mutants either: it reads the results and mutation reports other tools wrote.
+code and the type checker, and the comment is matched against them only by exact tokens. Its
+checks never run tests or mutants either: they read the results and mutation reports other tools
+wrote. Only `specgate mutate`, when you invoke it, runs your test command.
 
 specgate is deliberately ignorant of your company. It does not know your issue tracker, your
 layer names, your test-title conventions or your runner. Those come from a preset and a small
@@ -124,11 +125,13 @@ export default defineConfig({
 | `specgate check`   | File classes, comments, tests and mutants: the rules below. Writes `.specgate/report.json` (IR), `summary.md` (GitHub Step Summary) and `report.sarif`. `--strict`, `--accept-baseline`, `--baseline <path>`, `--no-provenance`, `--out <dir>` (the next run with the same `--out` reads its baseline there).                                           | yes           |
 | `specgate docs`    | Markdown per source file, from the IR: what (summary, parameters, `@throws` and side effects as computed from the code), why (`@remarks`), how (ports and operations actually called), the tests that call each unit and its mutant counts, plus `index.md` and `ports.md`. `--out <dir>`.                                                              | yes           |
 | `specgate mutants` | Value changes Stryker never makes, in the code that units with a linked test own: a number `n` → `n + 1`, a string with a suffix, one element of a literal list, one entry of a module-level object, one word of a regex group removed. Writes `.specgate/mutants.json` for a runner; runs no test. `--out <dir>`. See [Value mutants](#value-mutants). | yes           |
-| `specgate scope`   | `--since <ref>`: the functions and methods whose lines, helpers or read constants changed since the ref, with their owned line ranges as Stryker `--mutate` ranges and the ids of their value mutants for `specgate-mutate run --only`. `--json` for scripts. See [The completeness gate](#the-completeness-gate).                                      | yes           |
+| `specgate scope`   | `--since <ref>`: the functions and methods whose lines, helpers or read constants changed since the ref, with their owned line ranges as Stryker `--mutate` ranges and the ids of their value mutants for `specgate mutate run --only`. `--json` for scripts. See [The completeness gate](#the-completeness-gate).                                      | yes           |
+| `specgate mutate`  | Runs the value mutants: `specgate mutants`, then `--command` once per change (only the test files that cover it, with a Stryker report), writing `reports/mutation/value.json`, then `specgate check`. The one command that runs your tests. `list` / `run` do the first two steps alone. See [Value mutants](#value-mutants).                          | no            |
 | `specgate mcp`     | Serves the Model Context Protocol on stdin / stdout for coding agents: tools `check` (findings, filtered), `unit` (what a unit's comment must cover, its tests and its findings), `units` and `rules`. See [Claude Code: MCP server and skill](#claude-code-mcp-server-and-skill).                                                                      | yes           |
 
 Every command takes `--cwd <dir>` (repository root) and, except `init` and `mcp`, `--config <path>`.
-`specgate --help` prints the full list.
+`mutate` takes `--root <dir>` for the repository root instead, since its `--cwd` is where the test
+command runs. `specgate --help` prints the full list, `specgate mutate --help` the options of `mutate`.
 
 ### Rules
 
@@ -259,7 +262,7 @@ are for.
 ### Reading a mutation report
 
 A mutation tool changes the code (a flipped condition, a removed call, a changed operator) and
-runs the tests; a change no test fails on survives. specgate never runs mutants itself. Set
+runs the tests; a change no test fails on survives. `specgate check` never runs mutants itself. Set
 `mutation.report` to the JSON report another tool wrote in the same CI job (Stryker's
 `mutation.json`, or any tool that writes the
 [mutation-testing-report-schema](https://github.com/stryker-mutator/mutation-testing-elements/tree/master/packages/report-schema)),
@@ -318,21 +321,21 @@ list). `specgate mutants` lists one such change per value site in the code that 
 linked test own (their lines, the helpers they reach, the constants and collections they read),
 skipping type positions, imports, `typeof` checks, thrown messages and property keys
 (`decisions.widen` adds parameter defaults, offsets from a parameter and more; see
-[docs/config.md](docs/config.md#decisions)). specgate still runs no test: a separate package,
-`@marbull-x-inc/specgate-mutate` ([packages/specgate-mutate](packages/specgate-mutate)), applies
-each change, runs the tests and writes a mutation-testing-report-schema report with
-`mutatorName: "Value"`. With Stryker's report it runs only the test files that cover the
+[docs/config.md](docs/config.md#decisions)). `specgate mutants` runs no test: `specgate mutate`,
+the one command that runs your test command, applies each change, runs the tests and writes a
+mutation-testing-report-schema report with `mutatorName: "Value"`. With Stryker's report it runs only the test files that cover the
 changed line (`coveredBy`), or, for a module-level constant, the code that reads it (`readers` in
 `mutants.json`); when nothing tells which tests run a site, it runs the whole command.
 
 ```bash
 npx stryker run --reporters json                       # reports/mutation/mutation.json
-npx specgate-mutate --command "npx vitest run --bail=1 {files}"
+npx specgate mutate --command "npx vitest run --bail=1 {files}"
 # = specgate mutants, the runner, then specgate check with
 #   mutation: { report: ["reports/mutation/mutation.json", "reports/mutation/value.json"] }
 ```
 
-`specgate-mutate list` and `specgate-mutate run` run the first two steps on their own.
+`specgate mutate list` and `specgate mutate run` run the first two steps on their own
+(`specgate mutate --help` lists the options).
 
 `mutant-survived` names a value change in plain terms (``useCounter: the default
 `initialValue` 0 → 1 survived``), and an equivalent one is accepted with

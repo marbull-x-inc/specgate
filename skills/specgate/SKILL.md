@@ -8,8 +8,8 @@ description: Use when working in a TypeScript repository that runs specgate (a s
 specgate is a gate between **TSDoc comments**, **tests** and **implementation**. It extracts the
 public units of a repository (exported functions, public methods of exported classes, `@port`
 interfaces), classifies every surface file as `pure`, `io` or `composition`, links each test to
-the units it calls, and reports findings. It never runs tests or mutants and never interprets
-prose: it builds the list of what a comment must cover from the code and the types, and compares
+the units it calls, and reports findings. Its checks never run tests or mutants (only
+`specgate mutate`, when invoked, runs the test command) and never interpret prose: it builds the list of what a comment must cover from the code and the types, and compares
 exact tokens (parameter names, code spans, `{@link X}` targets, tags) with that list. Whether a
 test would notice a change comes from a mutation report another tool wrote.
 
@@ -171,7 +171,7 @@ file, or from an `each` table. Titles carry nothing, so name tests for people.
 ## Mutants
 
 With `mutation.report` set (Stryker's `mutation.json`, and optionally a value-mutant report from
-`specgate mutants` and `@marbull-x-inc/specgate-mutate`), `mutant-survived` reports each change
+`specgate mutants` and `specgate mutate`), `mutant-survived` reports each change
 the linked tests let through, `unit-not-executed` a unit whose tests never run its code, and
 `mutation-design-leak` a mutant in a `pure` file that ended in Timeout or RuntimeError (an
 unbounded loop, recursion, a timer or I/O). To kill a survivor, add a test or an assertion that
