@@ -246,7 +246,7 @@ function of the test file, resolved by the checker. Titles no longer carry ids.
 | `test-tautology`          | (kept) a linked test takes its cases from the collection the unit checks membership in                               |
 | `test-mocks-pure`         | a test mocks a `pure` module (`vi.mock`, `jest.mock`, `mock.module`); only ports are faked                           |
 | `test-nondeterministic`   | a test uses the section 2 sources (a fast-check seed and an injected fake are fine)                                  |
-| `test-no-assertion`       | a test with no `expect`, `assert` or `fc.assert`                                                                     |
+| `test-no-assertion`       | a test with no `expect`, `assert`, `fc.assert`, or Testing Library `getBy*` / `findBy*` query (they throw)           |
 | `mutant-survived`         | (kept) a mutant that the linked tests let through, or that no test ran                                               |
 | `mutation-design-leak`    | a `RuntimeError` mutant in a `pure` file: likely a floating promise, possibly a gap in the section 2 rules           |
 | `pbt-missing`             | a unit in `pbt.require` globs with no linked test that calls `fc.assert`                                             |
