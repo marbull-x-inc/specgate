@@ -22,6 +22,7 @@ none changing a rule or a threshold. Data: `data/summary.json` (all numbers belo
 - **Re-run after PR #96** (added; last section). Of the reviewed findings, 104 of 110 false ones
   are gone and 328 of 337 real ones remain. Of the 9 real ones gone, 4 are a regression in
   `pure-module-state` (issue candidate 19); the rest are intended or narrower attributions.
+- **Per-rule precision and severity proposals** after the re-runs: `rule-review.md`.
 
 ## Q1: per-rule verdicts
 
