@@ -1,0 +1,76 @@
+{
+  "mutants": 6,
+  "aligned": 6,
+  "byClass": {
+    "pure": 6
+  },
+  "inCleanPure": 0,
+  "rows": [
+    {
+      "id": "32",
+      "file": "src/middleware/body-limit/index.ts",
+      "line": 87,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "36",
+      "file": "src/middleware/body-limit/index.ts",
+      "line": 92,
+      "mutator": "AssignmentOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "38",
+      "file": "src/middleware/body-limit/index.ts",
+      "line": 93,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "41",
+      "file": "src/middleware/body-limit/index.ts",
+      "line": 93,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "16",
+      "file": "src/middleware/body-limit/index.ts",
+      "line": 73,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "18",
+      "file": "src/middleware/body-limit/index.ts",
+      "line": 73,
+      "mutator": "LogicalOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    }
+  ]
+}

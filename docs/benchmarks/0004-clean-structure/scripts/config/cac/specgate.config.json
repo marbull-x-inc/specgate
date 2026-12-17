@@ -1,0 +1,27 @@
+{
+  "surface": {
+    "include": ["src/index.ts", "src/cac.ts", "src/command.ts"],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": ["tests/**/*.test.ts"],
+    "adapter": "vitest"
+  },
+  "files": {
+    "io": [],
+    "composition": []
+  },
+  "pure": {
+    "allow": {}
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

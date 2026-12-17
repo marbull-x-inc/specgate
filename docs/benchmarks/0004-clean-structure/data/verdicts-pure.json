@@ -1,0 +1,716 @@
+{
+  "reviewer": "pure",
+  "verdicts": [
+    {
+      "project": "defu",
+      "index": 8,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "The callee is typed `T[K] & Function` (constraint any), an untyped call with no signature; the message says `any`, which is loose but the call is indeed unchecked."
+    },
+    {
+      "project": "defu",
+      "index": 13,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Callee typed `T[K] & Function`, not literally `any`; untyped call."
+    },
+    {
+      "project": "hono",
+      "index": 14,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "`value` is `any` because `Array.isArray` narrows the union option value to `any[]`; a TS narrowing artifact, not an author choice."
+    },
+    {
+      "project": "neverthrow",
+      "index": 13,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Implementation signature declares `f: any` behind typed overloads; the public overloads are typed, so the finding is about the implementation body only."
+    },
+    {
+      "project": "neverthrow",
+      "index": 16,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Same overload-implementation `f: any` pattern."
+    },
+    {
+      "project": "neverthrow",
+      "index": 17,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Same overload-implementation `f: any` pattern; duplicate of index 16 at the same line."
+    },
+    {
+      "project": "neverthrow",
+      "index": 71,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Same overload-implementation `f: any` pattern."
+    },
+    {
+      "project": "scule",
+      "index": 14,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "`p` is `any` because `Array.isArray(str)` on a generic `T extends string | readonly string[]` narrows to `T & any[]`; a TS narrowing artifact, `p.toLowerCase` is really a string method."
+    },
+    {
+      "project": "scule",
+      "index": 21,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Array.isArray narrowing artifact, as scule:14."
+    },
+    {
+      "project": "scule",
+      "index": 29,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Array.isArray narrowing artifact, as scule:14."
+    },
+    {
+      "project": "scule",
+      "index": 33,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Array.isArray narrowing artifact, as scule:14."
+    },
+    {
+      "project": "scule",
+      "index": 34,
+      "rule": "call-unresolved",
+      "verdict": "real",
+      "note": "Array.isArray narrowing artifact, as scule:14."
+    },
+    {
+      "project": "jotai",
+      "index": 10,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 17,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 18,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 36,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 49,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 50,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 60,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 65,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "jotai",
+      "index": 66,
+      "rule": "pure-env",
+      "verdict": "real",
+      "note": "`process.env.NODE_ENV` dev-mode check, normally replaced at build time; reading it is real but warn-level would fit better than fail."
+    },
+    {
+      "project": "cac",
+      "index": 8,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 16,
+      "rule": "pure-instance-mutation",
+      "verdict": "real",
+      "note": "Assigns a property of `this.globalCommand` (another object reached through `this`), not of `this` itself."
+    },
+    {
+      "project": "cac",
+      "index": 17,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 22,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 29,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 30,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 31,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 32,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 35,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 36,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 42,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 43,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 50,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 53,
+      "rule": "pure-instance-mutation",
+      "verdict": "real",
+      "note": "Mutates `this.config`, an object reached through `this`."
+    },
+    {
+      "project": "cac",
+      "index": 57,
+      "rule": "pure-instance-mutation",
+      "verdict": "real",
+      "note": "Mutates `this.config`, an object reached through `this`."
+    },
+    {
+      "project": "cac",
+      "index": 63,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 67,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 69,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 73,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 76,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cron-parser",
+      "index": 9,
+      "rule": "pure-instance-mutation",
+      "verdict": "real",
+      "note": "Private per-day memoization cache; observable behaviour stays pure, so fail severity is harsh."
+    },
+    {
+      "project": "cron-parser",
+      "index": 10,
+      "rule": "pure-instance-mutation",
+      "verdict": "real",
+      "note": "Private memoization cache, as cron-parser:9."
+    },
+    {
+      "project": "cron-parser",
+      "index": 15,
+      "rule": "pure-instance-mutation",
+      "verdict": "real",
+      "note": "Restores the saved value in `finally`; net effect on the instance is none."
+    },
+    {
+      "project": "cron-parser",
+      "index": 16,
+      "rule": "pure-instance-mutation",
+      "verdict": "real",
+      "note": "Restores the saved value in `finally`; net effect on the instance is none."
+    },
+    {
+      "project": "cron-parser",
+      "index": 20,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "cron-parser",
+      "index": 25,
+      "rule": "pure-instance-mutation",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 35,
+      "rule": "pure-io-global",
+      "verdict": "real",
+      "note": "Inside a default parameter value: the I/O happens only when the caller omits the storage argument, i.e. it is already a port with a default."
+    },
+    {
+      "project": "jotai",
+      "index": 37,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The line only evaluates `typeof X !== \"undefined\"`, an environment guard that neither reads nor calls the global, so no I/O global is used; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "jotai",
+      "index": 39,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The line only evaluates `typeof X !== \"undefined\"`, an environment guard that neither reads nor calls the global, so no I/O global is used; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "jotai",
+      "index": 40,
+      "rule": "pure-io-global",
+      "verdict": "real",
+      "note": "`typeof window.addEventListener === \"function\"` is feature detection: it reads the global but performs no I/O; message \"performs I/O\" overstates it."
+    },
+    {
+      "project": "jotai",
+      "index": 41,
+      "rule": "pure-io-global",
+      "verdict": "real",
+      "note": "`window.Storage` read as a feature-detection condition; uses the global but performs no I/O."
+    },
+    {
+      "project": "jotai",
+      "index": 42,
+      "rule": "pure-io-global",
+      "verdict": "real",
+      "note": "`instanceof window.Storage` reads the global; no I/O itself."
+    },
+    {
+      "project": "jotai",
+      "index": 43,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 44,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 22,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The line only evaluates `typeof X !== \"undefined\"`, an environment guard that neither reads nor calls the global, so no I/O global is used; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 23,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 24,
+      "rule": "pure-io-global",
+      "verdict": "real",
+      "note": "`'ontouchend' in document` is feature detection; reads the global, no I/O."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 9,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The line only evaluates `typeof X !== \"undefined\"`, an environment guard that neither reads nor calls the global, so no I/O global is used; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 10,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 11,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 12,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The line only evaluates `typeof X !== \"undefined\"`, an environment guard that neither reads nor calls the global, so no I/O global is used; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 13,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 15,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 17,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 20,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The line only evaluates `typeof X !== \"undefined\"`, an environment guard that neither reads nor calls the global, so no I/O global is used; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 21,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 58,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "The line only evaluates `typeof X !== \"undefined\"`, an environment guard that neither reads nor calls the global, so no I/O global is used; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 66,
+      "rule": "pure-io-global",
+      "verdict": "real",
+      "note": "`document` is a fallback after `ref || _options?.document`, so a port already exists; the default reaches the global."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 70,
+      "rule": "pure-io-global",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "Line 63 is `if (typeof document !== \"undefined\" && isRecording)`: the cited `document` is a typeof operand, an environment guard that uses no I/O; the rule does not exclude a typeof operand."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 71,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 72,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "zustand",
+      "index": 6,
+      "rule": "pure-io-global",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 84,
+      "rule": "pure-log",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 87,
+      "rule": "pure-log",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 38,
+      "rule": "pure-log",
+      "verdict": "real",
+      "note": "Dev-only warning guarded by NODE_ENV; severity fail is harsh for diagnostic logging."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 64,
+      "rule": "pure-log",
+      "verdict": "real",
+      "note": "Developer misuse warning."
+    },
+    {
+      "project": "zustand",
+      "index": 7,
+      "rule": "pure-log",
+      "verdict": "real"
+    },
+    {
+      "project": "zustand",
+      "index": 10,
+      "rule": "pure-log",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 138,
+      "rule": "pure-module-state",
+      "verdict": "real",
+      "note": "Sets React `displayName` for devtools; common idiom, low impact."
+    },
+    {
+      "project": "react-hook-form",
+      "index": 139,
+      "rule": "pure-module-state",
+      "verdict": "real",
+      "note": "Same line as index 138, reported twice (top-level statement and module-level mutation)."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 8,
+      "rule": "pure-module-state",
+      "verdict": "real",
+      "note": "Module-level IIFE registering global DOM listeners on import; a genuine import-time side effect."
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 14,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 16,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 19,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 22,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 33,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 34,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 38,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 39,
+      "rule": "pure-module-state",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 0,
+      "rule": "pure-package",
+      "verdict": "config",
+      "reason": "`mri` is a devDependency inlined into the bundle (`inlinedDependencies`), so it is absent from `dependencies` and hence from the mechanically built pure.allow; it is a pure argv parser."
+    },
+    {
+      "project": "cron-parser",
+      "index": 24,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "Parameter of a private method; the caller passes its own working copy of the date, so no external caller's value changes."
+    },
+    {
+      "project": "defu",
+      "index": 9,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "`object` is the merger's parameter, but `_defu` passes its own fresh copy (`Object.assign({}, defaults)`), so no external caller's object is changed; message \"changes the caller's\" overstates the effect."
+    },
+    {
+      "project": "defu",
+      "index": 14,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "Same as defu:9: the mutated object is _defu's fresh copy."
+    },
+    {
+      "project": "hono",
+      "index": 2,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "Middleware mutating the request context is the framework's intended contract."
+    },
+    {
+      "project": "hono",
+      "index": 15,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "`values` is the callback parameter; mutation is the intended output channel of the header callback."
+    },
+    {
+      "project": "jotai",
+      "index": 51,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "`m` is a WeakMap cache passed to a memo helper; mutation is memoization, not observable."
+    },
+    {
+      "project": "jotai",
+      "index": 56,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "Memo cache, as jotai:51; reported at line 12 while the expression is on line 11 (off by one)."
+    },
+    {
+      "project": "jotai",
+      "index": 61,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "Memo cache, as jotai:51."
+    },
+    {
+      "project": "zustand",
+      "index": 8,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "Middleware patching the store api is zustand's intended middleware contract."
+    },
+    {
+      "project": "zustand",
+      "index": 9,
+      "rule": "pure-param-mutation",
+      "verdict": "real",
+      "note": "Same as zustand:8."
+    },
+    {
+      "project": "hono",
+      "index": 8,
+      "rule": "pure-random",
+      "verdict": "real",
+      "note": "Inside a default parameter value (`generator = () => crypto.randomUUID()`), so the random source is already injectable."
+    },
+    {
+      "project": "hono",
+      "index": 9,
+      "rule": "pure-random",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 18,
+      "rule": "pure-timer",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 65,
+      "rule": "pure-timer",
+      "verdict": "real"
+    },
+    {
+      "project": "neverthrow",
+      "index": 49,
+      "rule": "throw-non-error",
+      "verdict": "real",
+      "note": "Throws a plain `NeverThrowError` object (not an Error) by design, for `_unsafeUnwrap*` test helpers."
+    },
+    {
+      "project": "neverthrow",
+      "index": 92,
+      "rule": "throw-non-error",
+      "verdict": "real",
+      "note": "Same as neverthrow:49."
+    }
+  ]
+}

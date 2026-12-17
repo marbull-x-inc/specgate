@@ -133,4 +133,26 @@ No third-party source is committed.
 
 ## Deviations
 
-None yet.
+### 1. Run script: bun from PATH (2026-12-17, before any result)
+
+`scripts/run.sh` called Bun at `$HOME/.bun/bin/bun`, which does not exist on this machine (Bun
+comes from mise), so every first run exited 127 before specgate started. The script now calls
+`bun` from `PATH` and stops when no report is written. No result existed before the fix; all runs
+were made after it.
+
+### 2. Q2: Stryker paths relative to Stryker's directory (2026-12-17, during Q2)
+
+0003 ran Stryker in `packages/react-hotkeys-hook` and `library` (valibot), so their summaries give
+paths relative to those directories. `scripts/q2.mjs` first matched them against root-relative
+report paths, which put react-hotkeys-hook's 6 mutants outside the surface. It now prefixes the
+directory. After the fix all 586 mutants are found at their recorded positions; the count of
+mutants in clean `pure` files did not change (react-hotkeys-hook's 6 are in a file with section 2
+findings).
+
+### 3. tsdoc-syntax findings inside the patch's own lines (2026-12-17, during review)
+
+The drop rule in Configuration catches `tsdoc-syntax` findings that name a removed tag. 18 more
+(cron-parser 9, es-toolkit 9) come from an `@` inside the text of a `@guarantee` line that the
+guarantee patch added (`"@yearly"`, `user@domain.com`). They are not the projects' text. They
+were reviewed and given the verdict `config`, so they count toward neither real nor false; the
+one remaining `tsdoc-syntax` finding is the project's own.

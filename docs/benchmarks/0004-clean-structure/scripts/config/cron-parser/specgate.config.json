@@ -1,0 +1,34 @@
+{
+  "surface": {
+    "include": [
+      "src/CronExpressionParser.ts",
+      "src/CronExpression.ts",
+      "src/CronFieldCollection.ts",
+      "src/CronFileParser.ts"
+    ],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": ["tests/**/*.test.ts"],
+    "adapter": "jest"
+  },
+  "files": {
+    "io": ["src/CronFileParser.ts"],
+    "composition": []
+  },
+  "pure": {
+    "allow": {
+      "luxon": {}
+    }
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

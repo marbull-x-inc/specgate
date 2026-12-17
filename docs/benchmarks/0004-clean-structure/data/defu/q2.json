@@ -1,0 +1,43 @@
+{
+  "mutants": 3,
+  "aligned": 3,
+  "byClass": {
+    "pure": 3
+  },
+  "inCleanPure": 0,
+  "rows": [
+    {
+      "id": "2",
+      "file": "src/defu.ts",
+      "line": 6,
+      "mutator": "BooleanLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "3",
+      "file": "src/defu.ts",
+      "line": 6,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "35",
+      "file": "src/defu.ts",
+      "line": 29,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "mutants": 14,
+  "aligned": 14,
+  "byClass": {
+    "pure": 14
+  },
+  "inCleanPure": 0,
+  "rows": [
+    {
+      "id": "202",
+      "file": "src/vanilla/utils/constants.ts",
+      "line": 6,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "203",
+      "file": "src/vanilla/utils/constants.ts",
+      "line": 6,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "204",
+      "file": "src/vanilla/utils/constants.ts",
+      "line": 6,
+      "mutator": "EqualityOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "205",
+      "file": "src/vanilla/utils/constants.ts",
+      "line": 6,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "206",
+      "file": "src/vanilla/utils/constants.ts",
+      "line": 6,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "227",
+      "file": "src/vanilla/utils/splitAtom.ts",
+      "line": 26,
+      "mutator": "ConditionalExpression",
+      "status": "RuntimeError",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "84",
+      "file": "src/vanilla/utils/atomWithStorage.ts",
+      "line": 107,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "85",
+      "file": "src/vanilla/utils/atomWithStorage.ts",
+      "line": 108,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "98",
+      "file": "src/vanilla/utils/atomWithStorage.ts",
+      "line": 120,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "135",
+      "file": "src/vanilla/utils/atomWithStorage.ts",
+      "line": 167,
+      "mutator": "OptionalChaining",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "144",
+      "file": "src/vanilla/utils/atomWithStorage.ts",
+      "line": 173,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "146",
+      "file": "src/vanilla/utils/atomWithStorage.ts",
+      "line": 173,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "208",
+      "file": "src/vanilla/utils/selectAtom.ts",
+      "line": 4,
+      "mutator": "ArrowFunction",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    },
+    {
+      "id": "408",
+      "file": "src/vanilla/utils/unwrap.ts",
+      "line": 83,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": true,
+      "inCleanPure": false
+    }
+  ]
+}

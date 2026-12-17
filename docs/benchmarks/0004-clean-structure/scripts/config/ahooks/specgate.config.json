@@ -1,0 +1,42 @@
+{
+  "surface": {
+    "include": [
+      "packages/hooks/src/useCounter/index.ts",
+      "packages/hooks/src/useToggle/index.ts",
+      "packages/hooks/src/useBoolean/index.ts"
+    ],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": ["packages/hooks/src/**/__tests__/*.spec.ts", "packages/hooks/src/**/__tests__/*.spec.tsx"],
+    "adapter": "vitest"
+  },
+  "files": {
+    "io": [],
+    "composition": []
+  },
+  "pure": {
+    "allow": {
+      "@babel/runtime": {},
+      "dayjs": {},
+      "js-cookie": {},
+      "lodash": {},
+      "react": {},
+      "react-dom": {},
+      "react-fast-compare": {},
+      "resize-observer-polyfill": {},
+      "screenfull": {},
+      "tslib": {}
+    }
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

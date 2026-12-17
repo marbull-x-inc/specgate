@@ -1,0 +1,381 @@
+{
+  "q1": {
+    "call-unresolved": {
+      "findings": 12,
+      "reviewed": 12,
+      "real": 12,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "doc-io-file": {
+      "findings": 3,
+      "reviewed": 3,
+      "real": 2,
+      "false": 0,
+      "config": 1,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "doc-param": {
+      "findings": 161,
+      "reviewed": 40,
+      "real": 29,
+      "false": 11,
+      "config": 0,
+      "extraction": 11,
+      "precision": 0.72,
+      "proposal": "keep"
+    },
+    "doc-returns": {
+      "findings": 118,
+      "reviewed": 40,
+      "real": 39,
+      "false": 1,
+      "config": 0,
+      "extraction": 1,
+      "precision": 0.97,
+      "proposal": "keep"
+    },
+    "doc-summary": {
+      "findings": 31,
+      "reviewed": 31,
+      "real": 18,
+      "false": 13,
+      "config": 0,
+      "extraction": 13,
+      "precision": 0.58,
+      "proposal": "keep"
+    },
+    "doc-throws": {
+      "findings": 38,
+      "reviewed": 38,
+      "real": 24,
+      "false": 14,
+      "config": 0,
+      "extraction": 14,
+      "precision": 0.63,
+      "proposal": "keep"
+    },
+    "doc-type-property": {
+      "findings": 152,
+      "reviewed": 40,
+      "real": 40,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "pure-env": {
+      "findings": 9,
+      "reviewed": 9,
+      "real": 9,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "pure-instance-mutation": {
+      "findings": 26,
+      "reviewed": 26,
+      "real": 26,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "pure-io-global": {
+      "findings": 26,
+      "reviewed": 26,
+      "real": 18,
+      "false": 8,
+      "config": 0,
+      "extraction": 8,
+      "precision": 0.69,
+      "proposal": "keep"
+    },
+    "pure-log": {
+      "findings": 6,
+      "reviewed": 6,
+      "real": 6,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "pure-module-state": {
+      "findings": 11,
+      "reviewed": 11,
+      "real": 11,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "pure-package": {
+      "findings": 1,
+      "reviewed": 1,
+      "real": 0,
+      "false": 0,
+      "config": 1,
+      "extraction": 0,
+      "precision": null,
+      "proposal": "keep"
+    },
+    "pure-param-mutation": {
+      "findings": 10,
+      "reviewed": 10,
+      "real": 10,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "pure-random": {
+      "findings": 2,
+      "reviewed": 2,
+      "real": 2,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "pure-timer": {
+      "findings": 2,
+      "reviewed": 2,
+      "real": 2,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "test-expected-from-impl": {
+      "findings": 29,
+      "reviewed": 29,
+      "real": 15,
+      "false": 14,
+      "config": 0,
+      "extraction": 14,
+      "precision": 0.52,
+      "proposal": "keep"
+    },
+    "test-no-assertion": {
+      "findings": 1595,
+      "reviewed": 40,
+      "real": 1,
+      "false": 39,
+      "config": 0,
+      "extraction": 38,
+      "precision": 0.03,
+      "proposal": "warn-or-remove"
+    },
+    "test-nondeterministic": {
+      "findings": 144,
+      "reviewed": 40,
+      "real": 40,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "throw-non-error": {
+      "findings": 2,
+      "reviewed": 2,
+      "real": 2,
+      "false": 0,
+      "config": 0,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "tsdoc-syntax": {
+      "findings": 19,
+      "reviewed": 19,
+      "real": 1,
+      "false": 0,
+      "config": 18,
+      "extraction": 0,
+      "precision": 1,
+      "proposal": "keep"
+    },
+    "unit-no-test": {
+      "findings": 46,
+      "reviewed": 40,
+      "real": 30,
+      "false": 10,
+      "config": 0,
+      "extraction": 10,
+      "precision": 0.75,
+      "proposal": "keep"
+    }
+  },
+  "q2": {
+    "mutants": 586,
+    "aligned": 586,
+    "byClass": {
+      "pure": 532,
+      "io": 54
+    },
+    "inCleanPure": 400,
+    "perProject": {
+      "ahooks": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "cac": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "cron-parser": {
+        "mutants": 116,
+        "aligned": 116,
+        "byClass": {
+          "pure": 116
+        },
+        "inCleanPure": 15
+      },
+      "defu": {
+        "mutants": 3,
+        "aligned": 3,
+        "byClass": {
+          "pure": 3
+        },
+        "inCleanPure": 0
+      },
+      "es-toolkit": {
+        "mutants": 18,
+        "aligned": 18,
+        "byClass": {
+          "pure": 18
+        },
+        "inCleanPure": 18
+      },
+      "express-rate-limit": {
+        "mutants": 54,
+        "aligned": 54,
+        "byClass": {
+          "io": 54
+        },
+        "inCleanPure": 0
+      },
+      "hono": {
+        "mutants": 6,
+        "aligned": 6,
+        "byClass": {
+          "pure": 6
+        },
+        "inCleanPure": 0
+      },
+      "jotai": {
+        "mutants": 14,
+        "aligned": 14,
+        "byClass": {
+          "pure": 14
+        },
+        "inCleanPure": 0
+      },
+      "mantine-hooks": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "ms": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "neverthrow": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "react-hook-form": {
+        "mutants": 368,
+        "aligned": 368,
+        "byClass": {
+          "pure": 368
+        },
+        "inCleanPure": 366
+      },
+      "react-hotkeys-hook": {
+        "mutants": 6,
+        "aligned": 6,
+        "byClass": {
+          "pure": 6
+        },
+        "inCleanPure": 0
+      },
+      "scule": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "ufo": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "valibot": {
+        "mutants": 0,
+        "aligned": 0,
+        "byClass": {},
+        "inCleanPure": 0
+      },
+      "zustand": {
+        "mutants": 1,
+        "aligned": 1,
+        "byClass": {
+          "pure": 1
+        },
+        "inCleanPure": 1
+      }
+    },
+    "byMechanism": {
+      "test-wait-accumulation": 195,
+      "runtime-error-in-pure": 4,
+      "test-harness": 184,
+      "loop-nontermination": 16,
+      "unbounded-work-guard-removed": 1
+    }
+  },
+  "timings": {
+    "ahooks": 1297,
+    "cac": 611,
+    "cron-parser": 1033,
+    "defu": 443,
+    "es-toolkit": 2726,
+    "express-rate-limit": 1194,
+    "hono": 585,
+    "jotai": 1123,
+    "mantine-hooks": 4101,
+    "ms": 597,
+    "neverthrow": 640,
+    "react-hook-form": 2315,
+    "react-hotkeys-hook": 586,
+    "scule": 517,
+    "ufo": 599,
+    "valibot": 2263,
+    "zustand": 1097
+  }
+}

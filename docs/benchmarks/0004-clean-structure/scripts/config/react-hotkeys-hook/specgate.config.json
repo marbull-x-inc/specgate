@@ -1,0 +1,39 @@
+{
+  "surface": {
+    "include": [
+      "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "packages/react-hotkeys-hook/src/lib/isHotkeyPressed.ts",
+      "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+      "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts"
+    ],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": [
+      "packages/react-hotkeys-hook/src/test/**/*.test.ts",
+      "packages/react-hotkeys-hook/src/test/**/*.test.tsx"
+    ],
+    "adapter": "vitest"
+  },
+  "tsconfig": "packages/react-hotkeys-hook/tsconfig.app.json",
+  "files": {
+    "io": [],
+    "composition": []
+  },
+  "pure": {
+    "allow": {
+      "react": {},
+      "react-dom": {}
+    }
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

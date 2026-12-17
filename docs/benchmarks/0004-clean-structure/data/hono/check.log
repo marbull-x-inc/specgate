@@ -1,0 +1,22 @@
+specgate check (advisory): 5 units (3 without a test), 72 tests
+  fail 16 · warn 0 · info 0
+  ❌ [unit-no-test] src/middleware/body-limit/index.ts:53 bodyLimit is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/middleware/body-limit/index.ts:53 function bodyLimit documents @param "", but has no parameter of that name
+  ❌ [pure-param-mutation] src/middleware/body-limit/index.ts:110 bodyLimit: "c.req.raw = new Request(c.req.raw, requestInit as RequestInit)" changes the caller's `c`; mutates an argument; return a new value instead
+  ❌ [doc-param] src/middleware/cors/index.ts:73 function cors documents @param "", but has no parameter of that name
+  ❌ [doc-type-property] src/middleware/request-id/request-id.ts:14 property "limitLength" of RequestIdOptions has no doc comment; RequestIdOptions is part of the contract of requestId
+  ❌ [doc-type-property] src/middleware/request-id/request-id.ts:15 property "headerName" of RequestIdOptions has no doc comment; RequestIdOptions is part of the contract of requestId
+  ❌ [doc-type-property] src/middleware/request-id/request-id.ts:16 property "generator" of RequestIdOptions has no doc comment; RequestIdOptions is part of the contract of requestId
+  ❌ [unit-no-test] src/middleware/request-id/request-id.ts:45 requestId is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [pure-random] src/middleware/request-id/request-id.ts:48 requestId: "crypto.randomUUID" reads a random source; receive the value, or an id or random port, as a parameter
+  ❌ [pure-random] src/middleware/secure-headers/secure-headers.ts:133 src/middleware/secure-headers/secure-headers.ts: "crypto.getRandomValues" reads a random source; receive the value, or an id or random port, as a parameter
+  ❌ [unit-no-test] src/middleware/secure-headers/secure-headers.ts:140 NONCE is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/middleware/secure-headers/secure-headers.ts:140 function NONCE has no @param for parameter "ctx"
+  ❌ [doc-returns] src/middleware/secure-headers/secure-headers.ts:140 function NONCE returns a value but has no @returns
+  ❌ [doc-param] src/middleware/secure-headers/secure-headers.ts:192 function secureHeaders documents @param "", but has no parameter of that name
+  ❌ [call-unresolved] src/middleware/secure-headers/secure-headers.ts:273 src/middleware/secure-headers/secure-headers.ts: "value" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [pure-param-mutation] src/middleware/secure-headers/secure-headers.ts:273 src/middleware/secure-headers/secure-headers.ts: "values[index] = value(ctx, directive)" changes the caller's `values`; mutates an argument; return a new value instead
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/hono/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/hono/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/hono/.specgate-0004/report.sarif

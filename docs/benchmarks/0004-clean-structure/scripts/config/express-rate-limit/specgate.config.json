@@ -1,0 +1,31 @@
+{
+  "surface": {
+    "include": ["source/rate-limit.ts", "source/ip-key-generator.ts", "source/time-constants.ts"],
+    "mode": "exported"
+  },
+  "tests": {
+    "include": ["test/library/**/*-test.ts"],
+    "adapter": "jest"
+  },
+  "files": {
+    "io": ["source/rate-limit.ts", "source/ip-key-generator.ts"],
+    "composition": []
+  },
+  "pure": {
+    "allow": {
+      "debug": {},
+      "express": {},
+      "ip-address": {}
+    }
+  },
+  "tsdoc": {
+    "jsdoc": true
+  },
+  "provenance": {
+    "enabled": false
+  },
+  "mode": "advisory",
+  "output": {
+    "dir": ".specgate-0004"
+  }
+}

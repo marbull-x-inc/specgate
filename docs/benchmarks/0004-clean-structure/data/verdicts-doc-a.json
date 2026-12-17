@@ -1,0 +1,749 @@
+{
+  "reviewer": "doc-a",
+  "verdicts": [
+    {
+      "project": "ahooks",
+      "index": 8,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 5,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 14,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 24,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 10,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "cron-parser",
+      "index": 29,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the JSDoc lines `@param {boolean} [options.strict=false]` / `[options.currentDate=...]` document properties of `options`; the TSDoc parser yields an empty parameterName for bracketed dotted names, and specgate reports that empty name"
+    },
+    {
+      "project": "defu",
+      "index": 6,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "defu",
+      "index": 10,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "es-toolkit",
+      "index": 90,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the original doc comment directly above (before the inserted @guarantee comment) has `@param str`; specgate reads only the last /** */ comment before the declaration, while TypeScript attaches both (two comments arise from the guarantee patch)"
+    },
+    {
+      "project": "hono",
+      "index": 11,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 14,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 32,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 48,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 30,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 33,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 27,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 19,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "neverthrow",
+      "index": 69,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "IResult#orElse documents @param f; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 25,
+      "rule": "doc-param",
+      "verdict": "real",
+      "note": "IResult documents `f`, the class uses `_f`; real even counting the interface doc"
+    },
+    {
+      "project": "neverthrow",
+      "index": 57,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "IResult#mapErr documents @param f; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 90,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "IResult#_unsafeUnwrap documents @param config; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 94,
+      "rule": "doc-param",
+      "verdict": "real",
+      "note": "IResult documents `config`, the class uses `_`; real even counting the interface doc; flagging an intentionally unused parameter is low value"
+    },
+    {
+      "project": "neverthrow",
+      "index": 101,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "`export const fromThrowable = Result.fromThrowable` aliases a namespace function whose doc comment has @param fn; specgate does not follow the alias to the documented declaration"
+    },
+    {
+      "project": "neverthrow",
+      "index": 55,
+      "rule": "doc-param",
+      "verdict": "real",
+      "note": "IResult documents `f`, the class uses `_f`; real even counting the interface doc"
+    },
+    {
+      "project": "neverthrow",
+      "index": 11,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "IResult#andThen documents @param f; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 133,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 61,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 68,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 32,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 27,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 16,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 15,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 9,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "ufo",
+      "index": 25,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "valibot",
+      "index": 406,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "overloaded function: the second overload's doc comment has `@param message`; specgate takes @param names only from the first documented overload"
+    },
+    {
+      "project": "valibot",
+      "index": 462,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "overloaded function: the second overload's doc comment has `@param message`; specgate takes @param names only from the first documented overload"
+    },
+    {
+      "project": "valibot",
+      "index": 491,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "overloaded function: the second overload's doc comment has `@param message`; specgate takes @param names only from the first documented overload"
+    },
+    {
+      "project": "valibot",
+      "index": 568,
+      "rule": "doc-param",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "overloaded function: the second overload's doc comment has `@param message`; specgate takes @param names only from the first documented overload (the first overload takes no parameters)"
+    },
+    {
+      "project": "zustand",
+      "index": 21,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "zustand",
+      "index": 4,
+      "rule": "doc-param",
+      "verdict": "real"
+    },
+    {
+      "project": "ahooks",
+      "index": 10,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 72,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "fluent method returning `this`; @returns adds little"
+    },
+    {
+      "project": "cac",
+      "index": 68,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "fluent method returning `this`; @returns adds little"
+    },
+    {
+      "project": "cac",
+      "index": 21,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "fluent method returning `this`; @returns adds little"
+    },
+    {
+      "project": "cac",
+      "index": 12,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "fluent method returning `this`; @returns adds little"
+    },
+    {
+      "project": "cac",
+      "index": 52,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "fluent method returning `this`; @returns adds little"
+    },
+    {
+      "project": "cac",
+      "index": 62,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "fluent method returning `this`; @returns adds little"
+    },
+    {
+      "project": "cac",
+      "index": 97,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "defu",
+      "index": 7,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "defu",
+      "index": 4,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "es-toolkit",
+      "index": 91,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 20,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 2,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 55,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 31,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 29,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 30,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "neverthrow",
+      "index": 87,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 58,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 45,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 32,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 6,
+      "rule": "doc-returns",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "IResult#isErr documents @returns; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 4,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "neverthrow",
+      "index": 68,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 98,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 42,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 37,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 29,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 26,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 64,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "reason": "neither the method nor IResult has @returns for it"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 142,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 131,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "the summary already says what is returned (`field`, `fieldState`, `formState`), just not in an @returns tag"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 63,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 26,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 13,
+      "rule": "doc-returns",
+      "verdict": "real",
+      "note": "the required variant `\"\"` comes from the zero-argument overload `pascalCase(): \"\"`; the message reads as if the whole result were the literal \"\""
+    },
+    {
+      "project": "scule",
+      "index": 25,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 10,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 3,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "ufo",
+      "index": 30,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "zustand",
+      "index": 19,
+      "rule": "doc-returns",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 34,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 55,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 59,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 82,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 86,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 89,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "cac",
+      "index": 96,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "jotai",
+      "index": 29,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "neverthrow",
+      "index": 21,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 24,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 27,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 30,
+      "rule": "doc-summary",
+      "verdict": "real",
+      "reason": "neither the method nor IResult documents it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 33,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 41,
+      "rule": "doc-summary",
+      "verdict": "real",
+      "note": "IResult#safeUnwrap's comment starts with @deprecated, so it has no summary either"
+    },
+    {
+      "project": "neverthrow",
+      "index": 43,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 46,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 51,
+      "rule": "doc-summary",
+      "verdict": "real",
+      "reason": "neither the method nor IResult documents it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 59,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 62,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 72,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 75,
+      "rule": "doc-summary",
+      "verdict": "real",
+      "reason": "neither the method nor IResult documents it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 78,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 86,
+      "rule": "doc-summary",
+      "verdict": "real",
+      "note": "IResult#safeUnwrap's comment starts with @deprecated, so it has no summary either"
+    },
+    {
+      "project": "neverthrow",
+      "index": 89,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 93,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "the same-named IResult method has a doc comment with a summary; the doc lives on the implemented (unexported) interface IResult, which TypeScript tooling inherits for this class member; specgate reads only the class member's own comment"
+    },
+    {
+      "project": "neverthrow",
+      "index": 97,
+      "rule": "doc-summary",
+      "verdict": "real",
+      "reason": "neither the method nor IResult documents it"
+    },
+    {
+      "project": "neverthrow",
+      "index": 100,
+      "rule": "doc-summary",
+      "verdict": "false",
+      "extraction": true,
+      "reason": "`export const fromThrowable = Result.fromThrowable` aliases Result.fromThrowable, which has a doc comment with a summary; specgate does not follow the alias"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 24,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 31,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 36,
+      "rule": "doc-summary",
+      "verdict": "real"
+    },
+    {
+      "project": "scule",
+      "index": 1,
+      "rule": "doc-summary",
+      "verdict": "real"
+    }
+  ]
+}

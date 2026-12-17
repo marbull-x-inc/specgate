@@ -1,0 +1,208 @@
+{
+  "mutants": 18,
+  "aligned": 18,
+  "byClass": {
+    "pure": 18
+  },
+  "inCleanPure": 18,
+  "rows": [
+    {
+      "id": "15",
+      "file": "src/string/deburr.ts",
+      "line": 1,
+      "mutator": "ArrayDeclaration",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "24",
+      "file": "src/string/deburr.ts",
+      "line": 4,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "25",
+      "file": "src/string/deburr.ts",
+      "line": 5,
+      "mutator": "ArrayDeclaration",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "106",
+      "file": "src/string/deburr.ts",
+      "line": 67,
+      "mutator": "EqualityOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "108",
+      "file": "src/string/deburr.ts",
+      "line": 67,
+      "mutator": "UpdateOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "113",
+      "file": "src/string/deburr.ts",
+      "line": 77,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "114",
+      "file": "src/string/deburr.ts",
+      "line": 77,
+      "mutator": "EqualityOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "122",
+      "file": "src/string/deburr.ts",
+      "line": 87,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "124",
+      "file": "src/string/deburr.ts",
+      "line": 87,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "129",
+      "file": "src/string/deburr.ts",
+      "line": 98,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "134",
+      "file": "src/string/deburr.ts",
+      "line": 101,
+      "mutator": "UpdateOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "152",
+      "file": "src/string/deburr.ts",
+      "line": 111,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "156",
+      "file": "src/string/deburr.ts",
+      "line": 111,
+      "mutator": "EqualityOperator",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "259",
+      "file": "src/string/unescape.ts",
+      "line": 1,
+      "mutator": "ObjectLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "260",
+      "file": "src/string/unescape.ts",
+      "line": 2,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "261",
+      "file": "src/string/unescape.ts",
+      "line": 3,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "262",
+      "file": "src/string/unescape.ts",
+      "line": 4,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    },
+    {
+      "id": "264",
+      "file": "src/string/unescape.ts",
+      "line": 6,
+      "mutator": "StringLiteral",
+      "status": "Timeout",
+      "class": "pure",
+      "aligned": true,
+      "fileHasSection2Finding": false,
+      "inCleanPure": true
+    }
+  ]
+}
