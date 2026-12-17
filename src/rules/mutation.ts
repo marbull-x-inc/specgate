@@ -129,14 +129,15 @@ export function evaluateMutationRules(
   const mapped = input.result.mapped;
   const excluded = input.excluded ?? (() => false);
 
-  // mutation-design-leak: in a pure file a mutant can only be killed or survive; a hang or a crash
-  // means the code reaches something the anti-pattern rules should have kept out.
+  // mutation-design-leak: a RuntimeError mutant in a pure file. Timeouts are not reported: they
+  // count as detected (`mutation.detected`), and benchmark 0004 (Q2) found them to come from mutated
+  // loop bounds and test-runner limits, not from the section 2 rules. The RuntimeErrors it found came
+  // from floating promises, so the message names that first and a section 2 gap only as a possibility.
   for (const m of mapped) {
-    if ((m.mutant.status !== "Timeout" && m.mutant.status !== "RuntimeError") || !input.pureFile(m.mutant.file))
-      continue;
+    if (m.mutant.status !== "RuntimeError" || !input.pureFile(m.mutant.file)) continue;
     const unit = m.units.find((u) => !excluded(u.unit))?.unit;
     emit("mutation-design-leak", {
-      message: `${unit?.id ?? m.mutant.file}: ${m.mutant.mutator} mutant on line ${m.mutant.line} ended in ${m.mutant.status}; in a pure file that points at an unbounded loop, recursion, a timer or I/O the anti-pattern rules missed`,
+      message: `${unit?.id ?? m.mutant.file}: ${m.mutant.mutator} mutant on line ${m.mutant.line} ended in RuntimeError in a pure file; check for a promise without a rejection handler (no-floating-promises), else for I/O, a timer or module state the anti-pattern rules missed`,
       file: m.mutant.file,
       line: m.mutant.line,
       ...(unit !== undefined ? { unit: unit.id } : {}),

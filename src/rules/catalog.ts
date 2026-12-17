@@ -73,7 +73,7 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
   "pbt-missing":
     "A function or method in a file that `pbt.require` matches is called by no test that runs a property (`fc.assert` or `fc.check`). Add a property-based test for it.",
   "mutation-design-leak":
-    "With `mutation.report`: a mutant in a `pure` file ended in Timeout or RuntimeError. Pure code can only kill or keep a mutant, so this points at an unbounded loop, recursion, a timer or I/O the anti-pattern rules did not catch.",
+    "With `mutation.report`: a mutant in a `pure` file ended in RuntimeError. The usual cause is a promise without a rejection handler (use a floating-promise lint); it may also be I/O, a timer or module state the anti-pattern rules did not catch. `Timeout` mutants are counted as detected and not reported.",
   "side-effect-undeclared":
     "A unit in a `pure` file reaches a `@command` method of a `@port` on a binding (`orders`, `deps.orders`) that no code span of its `@sideEffect` names, or has no `@sideEffect` at all. Name each changed port in `@sideEffect`.",
   "side-effect-extra":

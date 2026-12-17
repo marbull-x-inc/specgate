@@ -254,8 +254,11 @@ A call the checker cannot resolve adds nothing; `call-unresolved` reports it.
 | `listLimit` | `5`                                                     | Survivors listed in a per-unit finding (`findings: "unit"`).                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `exclude`   | `[]`                                                    | Unit ids or file globs whose mutants are counted in `units[].mutation` but give no `mutant-survived` / `unit-not-executed`. Use it for code that tests outside this config exercise.                                                                                                                                                                                                                                                                               |
 
-A mutant in a `pure` file that ends in `Timeout` or `RuntimeError` gives `mutation-design-leak`:
-pure code can only kill or keep a mutant.
+A mutant in a `pure` file that ends in `RuntimeError` gives `mutation-design-leak`. The usual cause
+is a promise with no rejection handler, which a floating-promise lint (`no-floating-promises`)
+catches; it can also be I/O, a timer or module state that the `pure-*` rules missed. A `Timeout`
+mutant is not reported: by default `detected` counts it as caught, because mutated loop bounds and
+the test runner's own limits time out without any gap in the rules (benchmark 0004, Q2).
 
 ## `decisions`
 
