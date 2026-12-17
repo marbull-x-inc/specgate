@@ -16,9 +16,9 @@ This note lists what was removed, what replaces it, and the order in which to up
    package. (`specgate init --force` would overwrite your config with the new skeleton.)
 2. Set `mode: "advisory"` (the default) for the first runs. The design 0005 rules now always run
    and most default to `fail`; advisory mode keeps the exit code at 0 while you look at them.
-3. Classify the files: `files.io` for port implementations and clients, `files.composition` for
-   the wiring (`src/main.ts`). Everything else on the surface is `pure` and gets every `pure`
-   rule.
+3. Classify the files: `files.io` for port implementations, clients and React or Preact hooks,
+   `files.composition` for the wiring (`src/main.ts`). Everything else on the surface is `pure`
+   and gets every `pure` rule.
 4. Remove the old tags. `tsdoc.json` no longer defines them, so each one is now a `tsdoc-syntax`
    finding; that is the list of places to edit (see [Tags](#tags)).
 5. Run `specgate check --accept-baseline` once to record what is left, commit
@@ -40,6 +40,11 @@ This note lists what was removed, what replaces it, and the order in which to up
 `@guarantee`, `@uses`, `@modifies`, `@entity` and `@invariant` now each give a `tsdoc-syntax`
 finding (`warn`). With `tsdoc.jsdoc: true` undefined tags are accepted silently, so search for
 them instead: `grep -rnE '@(guarantee|uses|modifies|entity|invariant)\b' src`.
+
+`doc-throws` reads the error type from `{@link X}`, from a JSDoc `{X}`, or from a first word that
+ends in `Error` or `Exception` (`@throws Error if …`). A method that implements or overrides a
+documented one, and the overloads of one function, are read as one comment, so the doc does not
+have to be repeated on each.
 
 Before:
 
@@ -108,6 +113,19 @@ They were `warn` in 0.8 and default to `fail` now (`mutant-survived` stays `warn
 gate makes it `fail` on changed units). Start in `mode: "advisory"`, which exits 0 whatever the
 findings, and use `check --accept-baseline` to record the findings you will fix later. To keep a
 rule quieter, set its severity in `rules`.
+
+Two rules behave differently from what 0.8 users may expect:
+
+- **`pure-react-hook` (new, `fail`).** A `pure` file that calls a hook of `react`, `react-dom` or
+  `preact` (`useMemo` and `useCallback` included), or a function of a `pure` file that calls one,
+  is reported. In 0.8 a hook file could be `pure` as long as `react` was in `pure.allow`; it no
+  longer can, because a hook runs only while a component renders and its tests cannot call it as a
+  plain function. List hook files in `files.io` and keep the logic they compute in `pure`
+  functions; or set `rules: { "pure-react-hook": "warn" }` while you move them. `react` in `pure.allow` still lets a
+  `pure` file import what is not a hook (`memo`, `createContext`).
+- **`mutation-design-leak` reports only `RuntimeError` mutants** in `pure` files, usually a promise
+  without a rejection handler (a `no-floating-promises` lint finds them). `Timeout` mutants are
+  no longer reported: the default `mutation.detected` already counts them as killed.
 
 An `@acceptFinding` tag that names a removed rule is `accept-tag-invalid` (unknown rule); remove
 it. The accepted-findings file (`specgate.accepted.json`) keeps working for findings of rules that
