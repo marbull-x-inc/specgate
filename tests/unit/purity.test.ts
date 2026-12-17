@@ -528,6 +528,56 @@ export function view(): string {
     ]);
   });
 
+  test("custom hooks are followed into project files outside the surface, overloads included, but not into io files", async () => {
+    const dir = project({
+      ...HOOK_PACKAGES,
+      "src/hooks/use-flag.ts": `import { useState } from "react";
+export function useFlag(): boolean;
+export function useFlag(start: boolean): boolean;
+export function useFlag(start = false): boolean {
+  return useState(start)[0];
+}
+`,
+      "src/hooks/index.ts": `import { useFlag } from "./use-flag.ts";
+export { useFlag };
+export function useNot(): boolean {
+  return !useFlag();
+}
+`,
+      "src/infra/use-online.ts": `import { useState } from "react";
+export function useOnline(): boolean {
+  return useState(true)[0];
+}
+`,
+      "src/view.ts": `import { useFlag, useNot } from "./hooks/index.ts";
+export function view(): string {
+  return String(useFlag());
+}
+export function negated(): string {
+  return String(useNot());
+}
+`,
+      "src/status.ts": `import { useOnline } from "./infra/use-online.ts";
+export function status(): string {
+  return String(useOnline());
+}
+`,
+    });
+    const report = await reportOf(dir, {
+      ...HOOK_ALLOW,
+      surface: { include: ["src/view.ts", "src/status.ts"], exclude: [], mode: "exported" },
+    });
+    expect(
+      report.findings
+        .filter((f) => f.rule === "pure-react-hook" || f.rule === "pure-imports-io")
+        .map((f) => [f.rule, f.file, f.line]),
+    ).toEqual([
+      ["pure-imports-io", "src/status.ts", 1],
+      ["pure-react-hook", "src/view.ts", 3],
+      ["pure-react-hook", "src/view.ts", 6],
+    ]);
+  });
+
   test("a use* name alone, other React exports, hooks of other packages and io files are not reported", async () => {
     const found = await purity(
       {

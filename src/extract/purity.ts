@@ -1,9 +1,9 @@
 import ts from "typescript";
 import type { Config } from "../config/schema.ts";
 import type { Unit } from "../ir/schema.ts";
-import { absoluteFrom } from "../util/paths.ts";
+import { absoluteFrom, relativeTo } from "../util/paths.ts";
 import { lineOf, type ProgramHost } from "./program.ts";
-import { builtinName, packageName } from "./structure.ts";
+import { builtinName, fileClassifier, packageName } from "./structure.ts";
 
 /**
  * Anti-patterns in `pure` files (design 0005, phase 2).
@@ -221,9 +221,15 @@ export function extractPurity(
   const logModules = new Set(pure.log);
   const locators = new Set(pure.locators);
   const out: PurityViolation[] = [];
+  const classOf = fileClassifier(config);
   const hookCallers = functionsReachingHooks(
     host,
     pureFiles.flatMap((file) => host.program.getSourceFile(absoluteFrom(config.root, file)) ?? []),
+    (sf) => {
+      if (sf.isDeclarationFile || sf.fileName.includes("/node_modules/")) return false;
+      const path = relativeTo(config.root, sf.fileName);
+      return !path.startsWith("../") && classOf(path) === "pure";
+    },
   );
 
   for (const file of pureFiles) {
@@ -445,7 +451,7 @@ export function extractPurity(
             node.expression.getText(sf),
             `calls the hook \`${hook}\`, which runs only while React renders a component`,
           );
-        else if (callee !== undefined && hookCallers.has(callee))
+        else if (callee !== undefined && hookCallers.has(implementationOf(host, callee)))
           report(
             "pure-react-hook",
             node,
@@ -533,6 +539,25 @@ function frameworkHookOf(host: ProgramHost, call: ts.CallExpression): string | u
   return name !== undefined && ts.isIdentifier(name) && HOOK_NAME.test(name.text) ? name.text : undefined;
 }
 
+/**
+ * The declaration with the body of an overloaded function or method, for a call the checker
+ * resolved to one of its signatures; any other declaration itself.
+ */
+function implementationOf(host: ProgramHost, declaration: ts.Node): ts.Node {
+  if (!(ts.isFunctionDeclaration(declaration) || ts.isMethodDeclaration(declaration))) return declaration;
+  if (declaration.body !== undefined || declaration.name === undefined) return declaration;
+  return (
+    host
+      .declarationsOf(declaration.name)
+      .find(
+        (d) =>
+          (ts.isFunctionDeclaration(d) || ts.isMethodDeclaration(d)) &&
+          d.parent === declaration.parent &&
+          d.body !== undefined,
+      ) ?? declaration
+  );
+}
+
 /** The function, method or arrow function whose body holds `node`; undefined at module level. */
 function enclosingFunction(node: ts.Node): ts.SignatureDeclaration | undefined {
   for (let current = node.parent; !ts.isSourceFile(current); current = current.parent)
@@ -541,21 +566,38 @@ function enclosingFunction(node: ts.Node): ts.SignatureDeclaration | undefined {
 }
 
 /**
- * Functions of `pure` files that call a hook, directly or through other functions of `pure`
- * files (a custom hook built on `useState`, and the hooks built on that one). The nodes are the
- * declarations `ProgramHost.calleeOf` returns for calls to them.
+ * Functions that call a hook, directly or through other functions (a custom hook built on
+ * `useState`, and the hooks built on that one), found from the calls in `files`. A callee is
+ * followed into its file when `follows` accepts that file: a project file of class `pure`,
+ * whether or not it is in the surface, since a `pure` file may import it without a finding. The
+ * walk reads only files reached that way, not the whole program. The nodes are the declarations
+ * `ProgramHost.calleeOf` returns for calls to them, the implementation for an overloaded one.
  */
-function functionsReachingHooks(host: ProgramHost, files: readonly ts.SourceFile[]): ReadonlySet<ts.Node> {
+function functionsReachingHooks(
+  host: ProgramHost,
+  files: readonly ts.SourceFile[],
+  follows: (sf: ts.SourceFile) => boolean,
+): ReadonlySet<ts.Node> {
   const reaching = new Set<ts.Node>();
   const edges: Array<readonly [ts.Node, ts.Node]> = [];
-  for (const sf of files) {
+  const queued = new Set<ts.SourceFile>(files);
+  const queue = [...files];
+  for (let sf = queue.pop(); sf !== undefined; sf = queue.pop()) {
     const visit = (node: ts.Node): void => {
       if (ts.isCallExpression(node)) {
         const caller = enclosingFunction(node);
         if (caller !== undefined) {
-          const callee = host.calleeOf(node);
+          const resolved = host.calleeOf(node);
           if (frameworkHookOf(host, node) !== undefined) reaching.add(caller);
-          else if (callee !== undefined && !callee.getSourceFile().isDeclarationFile) edges.push([caller, callee]);
+          else if (resolved !== undefined) {
+            const callee = implementationOf(host, resolved);
+            const target = callee.getSourceFile();
+            if (!queued.has(target) && follows(target)) {
+              queued.add(target);
+              queue.push(target);
+            }
+            if (queued.has(target)) edges.push([caller, callee]);
+          }
         }
       }
       ts.forEachChild(node, visit);
