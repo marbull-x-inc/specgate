@@ -357,6 +357,20 @@ function iteratedConstants(
 
 const RESOLVED_MODULE = /\.(?:m|c)?tsx?$/;
 const ASSERTION_CALLEES = new Set(["expect", "assert", "expectTypeOf", "assertType"]);
+/**
+ * Testing Library queries that throw when nothing matches (`getByText`, `findAllByRole`): an
+ * implicit assertion. `queryBy*` returns `null` instead, so it is none.
+ */
+const THROWING_QUERY = /^(?:get|getAll|find|findAll)By[A-Z]\w*$/;
+const TESTING_LIBRARY = /(?:^|\/)@testing-library\//;
+
+/** Whether a declaration comes from a `@testing-library/*` package (its files, or a `declare module` of it). */
+function fromTestingLibrary(decl: ts.Declaration): boolean {
+  if (TESTING_LIBRARY.test(decl.getSourceFile().fileName.replaceAll("\\", "/"))) return true;
+  for (let n: ts.Node | undefined = decl.parent; n !== undefined; n = n.parent)
+    if (ts.isModuleDeclaration(n) && ts.isStringLiteral(n.name) && TESTING_LIBRARY.test(n.name.text)) return true;
+  return false;
+}
 const TIMERS = new Set(["setTimeout", "setInterval", "setImmediate", "queueMicrotask", "requestAnimationFrame"]);
 const CLOCK_CALLS = new Set(["Date.now", "performance.now"]);
 const RANDOM_CALLS = new Set([
@@ -527,6 +541,17 @@ function bodyScanner(
     helperAsserts.set(body, found);
     return found;
   };
+  /**
+   * Whether a call is a throwing Testing Library query: on `screen`, a `render()` result or
+   * `within(…)`. Resolved by the checker to `@testing-library/*`; by name alone when the call does
+   * not resolve (no program, or the package's types are missing).
+   */
+  const isThrowingQuery = (n: ts.CallExpression): boolean => {
+    const nameNode = calleeName(n.expression);
+    if (nameNode === undefined || !ts.isIdentifier(nameNode) || !THROWING_QUERY.test(nameNode.text)) return false;
+    const decl = linking?.host.calleeOf(n);
+    return decl === undefined || fromTestingLibrary(decl);
+  };
 
   const collector = () => {
     const calls = new Set<string>();
@@ -637,7 +662,7 @@ function bodyScanner(
       if (ts.isCallExpression(n)) {
         const name = dottedName(n.expression);
         const parts = calleeParts(n.expression);
-        if (parts?.some((p) => ASSERTION_CALLEES.has(p))) asserts = true;
+        if (parts?.some((p) => ASSERTION_CALLEES.has(p)) || isThrowingQuery(n)) asserts = true;
         if (name === "fc.assert" || name === "fc.check") properties = true;
         if (name !== undefined) {
           const nameNode = calleeName(n.expression);

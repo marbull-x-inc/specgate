@@ -100,7 +100,7 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
   "test-nondeterministic":
     "A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.",
   "test-no-assertion":
-    "A test calls no `expect`, `assert` or `fc.assert`, in its body or in a function of the test file it calls. Assert on the result.",
+    "A test calls no `expect`, `assert` or `fc.assert`, and no Testing Library `getBy*` or `findBy*` query (one throws when nothing matches), in its body or in a function of the test file it calls. Assert on the result.",
 };
 
 export interface RuleDescription {
