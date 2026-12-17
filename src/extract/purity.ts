@@ -271,8 +271,11 @@ export function extractPurity(
           report("pure-instance-mutation", at, at.getText(sf), "changes the instance outside its constructor");
         return;
       }
-      if (isTopLevelBinding(root))
-        report("pure-module-state", at, at.getText(sf), `changes the module-level \`${root.text}\``);
+      if (isTopLevelBinding(root)) {
+        // A top-level statement that is not a declaration is already reported as running on import.
+        if (!inImportStatement(at))
+          report("pure-module-state", at, at.getText(sf), `changes the module-level \`${root.text}\``);
+      }
       // Rebinding the parameter itself changes nothing the caller holds.
       else if (!(rebinds && root === target) && parameterOf(root) !== undefined)
         report("pure-param-mutation", at, at.getText(sf), `changes the caller's \`${root.text}\``);
@@ -308,7 +311,10 @@ export function extractPurity(
         }
       }
 
-      if (ts.isIdentifier(node) && isReference(node)) {
+      // `typeof x !== "undefined"` only asks whether the global exists; it does not use it.
+      const isTypeofOperand =
+        ts.isIdentifier(node) && ts.isTypeOfExpression(node.parent) && node.parent.expression === node;
+      if (ts.isIdentifier(node) && isReference(node) && !isTypeofOperand) {
         const rule = AMBIENT_NAMES.get(node.text);
         if (rule !== undefined && ambient(node)) {
           const shown =
@@ -471,6 +477,13 @@ export function extractPurity(
 function oneLine(text: string): string {
   const [first = "", ...rest] = text.split("\n");
   return rest.length > 0 ? `${first.trimEnd()} …` : first;
+}
+
+/** Whether `node` sits in a top-level statement that is not a declaration (those are reported whole). */
+function inImportStatement(node: ts.Node): boolean {
+  let current = node;
+  while (!ts.isSourceFile(current.parent)) current = current.parent;
+  return ts.isStatement(current) && !isDeclarationStatement(current);
 }
 
 /** Whether `this` here is the instance a constructor is building (arrow functions see through). */

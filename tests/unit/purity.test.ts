@@ -194,6 +194,19 @@ export function say(text: string): void {
     ]);
   });
 
+  test("the operand of typeof is not a use of the global; a use inside the guard still is", async () => {
+    const found = await purity({
+      "src/guard.ts": `export function pressed(): boolean {
+  if (typeof window !== "undefined") {
+    return window.localStorage.length > 0;
+  }
+  return typeof document === "undefined";
+}
+`,
+    });
+    expect(found).toEqual([["pure-io-global", "window.localStorage"]]);
+  });
+
   test("io files are not checked", async () => {
     expect(await purity({ "src/infra/clock.ts": "export const now = (): number => Date.now();\n" })).toEqual([]);
   });
@@ -233,6 +246,18 @@ export function local(): number {
       ["pure-module-state", "LIST.push(count)"],
       ["pure-module-state", "Object.assign(CONFIG, { debug: true })"],
     ]);
+  });
+});
+
+describe("pure-module-state, reported once", () => {
+  test("assigning a property of a module-level value at the top level is one finding", async () => {
+    const found = await purity({
+      "src/component.ts": `function Button(): void {}
+Button.displayName = "Button";
+export { Button };
+`,
+    });
+    expect(found).toEqual([["pure-module-state", 'Button.displayName = "Button";']]);
   });
 });
 
@@ -349,6 +374,26 @@ export class Counter {
       ["pure-param-mutation", "Object.assign(target, source)"],
       ["pure-param-mutation", "list.push(item)"],
       ["pure-instance-mutation", "this.count++"],
+    ]);
+  });
+});
+
+describe("pure-param-mutation line", () => {
+  test("a mutation in a wrapped arrow body is reported on the line where it is written", async () => {
+    const report = await reportOf(
+      project({
+        "src/memo.ts": `import type { Atom } from "./atom";
+export type { Atom };
+
+const getCached = <T>(c: () => T, m: WeakMap<object, unknown>, k: object): T =>
+  (m.has(k) ? m : m.set(k, c())).get(k) as T;
+export { getCached };
+`,
+        "src/atom.ts": "export type Atom = object;\n",
+      }),
+    );
+    expect(report.findings.filter((f) => f.rule === "pure-param-mutation").map((f) => [f.file, f.line])).toEqual([
+      ["src/memo.ts", 5],
     ]);
   });
 });
