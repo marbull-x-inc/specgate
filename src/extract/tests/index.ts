@@ -14,8 +14,10 @@ import { compilerOptionsOf, type ProgramHost } from "../program.ts";
  * All supported runners (bun test, vitest, jest, Playwright) share the `describe` / `test` /
  * `it` call shape, so one syntax walker serves every adapter; the adapter only changes which
  * identifiers count (`test.describe` for Playwright). A test is linked to a unit when its body, a
- * function of the test file the body calls (transitively), or the `each` table of the test or an
- * enclosing `describe` reaches the unit's declaration, resolved by the checker. Titles carry
+ * function of the test file the body calls (transitively), the `each` table of the test or an
+ * enclosing `describe`, or the setup of an enclosing scope (a `describe` body or the file's top
+ * level outside its tests, and `beforeEach` / `beforeAll` / `afterEach` / `afterAll` callbacks)
+ * reaches the unit's declaration, resolved by the checker. Titles carry
  * nothing. Without a program (`extractTests` called with no linking) `calls` and `expected` stay
  * empty.
  */
@@ -35,9 +37,11 @@ export interface TestBody extends TestCase {
   /**
    * Project values the test compares against: names in the expected argument of a matcher
    * (`expect(x).toBe(<here>)`) or of `assert.*(actual, <here>)`, followed through local
-   * constants of the test file, with the module (relative to root) that declares them.
+   * constants of the test file, with the module (relative to root) that declares them and the
+   * units the actual side of those assertions calls (`units`, sorted). A name whose assertions
+   * call no unit on the actual side is not listed.
    */
-  expected: Array<{ name: string; from: string; line: number }>;
+  expected: Array<{ name: string; from: string; line: number; units: string[] }>;
 }
 
 /** A module mock in a test file. */
@@ -111,7 +115,13 @@ export function extractTests(
     const sf =
       programFile !== undefined && programFile.text === text
         ? programFile
-        : ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+        : ts.createSourceFile(
+            file,
+            text,
+            ts.ScriptTarget.Latest,
+            true,
+            /\.(?:[cm]?tsx|jsx)$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+          );
     const relFile = relativeTo(config.root, file);
     const bodies = bodyScanner(sf, config.root, sf === programFile ? linking : undefined);
     mocks.push(...moduleMocks(sf, file, relFile, config.root, resolveImport));
@@ -120,6 +130,8 @@ export function extractTests(
     const describeTables: ts.Node[] = [];
     const scope = testFileScope(sf, file, config.root, resolveImport);
     const describeConsts: Array<ReadonlyMap<string, ts.Expression>> = [];
+    // Units the setup of the file and of each enclosing describe calls: they run for every test inside.
+    const scopeCalls: string[][] = [bodies.setupCalls(sf)];
 
     const visit = (node: ts.Node): void => {
       if (ts.isCallExpression(node)) {
@@ -133,7 +145,9 @@ export function extractTests(
           const tables = eachTables(node.expression);
           describeTables.push(...tables);
           describeConsts.push(callback ? constsOf(callback.body) : new Map());
+          scopeCalls.push(callback ? bodies.setupCalls(callback.body) : []);
           if (callback) ts.forEachChild(callback, visit);
+          scopeCalls.pop();
           describeConsts.pop();
           describeTables.length -= tables.length;
           stack.pop();
@@ -169,6 +183,7 @@ export function extractTests(
               bodyHash: textHash(caseBody ? caseBody.getText(sf) : ""),
               hasBody: caseBody !== undefined,
               ...scan,
+              calls: [...new Set([...scan.calls, ...scopeCalls.flat()])].sort(),
               iterates: iteratedConstants({ ...scope, consts }, caseBody ? [caseBody, ...tables] : tables, tables),
               requirementIds: reqIds,
             });
@@ -357,6 +372,15 @@ const FAKE_CLOCK = new Set(["useFakeTimers", "setSystemTime"]);
 
 type BodyFacts = Pick<TestBody, "calls" | "asserts" | "properties" | "nondeterministic" | "expected">;
 
+/** Setup hooks: their callbacks run around every test of their scope. */
+const HOOKS = new Set(["beforeEach", "beforeAll", "afterEach", "afterAll"]);
+/** Assertions a helper of another file may make; `assert` there only when the helper is no unit (an invariant of the code under test is not a test's assertion). */
+const HELPER_EXPECTS = new Set(["expect", "expectTypeOf", "assertType"]);
+/** `vi.fn(impl)`, `jest.fn(impl)`, `mock(impl)`: the implementation runs only when the mock is called. */
+const MOCK_FUNCTION = /(?:^|\.)fn$|^mock$/;
+/** The name the checker gives a property keyed by `Symbol.iterator` or `Symbol.asyncIterator`. */
+const ITERATOR_KEY = /^__@(?:iterator|asyncIterator)@/;
+
 /** The dotted name of a callee, `undefined` past anything but identifiers and property names. */
 function dottedName(expr: ts.Expression): string | undefined {
   if (ts.isIdentifier(expr)) return expr.text;
@@ -376,38 +400,59 @@ function calleeName(expr: ts.Expression): ts.Node | undefined {
 }
 
 /** `expect(...)` (or `t.expect(...)`, `expect.soft(...)`) at the root of a matcher chain. */
-function isExpectCall(node: ts.Expression): boolean {
-  if (!ts.isCallExpression(node)) return false;
+function isExpectCall(node: ts.CallExpression): boolean {
   const name = dottedName(node.expression);
   return name !== undefined && /(?:^|\.)expect(?:\.soft)?$/.test(name);
 }
 
 /**
- * The arguments that hold an expected value: those of a matcher on `expect(…)`
- * (`expect(x).not.toBe(<here>)`) and every argument after the first of `assert.*(…)`.
+ * The two sides of an assertion: for a matcher on `expect(…)` (`expect(<actual>).not.toBe(<expected>)`)
+ * the argument of `expect` and the matcher's arguments; for `assert.*(<actual>, <expected>…)` the
+ * first argument and the rest. `undefined` for any other call.
  */
-function expectedArguments(call: ts.CallExpression): readonly ts.Expression[] {
+function assertionOf(
+  call: ts.CallExpression,
+): { actual: ts.Expression | undefined; expected: readonly ts.Expression[] } | undefined {
   const callee = call.expression;
-  if (!ts.isPropertyAccessExpression(callee)) return [];
+  if (!ts.isPropertyAccessExpression(callee)) return undefined;
   const name = dottedName(callee);
-  if (name !== undefined && /^assert\.\w+$/.test(name)) return call.arguments.slice(1);
+  if (name !== undefined && /^assert\.\w+$/.test(name))
+    return { actual: call.arguments[0], expected: call.arguments.slice(1) };
   let receiver: ts.Expression = callee.expression;
   for (;;) {
-    if (isExpectCall(receiver)) return call.arguments;
+    if (ts.isCallExpression(receiver) && isExpectCall(receiver))
+      return { actual: receiver.arguments[0], expected: call.arguments };
     if (ts.isPropertyAccessExpression(receiver)) receiver = receiver.expression;
-    else return [];
+    else return undefined;
   }
+}
+
+/** The body of a function declaration, method, or constant holding a function. */
+function functionBody(decl: ts.Declaration): ts.Node | undefined {
+  if ((ts.isFunctionDeclaration(decl) || ts.isMethodDeclaration(decl)) && decl.body) return decl.body;
+  if (ts.isVariableDeclaration(decl) && decl.initializer) {
+    const init = decl.initializer;
+    if (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) return init.body;
+  }
+  return undefined;
 }
 
 /**
  * Scans test bodies of one file. With call linking, calls are resolved by the checker: a unit's
- * declaration links the test, a function of the test file is followed into its body.
+ * declaration links the test, a function of the test file is followed into its body, and a
+ * function of another project file is looked into for an assertion (an imported `expectX` helper).
+ * Rendering a component (`<Provider>`, a `renderHook` wrapper), `yield*` and `for … of` over a
+ * value whose `[Symbol.iterator]` is a unit count as calls.
  */
 function bodyScanner(
   sf: ts.SourceFile,
   root: string,
   linking: CallLinking | undefined,
-): { scan(body: ts.Node | undefined, tables: readonly ts.Node[]): BodyFacts } {
+): {
+  scan(body: ts.Node | undefined, tables: readonly ts.Node[]): BodyFacts;
+  /** Units the setup code of a scope calls (a describe body or the file's top level, and their hooks), outside its tests. */
+  setupCalls(scope: ts.Node): string[];
+} {
   let fakeClock = false;
   const findFakes = (n: ts.Node): void => {
     if (fakeClock) return;
@@ -421,125 +466,262 @@ function bodyScanner(
   const absRoot = resolve(root);
 
   /** A function of the test file a name resolves to: its body, to walk as part of the test. */
-  const localFunctionBody = (decl: ts.Declaration): ts.Node | undefined => {
-    if (decl.getSourceFile() !== sf) return undefined;
-    if ((ts.isFunctionDeclaration(decl) || ts.isMethodDeclaration(decl)) && decl.body) return decl.body;
-    if (ts.isVariableDeclaration(decl) && decl.initializer) {
-      const init = decl.initializer;
-      if (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) return init.body;
-    }
-    return undefined;
-  };
+  const localFunctionBody = (decl: ts.Declaration): ts.Node | undefined =>
+    decl.getSourceFile() === sf ? functionBody(decl) : undefined;
   /** Whether an identifier names something the test file declares (an injected fake), not a global. */
   const declaredHere = (name: ts.Node): boolean =>
     linking?.host.declarationsOf(name).some((d) => d.getSourceFile() === sf) ?? false;
+  /** The project module a declaration is in, relative to root; `undefined` for a package or a lib. */
+  const projectFile = (file: ts.SourceFile): string | undefined => {
+    if (file.isDeclarationFile) return undefined;
+    const rel = relativeTo(absRoot, file.fileName);
+    return rel.startsWith("..") || rel.split("/").includes("node_modules") ? undefined : rel;
+  };
   /** The project module a value is declared in, relative to root; `undefined` for the test file, a package, a lib. */
   const projectModule = (decl: ts.Declaration): string | undefined => {
     const file = decl.getSourceFile();
-    if (file === sf || file.isDeclarationFile) return undefined;
-    const rel = relativeTo(absRoot, file.fileName);
-    return rel.startsWith("..") || rel.split("/").includes("node_modules") ? undefined : rel;
+    return file === sf ? undefined : projectFile(file);
+  };
+  /** What a call or `new` resolves to: through its name, or for `x[Symbol.iterator]()` the signature the checker picks. */
+  const calleeDecls = (n: ts.CallExpression | ts.NewExpression): ts.Declaration[] => {
+    if (!linking) return [];
+    const nameNode = calleeName(n.expression);
+    if (nameNode) return linking.host.declarationsOf(nameNode);
+    if (ts.isElementAccessExpression(n.expression)) {
+      const decl = linking.host.calleeOf(n);
+      return decl ? [decl] : [];
+    }
+    return [];
+  };
+  /** The `[Symbol.iterator]` / `[Symbol.asyncIterator]` methods `yield*` or `for … of` runs on a value. */
+  const iteratorDecls = (expr: ts.Expression): ts.Declaration[] => {
+    if (!linking) return [];
+    const type = linking.host.typeOf(expr);
+    const out: ts.Declaration[] = [];
+    for (const t of type.isUnion() ? type.types : [type])
+      for (const p of t.getProperties()) if (ITERATOR_KEY.test(p.getName())) out.push(...(p.declarations ?? []));
+    return out;
+  };
+
+  const helperAsserts = new Map<ts.Node, boolean>();
+  /** Whether a function of another project file asserts, itself or through the project functions it calls. */
+  const assertsIn = (decl: ts.Declaration): boolean => {
+    const file = decl.getSourceFile();
+    const body = functionBody(decl);
+    if (!linking || body === undefined || file === sf || projectFile(file) === undefined) return false;
+    const known = helperAsserts.get(body);
+    if (known !== undefined) return known;
+    helperAsserts.set(body, false); // recursion
+    const isUnit = linking.unitOf.has(decl);
+    let found = false;
+    const visit = (n: ts.Node): void => {
+      if (found) return;
+      if (ts.isCallExpression(n)) {
+        const parts = calleeParts(n.expression);
+        if (parts?.some((p) => HELPER_EXPECTS.has(p) || (!isUnit && p === "assert"))) found = true;
+        else if (calleeDecls(n).some(assertsIn)) found = true;
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(body);
+    helperAsserts.set(body, found);
+    return found;
+  };
+
+  const collector = () => {
+    const calls = new Set<string>();
+    let asserts = false;
+    let properties = false;
+    const nondeterministic: BodyFacts["nondeterministic"] = [];
+    const expected = new Map<string, { name: string; from: string; line: number; units: Set<string> }>();
+    const followed = new Set<ts.Node>();
+    const at = (n: ts.Node): number => lineOf(sf, n);
+    const linkDecls = (decls: readonly ts.Declaration[]): readonly ts.Declaration[] => {
+      if (!linking) return [];
+      for (const d of decls) {
+        const id = linking.unitOf.get(d);
+        if (id !== undefined) calls.add(id);
+      }
+      return decls;
+    };
+    const follow = (decls: readonly ts.Declaration[]): void => {
+      for (const d of decls) {
+        const fn = localFunctionBody(d);
+        if (fn !== undefined && !followed.has(fn)) {
+          followed.add(fn);
+          walk(fn);
+        }
+      }
+    };
+    /**
+     * The units the actual side of an assertion calls: in the expression, through the test file's
+     * variables and functions it names. A method called on a union (`Result`, of `Ok | Err`)
+     * resolves to every member's method, and which one runs is unknown: none is taken. Nor is a
+     * mock's implementation, which runs only when the mock is called.
+     */
+    const actualUnits = (expr: ts.Expression): Set<string> => {
+      const out = new Set<string>();
+      if (!linking) return out;
+      const seen = new Set<ts.Node>();
+      const visit = (n: ts.Node): void => {
+        if (ts.isCallExpression(n) || ts.isNewExpression(n)) {
+          const name = dottedName(n.expression);
+          if (ts.isCallExpression(n) && name !== undefined && MOCK_FUNCTION.test(name)) return;
+          const decls = calleeDecls(n);
+          const ids = new Set(decls.flatMap((d) => linking.unitOf.get(d) ?? []));
+          if (ids.size === 1) for (const id of ids) out.add(id);
+          for (const d of decls) {
+            const body = localFunctionBody(d);
+            if (body !== undefined && !seen.has(body)) {
+              seen.add(body);
+              visit(body);
+            }
+          }
+        } else if (ts.isIdentifier(n) && !(ts.isPropertyAccessExpression(n.parent) && n.parent.name === n)) {
+          for (const d of linking.host.declarationsOf(n))
+            if (d.getSourceFile() === sf && ts.isVariableDeclaration(d) && d.initializer && !seen.has(d)) {
+              seen.add(d);
+              visit(d.initializer);
+            }
+        }
+        ts.forEachChild(n, visit);
+      };
+      visit(expr);
+      return out;
+    };
+    const addExpected = (name: string, from: string, line: number, units: ReadonlySet<string>): void => {
+      const key = `${from}#${name}`;
+      const known = expected.get(key);
+      if (known) for (const u of units) known.units.add(u);
+      else expected.set(key, { name, from, line, units: new Set(units) });
+    };
+    /** Names in an expected argument, through the test file's own constants, paired with the units of the actual side. */
+    const collectExpected = (n: ts.Node, seen: Set<ts.Node>, units: ReadonlySet<string>): void => {
+      if (!linking) return;
+      if (ts.isIdentifier(n) && !(ts.isPropertyAccessExpression(n.parent) && n.parent.name === n)) {
+        for (const d of linking.host.declarationsOf(n)) {
+          const from = valueOrFunction(d) ? projectModule(d) : undefined;
+          if (from !== undefined) addExpected(ts.getNameOfDeclaration(d)?.getText() ?? n.text, from, at(n), units);
+          else if (d.getSourceFile() === sf && ts.isVariableDeclaration(d) && d.initializer && !seen.has(d)) {
+            seen.add(d);
+            collectExpected(d.initializer, seen, units);
+          }
+        }
+      } else if (ts.isPropertyAccessExpression(n) && ts.isIdentifier(n.expression)) {
+        // `m.LIMIT` through a namespace import names LIMIT of m's module.
+        for (const d of linking.host.declarationsOf(n.name)) {
+          const from = valueOrFunction(d) ? projectModule(d) : undefined;
+          if (from !== undefined) addExpected(n.name.text, from, at(n), units);
+        }
+      }
+      ts.forEachChild(n, (c) => collectExpected(c, seen, units));
+    };
+    /** Syntax that runs a unit without a call expression: JSX, a `renderHook` wrapper, `yield*`, `for … of`. */
+    const linkRendered = (n: ts.Node): void => {
+      if (!linking) return;
+      if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
+        const tag = n.tagName;
+        const nameNode = ts.isIdentifier(tag) || ts.isPropertyAccessExpression(tag) ? calleeName(tag) : undefined;
+        if (nameNode) follow(linkDecls(linking.host.declarationsOf(nameNode)));
+      } else if (
+        ts.isPropertyAssignment(n) &&
+        ts.isIdentifier(n.name) &&
+        n.name.text === "wrapper" &&
+        ts.isIdentifier(n.initializer)
+      )
+        follow(linkDecls(linking.host.declarationsOf(n.initializer)));
+      else if (ts.isYieldExpression(n) && n.asteriskToken && n.expression) linkDecls(iteratorDecls(n.expression));
+      else if (ts.isForOfStatement(n)) linkDecls(iteratorDecls(n.expression));
+    };
+    const walk = (n: ts.Node): void => {
+      if (ts.isCallExpression(n)) {
+        const name = dottedName(n.expression);
+        const parts = calleeParts(n.expression);
+        if (parts?.some((p) => ASSERTION_CALLEES.has(p))) asserts = true;
+        if (name === "fc.assert" || name === "fc.check") properties = true;
+        if (name !== undefined) {
+          const nameNode = calleeName(n.expression);
+          const isGlobal =
+            nameNode === undefined ||
+            !declaredHere(ts.isPropertyAccessExpression(n.expression) ? n.expression.expression : nameNode);
+          if (isGlobal && RANDOM_CALLS.has(name)) nondeterministic.push({ expression: `${name}()`, line: at(n) });
+          else if (isGlobal && NETWORK_CALLS.has(name)) nondeterministic.push({ expression: `${name}()`, line: at(n) });
+          else if (isGlobal && !fakeClock && (CLOCK_CALLS.has(name) || TIMERS.has(name) || name === "Date"))
+            nondeterministic.push({ expression: `${name}()`, line: at(n) });
+        }
+        const assertion = assertionOf(n);
+        if (assertion?.actual !== undefined && assertion.expected.length > 0) {
+          const units = actualUnits(assertion.actual);
+          if (units.size > 0) for (const arg of assertion.expected) collectExpected(arg, new Set(), units);
+        }
+        const decls = calleeDecls(n);
+        if (!asserts && decls.some(assertsIn)) asserts = true;
+        follow(linkDecls(decls));
+      } else if (ts.isNewExpression(n)) {
+        if (
+          !fakeClock &&
+          ts.isIdentifier(n.expression) &&
+          n.expression.text === "Date" &&
+          (n.arguments?.length ?? 0) === 0 &&
+          !declaredHere(n.expression)
+        )
+          nondeterministic.push({ expression: "new Date()", line: at(n) });
+        follow(linkDecls(calleeDecls(n)));
+      } else linkRendered(n);
+      ts.forEachChild(n, walk);
+    };
+    /** An `each` table: any name in it that is a unit links the test (`[[parse, "1"]]`). */
+    const walkTable = (n: ts.Node): void => {
+      if (ts.isIdentifier(n) && linking) follow(linkDecls(linking.host.declarationsOf(n)));
+      else if (ts.isCallExpression(n) || ts.isNewExpression(n)) walk(n);
+      ts.forEachChild(n, walkTable);
+    };
+    /**
+     * Setup code of a scope: what runs outside its tests and nested describes, and the callbacks
+     * of its hooks. Other functions it declares run only when called, and are followed from there.
+     */
+    const walkSetup = (n: ts.Node): void => {
+      if (ts.isCallExpression(n)) {
+        const parts = calleeParts(n.expression);
+        const head = parts?.[0];
+        const last = parts?.[parts.length - 1];
+        if (last !== undefined && HOOKS.has(last)) {
+          for (const a of n.arguments) if (ts.isArrowFunction(a) || ts.isFunctionExpression(a)) walk(a.body);
+          return;
+        }
+        if (head !== undefined && (TEST_CALLEES.has(head) || DESCRIBE_CALLEES.has(head))) return;
+        follow(linkDecls(calleeDecls(n)));
+      } else if (ts.isFunctionLike(n) || ts.isClassLike(n) || ts.isImportDeclaration(n)) return;
+      else if (ts.isNewExpression(n)) follow(linkDecls(calleeDecls(n)));
+      else linkRendered(n);
+      ts.forEachChild(n, walkSetup);
+    };
+    const facts = (): BodyFacts => ({
+      calls: [...calls].sort(),
+      asserts,
+      properties,
+      nondeterministic,
+      expected: [...expected.values()].map((e) => ({
+        name: e.name,
+        from: e.from,
+        line: e.line,
+        units: [...e.units].sort(),
+      })),
+    });
+    return { walk, walkTable, walkSetup, facts };
   };
 
   return {
     scan(body, tables) {
-      const calls = new Set<string>();
-      let asserts = false;
-      let properties = false;
-      const nondeterministic: BodyFacts["nondeterministic"] = [];
-      const expected = new Map<string, BodyFacts["expected"][number]>();
-      const followed = new Set<ts.Node>();
-      const at = (n: ts.Node): number => lineOf(sf, n);
-      const linkUnits = (name: ts.Node): ts.Declaration[] => {
-        if (!linking) return [];
-        const decls = linking.host.declarationsOf(name);
-        for (const d of decls) {
-          const id = linking.unitOf.get(d);
-          if (id !== undefined) calls.add(id);
-        }
-        return decls;
-      };
-      const follow = (decls: readonly ts.Declaration[]): void => {
-        for (const d of decls) {
-          const fn = localFunctionBody(d);
-          if (fn !== undefined && !followed.has(fn)) {
-            followed.add(fn);
-            walk(fn);
-          }
-        }
-      };
-      /** Names in an expected argument, through the test file's own constants. */
-      const collectExpected = (n: ts.Node, seen: Set<ts.Node>): void => {
-        if (!linking) return;
-        if (ts.isIdentifier(n) && !(ts.isPropertyAccessExpression(n.parent) && n.parent.name === n)) {
-          for (const d of linking.host.declarationsOf(n)) {
-            const from = valueOrFunction(d) ? projectModule(d) : undefined;
-            if (from !== undefined) {
-              const name = ts.getNameOfDeclaration(d)?.getText() ?? n.text;
-              expected.set(`${from}#${name}`, { name, from, line: at(n) });
-            } else if (d.getSourceFile() === sf && ts.isVariableDeclaration(d) && d.initializer && !seen.has(d)) {
-              seen.add(d);
-              collectExpected(d.initializer, seen);
-            }
-          }
-        } else if (ts.isPropertyAccessExpression(n) && ts.isIdentifier(n.expression)) {
-          // `m.LIMIT` through a namespace import names LIMIT of m's module.
-          for (const d of linking.host.declarationsOf(n.name)) {
-            const from = valueOrFunction(d) ? projectModule(d) : undefined;
-            if (from !== undefined) expected.set(`${from}#${n.name.text}`, { name: n.name.text, from, line: at(n) });
-          }
-        }
-        ts.forEachChild(n, (c) => collectExpected(c, seen));
-      };
-      const walk = (n: ts.Node): void => {
-        if (ts.isCallExpression(n)) {
-          const name = dottedName(n.expression);
-          const parts = calleeParts(n.expression);
-          if (parts?.some((p) => ASSERTION_CALLEES.has(p))) asserts = true;
-          if (name === "fc.assert" || name === "fc.check") properties = true;
-          if (name !== undefined) {
-            const nameNode = calleeName(n.expression);
-            const isGlobal =
-              nameNode === undefined ||
-              !declaredHere(ts.isPropertyAccessExpression(n.expression) ? n.expression.expression : nameNode);
-            if (isGlobal && RANDOM_CALLS.has(name)) nondeterministic.push({ expression: `${name}()`, line: at(n) });
-            else if (isGlobal && NETWORK_CALLS.has(name))
-              nondeterministic.push({ expression: `${name}()`, line: at(n) });
-            else if (isGlobal && !fakeClock && (CLOCK_CALLS.has(name) || TIMERS.has(name) || name === "Date"))
-              nondeterministic.push({ expression: `${name}()`, line: at(n) });
-          }
-          for (const arg of expectedArguments(n)) collectExpected(arg, new Set());
-          const nameNode = calleeName(n.expression);
-          if (nameNode) follow(linkUnits(nameNode));
-        } else if (ts.isNewExpression(n)) {
-          if (
-            !fakeClock &&
-            ts.isIdentifier(n.expression) &&
-            n.expression.text === "Date" &&
-            (n.arguments?.length ?? 0) === 0 &&
-            !declaredHere(n.expression)
-          )
-            nondeterministic.push({ expression: "new Date()", line: at(n) });
-          const nameNode = calleeName(n.expression);
-          if (nameNode) follow(linkUnits(nameNode));
-        }
-        ts.forEachChild(n, walk);
-      };
-      /** An `each` table: any name in it that is a unit links the test (`[[parse, "1"]]`). */
-      const walkTable = (n: ts.Node): void => {
-        if (ts.isIdentifier(n)) follow(linkUnits(n));
-        else if (ts.isCallExpression(n) || ts.isNewExpression(n)) walk(n);
-        ts.forEachChild(n, walkTable);
-      };
-      if (body) walk(body);
-      for (const table of tables) walkTable(table);
-      return {
-        calls: [...calls].sort(),
-        asserts,
-        properties,
-        nondeterministic,
-        expected: [...expected.values()],
-      };
+      const c = collector();
+      if (body) c.walk(body);
+      for (const table of tables) c.walkTable(table);
+      return c.facts();
+    },
+    setupCalls(scope) {
+      const c = collector();
+      c.walkSetup(scope);
+      return c.facts().calls;
     },
   };
 }
