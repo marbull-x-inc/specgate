@@ -256,6 +256,40 @@ function stripLeadingLink(text: string, errorType: string | undefined): string {
   return text.startsWith(errorType) ? text.slice(errorType.length).trim() : text;
 }
 
+/** A JSDoc type in braces, `{TypeError} when …`. */
+const JSDOC_THROWS_TYPE = /^\{\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*\}\s*/;
+/** A plain-text error name as the first word, `Error if …`, `errors.ParseError when …`. */
+const PLAIN_THROWS_TYPE = /^((?:[A-Za-z_$][\w$]*\.)*(?:[A-Z][\w$]*)?(?:Error|Exception))(?![\w$.])\s*/;
+
+/**
+ * The error a `@throws` names: a leading `{@link X}` (TSDoc), else a leading `{X}` (JSDoc), else
+ * a first word that is an identifier ending in `Error` or `Exception` (`@throws Error if …`).
+ */
+function throwsTagOf(block: DocBlock, text: string): { errorType: string | undefined; text: string } {
+  const { errorType } = leadingLinkOf(block);
+  if (errorType !== undefined) return { errorType, text: stripLeadingLink(text, errorType) };
+  const match = JSDOC_THROWS_TYPE.exec(text) ?? PLAIN_THROWS_TYPE.exec(text);
+  const named = match?.[1];
+  if (match === null || named === undefined) return { errorType: undefined, text };
+  return { errorType: named, text: text.slice(match[0].length).trim() };
+}
+
+/**
+ * `{type} [name.path=default] - text`: a JSDoc `@param` TSDoc gives no name for (a dotted or
+ * defaulted name in brackets). The name keeps its path (`options.strict`).
+ */
+const JSDOC_PARAM =
+  /^(?:\{[^}]*\}\s*)?(\[)?\s*([A-Za-z_$][\w$]*(?:\[\])?(?:\.[A-Za-z_$][\w$]*(?:\[\])?)*)\s*(?:=[^\]]*)?(\])?\s*(?:-\s*)?/;
+
+function jsdocParamOf(text: string): { name: string; text: string } | undefined {
+  const match = JSDOC_PARAM.exec(text);
+  const name = match?.[2];
+  if (match === null || name === undefined) return undefined;
+  // An opening bracket needs its closing one; otherwise this is prose, not a name.
+  if ((match[1] === undefined) !== (match[3] === undefined)) return undefined;
+  return { name, text: text.slice(match[0].length).trim() };
+}
+
 /**
  * `<rule-id> <value> <reason>`. The value is one token; a double-quoted token may hold spaces
  * (`"amount > 100"`, `EqualityOperator:"amount > 100"`).
@@ -288,7 +322,16 @@ export function parseDocComment(
   const context = parser.parseString(commentText);
   const comment = context.docComment;
   const params = new Map<string, string>();
-  for (const p of comment.params.blocks) params.set(p.parameterName, blockText(p));
+  for (const p of comment.params.blocks) {
+    const text = blockText(p);
+    if (p.parameterName !== "") {
+      params.set(p.parameterName, text);
+      continue;
+    }
+    const recovered = jsdocParamOf(text);
+    if (recovered !== undefined) params.set(recovered.name, recovered.text);
+    else params.set("", text);
+  }
 
   const throwsTags: DocThrowsTag[] = [];
   let supersedes: string | undefined;
@@ -306,11 +349,9 @@ export function parseDocComment(
       case "@ACCEPTFINDING":
         acceptFindings.push({ ...splitAcceptFinding(text), lineOffset });
         break;
-      case "@THROWS": {
-        const { errorType } = leadingLinkOf(block);
-        throwsTags.push({ errorType, text: stripLeadingLink(text, errorType), lineOffset });
+      case "@THROWS":
+        throwsTags.push({ ...throwsTagOf(block, text), lineOffset });
         break;
-      }
       case "@SIDEEFFECT":
         sideEffects.push({ text, codeSpans: codeSpansOf(block.content), lineOffset });
         break;
@@ -343,6 +384,38 @@ export function parseDocComment(
     isCommand: comment.modifierTagSet.hasTagName("@command"),
     sideEffects,
     messages,
+  };
+}
+
+/**
+ * One doc for several comments: the comments before one declaration (TypeScript attaches them
+ * all) or those of an operation's overloads.
+ *
+ * @param docs - In priority order: a single value (summary, remarks, `@returns`, a `@param`'s text)
+ *   comes from the first doc that has it. Lists (throws, side effects) and code spans are joined.
+ * @returns `undefined` when `docs` is empty. Line offsets stay relative to each comment, so
+ *   a caller that reports lines reads the separate docs.
+ */
+export function mergeDocs(docs: readonly ParsedDoc[]): ParsedDoc | undefined {
+  const [first, ...rest] = docs;
+  if (first === undefined) return undefined;
+  if (rest.length === 0) return first;
+  const params = new Map<string, string>();
+  for (const d of docs) for (const [name, text] of d.params) if (!params.has(name)) params.set(name, text);
+  return {
+    summary: docs.find((d) => d.summary !== "")?.summary ?? "",
+    remarks: docs.find((d) => d.remarks !== undefined)?.remarks,
+    params,
+    returns: docs.find((d) => d.returns !== undefined)?.returns,
+    returnsCodeSpans: [...new Set(docs.flatMap((d) => d.returnsCodeSpans))],
+    throws: docs.flatMap((d) => d.throws),
+    supersedes: docs.find((d) => d.supersedes !== undefined)?.supersedes,
+    acceptFindings: docs.flatMap((d) => d.acceptFindings),
+    isPort: docs.some((d) => d.isPort),
+    isQuery: docs.some((d) => d.isQuery),
+    isCommand: docs.some((d) => d.isCommand),
+    sideEffects: docs.flatMap((d) => d.sideEffects),
+    messages: docs.flatMap((d) => d.messages),
   };
 }
 

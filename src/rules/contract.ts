@@ -48,8 +48,9 @@ export function evaluateContractRules(
         emit("doc-param", { ...at, message: `${what} has no @param for parameter ${JSON.stringify(name)}` });
     if (!u.destructured) {
       const declared = new Set(u.params);
+      // A JSDoc property path (`options.strict`, `items[].id`) documents a property of its root.
       for (const name of u.documentedParams)
-        if (!declared.has(name))
+        if (!declared.has(name.split(/[.[]/, 1)[0] ?? name))
           emit("doc-param", {
             ...at,
             message: `${what} documents @param ${JSON.stringify(name)}, but has no parameter of that name`,
