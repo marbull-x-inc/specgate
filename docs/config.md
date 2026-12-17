@@ -225,7 +225,9 @@ extra tags are reported. The set, kept in `units[].throws`, is computed from the
   returned counts when it is called. A higher-order function that only stores its callback is
   therefore over-reported: accept that finding.
 - A call to anything else (a `@port` method, an `io` function, a declaration file): the
-  `@throws` tags on its declaration.
+  `@throws` tags on its declaration. For an overloaded function or method with an
+  implementation, the tags on every signature and on the implementation count, whichever
+  signature the call resolves to. In a `pure` file the implementation's body is scanned instead.
 - A call into a package: the `throws` that `pure.allow` declares for it, keyed by
   `Class.method` or the function name.
 - Built-ins: `JSON.parse` (`SyntaxError`), `new URL` (`TypeError`), `encodeURI*` / `decodeURI*`

@@ -281,9 +281,32 @@ export function extractExceptions(
   };
 
   /**
-   * What calling a resolved declaration can throw. A call to an overload signature in a `pure`
-   * file runs the implementation: its body is scanned, and the `@throws` of the signatures and of
-   * the implementation are not read, as for any function of a `pure` file with a body.
+   * The declarations of an overloaded function or method that has an implementation in source:
+   * its signatures and the implementation. Any other declaration stands alone.
+   */
+  const overloadsOf = (declaration: ts.Node): readonly ts.Node[] => {
+    if (!(ts.isFunctionDeclaration(declaration) || ts.isMethodDeclaration(declaration))) return [declaration];
+    if (declaration.name === undefined) return [declaration];
+    const overloads = host
+      .declarationsOf(declaration.name)
+      .filter(
+        (d) =>
+          (ts.isFunctionDeclaration(d) || ts.isMethodDeclaration(d)) &&
+          d.kind === declaration.kind &&
+          d.parent === declaration.parent,
+      );
+    const implemented = overloads.some(
+      (d) => (ts.isFunctionDeclaration(d) || ts.isMethodDeclaration(d)) && d.body !== undefined,
+    );
+    return implemented && overloads.length > 1 ? overloads : [declaration];
+  };
+
+  /**
+   * What calling a resolved declaration can throw. A call to an overload signature runs the
+   * implementation. In a `pure` file its body is scanned, and the `@throws` of the signatures and
+   * of the implementation are not read, as for any function of a `pure` file with a body. Outside
+   * `pure` files the body is not scanned: the `@throws` of every signature and of the
+   * implementation count, whichever signature the call resolves to.
    */
   const throwsOfDeclaration = (resolved: ts.Node): ThrownSet => {
     const out: ThrownSet = new Map();
@@ -304,7 +327,7 @@ export function extractExceptions(
         return out;
       }
     }
-    addNames(out, documentedThrows(declaration));
+    for (const overload of overloadsOf(declaration)) addNames(out, documentedThrows(overload));
     addNames(out, packageThrows(declaration));
     return out;
   };
