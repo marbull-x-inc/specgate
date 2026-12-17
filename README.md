@@ -232,7 +232,8 @@ make the first run useful instead of red:
   ```
 
   `@acceptFinding <rule-id> <value> <reason>`: the value as the finding quotes it (for the doc
-  rules, the item the message quotes), `Mutator` or `Mutator:"replacement"` for
+  rules, the item the message quotes; a trailing `()` may be written or left out, so
+  `"Date.now()"` and `"Date.now"` both match), `Mutator` or `Mutator:"replacement"` for
   `mutant-survived`, or `*` for every finding of the rule on the unit. The matching finding
   becomes `info` with `accepted: true` and `acceptedReason` (in SARIF, an in-source
   suppression). A tag with an unknown rule or no reason is `accept-tag-invalid`; one that no

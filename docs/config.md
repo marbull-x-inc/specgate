@@ -164,8 +164,14 @@ checked.
 | `pure-react-hook`        | a call the checker resolves to a `use*` export of `react`, `react-dom` or `preact` (`useMemo` and `useCallback` included), or to a project function outside `files.io` and `files.composition` that calls one |
 | `call-unresolved`        | a call or `new` the checker resolves to no declared signature (a call through `any`, an untyped package); `super()` and `import()` are not reported                                                           |
 
+For dates, a `timeZone` counts when the options always carry it: written in the call, spread
+from options that carry it, held by a `const` whose initializer carries it, or required by the
+options' type (a `reduce` seed, a `{ timeZone: string }` parameter). An optional `timeZone?:
+string`, or one typed `string | undefined`, is still reported: the zone may be the machine's.
+
 Each finding quotes the expression as written; `@acceptFinding pure-clock "Date.now" <reason>` on
-the enclosing unit accepts it. Single-file checks that need no type information (floating
+the enclosing unit accepts it. A trailing `()` in the tag may be written or left out:
+`"Date.now()"` matches the finding that quotes `"Date.now"`. Single-file checks that need no type information (floating
 promises, swallowed `catch`, unbounded loops, complexity) are left to Biome or ESLint
 (`specgate init --lint` writes the settings).
 

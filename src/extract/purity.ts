@@ -197,14 +197,6 @@ function isLocalDateString(text: string): boolean {
   return !/(Z|[+-]\d{2}:?\d{2})$/i.test(text.trim());
 }
 
-function hasTimeZoneOption(options: ts.Expression | undefined): boolean {
-  return (
-    options !== undefined &&
-    ts.isObjectLiteralExpression(options) &&
-    options.properties.some((p) => p.name !== undefined && ts.isIdentifier(p.name) && p.name.text === "timeZone")
-  );
-}
-
 function givesLocale(argument: ts.Expression | undefined): boolean {
   return argument !== undefined && !(ts.isIdentifier(argument) && argument.text === "undefined");
 }
@@ -271,6 +263,54 @@ export function extractPurity(
             d.parent.parent.parent === sf,
         );
     const typeText = (node: ts.Node): string => host.typeToString(node);
+    /**
+     * Whether options always carry a `timeZone`: written in an object literal, spread into one,
+     * held by a `const` whose initializer carries it, or required by the options' type (a
+     * `reduce` seed, a function result). An optional `timeZone`, or one that may be
+     * `undefined`, does not count: the zone may still be the machine's.
+     */
+    const hasTimeZoneOption = (options: ts.Expression | undefined, depth = 0): boolean => {
+      if (options === undefined || depth > 8) return false;
+      let expression = options;
+      while (ts.isParenthesizedExpression(expression) || ts.isSatisfiesExpression(expression))
+        expression = expression.expression;
+      if (ts.isObjectLiteralExpression(expression)) {
+        const written = expression.properties.some(
+          (p) =>
+            (ts.isSpreadAssignment(p) && hasTimeZoneOption(p.expression, depth + 1)) ||
+            (p.name !== undefined &&
+              (ts.isIdentifier(p.name) || ts.isStringLiteral(p.name)) &&
+              p.name.text === "timeZone"),
+        );
+        if (written) return true;
+      }
+      if (ts.isIdentifier(expression)) {
+        const initializers = host
+          .declarationsOf(expression)
+          .flatMap((d) =>
+            ts.isVariableDeclaration(d) &&
+            d.initializer !== undefined &&
+            ts.isVariableDeclarationList(d.parent) &&
+            (ts.getCombinedNodeFlags(d.parent) & ts.NodeFlags.Const) !== 0
+              ? [d.initializer]
+              : [],
+          );
+        if (initializers.length > 0 && initializers.every((init) => hasTimeZoneOption(init, depth + 1))) return true;
+      }
+      return requiresTimeZone(host.typeOf(expression));
+    };
+    const requiresTimeZone = (type: ts.Type): boolean => {
+      const members = type.isUnion() ? type.types : [type];
+      return members.every((member) => {
+        const property = member.getProperty("timeZone");
+        if (property === undefined || (property.flags & ts.SymbolFlags.Optional) !== 0) return false;
+        const valueType = host.checker.getTypeOfSymbol(property);
+        const values = valueType.isUnion() ? valueType.types : [valueType];
+        return !values.some(
+          (v) => (v.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Any | ts.TypeFlags.Unknown)) !== 0,
+        );
+      });
+    };
     /** The parameter an identifier names, when it names one (destructured names included). */
     const parameterOf = (id: ts.Identifier): ts.ParameterDeclaration | undefined => {
       for (const d of host.declarationsOf(id)) {

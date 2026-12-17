@@ -8,7 +8,8 @@ import type { AcceptTag, Finding, Severity, Unit } from "../ir/schema.ts";
  * @remarks
  * The accepted-findings file accepts by fingerprint, without a reason, and is rewritten
  * wholesale. A tag is scoped to one unit and one rule. Its target is the value the finding quotes
- * (`"iss"` or `iss` for a message that quotes `"iss"`), `Mutator` or `Mutator:"replacement"` for
+ * (`"iss"` or `iss` for a message that quotes `"iss"`; a trailing `()` may be added or left out,
+ * so `"Date.now()"` matches a finding that quotes `"Date.now"`), `Mutator` or `Mutator:"replacement"` for
  * a `mutant-survived` finding, or `*` for every finding of the rule on the unit. A matching finding becomes `info` with
  * `accepted: true` and `acceptedReason`. A tag that names an unknown rule or gives no target or
  * reason is `accept-tag-invalid`; a valid tag no finding matches any more is `accept-tag-unused`,
@@ -80,5 +81,15 @@ function targets(tag: AcceptTag, f: Finding): boolean {
     if (f.mutant.mutator !== mutator) return false;
     return colon < 0 || f.mutant.replacement === unquoted(tag.target.slice(colon + 1));
   }
-  return f.message.includes(JSON.stringify(unquoted(tag.target)));
+  return quotedForms(unquoted(tag.target)).some((form) => f.message.includes(JSON.stringify(form)));
+}
+
+/**
+ * The quotes a target stands for: itself, and the same call with or without a trailing `()`.
+ * A finding on an ambient path quotes `Date.now` while one on `new Date()` quotes the call, so a
+ * tag copied from the code (`"Date.now()"`) matches either way.
+ */
+function quotedForms(target: string): string[] {
+  if (target.endsWith("()")) return target.length > 2 ? [target, target.slice(0, -2)] : [target];
+  return [target, `${target}()`];
 }
