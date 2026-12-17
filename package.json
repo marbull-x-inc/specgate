@@ -1,6 +1,6 @@
 {
   "name": "@marbull-x-inc/specgate",
-  "version": "0.7.0",
+  "version": "0.9.0",
   "description": "Gate that keeps TypeScript code mutation-testable: file classes, checked TSDoc, call-linked tests and surviving mutants. Tracker-agnostic, framework-agnostic.",
   "license": "MIT",
   "type": "module",
