@@ -1,6 +1,8 @@
-# Migrating from 0.8 to 0.9
+# Migrating from 0.7 to 0.9
 
-0.9 removes the natural-language contract layer. In 0.8 a unit promised things in
+0.8 was not released: 0.7.0 is the last published version, so this note compares 0.9 with 0.7.
+
+0.9 removes the natural-language contract layer. In 0.7 a unit promised things in
 `@guarantee` statements, tests were linked to those statements by their titles, and `scaffold` /
 `gen` wrote the skeletons. In 0.9 design 0005
 (`docs/design/0005-clean-structure-for-mutation.md`) is the whole tool: what a comment must cover
@@ -28,7 +30,7 @@ This note lists what was removed, what replaces it, and the order in which to up
 
 ## Tags
 
-| 0.8                                      | 0.9                                                                                                                                                                                                                                   |
+| 0.7                                      | 0.9                                                                                                                                                                                                                                   |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@guarantee <id> <statement>`            | The summary, `@returns` (with a code span for each variant of a union result), `@throws {@link X}` and `@sideEffect`, each checked against the code; tests that call the unit; mutants that show whether those tests notice a change. |
 | `@throws {@link X} <id> <statement>`     | `@throws {@link X} <prose>`, no id. `doc-throws` checks that the tags name exactly the error types that can leave the unit.                                                                                                           |
@@ -102,30 +104,32 @@ Removed rules and what covers the same ground:
 | `uses-mismatch`                                                           | `side-effect-undeclared`, `side-effect-extra`, `port-method-kind`                                                                                     |
 | `env-input-direct`                                                        | `pure-clock`, `pure-random`, `pure-env`, `pure-io-global`, `pure-timer`, `pure-locale`, `pure-log`, in `pure` files                                   |
 | `decision-unspecified`, `decision-untested`                               | Value mutants: `specgate mutants`, a runner (`@marbull-x-inc/specgate-mutate`), then `mutant-survived` on each value no test pins                     |
-| `mutant-contradicts-guarantee`                                            | `mutant-survived`                                                                                                                                     |
 | `guarantee-on-non-unit`                                                   | `tsdoc-syntax` on the `@guarantee` tag                                                                                                                |
 | `guarantee-known-violation`                                               | None                                                                                                                                                  |
 | `entry-unmapped`                                                          | None: entry units are gone                                                                                                                            |
 
-The design 0005 rules no longer wait for `pure` to be set: `config.pure` always has a value, so
-the file-class, anti-pattern, documented-contract, side-effect and test rules run on every check.
-They were `warn` in 0.8 and default to `fail` now (`mutant-survived` stays `warn`; the completeness
-gate makes it `fail` on changed units). Start in `mode: "advisory"`, which exits 0 whatever the
+The design 0005 rules are new in 0.9: the file-class, anti-pattern, documented-contract,
+side-effect and test rules (`pure-*`, `imports-composition`, `doc-*`, `port-method-kind`,
+`side-effect-*`, `throw-non-error`, `call-unresolved`, `unit-no-test`, `test-*` except
+`test-tautology`, `pbt-missing`, `mutation-design-leak`). `config.pure` always has a value, so
+they run on every check. Most default to `fail`; `test-nondeterministic` and
+`test-results-unreadable` default to `warn`. `mutant-survived` stays `warn`, and the completeness
+gate makes it `fail` on changed units. Start in `mode: "advisory"`, which exits 0 whatever the
 findings, and use `check --accept-baseline` to record the findings you will fix later. To keep a
 rule quieter, set its severity in `rules`.
 
-Two rules behave differently from what 0.8 users may expect:
+Two of the new rules need a word for 0.7 users:
 
-- **`pure-react-hook` (new, `fail`).** A `pure` file that calls a hook of `react`, `react-dom` or
-  `preact` (`useMemo` and `useCallback` included), or a project function outside `files.io` and `files.composition` that
-  calls one, is reported. In 0.8 a hook file could be `pure` as long as `react` was in `pure.allow`; it no
-  longer can, because a hook runs only while a component renders and its tests cannot call it as a
-  plain function. List hook files in `files.io` and keep the logic they compute in `pure`
-  functions; or set `rules: { "pure-react-hook": "warn" }` while you move them. `react` in `pure.allow` still lets a
+- **`pure-react-hook` (`fail`).** A `pure` file that calls a hook of `react`, `react-dom` or
+  `preact` (`useMemo` and `useCallback` included), or a project function outside `files.io` and
+  `files.composition` that calls one, is reported. A hook file cannot be `pure`, because a hook
+  runs only while a component renders and its tests cannot call it as a plain function. List hook
+  files in `files.io` and keep the logic they compute in `pure` functions; or set
+  `rules: { "pure-react-hook": "warn" }` while you move them. `react` in `pure.allow` lets a
   `pure` file import what is not a hook (`memo`, `createContext`).
-- **`mutation-design-leak` reports only `RuntimeError` mutants** in `pure` files, usually a promise
-  without a rejection handler (a `no-floating-promises` lint finds them). `Timeout` mutants are
-  no longer reported: the default `mutation.detected` already counts them as killed.
+- **`mutation-design-leak` (`fail`) reports only `RuntimeError` mutants** in `pure` files, usually
+  a promise without a rejection handler (a `no-floating-promises` lint finds them). `Timeout`
+  mutants are not reported: the default `mutation.detected` counts them as killed.
 
 An `@acceptFinding` tag that names a removed rule is `accept-tag-invalid` (unknown rule); remove
 it. The accepted-findings file (`specgate.accepted.json`) keeps working for findings of rules that
@@ -134,7 +138,7 @@ still exist; entries for removed rules simply match nothing, and the next
 
 ## Config
 
-Unknown keys are ignored without a message, so a 0.8 config still loads. These keys no longer do
+Unknown keys are ignored without a message, so a 0.7 config still loads. These keys no longer do
 anything; remove them when convenient:
 
 | Removed key                                                                                                                                                     | Why                                                                                      |
@@ -153,8 +157,10 @@ or extends `envInputs`. Every current key is in [config.md](config.md).
 ## IR version 2
 
 `report.json` is now `version: "2"`, described by `schema/ir.schema.json` (types in
-`src/ir/schema.ts`). `schema/ir.schema.v1.json`, the 0.8 schema, is still exported for one
-release so that consumers can read old reports while they move.
+`src/ir/schema.ts`). `schema/ir.schema.v1.json`, the version 1 schema that 0.7 emitted, is still exported for one
+release so that consumers can read old reports while they move. It has a few optional fields
+more than the file 0.7 shipped (added while 0.9 was developed), so every 0.7 report still
+validates against it.
 
 - **Report:** `ports` replaces `vocabulary` and holds only `@port` interfaces (`name`, `file`,
   `line`, `members`, `description`). `files` (every surface file with its class) is required.
@@ -162,7 +168,7 @@ release so that consumers can read old reports while they move.
   `modifies`, `envInputs`, `typeText` and `entry` are gone. New or now always present:
   `fileClass`, `tests` (the `file:line` of each test that calls the unit), `throws` and
   `sideEffects` (computed from the code), `declaredSideEffects` (what `@sideEffect` names) and
-  `provenance` (per unit, where 0.8 recorded it per guarantee).
+  `provenance` (per unit, where 0.7 recorded it per guarantee).
 - **TestCase:** `{ file, line, titles, status, bodyHash, calls, asserts, properties, iterates,
   requirementIds }`. `key`, `unitId`, `guaranteeId`, `title`, `literals`, `keys`, `lengths`,
   `builds` and `reads` are gone; `titles` holds the enclosing `describe` titles and the test
@@ -173,8 +179,8 @@ release so that consumers can read old reports while they move.
   `unlinkedTests` are gone.
 
 A version 1 report does not pass `isReport`. The default baseline (`.specgate/report.json`, or
-`output.baseline`) written by 0.8 is therefore ignored and the first 0.9 run has no baseline:
-`operation-removed` and the completeness gate start from the second run. Passing a 0.8 report
+`output.baseline`) written by 0.7 is therefore ignored and the first 0.9 run has no baseline:
+`operation-removed` and the completeness gate start from the second run. Passing a 0.7 report
 with `--baseline` is an error.
 
 `specgate docs` writes `ports.md` instead of `vocabulary.md`; delete the old file from your docs

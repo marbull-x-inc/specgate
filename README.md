@@ -19,7 +19,7 @@ layer names, your test-title conventions or your runner. Those come from a prese
 config. Its product is an **IR** (`schema/ir.schema.json`): a language-neutral JSON document
 that dashboards and spec indexes consume without reading your sources.
 
-Upgrading from 0.8? See [docs/migration-0.9.md](docs/migration-0.9.md).
+Upgrading from 0.7? See [docs/migration-0.9.md](docs/migration-0.9.md).
 
 ## How it works
 
@@ -172,7 +172,7 @@ Every command takes `--cwd <dir>` (repository root) and, except `init` and `mcp`
 | `test-results-unreadable`         | warn    | An input of `tests.results` is missing or not a JUnit XML or Jest / Vitest JSON report, so `test-failed` did not run. Point `tests.results` at the file the runner writes in the same job.                                                                                                                          |
 | `test-expected-from-impl`         | fail    | A test compares a unit's result with a constant or function of the unit's own module, so the expected value moves with the implementation. Write the expected value as a literal in the test.                                                                                                                       |
 | `test-mocks-pure`                 | fail    | A test mocks a `pure` module (`vi.mock`, `jest.mock`, `mock.module`). Call the real code; fake only ports, passed in as parameters.                                                                                                                                                                                 |
-| `test-nondeterministic`           | fail    | A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.                                                                                                                                                     |
+| `test-nondeterministic`           | warn    | A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.                                                                                                                                                     |
 | `test-no-assertion`               | fail    | A test calls no `expect`, `assert` or `fc.assert`, and no Testing Library `getBy*` or `findBy*` query (one throws when nothing matches), in its body or in a function of the test file it calls. Assert on the result.                                                                                              |
 | `test-tautology`                  | warn    | A linked test takes its cases from the collection the unit checks membership in, so removing an element cannot fail it. Write the expected values in the test.                                                                                                                                                      |
 | `pbt-missing`                     | fail    | A function or method in a file that `pbt.require` matches is called by no test that runs a property (`fc.assert` or `fc.check`). Add a property-based test for it.                                                                                                                                                  |
@@ -197,6 +197,11 @@ rule runs on every check: the rules about `pure` files apply to whatever the con
 `pbt-missing` needs `pbt.require`, and `operation-removed` and the completeness gate need a
 baseline report. `specgate mcp`'s `rules` tool returns the same table with the
 severity your config sets.
+
+`test-nondeterministic` defaults to `warn`. In benchmark 0004 all 40 reviewed findings were real
+reads of the clock, a random source, a timer or the network, but in 37 of them the assertion did
+not depend on the value read, so the test could not fail because of it. Set it to `fail` in
+`rules` if your tests should never read them.
 
 ### Adopting in a repository with history
 
@@ -432,7 +437,7 @@ prose are fine. A tag that neither TSDoc nor the shipped `tsdoc.json` defines is
 ## Configuration
 
 Every option, with defaults, is in [docs/config.md](docs/config.md). Keys a config sets that
-specgate does not know are ignored, so a config written for 0.8 still loads.
+specgate does not know are ignored, so a config written for 0.7 still loads.
 
 ## Example
 
@@ -465,8 +470,8 @@ run, so it never drifts from the code.
 Version 2 carries the surface files with their class, units (file class, the tests that call
 them, the error types and port bindings computed from the code, mutant counts, provenance),
 ports, tests (with the units each one calls), findings and a summary. Nothing in it refers to
-TypeScript syntax or to a tracker. `schema/ir.schema.v1.json`, the 0.8 schema, is still exported
-for one release; see [docs/migration-0.9.md](docs/migration-0.9.md#ir-version-2).
+TypeScript syntax or to a tracker. `schema/ir.schema.v1.json`, the version 1
+schema that 0.7 emitted, is still exported for one release; see [docs/migration-0.9.md](docs/migration-0.9.md#ir-version-2).
 
 ## Development
 
@@ -484,7 +489,7 @@ Requires Node 24+ (Node 26 is used in CI) or Bun 1.2+.
 
 ## Status
 
-0.9: design 0005 is the whole tool (upgrading from 0.8: see
+0.9: design 0005 is the whole tool (upgrading from 0.7: see
 [docs/migration-0.9.md](docs/migration-0.9.md)). The public API (`analyze`, `defineConfig`,
 `dddTs`) and the IR are expected to change before 1.0.
 

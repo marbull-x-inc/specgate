@@ -259,6 +259,11 @@ function of the test file, resolved by the checker. Titles no longer carry ids.
 | `mutation-design-leak`    | a `RuntimeError` mutant in a `pure` file: likely a floating promise, possibly a gap in the section 2 rules           |
 | `pbt-missing`             | a unit in `pbt.require` globs with no linked test that calls `fc.assert`                                             |
 
+`test-nondeterministic` defaults to `warn`, the other rules of this table to `fail` except
+`test-tautology` and `mutant-survived` (`warn`). Benchmark 0004
+(`docs/benchmarks/0004-clean-structure/rule-review.md`) found all 40 reviewed
+`test-nondeterministic` reads real, but in 37 the assertion does not depend on the value read.
+
 `mutation-design-leak` first reported `Timeout` mutants too, on the claim that pure code can only
 kill or keep a mutant. Benchmark 0004 (Q2, `docs/benchmarks/0004-clean-structure/report.md`)
 found 400 such mutants in `pure` files with no section 2 finding, and none came from a gap in
