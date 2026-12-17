@@ -1,22 +1,19 @@
 /**
- * Regenerates examples/shop-expected from examples/shop by running
- * scaffold → gen → check → docs on a scratch copy. The integration test
- * tests/integration/example-output.test.ts fails when the committed output drifts.
+ * Regenerates examples/shop-expected from examples/shop by running check and docs on a scratch
+ * copy. The integration test tests/integration/example-output.test.ts fails when the committed
+ * output drifts.
  */
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyze } from "../src/analyze.ts";
-import { scaffoldDocs } from "../src/commands/scaffold.ts";
 import { loadConfig } from "../src/config/load.ts";
 import { renderDocs, writeDocs } from "../src/docs/index.ts";
-import { generateTests } from "../src/gen/index.ts";
 import { writeReportFiles } from "../src/report/index.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const EXAMPLE = join(root, "examples", "shop");
 export const EXPECTED = join(root, "examples", "shop-expected");
-const FIXED_NOW = new Date("2026-01-01T00:00:00.000Z");
 
 /** Runs the flow on a copy and returns the files that make up the expected output. */
 export async function produceExampleOutput(): Promise<Map<string, string>> {
@@ -26,13 +23,9 @@ export async function produceExampleOutput(): Promise<Map<string, string>> {
   const repo = join(work, "shop");
   cpSync(EXAMPLE, repo, { recursive: true });
   const { config } = await loadConfig(repo);
-  const first = await analyze(config, { provenance: false, baseline: null });
-  scaffoldDocs(config, first.extracted);
-  const second = await analyze(config, { provenance: false, baseline: null });
-  generateTests(config, second.extracted, second.report.vocabulary.entities, { now: FIXED_NOW });
-  const third = await analyze(config, { provenance: false, baseline: null });
-  writeReportFiles(third.report, join(repo, ".specgate"));
-  writeDocs(renderDocs(third.report), join(repo, "docs", "spec"));
+  const { report } = await analyze(config, { provenance: false, baseline: null });
+  writeReportFiles(report, join(repo, ".specgate"));
+  writeDocs(renderDocs(report), join(repo, "docs", "spec"));
 
   const out = new Map<string, string>();
   const collect = (dir: string): void => {
@@ -42,8 +35,6 @@ export async function produceExampleOutput(): Promise<Map<string, string>> {
       else out.set(relative(repo, path), normalise(readFileSync(path, "utf8")));
     }
   };
-  collect(join(repo, "src"));
-  collect(join(repo, "tests"));
   collect(join(repo, "docs", "spec"));
   out.set(".specgate/summary.md", normalise(readFileSync(join(repo, ".specgate", "summary.md"), "utf8")));
   rmSync(work, { recursive: true, force: true });

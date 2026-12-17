@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { analyze } from "../../src/analyze.ts";
 import { defineConfig } from "../../src/config/schema.ts";
-import type { Report } from "../../src/ir/schema.ts";
+import { isReport, type Report } from "../../src/ir/schema.ts";
 import { readRevision } from "../../src/provenance/revision.ts";
 
 /**
@@ -33,12 +33,12 @@ function project(files: Record<string, string>): string {
   return dir;
 }
 
-const KEEP = `/** @guarantee ok.kept returns its input */
+const KEEP = `/** Returns its input. */
 export function kept(v: string): string {
   return v;
 }
 `;
-const GONE = `/** @guarantee ok.gone returns its input */
+const GONE = `/** Returns its input. */
 export function gone(v: string): string {
   return v;
 }
@@ -81,7 +81,7 @@ describe("a baseline from another revision (#42)", () => {
     expect(report.findings.filter((f) => f.rule === "baseline-stale").map((f) => [f.severity, f.message])).toEqual([
       [
         "info",
-        `the baseline report was written on revision ${B.slice(0, 12)}, this run is on revision ${A.slice(0, 12)}; it may come from another branch, so the change-detection findings are one step lower. Pass --baseline to compare on purpose`,
+        `the baseline report was written on revision ${B.slice(0, 12)}, this run is on revision ${A.slice(0, 12)}; it may come from another branch, so the change-detection findings are one step lower and the completeness gate is off. Pass --baseline to compare on purpose`,
       ],
     ]);
   });
@@ -99,6 +99,23 @@ describe("a baseline from another revision (#42)", () => {
     expect(report.revision).toBeUndefined();
     expect(report.findings.filter((f) => f.rule === "operation-removed").map((f) => f.severity)).toEqual(["fail"]);
     expect(report.findings.filter((f) => f.rule === "baseline-stale")).toEqual([]);
+  });
+});
+
+describe("report version", () => {
+  test("reports are version 2, and a version 1 report left at the default path is not a baseline", async () => {
+    const dir = project({ "src/keep.ts": KEEP, "src/gone.ts": GONE });
+    const old = await run(dir);
+    expect(old.version).toBe("2");
+    expect(isReport(old)).toBe(true);
+    const v1 = { ...old, version: "1" };
+    expect(isReport(v1)).toBe(false);
+    write(dir, { ".specgate/report.json": JSON.stringify(v1), "src/gone.ts": "export {};\n" });
+    expect((await run(dir)).findings.filter((f) => f.rule === "operation-removed")).toEqual([]);
+    write(dir, { ".specgate/report.json": JSON.stringify(old) });
+    expect((await run(dir)).findings.filter((f) => f.rule === "operation-removed").map((f) => f.unit)).toEqual([
+      "gone",
+    ]);
   });
 });
 

@@ -5,45 +5,33 @@ _Generated (timestamp omitted)._
 ## isWithinPeriod
 
 `isWithinPeriod(period: Period | null, clock: Clock): boolean`  
-src/domain/period.ts:24
+src/domain/period.ts:20
 
 Tells whether the clock's current time falls inside the period.
 
 ### Why
 
-Both ends are inclusive so that an action at exactly `end` still counts.
+Both ends are inclusive, so that an action at exactly `end` still counts.
 
 ### Parameters
 
 | Name | Type | Constraint |
 |---|---|---|
-| `period` | `Period \| null` |  |
-| `clock` | `Clock` |  |
+| `period` | `Period \| null` | The period, or `null` for no limit. |
+| `clock` | `Clock` | Source of the current time. |
 
-### Guarantees
-
-| Id | Kind | Statement | Tests | Since |
-|---|---|---|---|---|
-| `ok.within` | ok | Clock.now ∈ [period.start, period.end] gives result = true | `tests/domain/period.test.ts:10` |  |
-| `ok.outside` | ok | Clock.now outside the interval gives result = false | `tests/domain/period.test.ts:11` |  |
-| `ok.unbounded` | ok | period = null (no limit) gives result = true | `tests/domain/period.test.ts:12` |  |
-
-### Examples
-
-```ts
-isWithinPeriod(null, { now: () => new Date(0) }) // => true
-```
+Side effects: none  
 
 ### How it runs (extracted from the implementation)
 
-| Port | Member | Calls | Declared |
-|---|---|---|---|
-| `clock` | `now` | 1 | **undeclared** |
+| Port | Member | Calls |
+|---|---|---|
+| `clock` | `now` | 1 |
 
 Referenced by: `src/main.ts`
 
 ### Tests
 
-- `isWithinPeriod.ok.within` (todo) — tests/domain/period.test.ts:10
-- `isWithinPeriod.ok.outside` (todo) — tests/domain/period.test.ts:11
-- `isWithinPeriod.ok.unbounded` (todo) — tests/domain/period.test.ts:12
+- isWithinPeriod › no period means no limit — tests/domain/period.test.ts:8
+- isWithinPeriod › both ends are inside — tests/domain/period.test.ts:11
+- isWithinPeriod › a moment after the end is outside — tests/domain/period.test.ts:15

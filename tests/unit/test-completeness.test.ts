@@ -44,6 +44,11 @@ const PHASE6 = new Set([
   "test-no-assertion",
 ]);
 
+/** The phase 6 findings except unit-no-test, for fixtures that leave some units untested on purpose. */
+function testFindings(report: { findings: Finding[] }): string[] {
+  return findings(report).filter((f) => !f.startsWith("unit-no-test "));
+}
+
 function findings(report: { findings: Finding[] }, rule?: string): string[] {
   return report.findings
     .filter((f) => (rule === undefined ? PHASE6.has(f.rule) : f.rule === rule))
@@ -117,7 +122,7 @@ describe("math", () => {
     expect(findings(report, "unit-no-test")).toEqual(["unit-no-test src/math.ts:11 unused"]);
   });
 
-  test("unit-no-test needs pure, and reports only pure files", async () => {
+  test("unit-no-test reports only pure files", async () => {
     const dir = project({
       "src/math.ts": MATH,
       "src/infra/clock.ts": "export function now(): number {\n  return 0;\n}\n",
@@ -128,7 +133,8 @@ test("clamps", () => {
 });
 `,
     });
-    expect(findings(await reportOf(dir), "unit-no-test")).toEqual([]);
+    const allPure = findings(await reportOf(dir), "unit-no-test");
+    expect(allPure).toContain("unit-no-test src/infra/clock.ts:1 now");
     const withPure = await reportOf(dir, { pure: { allow: {} }, files: { io: ["src/infra/**"] } });
     const reported = findings(withPure, "unit-no-test");
     expect(reported).toContain("unit-no-test src/math.ts:11 unused");
@@ -261,7 +267,12 @@ test("x", () => {
       "test-mocks-pure tests/math.test.ts:3",
       "test-mocks-pure tests/math.test.ts:6",
     ]);
-    expect(findings(await reportOf(dir), "test-mocks-pure")).toEqual([]);
+    // Without files.io every surface file is pure, the infra module included.
+    expect(findings(await reportOf(dir), "test-mocks-pure")).toEqual([
+      "test-mocks-pure tests/math.test.ts:3",
+      "test-mocks-pure tests/math.test.ts:4",
+      "test-mocks-pure tests/math.test.ts:6",
+    ]);
   });
 });
 
@@ -303,7 +314,7 @@ describe("math", () => {
 
   test("test-failed: a linked test that failed or was skipped; an unlinked one is not reported", async () => {
     const dir = project({ "src/math.ts": MATH, "tests/math.test.ts": TESTS, "reports/junit.xml": JUNIT });
-    expect(findings(await reportOf(dir, { tests: { results: "reports/junit.xml" } }))).toEqual(
+    expect(testFindings(await reportOf(dir, { tests: { results: "reports/junit.xml" } }))).toEqual(
       [
         "test-failed tests/math.test.ts:13 double",
         "test-failed tests/math.test.ts:7 clamp",
@@ -320,7 +331,7 @@ describe("math", () => {
       "reports/broken.json": "{",
     });
     const report = await reportOf(dir, { tests: { results: ["reports/junit.xml", "reports/broken.json"] } });
-    expect(findings(report)).toEqual([
+    expect(testFindings(report)).toEqual([
       "test-no-assertion tests/math.test.ts:20",
       "test-results-unreadable reports/broken.json:",
     ]);

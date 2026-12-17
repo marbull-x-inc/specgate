@@ -5,12 +5,6 @@ _Generated (timestamp omitted)._
 ## Clock
 
 `interface Clock`  
-src/ports/clock.ts:6
+src/ports/clock.ts:5
 
-Current time. Domain and application code never call `Date.now` directly.
-
-### Guarantees
-
-| Id | Kind | Statement | Tests | Since |
-|---|---|---|---|---|
-| `TODO` | other | what holds afterwards, in params and result | — |  |
+Current time. Domain and application code never read the clock directly.

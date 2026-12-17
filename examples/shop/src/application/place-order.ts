@@ -5,11 +5,15 @@ import type { NotificationGateway } from "../ports/notification-gateway.ts";
 import type { OrderRepository } from "../ports/order-repository.ts";
 import type { TransactionRunner } from "../ports/transaction-runner.ts";
 
+/** One line of an order. */
 export interface OrderItem {
+  /** Stock-keeping unit of the product. */
   sku: string;
+  /** Price of one unit. */
   price: Money;
 }
 
+/** Places orders. */
 export class PlaceOrderUseCase {
   constructor(
     private readonly tx: TransactionRunner,
@@ -20,17 +24,17 @@ export class PlaceOrderUseCase {
 
   /**
    * Places an order for the given items and notifies the account.
-   * @remarks The notification is sent after the order is stored so that a failed store never produces a message.
-   * @param accountId - owner of the order
-   * @param items - at least one item; all prices share one currency (see addMoney.err.currency-mismatch)
-   * @returns the new orderId
-   * @throws {@link EmptyOrderError} err.empty items is empty; no state changes
-   * @uses TransactionRunner, OrderRepository, NotificationGateway, Clock
-   * @modifies OrderRepository, NotificationGateway
-   * @guarantee ok.stored after the call OrderRepository holds an order with status PLACED whose total is the sum of items prices
-   * @guarantee ok.notified NotificationGateway recorded exactly one orderPlaced(accountId, result)
-   * @guarantee atomic when any port fails, OrderRepository and NotificationGateway are unchanged
-   * @guarantee frame ports outside `@modifies` are unchanged
+   *
+   * @remarks
+   * The order is stored and the notification recorded in one transaction, so a failed store
+   * never produces a message.
+   * @param accountId - Owner of the order.
+   * @param items - At least one item; all prices share one currency.
+   * @returns The id of the new order.
+   * @throws {@link EmptyOrderError} When `items` is empty; nothing is stored.
+   * @throws {@link RangeError} When the prices mix currencies; nothing is stored.
+   * @sideEffect Stores the order in `orders` and records a message in `notifications`, in one `tx`
+   * transaction.
    */
   async placeOrder(accountId: string, items: OrderItem[]): Promise<string> {
     const first = items[0];

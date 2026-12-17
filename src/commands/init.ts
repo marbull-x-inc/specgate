@@ -112,9 +112,10 @@ ${presets}  // Files whose exported operations form the public surface (globs, r
   tests: {
     include: ["tests/**/*.test.ts"],
     adapter: "${adapter}",
-    // Where gen writes tests: src/a/b.ts -> tests/a/b.test.ts
-    mirror: { from: "src", to: "tests", suffix: ".test.ts" },
   },
+  // Every surface file is pure unless listed here: io files perform I/O behind ports,
+  // composition files wire io implementations into pure code.
+  files: { io: [], composition: [] },
   // "advisory" never fails CI; switch to "blocking" once the baseline is clean.
   mode: "advisory",
   rules: {},
@@ -130,8 +131,8 @@ function configJson(options: InitOptions): string {
     tests: {
       include: ["tests/**/*.test.ts"],
       adapter: options.adapter ?? "vitest",
-      mirror: { from: "src", to: "tests", suffix: ".test.ts" },
     },
+    files: { io: [], composition: [] },
     mode: "advisory",
     rules: {},
   };

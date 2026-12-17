@@ -227,7 +227,7 @@ export function inTransaction(tx: Tx, orders: Orders, notifier: Notifier, id: st
   });
 });
 
-test("the side effect rules do not run without pure", async () => {
+test("the side effect rules run without pure in the config", async () => {
   const dir = workDir("side-effects-off");
   writeFileSync(
     join(dir, "tsconfig.json"),
@@ -241,5 +241,7 @@ test("the side effect rules do not run without pure", async () => {
   );
   const config = defineConfig({ root: dir, surface: { include: ["src/**/*.ts"], exclude: [], mode: "exported" } });
   const report = (await analyze({ ...config, root: dir }, { provenance: false, baseline: null })).report;
-  expect(report.findings.filter((f) => SIDE_EFFECT_RULES.has(f.rule))).toEqual([]);
+  expect(report.findings.filter((f) => SIDE_EFFECT_RULES.has(f.rule)).map((f) => [f.rule, f.unit])).toEqual([
+    ["side-effect-undeclared", "f"],
+  ]);
 });

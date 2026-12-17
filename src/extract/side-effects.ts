@@ -89,7 +89,6 @@ export function extractSideEffects(
   extracted: readonly ExtractedUnit[],
   exceptions: readonly ExceptionUnit[],
 ): SideEffectUnit[] {
-  if (config.pure === undefined) return [];
   const classOf = fileClassifier(config);
   const transactions = new Set(config.sideEffects.transactions);
   const isPureSource = (node: ts.Node): boolean => {

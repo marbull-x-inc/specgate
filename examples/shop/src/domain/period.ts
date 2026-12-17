@@ -1,25 +1,21 @@
-import { z } from "zod";
 import type { Clock } from "../ports/clock.ts";
 
-/**
- * Closed interval of time.
- * @entity
- * @invariant start <= end
- */
-export const zPeriod = z.object({ start: z.date(), end: z.date() }).refine((p) => p.start.getTime() <= p.end.getTime());
-export type Period = z.infer<typeof zPeriod>;
+/** Closed interval of time. */
+export interface Period {
+  /** First instant inside the period. */
+  start: Date;
+  /** Last instant inside the period; not before `start`. */
+  end: Date;
+}
 
 /**
  * Tells whether the clock's current time falls inside the period.
- * @remarks Both ends are inclusive so that an action at exactly `end` still counts.
- * @uses Clock
- * @guarantee ok.within Clock.now ∈ [period.start, period.end] gives result = true
- * @guarantee ok.outside Clock.now outside the interval gives result = false
- * @guarantee ok.unbounded period = null (no limit) gives result = true
- * @example
- * ```ts
- * isWithinPeriod(null, { now: () => new Date(0) }) // => true
- * ```
+ *
+ * @remarks
+ * Both ends are inclusive, so that an action at exactly `end` still counts.
+ * @param period - The period, or `null` for no limit.
+ * @param clock - Source of the current time.
+ * @returns `true` when there is no period or now is inside it, `false` otherwise.
  */
 export function isWithinPeriod(period: Period | null, clock: Clock): boolean {
   if (period === null) return true;

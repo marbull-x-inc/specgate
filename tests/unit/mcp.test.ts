@@ -172,6 +172,7 @@ function unit(id: string, file: string, extra: Partial<Unit> = {}): Unit {
     kind: "function",
     operation: id,
     file,
+    fileClass: "pure",
     line: 1,
     endLine: 5,
     referencedBy: [],
@@ -181,16 +182,11 @@ function unit(id: string, file: string, extra: Partial<Unit> = {}): Unit {
       { name: "b", type: "number", optional: true },
     ],
     returns: "Promise<void>",
-    uses: [],
-    modifies: [],
     injectedPorts: [],
     portCalls: [],
     operationCalls: [],
-    envInputs: [],
     decisions: [],
     implHash: "h",
-    guarantees: [],
-    examples: [],
     hasDoc: true,
     ...extra,
   };
@@ -207,34 +203,33 @@ function finding(
 }
 
 const REPORT: Report = {
-  version: "1",
+  version: "2",
   tool: { name: "specgate", version: "0" },
   generatedAt: "2026-01-01T00:00:00.000Z",
   root: "/repo",
   mode: "advisory",
   units: [
-    unit("placeOrder", "src/app/place.ts", { returns: '"placed" | "backordered"' }),
+    unit("placeOrder", "src/app/place.ts", {
+      returns: '"placed" | "backordered"',
+      tests: ["tests/place.test.ts:3"],
+      testOutcomes: { passed: 1, failed: 0, skipped: 0, missing: 0 },
+      property: false,
+      throws: ["OutOfStock"],
+      sideEffects: ["orders"],
+      declaredSideEffects: ["orders"],
+    }),
     unit("cancelOrder", "src/app/cancel.ts", { summary: "" }),
     unit("Clock", "src/ports/clock.ts", { kind: "port" }),
   ],
-  vocabulary: { entities: [], ports: [] },
+  ports: [],
   tests: [],
   findings: [
-    finding("operation-no-guarantee", "fail", "placeOrder", "src/app/place.ts"),
+    finding("doc-param", "fail", "placeOrder", "src/app/place.ts"),
     finding("tsdoc-syntax", "warn", "placeOrder", "src/app/place.ts"),
-    finding("operation-no-guarantee", "fail", "cancelOrder", "src/app/cancel.ts"),
-    finding("decision-untested", "info", "cancelOrder", "src/app/cancel.ts", { accepted: true, acceptedReason: "ok" }),
+    finding("unit-no-test", "fail", "cancelOrder", "src/app/cancel.ts"),
+    finding("test-tautology", "info", "cancelOrder", "src/app/cancel.ts", { accepted: true, acceptedReason: "ok" }),
   ],
-  summary: {
-    units: 3,
-    unitsWithoutGuarantee: 3,
-    guarantees: 0,
-    guaranteesWithoutTest: 0,
-    tests: 0,
-    orphanTests: 0,
-    unlinkedTests: 0,
-    findings: { fail: 2, warn: 1, info: 1 },
-  },
+  summary: { units: 3, unitsWithoutTest: 1, tests: 1, testsWithoutUnit: 0, findings: { fail: 2, warn: 1, info: 1 } },
   files: [
     { path: "src/app/place.ts", class: "pure" },
     { path: "src/app/cancel.ts", class: "pure" },
@@ -268,7 +263,7 @@ describe("specgate MCP tools", () => {
     expect(all.json["exitCode"]).toBe(0);
     expect((await run("check", { includeAccepted: true })).json["matching"]).toBe(4);
     expect(ruleIds((await run("check", { severity: "warn" })).json["findings"])).toEqual(["tsdoc-syntax"]);
-    expect((await run("check", { rule: "operation-no-guarantee" })).json["matching"]).toBe(2);
+    expect((await run("check", { rule: "unit-no-test" })).json["matching"]).toBe(1);
     expect((await run("check", { unit: "cancelOrder" })).json["matching"]).toBe(1);
     expect((await run("check", { file: "src/app/place.ts" })).json["matching"]).toBe(2);
     expect((await run("check", { file: "./src/app" })).json["matching"]).toBe(3);
@@ -335,12 +330,27 @@ describe("specgate MCP tools", () => {
       ],
       returns: { type: '"placed" | "backordered"', needed: true },
     });
-    expect(ruleIds(placed.json["findings"])).toEqual(["operation-no-guarantee", "tsdoc-syntax"]);
+    expect(ruleIds(placed.json["findings"])).toEqual(["doc-param", "tsdoc-syntax"]);
     const cancelled = await run("unit", { id: "cancelOrder" });
     expect(cancelled.json["mustDocument"]).toMatchObject({ summary: { present: false }, returns: { needed: false } });
     const port = await run("unit", { id: "Clock" });
     expect(port.json["mustDocument"]).toEqual({ summary: { present: true } });
     expect(port.json["signature"]).toBeUndefined();
+  });
+
+  test("unit shows the tests that call it, their outcomes, property, throws and side effects", async () => {
+    const placed = await run("unit", { id: "placeOrder" });
+    expect(placed.json["tests"]).toEqual(["tests/place.test.ts:3"]);
+    expect(placed.json["testOutcomes"]).toEqual({ passed: 1, failed: 0, skipped: 0, missing: 0 });
+    expect(placed.json["property"]).toBe(false);
+    expect(placed.json["throws"]).toEqual(["OutOfStock"]);
+    expect(placed.json["sideEffects"]).toEqual(["orders"]);
+    expect(placed.json["declaredSideEffects"]).toEqual(["orders"]);
+    for (const gone of ["guarantees", "uses", "modifies", "examples"]) expect(placed.json[gone]).toBeUndefined();
+    const cancelled = await run("unit", { id: "cancelOrder" });
+    expect(cancelled.json["tests"]).toEqual([]);
+    expect(cancelled.json["throws"]).toBeUndefined();
+    expect(cancelled.json["sideEffects"]).toBeUndefined();
   });
 
   test("an unknown unit is a tool error with candidate ids", async () => {
@@ -358,8 +368,17 @@ describe("specgate MCP tools", () => {
       file: "src/app/cancel.ts",
       line: 1,
       fileClass: "pure",
-      guarantees: 0,
+      tests: 0,
       findings: { fail: 1, warn: 0, info: 0 },
+    });
+    expect(all.json["units"]).toContainEqual({
+      id: "placeOrder",
+      kind: "function",
+      file: "src/app/place.ts",
+      line: 1,
+      fileClass: "pure",
+      tests: 1,
+      findings: { fail: 1, warn: 1, info: 0 },
     });
     expect((await run("units", { withFindings: true })).json["matching"]).toBe(2);
     expect((await run("units", { query: "ORDER" })).json["matching"]).toBe(2);
@@ -368,7 +387,7 @@ describe("specgate MCP tools", () => {
 
   test("rules explains every rule and reports the severity the repository's config sets", async () => {
     const dir = workDir("mcp-rules");
-    writeFileSync(join(dir, "specgate.config.json"), JSON.stringify({ rules: { "pure-package": "fail" } }));
+    writeFileSync(join(dir, "specgate.config.json"), JSON.stringify({ rules: { "pure-package": "warn" } }));
     const real = specgateTools(dir, loader).find((t) => t.name === "rules");
     if (!real) throw new Error("no rules tool");
     const one: unknown = JSON.parse((await real.run({ rule: "pure-package" })).text);
@@ -376,9 +395,9 @@ describe("specgate MCP tools", () => {
       rules: [
         {
           id: "pure-package",
-          defaultSeverity: "warn",
+          defaultSeverity: "fail",
           description: RULE_DESCRIPTIONS["pure-package"],
-          severity: "fail",
+          severity: "warn",
         },
       ],
     });
@@ -410,7 +429,7 @@ describe("specgate MCP tools", () => {
     const unitTool = real.find((t) => t.name === "unit");
     if (!checkTool || !unitTool) throw new Error("missing tools");
     const dry: unknown = JSON.parse((await checkTool.run({ unit: "add" })).text);
-    expect(isRecord(dry) ? ruleIds(dry["findings"]) : []).toContain("operation-no-guarantee");
+    expect(isRecord(dry) ? ruleIds(dry["findings"]) : []).toContain("unit-no-test");
     expect(existsSync(join(dir, ".specgate", "report.json"))).toBe(false);
     await checkTool.run({ write: true });
     expect(existsSync(join(dir, ".specgate", "report.json"))).toBe(true);

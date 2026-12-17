@@ -1,7 +1,7 @@
 {
   "name": "@marbull-x-inc/specgate",
   "version": "0.7.0",
-  "description": "Consistency gate between TSDoc guarantees, tests and implementation. Tracker-agnostic, framework-agnostic.",
+  "description": "Gate that keeps TypeScript code mutation-testable: file classes, checked TSDoc, call-linked tests and surviving mutants. Tracker-agnostic, framework-agnostic.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -30,6 +30,7 @@
     },
     "./tsdoc.json": "./tsdoc.json",
     "./schema/ir.schema.json": "./schema/ir.schema.json",
+    "./schema/ir.schema.v1.json": "./schema/ir.schema.v1.json",
     "./package.json": "./package.json"
   },
   "files": [

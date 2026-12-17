@@ -207,7 +207,7 @@ export function specgateTools(baseDir: string, load: Loader = defaultLoader): Mc
   const unitTool: McpTool = {
     name: "unit",
     description:
-      "Describe one unit (exported function, public method, port, type or entry): its signature, what its comment must cover (summary, one @param per parameter, @returns unless void), the comment it has, guarantees with linked tests, port calls, @acceptFinding tags and every finding on it. Rules that report missing result variants or port kinds (doc-*, port-method-kind) show up in findings when the installed version has them.",
+      "Describe one unit (exported function, public method or port): its signature, what its comment must cover (summary, one @param per parameter, @returns unless void), the comment it has, the tests that call it, the error types and port bindings it reaches, port calls, @acceptFinding tags and every finding on it.",
     inputSchema: {
       type: "object",
       properties: {
@@ -234,7 +234,7 @@ export function specgateTools(baseDir: string, load: Loader = defaultLoader): Mc
   const units: McpTool = {
     name: "units",
     description:
-      "List the units specgate extracted, with file, line, kind, file class (design 0005), guarantee count and finding counts by severity. Filter by file, by a substring of the id, or to units that have findings.",
+      "List the units specgate extracted, with file, line, kind, file class, linked test count and finding counts by severity. Filter by file, by a substring of the id, or to units that have findings.",
     inputSchema: {
       type: "object",
       properties: {
@@ -262,7 +262,7 @@ export function specgateTools(baseDir: string, load: Loader = defaultLoader): Mc
             file: u.file,
             line: u.line,
             ...(classes.has(u.file) ? { fileClass: classes.get(u.file) } : {}),
-            guarantees: u.guarantees.length,
+            tests: u.tests?.length ?? 0,
             findings: countBySeverity(findings),
           };
         })
@@ -354,7 +354,6 @@ export function describeUnit(unit: Unit, report: Report): Record<string, unknown
     summary: unit.summary,
     ...(unit.remarks !== undefined ? { remarks: unit.remarks } : {}),
     ...(callable ? { signature: { params: unit.params, returns: unit.returns } } : {}),
-    ...(unit.typeText !== undefined ? { typeText: unit.typeText } : {}),
     mustDocument: {
       summary: { present: unit.summary.trim() !== "" },
       ...(callable
@@ -368,20 +367,14 @@ export function describeUnit(unit: Unit, report: Report): Record<string, unknown
           }
         : {}),
     },
-    guarantees: unit.guarantees.map((g) => ({
-      id: g.id,
-      key: g.key,
-      source: g.source,
-      text: g.text,
-      ...(g.throws !== undefined ? { throws: g.throws } : {}),
-      tests: g.tests,
-    })),
-    ...(unit.examples.length > 0 ? { examples: unit.examples } : {}),
-    uses: unit.uses,
-    modifies: unit.modifies,
+    tests: unit.tests ?? [],
+    ...(unit.testOutcomes ? { testOutcomes: unit.testOutcomes } : {}),
+    ...(unit.property !== undefined ? { property: unit.property } : {}),
+    ...(unit.throws ? { throws: unit.throws } : {}),
+    ...(unit.sideEffects ? { sideEffects: unit.sideEffects } : {}),
+    ...(unit.declaredSideEffects ? { declaredSideEffects: unit.declaredSideEffects } : {}),
     portCalls: unit.portCalls,
     operationCalls: unit.operationCalls,
-    ...(unit.envInputs.length > 0 ? { envInputs: unit.envInputs } : {}),
     ...(unit.accepts && unit.accepts.length > 0 ? { accepts: unit.accepts } : {}),
     ...(unit.mutation ? { mutation: unit.mutation } : {}),
     findings,

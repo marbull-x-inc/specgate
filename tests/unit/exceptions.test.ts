@@ -266,12 +266,12 @@ void LimitError;
     ]);
   });
 
-  test("does not run without pure", async () => {
+  test("runs without pure in the config", async () => {
     const report = await reportOf(
       { "src/a.ts": "export function a(): never {\n  throw new Error('x');\n}\n" },
       {},
       false,
     );
-    expect(report.findings.filter((f) => f.rule === "doc-throws")).toEqual([]);
+    expect(report.findings.filter((f) => f.rule === "doc-throws").map((f) => f.unit)).toEqual(["a"]);
   });
 });

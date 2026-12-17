@@ -8,7 +8,7 @@ import type { Finding } from "./ir/schema.ts";
  * later runs fail only on what is new.
  *
  * @remarks
- * A finding is identified by its rule, file, unit, guarantee, test and message, never by its
+ * A finding is identified by its rule, file, unit, test and message, never by its
  * line, so moving code does not resurrect it; changing what it says (a new statement, another
  * test) does. Accepted findings stay in the report as `info` with `accepted: true`, so the debt
  * remains visible. The file (`output.accepted`, default `specgate.accepted.json`) is meant to be
@@ -23,7 +23,8 @@ export interface AcceptedFile {
 export function fingerprint(f: Finding): string {
   // Line numbers inside messages (file:line) would make the fingerprint move with the code.
   const message = f.message.replace(/:\d+\b/g, "");
-  return [f.rule, f.file ?? "", f.unit ?? "", f.guarantee ?? "", f.test ?? "", message].join("|");
+  // The empty field held the guarantee key before 0.9; it stays so that older files still match.
+  return [f.rule, f.file ?? "", f.unit ?? "", "", f.test ?? "", message].join("|");
 }
 
 function acceptedPath(config: Config): string {

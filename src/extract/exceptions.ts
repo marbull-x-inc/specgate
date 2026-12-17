@@ -101,7 +101,6 @@ export function extractExceptions(
   extracted: readonly ExtractedUnit[],
 ): ExceptionUnit[] {
   const pure = config.pure;
-  if (pure === undefined) return [];
   const classOf = fileClassifier(config);
   const fileOf = (node: ts.Node): string => relativeTo(config.root, node.getSourceFile().fileName);
   const isPureSource = (node: ts.Node): boolean => {

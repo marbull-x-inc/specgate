@@ -1,56 +1,30 @@
 ## specgate check (advisory)
 
-| Units | Without guarantee | Guarantees | Without test | Tests | Orphan tests | Unlinked tests |
-|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 0 | 18 | 5 | 14 | 1 | 1 |
+| Units | Without test | Tests | Calling no unit |
+|---:|---:|---:|---:|
+| 8 | 1 | 7 | 0 |
 
-Findings: ❌ 10 fail · ⚠️ 10 warn · ℹ️ 0 info
+Findings: ❌ 8 fail · ⚠️ 0 warn · ℹ️ 0 info
 
 | | Rule | Where | Message |
 |---|---|---|---|
-| ❌ | `guarantee-placeholder` | src/application/cancel-order.ts:15 | CancelOrderUseCase#cancelOrder: @throws TODO is still a placeholder |
-| ❌ | `guarantee-placeholder` | src/application/cancel-order.ts:18 | CancelOrderUseCase#cancelOrder: @guarantee TODO is still a placeholder |
-| ❌ | `guarantee-placeholder` | src/application/cancel-order.ts:20 | CancelOrderUseCase#cancelOrder has only placeholder guarantees |
-| ❌ | `guarantee-placeholder` | src/ports/clock.ts:4 | Clock: @guarantee TODO is still a placeholder |
-| ❌ | `guarantee-placeholder` | src/ports/clock.ts:6 | Clock has only placeholder guarantees |
-| ❌ | `guarantee-placeholder` | src/ports/notification-gateway.ts:4 | NotificationGateway: @guarantee TODO is still a placeholder |
-| ❌ | `guarantee-placeholder` | src/ports/notification-gateway.ts:6 | NotificationGateway has only placeholder guarantees |
-| ❌ | `guarantee-placeholder` | src/ports/transaction-runner.ts:4 | TransactionRunner: @guarantee TODO is still a placeholder |
-| ❌ | `guarantee-placeholder` | src/ports/transaction-runner.ts:6 | TransactionRunner has only placeholder guarantees |
-| ❌ | `test-orphan` | tests/domain/money.test.ts:14 | test names "addMoney.ok.nonexistent" but no guarantee with that key exists |
-| ⚠️ | `env-input-direct` | src/application/cancel-order.ts:26 | CancelOrderUseCase#cancelOrder reads an environment input directly (new Date); route it through a port |
-| ⚠️ | `test-todo` | tests/application/place-order.test.ts:22 | PlaceOrderUseCase#placeOrder.err.empty is still test.todo |
-| ⚠️ | `test-todo` | tests/application/place-order.test.ts:36 | PlaceOrderUseCase#placeOrder.ok.notified is still test.todo |
-| ⚠️ | `test-todo` | tests/application/place-order.test.ts:51 | PlaceOrderUseCase#placeOrder.frame is still test.todo |
-| ⚠️ | `test-todo` | tests/domain/money.test.ts:25 | addMoney.ok.pure is still test.todo |
-| ⚠️ | `test-todo` | tests/domain/period.test.ts:10 | isWithinPeriod.ok.within is still test.todo |
-| ⚠️ | `test-todo` | tests/domain/period.test.ts:11 | isWithinPeriod.ok.outside is still test.todo |
-| ⚠️ | `test-todo` | tests/domain/period.test.ts:12 | isWithinPeriod.ok.unbounded is still test.todo |
-| ⚠️ | `test-todo` | tests/ports/order-repository.test.ts:6 | OrderRepository.ok.not-found is still test.todo |
-| ⚠️ | `test-todo` | tests/ports/order-repository.test.ts:7 | OrderRepository.ok.round-trip is still test.todo |
+| ❌ | `unit-no-test` | src/application/cancel-order.ts:13 | CancelOrderUseCase#cancelOrder is in a pure file but no test calls it (directly, through a function of the test file or an each table) |
+| ❌ | `doc-summary` | src/application/cancel-order.ts:13 | method CancelOrderUseCase#cancelOrder has no doc comment; write one with a summary |
+| ❌ | `doc-param` | src/application/cancel-order.ts:13 | method CancelOrderUseCase#cancelOrder has no @param for parameter "orderId" |
+| ❌ | `doc-throws` | src/application/cancel-order.ts:13 | CancelOrderUseCase#cancelOrder can throw "OrderNotFoundError" but no @throws {@link OrderNotFoundError} names it |
+| ❌ | `side-effect-undeclared` | src/application/cancel-order.ts:13 | CancelOrderUseCase#cancelOrder changes "orders" through a @command method but has no @sideEffect |
+| ❌ | `side-effect-undeclared` | src/application/cancel-order.ts:13 | CancelOrderUseCase#cancelOrder changes "tx" through a @command method but has no @sideEffect |
+| ❌ | `pure-clock` | src/application/cancel-order.ts:19 | CancelOrderUseCase#cancelOrder: "new Date()" reads the clock; receive the time, or a clock port, as a parameter |
+| ❌ | `pure-instance-mutation` | src/application/cancel-order.ts:19 | CancelOrderUseCase#cancelOrder: "this.lastCancelledAt = new Date()" changes the instance outside its constructor; mutates the instance; return a new instance or value instead |
 
-<details><summary>Guarantee matrix</summary>
+<details><summary>Completeness by unit</summary>
 
-| Unit | Guarantee | Kind | Tests |
+| Unit | Tests | Property test | Side effects |
 |---|---|---|---|
-| `CancelOrderUseCase#cancelOrder` | `TODO` what holds afterwards, in params, result and declared ports | other | — |
-| `CancelOrderUseCase#cancelOrder` | `TODO` when OrderNotFoundError is thrown | other | — |
-| `PlaceOrderUseCase#placeOrder` | `ok.stored` after the call OrderRepository holds an order with status PLACED whose total is the sum of items prices | ok | 1 |
-| `PlaceOrderUseCase#placeOrder` | `ok.notified` NotificationGateway recorded exactly one orderPlaced(accountId, result) | ok | 1 |
-| `PlaceOrderUseCase#placeOrder` | `atomic` when any port fails, OrderRepository and NotificationGateway are unchanged | atomic | 1 |
-| `PlaceOrderUseCase#placeOrder` | `frame` ports outside `@modifies` are unchanged | frame | 1 |
-| `PlaceOrderUseCase#placeOrder` | `err.empty` items is empty; no state changes | err | 1 |
-| `addMoney` | `ok.sum` result.amount = a.amount + b.amount and result.currency = a.currency | ok | 1 |
-| `addMoney` | `ok.pure` a and b are unchanged after the call | ok | 1 |
-| `addMoney` | `err.currency-mismatch` a.currency differs from b.currency | err | 1 |
-| `isWithinPeriod` | `ok.within` Clock.now ∈ [period.start, period.end] gives result = true | ok | 1 |
-| `isWithinPeriod` | `ok.outside` Clock.now outside the interval gives result = false | ok | 1 |
-| `isWithinPeriod` | `ok.unbounded` period = null (no limit) gives result = true | ok | 1 |
-| `Clock` | `TODO` what holds afterwards, in params and result | other | — |
-| `NotificationGateway` | `TODO` what holds afterwards, in params and result | other | — |
-| `OrderRepository` | `ok.not-found` findById with an unknown orderId gives result = null | ok | 1 |
-| `OrderRepository` | `ok.round-trip` after save(order), findById(order.orderId) is equal to order | ok | 1 |
-| `TransactionRunner` | `TODO` what holds afterwards, in params and result | other | — |
+| `CancelOrderUseCase#cancelOrder` | — | — | `orders`, `tx` |
+| `PlaceOrderUseCase#placeOrder` | 2 | no | `notifications`, `orders`, `tx` |
+| `addMoney` | 2 | no | none |
+| `isWithinPeriod` | 3 | no | none |
 
 </details>
 

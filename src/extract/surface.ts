@@ -1,19 +1,18 @@
 import ts from "typescript";
 import type { Config } from "../config/schema.ts";
-import type { Entity, Guarantee, PortDecl, Unit } from "../ir/schema.ts";
+import type { FileClass, PortDecl, Unit } from "../ir/schema.ts";
 import { textHash } from "../util/hash.ts";
 import { relativeTo } from "../util/paths.ts";
 import { collectDecisions, type DecisionOptions, type TruncatedCollection } from "./decisions.ts";
-import { entryUnitId, type PackageEntry } from "./entries.ts";
-import { docCommentOf, lineOf, type ProgramHost, packageDocCommentOf } from "./program.ts";
+import { docCommentOf, lineOf, type ProgramHost } from "./program.ts";
 import { type ParsedDoc, parseDocComment, type TSDocParser } from "./tsdoc-parser.ts";
 
 /**
  * A specification unit together with the syntax it was extracted from.
  *
  * @remarks
- * `unit` is the language-neutral IR; the extra fields exist for later passes (test linking,
- * identifier resolution, scaffold, provenance) that need positions and declarations. They are
+ * `unit` is the language-neutral IR; the extra fields exist for later passes (test linking, the
+ * contract, exception and side-effect extraction) that need positions and declarations. They are
  * never serialised.
  */
 export interface ExtractedUnit {
@@ -25,29 +24,14 @@ export interface ExtractedUnit {
   sourceFile: ts.SourceFile;
   /** Declarations of callees in the body; resolved to surface units in a second pass. */
   calleeDeclarations: ts.Declaration[];
-  /** Local names of error classes thrown in the body (for scaffold). */
-  thrownErrorTypes: string[];
-  /** Where each named import in the file comes from, so generators can re-import error types. */
-  importSources: Map<string, string>;
 }
 
 export interface SurfaceExtraction {
   units: ExtractedUnit[];
-  entities: Entity[];
   ports: PortDecl[];
   docMessages: Array<{ file: string; line: number; text: string }>;
-  /** Declarations in surface files whose doc has `@guarantee` but that did not become a unit. */
-  strayGuarantees: StrayGuarantee[];
   /** Collections whose `member` decisions were cut at `decisions.collectionLimit`. */
   truncatedCollections: TruncatedCollection[];
-}
-
-export interface StrayGuarantee {
-  file: string;
-  line: number;
-  name: string;
-  /** Best guess at why the declaration is not a unit, for the finding message. */
-  reason: string;
 }
 
 interface Context {
@@ -156,35 +140,12 @@ function buildReferenceIndex(host: ProgramHost, testFiles: ReadonlySet<string>):
 interface BodyScan {
   portCalls: Map<string, Map<string, number>>;
   calleeDeclarations: ts.Declaration[];
-  thrownErrorTypes: string[];
-  envInputs: Array<{ expression: string; line: number }>;
 }
 
 const emptyScan = (): BodyScan => ({
   portCalls: new Map(),
   calleeDeclarations: [],
-  thrownErrorTypes: [],
-  envInputs: [],
 });
-
-function envInputOf(node: ts.Node, sf: ts.SourceFile, forbid: readonly string[]): string | undefined {
-  // Property chains match on a dotted prefix (`process.env.X`); constructor and plain calls on the
-  // exact name, so that `new Date().getTime()` is reported as `new Date`, at the innermost node.
-  if (ts.isPropertyAccessExpression(node)) {
-    const text = node.getText(sf);
-    return forbid.some((f) => text === f || text.startsWith(`${f}.`)) ? text : undefined;
-  }
-  if (ts.isNewExpression(node)) {
-    const text = `new ${node.expression.getText(sf)}`;
-    // `new Date(value)` converts its argument; only the argument-less form reads the clock.
-    if (text === "new Date" && (node.arguments?.length ?? 0) > 0) return undefined;
-    return forbid.includes(text) ? text : undefined;
-  }
-  if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
-    return forbid.includes(node.expression.text) ? node.expression.text : undefined;
-  }
-  return undefined;
-}
 
 /**
  * The decisions of a unit body, and the lines of the helper bodies the walk followed (the parts
@@ -233,17 +194,13 @@ function decisionsOf(
  */
 function scanBody(
   body: ts.Node,
-  sf: ts.SourceFile,
   host: ProgramHost,
   portMembers: ReadonlySet<string>,
   portParams: ReadonlySet<string>,
   helpers: ReadonlyMap<string, ts.Node>,
-  forbid: readonly string[],
 ): BodyScan {
   const portCalls = new Map<string, Map<string, number>>();
   const calleeDeclarations: ts.Declaration[] = [];
-  const thrown = new Set<string>();
-  const envInputs: BodyScan["envInputs"] = [];
   const visitedHelpers = new Set<string>();
   const recordCall = (port: string, member: string): void => {
     let members = portCalls.get(port);
@@ -254,11 +211,6 @@ function scanBody(
     members.set(member, (members.get(member) ?? 0) + 1);
   };
   const visit = (node: ts.Node): void => {
-    const env = envInputOf(node, sf, forbid);
-    if (env !== undefined) {
-      envInputs.push({ expression: env, line: lineOf(sf, node.getStart(sf)) });
-      return;
-    }
     if (ts.isCallExpression(node)) {
       const callee = node.expression;
       if (ts.isPropertyAccessExpression(callee)) {
@@ -285,119 +237,10 @@ function scanBody(
         calleeDeclarations.push(...host.declarationsOf(callee));
       }
     }
-    if (
-      ts.isThrowStatement(node) &&
-      ts.isNewExpression(node.expression) &&
-      ts.isIdentifier(node.expression.expression)
-    ) {
-      thrown.add(node.expression.expression.text);
-    }
     ts.forEachChild(node, visit);
   };
   visit(body);
-  return { portCalls, calleeDeclarations, thrownErrorTypes: [...thrown], envInputs };
-}
-
-function importSourcesOf(sf: ts.SourceFile): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const statement of sf.statements) {
-    if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || !statement.importClause)
-      continue;
-    const source = statement.moduleSpecifier.text;
-    const bindings = statement.importClause.namedBindings;
-    if (bindings && ts.isNamedImports(bindings)) for (const spec of bindings.elements) map.set(spec.name.text, source);
-    if (statement.importClause.name) map.set(statement.importClause.name.text, source);
-  }
-  return map;
-}
-
-function guaranteeKind(id: string): string {
-  const first = id.split(".")[0] ?? id;
-  return ["ok", "err", "atomic", "frame", "idempotent"].includes(first) ? first : "other";
-}
-
-function buildGuarantees(unitId: string, doc: ParsedDoc, docStartLine: number): Guarantee[] {
-  const out: Guarantee[] = [];
-  const push = (
-    idToken: string | undefined,
-    text: string,
-    source: Guarantee["source"],
-    lineOffset: number,
-    throwsType?: string,
-  ): void => {
-    // An invalid or missing id is still recorded (as the raw token) so rules can point at it.
-    const id = idToken ?? "";
-    out.push({
-      id,
-      key: `${unitId}.${id}`,
-      kind: guaranteeKind(id),
-      source,
-      text,
-      textHash: textHash(`${throwsType ?? ""}|${text}`),
-      ...(throwsType ? { throws: throwsType } : {}),
-      line: docStartLine + lineOffset,
-      references: [],
-      tests: [],
-    });
-  };
-  for (const g of doc.guarantees) push(g.idToken, g.text, "guarantee", g.lineOffset);
-  for (const t of doc.throws) push(t.idToken, t.text, "throws", t.lineOffset, t.errorType);
-  return out;
-}
-
-const ERROR_TYPE = /^(?:[A-Z][A-Za-z0-9]*)?(?:Error|Exception)$/;
-
-function kebab(name: string): string {
-  return name
-    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
-    .toLowerCase();
-}
-
-/**
- * Gives an id to `@throws` written without one, so that an existing contract counts as a
- * guarantee instead of failing `guarantee-id-invalid`.
- *
- * @remarks
- * Applies only when `ids.deriveThrows` is on and the derived id matches `ids.pattern` (a
- * numbered pattern such as `^G\\d+$` keeps the old behaviour). The error type comes from the
- * leading `{@link X}`, a leading word shaped like an error type (`@throws RangeError if …`) or a
- * leading code span (`` @throws `TypeError` … ``); without one it is `Error`. The id is
- * `err.<type in kebab case>`, suffixed `-2`, `-3`, … when the unit already has it. A leading word
- * that was taken for an id but is prose is put back into the statement.
- */
-function deriveThrowsIds(unitId: string, guarantees: Guarantee[], config: Config): Guarantee[] {
-  if (!config.ids.deriveThrows) return guarantees;
-  const pattern = new RegExp(config.ids.pattern);
-  const taken = new Set(guarantees.filter((g) => pattern.test(g.id)).map((g) => g.id));
-  return guarantees.map((g) => {
-    if (g.source !== "throws" || pattern.test(g.id) || g.id === config.ids.placeholder) return g;
-    let throws = g.throws;
-    let text = g.text;
-    if (!throws && ERROR_TYPE.test(g.id)) throws = g.id;
-    else if (g.id !== "") text = `${g.id} ${text}`.trim();
-    if (!throws) {
-      const span = /^`([A-Za-z][\w$]*)`\s*/.exec(text);
-      if (span?.[1] && ERROR_TYPE.test(span[1])) {
-        throws = span[1];
-        text = text.slice(span[0].length);
-      }
-    }
-    const base = `err.${kebab(throws ?? "Error")}`;
-    if (!pattern.test(base)) return g;
-    let id = base;
-    for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
-    taken.add(id);
-    return {
-      ...g,
-      id,
-      key: `${unitId}.${id}`,
-      kind: guaranteeKind(id),
-      text,
-      textHash: textHash(`${throws ?? ""}|${text}`),
-      ...(throws ? { throws } : {}),
-    };
-  });
+  return { portCalls, calleeDeclarations };
 }
 
 function paramsOf(host: ProgramHost, fn: ts.SignatureDeclaration, doc: ParsedDoc | undefined): Unit["params"] {
@@ -420,26 +263,6 @@ function returnsOf(host: ProgramHost, fn: ts.SignatureDeclaration): string {
   const signature = host.checker.getSignatureFromDeclaration(fn);
   if (!signature) return "unknown";
   return host.checker.typeToString(signature.getReturnType(), fn, ts.TypeFormatFlags.NoTruncation);
-}
-
-function zodPropertyNames(initializer: ts.Expression, sf: ts.SourceFile): string[] {
-  const names: string[] = [];
-  const visit = (node: ts.Node): void => {
-    if (
-      ts.isCallExpression(node) &&
-      ts.isPropertyAccessExpression(node.expression) &&
-      node.expression.name.text === "object"
-    ) {
-      const arg = node.arguments[0];
-      if (arg && ts.isObjectLiteralExpression(arg)) {
-        for (const prop of arg.properties) if (prop.name) names.push(prop.name.getText(sf));
-      }
-      return;
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(initializer);
-  return names;
 }
 
 function memberNames(
@@ -469,7 +292,7 @@ function describeExtraction(
 }
 
 /**
- * Extracts specification units, entities and ports from the surface files.
+ * Extracts units and ports from the surface files.
  *
  * @remarks
  * A unit is an operation that another module can call: an exported function, a public method
@@ -485,15 +308,14 @@ export function extractSurface(
   parser: TSDocParser,
   surfaceFiles: readonly string[],
   testFiles: readonly string[],
-  entries: readonly PackageEntry[] = [],
+  /** The class of a surface file (design 0005) */
+  classOf: (relFile: string) => FileClass,
 ): SurfaceExtraction {
   const testSet = new Set(testFiles);
   const ctx: Context = { host, config, parser, testFiles: testSet, referenceIndex: buildReferenceIndex(host, testSet) };
   const units: ExtractedUnit[] = [];
-  const entities: Entity[] = [];
   const ports: PortDecl[] = [];
   const docMessages: SurfaceExtraction["docMessages"] = [];
-  const strayGuarantees: StrayGuarantee[] = [];
   const truncatedCollections = new Map<string, TruncatedCollection>();
   const decisionOptions: DecisionOptions = {
     root: config.root,
@@ -508,11 +330,9 @@ export function extractSurface(
   for (const fileName of surfaceFiles) {
     const sf = host.program.getSourceFile(fileName);
     if (!sf) continue;
-    // Declarations whose doc became part of a unit or port; any other `@guarantee` is stray.
-    const usedDocNodes = new Set<ts.Node>();
     const relFile = relativeTo(config.root, sf.fileName);
+    const fileClass = classOf(relFile);
     const exported = withDefaultExportNames(host.exportsOf(sf), sf);
-    const importSources = importSourcesOf(sf);
 
     const referencedBy = (name: string): string[] => {
       const set = ctx.referenceIndex.get(referenceKey(sf.fileName, name));
@@ -529,8 +349,7 @@ export function extractSurface(
 
     /**
      * One unit per operation name. `docNodes` are every declaration that may carry its doc
-     * (overload signatures and the implementation, in source order); their guarantees and
-     * examples are concatenated. `fn` is the declaration with the body, or `undefined` for a
+     * (overload signatures and the implementation, in source order). `fn` is the declaration with the body, or `undefined` for a
      * callable produced by an expression (`export const defu = createDefu()`), whose signature
      * then comes from the checker.
      */
@@ -543,10 +362,7 @@ export function extractSurface(
       target?: string,
       impl?: ts.SignatureDeclaration,
     ): void => {
-      const docs = docNodes.map((n) => {
-        usedDocNodes.add(n);
-        return describeExtraction(ctx, sf, n);
-      });
+      const docs = docNodes.map((n) => describeExtraction(ctx, sf, n));
       for (const d of docs) recordDocMessages(d.doc, d.docLine);
       const primary = docs.find((d) => d.doc !== undefined) ?? docs[0];
       const doc = primary?.doc;
@@ -557,9 +373,7 @@ export function extractSurface(
       const bodyFn = fn ?? impl;
       const body: ts.Node | undefined = bodyFn && "body" in bodyFn && bodyFn.body ? bodyFn.body : undefined;
       const portParams = new Set((bodyFn?.parameters ?? []).map((p) => p.name.getText()));
-      const scan = body
-        ? scanBody(body, sf, host, new Set(), portParams, new Map(), config.envInputs.forbid)
-        : emptyScan();
+      const scan = body ? scanBody(body, host, new Set(), portParams, new Map()) : emptyScan();
       const first = docNodes[0] ?? nameNode;
       const last = fn ?? docNodes[docNodes.length - 1] ?? nameNode;
       const allDocs = docs.flatMap((d) => (d.doc ? [{ doc: d.doc, docLine: d.docLine }] : []));
@@ -569,6 +383,7 @@ export function extractSurface(
         ...(target ? { target } : {}),
         operation: name,
         file: relFile,
+        fileClass,
         line: lineOf(sf, first.getStart(sf)),
         endLine: lineOf(sf, last.getEnd()),
         referencedBy: referencers,
@@ -576,30 +391,15 @@ export function extractSurface(
         ...(doc?.remarks ? { remarks: doc.remarks } : {}),
         params: fn ? paramsOf(host, fn, doc) : callableParams(host, nameNode),
         returns: fn ? returnsOf(host, fn) : callableReturns(host, nameNode),
-        uses: unique(allDocs.flatMap((d) => d.doc.uses)),
-        modifies: unique(allDocs.flatMap((d) => d.doc.modifies)),
         injectedPorts: [],
         portCalls: [...scan.portCalls].flatMap(([port, members]) =>
           [...members].map(([member, count]) => ({ port, member, count })),
         ),
         operationCalls: [],
-        envInputs: scan.envInputs,
         ...(body
           ? withImplRange(decisionsOf(body, sf, host, new Map(), decisionOptions), impl, sf)
           : { decisions: [] }),
         implHash: textHash(body ? body.getText(sf) : (last.getText(sf) ?? "")),
-        guarantees: deriveThrowsIds(
-          unitId,
-          allDocs.flatMap((d) => buildGuarantees(unitId, d.doc, d.docLine)),
-          config,
-        ),
-        examples: allDocs.flatMap((d) =>
-          d.doc.examples.map((e) => ({
-            expression: e.expression,
-            expected: e.expected,
-            line: d.docLine + e.lineOffset,
-          })),
-        ),
         ...(doc?.supersedes ? { supersedes: doc.supersedes } : {}),
         ...acceptsOf(allDocs),
         hasDoc: doc !== undefined,
@@ -612,65 +412,6 @@ export function extractSurface(
         nameNode,
         sourceFile: sf,
         calleeDeclarations: scan.calleeDeclarations,
-        thrownErrorTypes: scan.thrownErrorTypes,
-        importSources,
-      });
-    };
-
-    /**
-     * A `type` unit: an exported type alias or non-port interface whose doc has `@guarantee`.
-     * Only declarations with guarantees become units, so adopting specgate does not demand a
-     * guarantee for every exported type.
-     */
-    const addTypeUnit = (
-      statement: ts.TypeAliasDeclaration | ts.InterfaceDeclaration,
-      doc: ParsedDoc,
-      comment: ReturnType<typeof docCommentOf>,
-      docLine: number,
-    ): void => {
-      const name = statement.name.text;
-      if (!inSurface(name)) return;
-      usedDocNodes.add(statement);
-      const unit: Unit = {
-        id: name,
-        kind: "type",
-        operation: name,
-        file: relFile,
-        line: lineOf(sf, statement.getStart(sf)),
-        endLine: lineOf(sf, statement.getEnd()),
-        referencedBy: referencedBy(name),
-        summary: doc.summary,
-        ...(doc.remarks ? { remarks: doc.remarks } : {}),
-        params: [],
-        returns: "",
-        uses: [],
-        modifies: [],
-        injectedPorts: [],
-        portCalls: [],
-        operationCalls: [],
-        envInputs: [],
-        decisions: [],
-        implHash: textHash(statement.getText(sf)),
-        guarantees: deriveThrowsIds(name, buildGuarantees(name, doc, docLine), config),
-        examples: doc.examples.map((e) => ({
-          expression: e.expression,
-          expected: e.expected,
-          line: docLine + e.lineOffset,
-        })),
-        ...acceptsOf([{ doc, docLine }]),
-        hasDoc: true,
-        typeText: oneLineType(statement, sf),
-      };
-      units.push({
-        unit,
-        doc,
-        docComment: comment,
-        declaration: statement,
-        nameNode: statement.name,
-        sourceFile: sf,
-        calleeDeclarations: [],
-        thrownErrorTypes: [],
-        importSources,
       });
     };
 
@@ -697,19 +438,6 @@ export function extractSurface(
           if (!ts.isIdentifier(decl.name) || !decl.initializer) continue;
           const name = decl.name.text;
           const init = decl.initializer;
-          const { doc, docLine } = describeExtraction(ctx, sf, statement);
-          if (doc?.isEntity && exported.has(name)) {
-            recordDocMessages(doc, docLine);
-            entities.push({
-              name,
-              file: relFile,
-              line: lineOf(sf, decl.getStart(sf)),
-              properties: zodPropertyNames(init, sf),
-              invariants: doc.invariants.map((i) => ({ text: i.text, textHash: textHash(i.text) })),
-              description: doc.summary,
-            });
-            continue;
-          }
           if (!inSurface(name) || !operationIncluded(name)) continue;
           const fnInit = unwrapExpression(init);
           if (ts.isArrowFunction(fnInit) || ts.isFunctionExpression(fnInit)) {
@@ -729,17 +457,6 @@ export function extractSurface(
         if (!exported.has(className)) continue;
         const { doc: classDoc, docLine: classDocLine } = describeExtraction(ctx, sf, statement);
         recordDocMessages(classDoc, classDocLine);
-        if (classDoc?.isEntity) {
-          entities.push({
-            name: className,
-            file: relFile,
-            line: lineOf(sf, statement.getStart(sf)),
-            properties: memberNames(statement, sf),
-            invariants: classDoc.invariants.map((i) => ({ text: i.text, textHash: textHash(i.text) })),
-            description: classDoc.summary,
-          });
-          continue;
-        }
         if (classPattern && !classPattern.test(className)) continue;
         if (!inSurface(className)) continue;
         const referencers = referencedBy(className);
@@ -796,10 +513,7 @@ export function extractSurface(
           // Overload signatures and the implementation are one operation.
           const member = group.find((m) => m.body !== undefined) ?? group[group.length - 1];
           if (!member?.name || !operationIncluded(methodName)) continue;
-          const docs = group.map((m) => {
-            usedDocNodes.add(m);
-            return describeExtraction(ctx, sf, m);
-          });
+          const docs = group.map((m) => describeExtraction(ctx, sf, m));
           for (const d of docs) recordDocMessages(d.doc, d.docLine);
           const primary = docs.find((d) => d.doc !== undefined);
           const doc = primary?.doc;
@@ -807,15 +521,14 @@ export function extractSurface(
           const allDocs = docs.flatMap((d) => (d.doc ? [{ doc: d.doc, docLine: d.docLine }] : []));
           const firstSignature = group[0] ?? member;
           const unitId = `${className}#${methodName}`;
-          const scan = member.body
-            ? scanBody(member.body, sf, host, portMembers, new Set(), helpers, config.envInputs.forbid)
-            : emptyScan();
+          const scan = member.body ? scanBody(member.body, host, portMembers, new Set(), helpers) : emptyScan();
           const unit: Unit = {
             id: unitId,
             kind: "method",
             target: className,
             operation: methodName,
             file: relFile,
+            fileClass,
             line: lineOf(sf, firstSignature.getStart(sf)),
             endLine: lineOf(sf, member.getEnd()),
             referencedBy: referencers,
@@ -823,30 +536,15 @@ export function extractSurface(
             ...(doc?.remarks ? { remarks: doc.remarks } : {}),
             params: paramsOf(host, member, doc),
             returns: returnsOf(host, member),
-            uses: unique(allDocs.flatMap((d) => d.doc.uses)),
-            modifies: unique(allDocs.flatMap((d) => d.doc.modifies)),
             injectedPorts: injected,
             portCalls: [...scan.portCalls].flatMap(([port, members]) =>
               [...members].map(([m, count]) => ({ port, member: m, count })),
             ),
             operationCalls: [],
-            envInputs: scan.envInputs,
             ...(member.body
               ? decisionsOf(member.body, sf, host, helpers, { ...decisionOptions, ports: portMembers })
               : { decisions: [] }),
             implHash: textHash(member.body ? member.body.getText(sf) : ""),
-            guarantees: deriveThrowsIds(
-              unitId,
-              allDocs.flatMap((d) => buildGuarantees(unitId, d.doc, d.docLine)),
-              config,
-            ),
-            examples: allDocs.flatMap((d) =>
-              d.doc.examples.map((e) => ({
-                expression: e.expression,
-                expected: e.expected,
-                line: d.docLine + e.lineOffset,
-              })),
-            ),
             ...(doc?.supersedes ? { supersedes: doc.supersedes } : {}),
             ...acceptsOf(allDocs),
             hasDoc: doc !== undefined,
@@ -859,17 +557,14 @@ export function extractSurface(
             nameNode: member.name,
             sourceFile: sf,
             calleeDeclarations: scan.calleeDeclarations,
-            thrownErrorTypes: scan.thrownErrorTypes,
-            importSources,
           });
         }
         continue;
       }
       if (ts.isTypeAliasDeclaration(statement)) {
         if (!exported.has(statement.name.text)) continue;
-        const { doc, comment, docLine } = describeExtraction(ctx, sf, statement);
+        const { doc, docLine } = describeExtraction(ctx, sf, statement);
         recordDocMessages(doc, docLine);
-        if (doc && doc.guarantees.length > 0) addTypeUnit(statement, doc, comment, docLine);
         continue;
       }
       if (ts.isInterfaceDeclaration(statement)) {
@@ -877,25 +572,12 @@ export function extractSurface(
         if (!exported.has(name)) continue;
         const { doc, comment, docLine } = describeExtraction(ctx, sf, statement);
         recordDocMessages(doc, docLine);
-        if (!doc?.isPort) {
-          if (doc && doc.guarantees.length > 0) addTypeUnit(statement, doc, comment, docLine);
-          continue;
-        }
-        usedDocNodes.add(statement);
-        const members = memberNames(statement, sf);
-        const vocabulary = [
-          ...new Set(
-            statement.members.flatMap((m) =>
-              ts.isMethodSignature(m) ? m.parameters.map((p) => p.name.getText(sf)) : [],
-            ),
-          ),
-        ];
+        if (!doc?.isPort) continue;
         ports.push({
           name,
           file: relFile,
           line: lineOf(sf, statement.getStart(sf)),
-          members,
-          vocabulary,
+          members: memberNames(statement, sf),
           description: doc.summary,
         });
         if (!inSurface(name)) continue;
@@ -904,6 +586,7 @@ export function extractSurface(
           kind: "port",
           operation: name,
           file: relFile,
+          fileClass,
           line: lineOf(sf, statement.getStart(sf)),
           endLine: lineOf(sf, statement.getEnd()),
           referencedBy: referencedBy(name),
@@ -911,16 +594,12 @@ export function extractSurface(
           ...(doc.remarks ? { remarks: doc.remarks } : {}),
           params: [],
           returns: "",
-          uses: [],
-          modifies: [],
           injectedPorts: [],
           portCalls: [],
           operationCalls: [],
-          envInputs: [],
           decisions: [],
           implHash: textHash(statement.getText(sf)),
-          guarantees: deriveThrowsIds(name, buildGuarantees(name, doc, docLine), config),
-          examples: [],
+          ...acceptsOf([{ doc, docLine }]),
           hasDoc: true,
         };
         units.push({
@@ -931,91 +610,9 @@ export function extractSurface(
           nameNode: statement.name,
           sourceFile: sf,
           calleeDeclarations: [],
-          thrownErrorTypes: [],
-          importSources,
         });
       }
     }
-    for (const stray of findStrayGuarantees(sf, usedDocNodes, exported)) {
-      const declared = stray.name.split("#")[0] ?? stray.name;
-      const reason = !exported.has(declared)
-        ? "it is not exported"
-        : config.surface.mode === "referenced" && referencedBy(declared).length === 0
-          ? 'no non-test module imports it (surface.mode "referenced")'
-          : stray.reason;
-      strayGuarantees.push({ file: relFile, line: stray.line, name: stray.name, reason });
-    }
-  }
-
-  // Entry units: the @packageDocumentation comment of each mapped entry module.
-  const entrySources = new Set(entries.flatMap((e) => (e.source ? [e.source] : [])));
-  for (const entry of entries) {
-    if (!entry.source) continue;
-    const sf = host.program.getSourceFile(entry.source);
-    if (!sf) continue;
-    const comment = packageDocCommentOf(sf);
-    if (!comment) continue;
-    const doc = parseDocComment(parser, comment.text, { jsdoc: config.tsdoc.jsdoc });
-    const docLine = lineOf(sf, comment.pos);
-    const relFile = relativeTo(config.root, sf.fileName);
-    for (const m of doc.messages) docMessages.push({ file: relFile, line: docLine + m.lineOffset, text: m.text });
-    if (doc.guarantees.length === 0 && doc.throws.length === 0) continue;
-    const id = entryUnitId(entry.subpath);
-    const operation = id.slice("entry#".length);
-    const unit: Unit = {
-      id,
-      kind: "entry",
-      target: "entry",
-      operation,
-      file: relFile,
-      line: docLine,
-      endLine: lineOf(sf, comment.end),
-      referencedBy: [],
-      summary: doc.summary,
-      ...(doc.remarks ? { remarks: doc.remarks } : {}),
-      params: [],
-      returns: "",
-      uses: [],
-      modifies: [],
-      injectedPorts: [],
-      portCalls: [],
-      operationCalls: [],
-      envInputs: [],
-      decisions: [],
-      implHash: textHash(JSON.stringify(entry.conditions)),
-      guarantees: deriveThrowsIds(id, buildGuarantees(id, doc, docLine), config),
-      examples: doc.examples.map((e) => ({
-        expression: e.expression,
-        expected: e.expected,
-        line: docLine + e.lineOffset,
-      })),
-      hasDoc: true,
-      entry: { subpath: entry.subpath, source: relFile, conditions: entry.conditions },
-    };
-    units.push({
-      unit,
-      doc,
-      docComment: comment,
-      declaration: sf,
-      nameNode: sf,
-      sourceFile: sf,
-      calleeDeclarations: [],
-      thrownErrorTypes: [],
-      importSources: importSourcesOf(sf),
-    });
-  }
-  // A @packageDocumentation with guarantees in a module that is not an entry is stray.
-  for (const fileName of surfaceFiles) {
-    if (entrySources.has(fileName)) continue;
-    const sf = host.program.getSourceFile(fileName);
-    const comment = sf ? packageDocCommentOf(sf) : undefined;
-    if (!sf || !comment || !/@guarantee\b/.test(comment.text)) continue;
-    strayGuarantees.push({
-      file: relativeTo(config.root, sf.fileName),
-      line: lineOf(sf, comment.pos),
-      name: "@packageDocumentation",
-      reason: "the module is not a package.json#exports entry (map it with surface.entries)",
-    });
   }
 
   // Second pass: callee declarations → surface unit ids ("how" for docs, composition for resolution).
@@ -1031,61 +628,12 @@ export function extractSurface(
   }
   return {
     units,
-    entities,
     ports,
     docMessages,
-    strayGuarantees,
     truncatedCollections: [...truncatedCollections.values()].sort(
       (a, b) => a.file.localeCompare(b.file) || a.name.localeCompare(b.name),
     ),
   };
-}
-
-/**
- * Declarations (top level and class members) whose doc carries `@guarantee` but whose doc was
- * not consumed by a unit or port. Such a guarantee would otherwise disappear without a trace.
- */
-function findStrayGuarantees(
-  sf: ts.SourceFile,
-  used: ReadonlySet<ts.Node>,
-  exported: { has(name: string): boolean },
-): Array<{ line: number; name: string; reason: string }> {
-  const out: Array<{ line: number; name: string; reason: string }> = [];
-  const check = (node: ts.Node, name: string, reason: string): void => {
-    if (used.has(node)) return;
-    const comment = docCommentOf(sf, node);
-    if (!comment || !/@guarantee\b/.test(comment.text)) return;
-    out.push({ line: lineOf(sf, comment.pos), name, reason });
-  };
-  for (const statement of sf.statements) {
-    if (ts.isFunctionDeclaration(statement) && statement.name)
-      check(statement, statement.name.text, "it is excluded by surface.operationPattern");
-    else if (ts.isVariableStatement(statement)) {
-      const first = statement.declarationList.declarations[0];
-      if (first && ts.isIdentifier(first.name))
-        check(statement, first.name.text, "its value is not a function (or is excluded by surface.operationPattern)");
-    } else if (ts.isClassDeclaration(statement) && statement.name) {
-      const className = statement.name.text;
-      check(statement, className, "guarantees belong on its public methods, not on the class");
-      for (const member of statement.members) {
-        if (!member.name) continue;
-        const reason = isNonPublic(member)
-          ? "it is not public"
-          : exported.has(className)
-            ? "it is not a public method (or is excluded by surface.classPattern / operationPattern)"
-            : "its class is not exported";
-        check(member, `${className}#${member.name.getText(sf)}`, reason);
-      }
-    } else if (ts.isInterfaceDeclaration(statement))
-      check(statement, statement.name.text, "it is excluded from the surface");
-    else if (ts.isTypeAliasDeclaration(statement))
-      check(statement, statement.name.text, "it is excluded from the surface");
-  }
-  return out;
-}
-
-function unique(values: readonly string[]): string[] {
-  return [...new Set(values)];
 }
 
 /** Strips `as T`, `satisfies T`, `!` and parentheses around an initializer. */
@@ -1172,16 +720,6 @@ function callableReturns(host: ProgramHost, nameNode: ts.Node): string {
   const signature = callSignatureOf(host, nameNode);
   if (!signature) return "unknown";
   return host.checker.typeToString(signature.getReturnType(), nameNode, ts.TypeFormatFlags.NoTruncation);
-}
-
-/** `type X<T> = …` / `interface X<T> { … }` on one line, shortened for docs. */
-function oneLineType(statement: ts.TypeAliasDeclaration | ts.InterfaceDeclaration, sf: ts.SourceFile): string {
-  const text = statement
-    .getText(sf)
-    .replace(/^export\s+(declare\s+)?/, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return text.length > 200 ? `${text.slice(0, 197)}...` : text;
 }
 
 /** `@acceptFinding` tags of a unit's doc comments, with their source lines. */

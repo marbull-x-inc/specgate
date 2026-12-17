@@ -1,10 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import ts from "typescript";
 import type { ProgramHost } from "../extract/program.ts";
 import { lineOf } from "../extract/program.ts";
 import type { Decision, Unit } from "../ir/schema.ts";
-import type { Mutant } from "../mutation/report.ts";
 import { sha256 } from "../util/hash.ts";
 import { relativeTo } from "../util/paths.ts";
 
@@ -16,7 +15,7 @@ import { relativeTo } from "../util/paths.ts";
  * specgate never runs tests. This module only lists changes: a number `n` → `n + 1`, a
  * non-empty string with a suffix, one element of a literal list, one single-line entry of a
  * module-level object literal, one plain-word alternative of a regex group removed. Sites are
- * the code a unit with guarantees owns, as the decision walk records it: the unit's lines, the
+ * the code a unit with a linked test owns, as the decision walk records it: the unit's lines, the
  * helpers it reaches, the module-level constants it reads and the collections it tests
  * membership in. Type positions, import specifiers, `typeof` comparisons, thrown messages,
  * property keys, directives and `console.*` arguments are skipped.
@@ -91,16 +90,15 @@ interface Site {
   at: ts.Node;
 }
 
-/** The code each unit with guarantees owns, per file. */
+/** The code each unit with a linked test owns, per file. */
 function regionsOf(units: readonly Unit[]): Map<string, Region[]> {
   const out = new Map<string, Region[]>();
   const push = (file: string, r: Region): void => {
     out.set(file, [...(out.get(file) ?? []), r]);
   };
   for (const unit of units) {
-    // Units with guarantees, and (design 0005) units a test calls.
-    const owned = unit.guarantees.length > 0 || (unit.tests?.length ?? 0) > 0;
-    if (!owned || (unit.kind !== "function" && unit.kind !== "method")) continue;
+    // A unit no test calls has no test to kill a mutant; `unit-no-test` reports it instead.
+    if ((unit.tests?.length ?? 0) === 0 || unit.kind === "port") continue;
     push(unit.file, { unit, place: "body", line: unit.line, endLine: unit.endLine });
     for (const h of unit.helperRanges ?? []) push(unit.file, { unit, place: "helper", ...h });
     for (const c of unit.constantRanges ?? [])
@@ -119,7 +117,7 @@ function regionsOf(units: readonly Unit[]): Map<string, Region[]> {
 }
 
 /**
- * Lists the value mutants of every unit with guarantees or a linked test.
+ * Lists the value mutants of every unit with a linked test.
  * @returns The list `specgate mutants` writes, mutants sorted by file and offset.
  */
 export function listValueMutants(
@@ -159,7 +157,7 @@ export function listValueMutants(
       any = true;
       const decision = site.value !== undefined ? decisionFor(owner.unit, site, file, line) : undefined;
       // A site in a module-level constant runs at import; the code that reads the constant is what
-      // a test exercises. Every reference in the program counts, not only the units with guarantees.
+      // a test exercises. Every reference in the program counts, not only the units with tests.
       const constant = moduleConstDeclaration(site.at);
       const refs = constant ? references.ofConstant(constant) : undefined;
       const fn = constant ? undefined : outermostFunction(site.at);
@@ -415,91 +413,6 @@ function decisionFor(unit: Unit, site: Site, file: string, line: number): Decisi
         d.values.includes(value),
     );
   return unit.decisions.find((d) => d.line === line && d.kind !== "member" && d.values.includes(value));
-}
-
-/** A value change a value report gives an outcome for, with the value it changed. */
-interface MeasuredValue {
-  kind: ValueMutantKind;
-  line: number;
-  value: string;
-}
-
-/**
- * Which decisions a value report (#60) measured: for each of the decision's values, a `Value`
- * mutant changing that value has an outcome (#61). A `member` is measured by the removal of its
- * element, entry or regex alternative within its collection's lines; any other decision by a
- * number or string change on its own line.
- *
- * @remarks
- * A report mutant is matched to the site `specgate mutants` would list today by file, line and
- * column, and by its description when the report gives one. A report made from other sources
- * (stale) matches nothing and measures nothing.
- * @param measured - The report's `Value` mutants with an outcome (killed, survived or not run).
- */
-export function valueMeasurement(
-  measured: readonly Mutant[],
-  host: ProgramHost,
-  root: string,
-): (unit: Unit, decision: Decision) => boolean {
-  const byFile = new Map<string, MeasuredValue[]>();
-  for (const [mutant, site] of matchedSites(measured, host, root))
-    byFile.set(mutant.file, [...(byFile.get(mutant.file) ?? []), site]);
-  if (byFile.size === 0) return () => false;
-  return (unit, d) => {
-    if (d.kind === "member") {
-      const c = d.collection;
-      const value = d.values[0];
-      if (!c || value === undefined) return false;
-      return (byFile.get(c.file) ?? []).some(
-        (k) =>
-          (k.kind === "element" || k.kind === "entry" || k.kind === "alternative") &&
-          k.value === value &&
-          k.line >= c.line &&
-          k.line <= c.endLine,
-      );
-    }
-    const kills = (byFile.get(unit.file) ?? []).filter(
-      (k) => (k.kind === "number" || k.kind === "string") && k.line === d.line,
-    );
-    return d.values.length > 0 && d.values.every((v) => kills.some((k) => k.value === v));
-  };
-}
-
-/**
- * The value each `Value` mutant of a report changed (entries left out), matched to today's sources by file, line and
- * column, and by its description when the report gives one. A mutant made from other sources
- * (stale) matches no site and is left out.
- */
-export function valueOriginals(mutants: readonly Mutant[], host: ProgramHost, root: string): Map<Mutant, string> {
-  const out = new Map<Mutant, string>();
-  // Removing an entry drops a key, not a value: a guarantee that says "status" in prose does not
-  // promise the key `status`.
-  for (const [mutant, site] of matchedSites(mutants, host, root))
-    if (site.kind !== "entry") out.set(mutant, site.value);
-  return out;
-}
-
-/** Each mutant of the list matched to the value site it changed. */
-function matchedSites(mutants: readonly Mutant[], host: ProgramHost, root: string): Map<Mutant, MeasuredValue> {
-  const wanted = new Map<string, Mutant[]>();
-  for (const m of mutants) if (m.column !== undefined) wanted.set(m.file, [...(wanted.get(m.file) ?? []), m]);
-  const out = new Map<Mutant, MeasuredValue>();
-  for (const [file, list] of wanted) {
-    const sf = host.program.getSourceFile(resolve(root, file));
-    if (!sf) continue;
-    const sites = new Map<string, Site>();
-    for (const site of sitesOf(sf)) {
-      const pos = sf.getLineAndCharacterOfPosition(site.start);
-      sites.set(`${pos.line + 1}:${pos.character + 1}`, site);
-    }
-    for (const m of list) {
-      const site = sites.get(`${m.line}:${m.column}`);
-      if (!site || site.value === undefined) continue;
-      if (m.description !== undefined && m.description !== site.description) continue;
-      out.set(m, { kind: site.kind, line: m.line, value: site.value });
-    }
-  }
-  return out;
 }
 
 /** Every value site of a module, before attribution. */

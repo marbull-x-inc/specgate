@@ -64,24 +64,24 @@ interface Options {
   level: 3;
 }
 
-/** @guarantee ok.counts starts at 0 */
+/** Starts at 0. */
 export function counter(initialValue = 0): number {
   return initialValue;
 }
 
-/** @guarantee ok.status responds with the default status */
+/** Responds with the default status. */
 export function status(): number {
   return DEFAULTS.status;
 }
 
-/** @guarantee ok.known a known word */
+/** Whether the word is known. */
 export function isKnown(word: string, mode?: Mode, options?: Options, level?: Level): boolean {
   if (!word) throw new Error("empty word");
   if (typeof mode === "string") return ARTICLES.includes(word);
   return ARTICLES.includes(word);
 }
 
-/** @guarantee ok.minor a minor word */
+/** Whether the word is minor. */
 export function isMinor(word: string): boolean {
   return /^(a|an|the)$/.test(word);
 }
@@ -90,11 +90,18 @@ export function isMinor(word: string): boolean {
 const TYPES = `export type Level = 1 | 2;
 `;
 
+/** Pins only the first element of ARTICLES; the other units are called (linked) but pin nothing. */
 const PINS_FIRST = `import { expect, test } from "bun:test";
-import { isKnown } from "../src/values";
+import { counter, isKnown, isMinor, status } from "../src/values";
 
-test("isKnown.ok.known", () => {
+test("isKnown knows an article", () => {
   expect(isKnown("a")).toBe(true);
+});
+
+test("the other units run", () => {
+  counter();
+  status();
+  isMinor("x");
 });
 `;
 
@@ -135,7 +142,7 @@ describe("specgate mutants", () => {
     expect(list.mutants.map((m) => m.id)).toEqual(list.mutants.map((_, i) => `value-${i + 1}`));
     // The membership decisions are carried along.
     expect(list.mutants[3]?.decision).toEqual({ kind: "member", values: ["a"] });
-    // types.ts is reached by no unit with guarantees.
+    // types.ts is reached by no unit a test calls.
     expect(Object.keys(list.files)).toEqual(["src/values.ts"]);
   });
 
@@ -154,11 +161,11 @@ describe("specgate mutants", () => {
     }
   });
 
-  test("strings get a suffix, negative numbers stay negative, helpers count and units without guarantees give nothing", async () => {
+  test("strings get a suffix, negative numbers stay negative, helpers count and units no test calls give nothing", async () => {
     const dir = project({
       "src/text.ts": `const SEPARATOR = "-";
 
-/** @guarantee ok.joins joins words */
+/** Joins words. */
 export function join(words: string[], separator?: string): string {
   return words.join(separator ?? SEPARATOR) + suffix();
 }
@@ -167,7 +174,7 @@ function suffix(): string {
   return "!";
 }
 
-/** @guarantee ok.sign the sign */
+/** The sign. */
 export function sign(n: number): number {
   return n < 0 ? -1 : 2;
 }
@@ -175,6 +182,14 @@ export function sign(n: number): number {
 export function untested(): string {
   return "nobody";
 }
+`,
+      "tests/text.test.ts": `import { test } from "bun:test";
+import { join, sign } from "../src/text";
+
+test("join and sign run", () => {
+  join(["a"]);
+  sign(1);
+});
 `,
     });
     const list = await mutantsOf(dir);
@@ -330,7 +345,7 @@ describe("test selection for module-level sites", () => {
   const TABLE = `export const TABLE = { a: 10, b: 20 };
 type Key = keyof typeof TABLE;
 
-/** @guarantee ok.look returns the entry */
+/** Returns the entry. */
 export function look(key: Key): number {
   return TABLE[key];
 }
@@ -346,7 +361,7 @@ export const total = (): number => TABLE.a + TABLE.b;
   const TEST = `import { expect, test } from "bun:test";
 import { TABLE, look } from "../src/table";
 
-test("look.ok.look", () => {
+test("look returns the entry", () => {
   expect(look("a")).toBe(TABLE.a);
 });
 `;
@@ -356,7 +371,7 @@ test("look.ok.look", () => {
     const list = await mutantsOf(dir);
     const ten = list.mutants.find((m) => m.kind === "number" && m.original === "10");
     expect(ten?.names).toEqual(["TABLE"]);
-    // look (with guarantees), first (without) and total (another module); not the type position.
+    // look (called by the test), first (not called) and total (another module); not the type position.
     // No function calls them, so their callers are known and empty (only the test calls look).
     expect(ten?.readers).toEqual([
       { file: "src/table.ts", line: 5, endLine: 7, callers: [] },
@@ -374,7 +389,7 @@ function read(key: "a" | "b"): number {
   return TABLE[key];
 }
 
-/** @guarantee ok.look returns the entry */
+/** Returns the entry. */
 export function look(key: "a" | "b"): number {
   return read(key);
 }
@@ -382,7 +397,7 @@ export function look(key: "a" | "b"): number {
       "tests/table.test.ts": `import { expect, test } from "bun:test";
 import { look } from "../src/table";
 
-test("look.ok.look", () => {
+test("look returns the entry", () => {
   expect(look("a")).toBe(10);
 });
 `,
@@ -511,17 +526,14 @@ describe("value report read back", () => {
     writeFileSync(join(dir, "reports/stryker.json"), strykerReport(VALUES));
     const config = configOf(dir, { mutation: { report: ["reports/stryker.json", "reports/value.json"] } });
     const { report } = await analyze(config, { provenance: false, baseline: null });
-    // A survivor on a value the guarantee names (counter's 0) is a contradiction (#62), the rest survivors.
-    const survived = report.findings.filter(
-      (f) => f.rule === "mutant-survived" || f.rule === "mutant-contradicts-guarantee",
-    );
+    const survived = report.findings.filter((f) => f.rule === "mutant-survived");
     const valueSurvivors = results.filter((r) => r.status === "Survived");
     expect(valueSurvivors).toHaveLength(10);
     expect(survived).toHaveLength(valueSurvivors.length + 1);
     expect(report.findings.filter((f) => f.rule === "mutation-report-unreadable")).toEqual([]);
-    expect(report.findings.filter((f) => f.rule === "mutant-contradicts-guarantee").map((f) => f.message)).toEqual([
-      'counter: `counter.ok.counts` names `0` ("starts at 0"), but the default `initialValue` 0 → 1 survived; no linked test fails when the value changes',
-    ]);
+    expect(survived.map((f) => f.message)).toContain(
+      "counter: the default `initialValue` 0 → 1 survived; no linked test fails when the code changes like this",
+    );
     expect(survived.map((f) => f.message)).toContain(
       'isKnown: `"an"` removed from `ARTICLES` survived; no linked test fails when the code changes like this',
     );
@@ -544,8 +556,8 @@ describe("value report read back", () => {
   test('each unreadable report gives its own finding; an equivalent value mutant is accepted with Value:"…"', async () => {
     const dir = project({
       "src/values.ts": VALUES.replace(
-        "/** @guarantee ok.counts starts at 0 */",
-        '/**\n * @guarantee ok.counts starts at 0\n * @acceptFinding mutant-survived Value:"the default `initialValue` 0 → 1" any start is fine\n */',
+        "/** Starts at 0. */",
+        '/**\n * Starts at 0.\n * @acceptFinding mutant-survived Value:"the default `initialValue` 0 → 1" any start is fine\n */',
       ),
       "src/types.ts": TYPES,
       "tests/values.test.ts": PINS_FIRST,
@@ -573,8 +585,7 @@ describe("value report read back", () => {
       provenance: false,
       baseline: null,
     });
-    // The guarantee names 0, so the survivor is a contradiction (#62); a mutant-survived tag still accepts it.
-    const finding = report.findings.find((f) => f.rule === "mutant-contradicts-guarantee");
+    const finding = report.findings.find((f) => f.rule === "mutant-survived");
     expect(finding).toMatchObject({ unit: "counter", severity: "info", accepted: true });
     expect(report.findings.filter((f) => f.rule === "accept-tag-unused")).toEqual([]);
   });
@@ -588,95 +599,39 @@ describe("value report read back", () => {
   });
 });
 
-describe("survivors on values the contract names (#62)", () => {
-  const PAGES = `export const LIMITS = { rows: 10, cols: 3 };
-
-/** @guarantee ok.rows returns the rows */
-export function rowsOf(): number {
-  return LIMITS.rows;
-}
-
-/** @guarantee ok.page shows 10 rows per page */
+describe("mutation.findings", () => {
+  const PAGES = `/** The page size. */
 export function pageSize(rows = 10, gap = 4): number {
   return rows + gap;
 }
-
-/**
- * @guarantee ok.format writes the report
- * @example render("json") // => "{}"
- */
-export function render(format: string): string {
-  if (format === "json") return "{}";
-  return "";
-}
-
-/** @guarantee ok.word a word, or "x" for none */
-export function word(w: string): string {
-  if (w === "a") return "a";
-  if (w === "x") return "x";
-  return w;
-}
 `;
   const PAGE_TESTS = `import { expect, test } from "bun:test";
-import { pageSize, render, rowsOf, word } from "../src/pages";
+import { pageSize } from "../src/pages";
 
-test("pageSize.ok.page", () => {
+test("pageSize is positive", () => {
   expect(pageSize()).toBeGreaterThan(0);
-});
-test("render.ok.format", () => {
-  expect(typeof render("csv")).toBe("string");
-});
-test("rowsOf.ok.rows", () => {
-  expect(rowsOf()).toBeGreaterThan(0);
-});
-test("word.ok.word", () => {
-  expect(typeof word("b")).toBe("string");
 });
 `;
 
-  /** Every value mutant of the fixture survives (`true` as the test command), plus Stryker's StringLiteral on `"json"`. */
+  /** Every value mutant of the fixture survives (`true` as the test command). */
   async function checked(overrides: ConfigInput = {}) {
     const dir = project({ "src/pages.ts": PAGES, "tests/pages.test.ts": PAGE_TESTS });
     const list = await mutantsOf(dir);
     const { results } = await runValueMutants(list, { root: dir, command: "true" });
-    const line = PAGES.split("\n").findIndex((l) => l.includes('format === "json"')) + 1;
-    const stryker = {
-      schemaVersion: "2",
-      thresholds: { high: 80, low: 60 },
-      files: {
-        "src/pages.ts": {
-          language: "typescript",
-          source: PAGES,
-          mutants: [
-            {
-              id: "s1",
-              mutatorName: "StringLiteral",
-              replacement: '""',
-              status: "Survived",
-              location: { start: { line, column: 18 }, end: { line, column: 24 } },
-            },
-          ],
-        },
-      },
-    };
     mkdirSync(join(dir, "reports"), { recursive: true });
     writeFileSync(join(dir, "reports/value.json"), JSON.stringify(toReport(results, dir)));
-    writeFileSync(join(dir, "reports/stryker.json"), JSON.stringify(stryker));
-    const config = configOf(dir, {
-      mutation: { report: ["reports/stryker.json", "reports/value.json"] },
-      ...overrides,
-    });
+    const config = configOf(dir, { mutation: { report: "reports/value.json" }, ...overrides });
     return (await analyze(config, { provenance: false, baseline: null })).report;
   }
 
-  test("#62 acceptance: a named and an unnamed surviving value give one contradiction and one survivor", async () => {
+  test("by default each surviving value is its own finding", async () => {
     const report = await checked();
     const page = report.findings.filter((f) => f.unit === "pageSize" && f.rule.startsWith("mutant-"));
     expect(page.map((f) => [f.rule, f.severity, f.message])).toEqual([
       [
-        "mutant-contradicts-guarantee",
+        "mutant-survived",
         "warn",
-        'pageSize: `pageSize.ok.page` names `10` ("shows 10 rows per page"), but the default `rows` 10 → 11 survived; no linked test fails when the value changes',
+        "pageSize: the default `rows` 10 → 11 survived; no linked test fails when the code changes like this",
       ],
       [
         "mutant-survived",
@@ -686,35 +641,10 @@ test("word.ok.word", () => {
     ]);
   }, 60_000);
 
-  test("an @example names a string a Stryker StringLiteral mutant changed; one letter counts only quoted; an entry key never", async () => {
-    const report = await checked();
-    const contradictions = report.findings.filter((f) => f.rule === "mutant-contradicts-guarantee");
-    expect(contradictions.map((f) => [f.unit, f.mutant?.mutator])).toEqual(
-      expect.arrayContaining([
-        ["render", "StringLiteral"],
-        ["word", "Value"],
-      ]),
-    );
-    expect(contradictions.find((f) => f.unit === "render" && f.mutant?.mutator === "StringLiteral")?.message).toContain(
-      'the example of render names `json` ("render("json") → "{}"")',
-    );
-    // "a" in "a word" is the article; "x" is quoted.
-    const word = report.findings.filter((f) => f.unit === "word" && f.rule.startsWith("mutant-"));
-    expect(word.filter((f) => f.rule === "mutant-contradicts-guarantee").every((f) => f.message.includes("`x`"))).toBe(
-      true,
-    );
-    expect(word.some((f) => f.rule === "mutant-survived" && f.message.includes('"a" → "a_x"'))).toBe(true);
-    // Removing the entry `rows` drops a key; "returns the rows" does not promise it.
-    const rows = report.findings.filter((f) => f.unit === "rowsOf" && f.rule.startsWith("mutant-"));
-    expect(rows.find((f) => f.message.includes("removed from `LIMITS`"))?.rule).toBe("mutant-survived");
-  }, 60_000);
-
-  test('findings: "unit" groups the other survivors and keeps one finding per contradiction', async () => {
-    const report = await checked({
-      mutation: { report: ["reports/stryker.json", "reports/value.json"], findings: "unit" },
-    });
+  test('findings: "unit" groups the survivors of a unit into one finding', async () => {
+    const report = await checked({ mutation: { report: "reports/value.json", findings: "unit" } });
     const page = report.findings.filter((f) => f.unit === "pageSize" && f.rule.startsWith("mutant-"));
-    expect(page.map((f) => f.rule)).toEqual(["mutant-contradicts-guarantee", "mutant-survived"]);
-    expect(page[1]?.message).toStartWith("pageSize: 1 mutant(s) the linked tests let through (1 survived)");
+    expect(page.map((f) => f.rule)).toEqual(["mutant-survived"]);
+    expect(page[0]?.message).toStartWith("pageSize: 2 mutant(s) the linked tests let through (2 survived)");
   }, 60_000);
 });

@@ -208,7 +208,6 @@ export function extractPurity(
   portNames: ReadonlySet<string>,
 ): PurityViolation[] {
   const pure = config.pure;
-  if (pure === undefined) return [];
   const randomModules = new Set(pure.random);
   const logModules = new Set(pure.log);
   const locators = new Set(pure.locators);

@@ -11,7 +11,7 @@ function listFiles(dir: string, base = dir): string[] {
 }
 
 describe("examples/shop-expected", () => {
-  test("matches what scaffold → gen → check → docs produce today (refresh with `bun run example:refresh`)", async () => {
+  test("matches what check and docs produce today (refresh with `bun run example:refresh`)", async () => {
     const produced = await produceExampleOutput();
     const committed = listFiles(EXPECTED).sort();
     expect([...produced.keys()].sort()).toEqual(committed);

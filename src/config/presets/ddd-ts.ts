@@ -4,11 +4,10 @@ import type { Preset } from "../schema.ts";
  * Preset for a TypeScript codebase laid out in DDD layers.
  *
  * @remarks
- * Application and domain modules carry the specification units; infrastructure, interface
- * (HTTP / CLI) and generated code are excluded because they map onto other layers instead
- * of promising behaviour of their own. Ports are interfaces marked `@port`; environment
- * inputs (clock, randomness, network) must reach application and domain code only through
- * them, so their direct use is reported there.
+ * Application and domain modules are the surface, and every file of it is `pure`;
+ * infrastructure, interface (HTTP / CLI) and generated code are excluded. Ports are interfaces
+ * marked `@port`; the clock, randomness and the network reach application and domain code only
+ * through them, which the `pure-*` rules check.
  */
 export const dddTs: Preset = {
   name: "ddd-ts",
@@ -24,13 +23,5 @@ export const dddTs: Preset = {
   },
   tests: {
     include: ["tests/**/*.test.ts", "test/**/*.test.ts", "packages/*/test/**/*.test.ts"],
-    mirror: { from: "src", to: "tests/unit", suffix: ".test.ts" },
-  },
-  envInputs: {
-    forbid: ["Date.now", "new Date", "Math.random", "fetch", "process.env", "crypto.randomUUID"],
-  },
-  rules: {
-    "env-input-direct": "warn",
-    "uses-mismatch": "warn",
   },
 };

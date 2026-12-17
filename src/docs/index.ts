@@ -8,10 +8,11 @@ import { markdownTableCell } from "../util/markdown.ts";
  * Renders code-derived documentation from the IR.
  *
  * @remarks
- * Three questions, three sources. *What* holds comes from guarantees and the tests that name
- * them. *Why* comes from `@remarks`, copied verbatim. *How* an operation runs is extracted from
- * the implementation (ports called, operations called, environment inputs) and regenerated
- * every time, so it cannot drift from the code the way a hand-written walkthrough would.
+ * Three questions, three sources. *What* a unit does comes from its summary, `@returns`,
+ * `@throws` and `@sideEffect`, checked against the code by the contract rules. *Why* comes from
+ * `@remarks`, copied verbatim. *How* it runs is extracted from the implementation (ports called,
+ * operations called, tests that call it) and regenerated every time, so it cannot drift from the
+ * code the way a hand-written walkthrough would.
  */
 export interface DocsResult {
   files: Array<{ path: string; content: string }>;
@@ -22,15 +23,11 @@ const cell = markdownTableCell;
 function signature(unit: Unit): string {
   const params = unit.params.map((p) => `${p.name}${p.optional ? "?" : ""}: ${p.type}`).join(", ");
   if (unit.kind === "port") return `interface ${unit.operation}`;
-  if (unit.kind === "type") return unit.typeText ?? `type ${unit.operation}`;
-  if (unit.kind === "entry")
-    return `package entry "${unit.entry?.subpath ?? "."}" (${unit.entry?.source ?? unit.file})`;
   return `${unit.kind === "method" ? `${unit.target}#` : ""}${unit.operation}(${params}): ${unit.returns}`;
 }
 
-function provenanceCell(unit: Unit, g: Unit["guarantees"][number]): string {
-  void unit;
-  const p = g.provenance;
+function provenanceText(unit: Unit): string {
+  const p = unit.provenance;
   if (!p) return "";
   const intro = p.introduced
     ? `${p.introduced.commit.slice(0, 7)}${p.introduced.pr ? ` (PR ${p.introduced.pr})` : ""}`
@@ -53,35 +50,23 @@ function renderUnit(unit: Unit, report: Report): string {
     for (const p of unit.params) lines.push(`| \`${p.name}\` | \`${cell(p.type)}\` | ${cell(p.doc ?? "")} |`);
     lines.push("");
   }
-  lines.push("### Guarantees", "");
-  if (unit.guarantees.length === 0) {
-    lines.push("_No guarantees declared._", "");
-  } else {
-    lines.push("| Id | Kind | Statement | Tests | Since |", "|---|---|---|---|---|");
-    for (const g of unit.guarantees) {
-      const stmt = g.throws ? `throws \`${g.throws}\` — ${g.text}` : g.text;
-      const tests = g.tests.length === 0 ? "—" : g.tests.map((t) => `\`${t}\``).join("<br>");
-      lines.push(`| \`${g.id}\` | ${g.kind} | ${cell(stmt)} | ${tests} | ${provenanceCell(unit, g)} |`);
-    }
-    lines.push("");
-  }
-  if (unit.examples.length > 0) {
-    lines.push("### Examples", "", "```ts");
-    for (const e of unit.examples) lines.push(`${e.expression} // => ${e.expected}`);
-    lines.push("```", "");
-  }
+  const facts: string[] = [];
+  if (unit.throws && unit.throws.length > 0) facts.push(`Throws: ${unit.throws.map((t) => `\`${t}\``).join(", ")}`);
+  if (unit.sideEffects !== undefined)
+    facts.push(
+      `Side effects: ${unit.sideEffects.length === 0 ? "none" : unit.sideEffects.map((b) => `\`${b}\``).join(", ")}`,
+    );
+  const since = provenanceText(unit);
+  if (since) facts.push(`Since: ${since}`);
+  if (facts.length > 0) lines.push(...facts.map((f) => `${f}  `), "");
   if (unit.kind !== "port") {
     lines.push("### How it runs (extracted from the implementation)", "");
-    const declared = new Set([...unit.uses, ...unit.modifies]);
     const memberToType = new Map(unit.injectedPorts.map((p) => [p.member, p.type] as const));
     if (unit.portCalls.length > 0) {
-      lines.push("| Port | Member | Calls | Declared |", "|---|---|---|---|");
+      lines.push("| Port | Member | Calls |", "|---|---|---|");
       for (const c of unit.portCalls) {
         const type = memberToType.get(c.port) ?? c.port;
-        const isDeclared = declared.has(type) || declared.has(type.replace(/^I(?=[A-Z])/, ""));
-        lines.push(
-          `| \`${type}\` | \`${c.member}\` | ${c.count} | ${isDeclared ? (unit.modifies.includes(type) ? "modifies" : "uses") : "**undeclared**"} |`,
-        );
+        lines.push(`| \`${type}\` | \`${c.member}\` | ${c.count} |`);
       }
       lines.push("");
     } else {
@@ -92,19 +77,14 @@ function renderUnit(unit: Unit, report: Report): string {
         `Calls public operations: ${unit.operationCalls.map((o) => `[\`${o}\`](#${anchor(o)})`).join(", ")}`,
         "",
       );
-    if (unit.envInputs.length > 0)
-      lines.push(
-        `Direct environment inputs: ${unit.envInputs.map((e) => `\`${e.expression}\` (line ${e.line})`).join(", ")}`,
-        "",
-      );
     if (unit.referencedBy.length > 0)
       lines.push(`Referenced by: ${unit.referencedBy.map((f) => `\`${f}\``).join(", ")}`, "");
   }
-  const unitTests = report.tests.filter((t) => t.unitId === unit.id);
+  const unitTests = report.tests.filter((t) => t.calls.includes(unit.id));
   if (unitTests.length > 0) {
     lines.push("### Tests", "");
     for (const t of unitTests)
-      lines.push(`- \`${t.key}\` ${t.status === "test" ? "" : `(${t.status}) `}— ${t.file}:${t.line}`);
+      lines.push(`- ${t.titles.join(" › ")} ${t.status === "test" ? "" : `(${t.status}) `}— ${t.file}:${t.line}`);
     lines.push("");
   }
   if (unit.mutation) {
@@ -150,42 +130,25 @@ export function renderDocs(report: Report): DocsResult {
   const index: string[] = [
     "# Specification index",
     "",
-    `_Generated ${report.generatedAt}. Units: ${report.summary.units}, guarantees: ${report.summary.guarantees}._`,
+    `_Generated ${report.generatedAt}. Units: ${report.summary.units}, without a test: ${report.summary.unitsWithoutTest}._`,
     "",
   ];
   // The mutant score column appears only when a mutation report was read.
   const scored = report.units.some((u) => u.mutation !== undefined);
-  index.push(
-    `| Unit | Guarantees | Without test |${scored ? " Mutant score |" : ""} File |`,
-    `|---|---:|---:|${scored ? "---:|" : ""}---|`,
-  );
+  index.push(`| Unit | Tests |${scored ? " Mutant score |" : ""} File |`, `|---|---:|${scored ? "---:|" : ""}---|`);
   for (const u of report.units) {
     index.push(
-      `| [\`${u.id}\`](${u.file.replace(/\.tsx?$/, "")}.md#${anchor(u.id)}) | ${u.guarantees.length} | ${u.guarantees.filter((g) => g.tests.length === 0).length} |${scored ? ` ${scoreCell(u)} |` : ""} ${u.file} |`,
+      `| [\`${u.id}\`](${u.file.replace(/\.tsx?$/, "")}.md#${anchor(u.id)}) | ${u.tests?.length ?? 0} |${scored ? ` ${scoreCell(u)} |` : ""} ${u.file} |`,
     );
   }
-  index.push("", "See [vocabulary.md](vocabulary.md) for entities and ports.", "");
+  index.push("", "See [ports.md](ports.md) for the ports.", "");
   files.push({ path: "index.md", content: index.join("\n") });
 
-  const vocab: string[] = [
-    "# Vocabulary",
-    "",
-    "Words a guarantee may use besides parameters and `result`.",
-    "",
-    "## Entities",
-    "",
-  ];
-  if (report.vocabulary.entities.length === 0) vocab.push("_None declared with `@entity`._", "");
-  for (const e of report.vocabulary.entities) {
-    vocab.push(`### ${e.name}`, "", `${e.description}  `, `${e.file}:${e.line}`, "");
-    if (e.properties.length > 0) vocab.push(`Properties: ${e.properties.map((p) => `\`${p}\``).join(", ")}`, "");
-    if (e.invariants.length > 0) vocab.push("Invariants:", "", ...e.invariants.map((i) => `- ${i.text}`), "");
-  }
-  vocab.push("## Ports", "");
-  if (report.vocabulary.ports.length === 0) vocab.push("_None declared with `@port`._", "");
-  for (const p of report.vocabulary.ports) {
+  const vocab: string[] = ["# Ports", ""];
+  if (report.ports.length === 0) vocab.push("_None declared with `@port`._", "");
+  for (const p of report.ports) {
     vocab.push(
-      `### ${p.name}`,
+      `## ${p.name}`,
       "",
       `${p.description}  `,
       `${p.file}:${p.line}`,
@@ -194,7 +157,7 @@ export function renderDocs(report: Report): DocsResult {
       "",
     );
   }
-  files.push({ path: "vocabulary.md", content: vocab.join("\n") });
+  files.push({ path: "ports.md", content: vocab.join("\n") });
   return { files };
 }
 
