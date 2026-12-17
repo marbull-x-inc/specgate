@@ -1,13 +1,13 @@
 import { expect, spyOn, test } from "bun:test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { main as mutate } from "../../packages/specgate-mutate/src/cli.ts";
+import { main } from "../../src/cli.ts";
 import type { Report } from "../../src/ir/schema.ts";
 import { PACKAGE_ROOT, workDir } from "../helpers/paths.ts";
 
 /**
  * Design 0005, phase 7, end to end: a baseline on the last commit, a change to one unit, then
- * `scope → specgate-mutate run --only → check`. Only the changed unit is mutated, and its
+ * `scope → specgate mutate run --only → check`. Only the changed unit is mutated, and its
  * survivors fail the gate.
  */
 
@@ -98,7 +98,7 @@ async function quietly<T>(body: () => Promise<T>): Promise<T> {
   }
 }
 
-test("scope → specgate-mutate → check: only the changed unit is mutated, and its survivors fail", async () => {
+test("scope → specgate mutate → check: only the changed unit is mutated, and its survivors fail", async () => {
   const dir = project();
   // The baseline: a check on the committed code, without a mutation report yet.
   expect(run(dir, ["check"]).code).toBe(0);
@@ -113,15 +113,15 @@ test("scope → specgate-mutate → check: only the changed unit is mutated, and
   expect(scope.ranges).toEqual(["src/words.ts:1-1", "src/words.ts:3-5"]);
   expect(scope.valueMutants.length).toBeGreaterThan(0);
 
-  const specgate = SPECGATE.map((p) => `'${p}'`).join(" ");
-  expect(await quietly(() => mutate(["list", "--root", dir, "--specgate", specgate]))).toBe(0);
+  expect(await quietly(() => main(["mutate", "list", "--root", dir]))).toBe(0);
   const listed = JSON.parse(readFileSync(join(dir, ".specgate/mutants.json"), "utf8")) as {
     mutants: Array<{ id: string; unit: string }>;
   };
   expect(listed.mutants.some((m) => m.unit === "isBig")).toBe(true);
   expect(
     await quietly(() =>
-      mutate([
+      main([
+        "mutate",
         "run",
         "--root",
         dir,

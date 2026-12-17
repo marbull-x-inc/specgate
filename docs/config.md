@@ -326,7 +326,7 @@ configured severity. A stale baseline (`baseline-stale`) turns the gate off. An 
 `specgate scope --since <ref>` prints the functions and methods whose own lines, helper lines or
 read module-level constants changed since `ref` (`git diff`, plus untracked files), their owned
 line ranges merged per file as Stryker `--mutate` ranges, and the ids of their value mutants for
-`specgate-mutate run --only`. `--json` prints `{ units, ranges, valueMutants }`.
+`specgate mutate run --only`. `--json` prints `{ units, ranges, valueMutants }`.
 
 ## Presets
 

@@ -1,16 +1,15 @@
-#!/usr/bin/env node
 /**
- * Value-mutant runner (docs/design/0004-value-mutants.md). Not part of the published package:
- * specgate never runs tests, this script does.
+ * Value-mutant runner (docs/design/0004-value-mutants.md), behind `specgate mutate run`. It is
+ * the only code in specgate that runs the project's tests; every other command stays static.
  *
  * Applies each change of `specgate mutants` (`.specgate/mutants.json`) one at a time, with
  * `// @ts-nocheck` prepended to the changed file as Stryker does, runs the test command,
  * restores the file and writes a mutation-testing-report-schema v2 report (`mutatorName:
  * "Value"`) that `mutation.report` reads next to Stryker's.
  *
- * Usage (Node 24 runs the TypeScript directly; `bun` works too):
+ * Usage:
  *
- *   specgate-mutate run --command "npx vitest run {files}" \
+ *   specgate mutate run --command "npx vitest run {files}" \
  *     [--mutants .specgate/mutants.json] [--stryker reports/mutation/mutation.json] \
  *     [--out reports/mutation/value.json] [--root .] [--cwd .] [--concurrency 1] [--timeout-ms <n>]
  *
@@ -104,6 +103,31 @@ export interface StrykerCoverage {
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function isValueMutant(v: unknown): v is ValueMutant {
+  return (
+    isRecord(v) &&
+    typeof v["id"] === "string" &&
+    typeof v["unit"] === "string" &&
+    typeof v["file"] === "string" &&
+    ["line", "column", "endLine", "endColumn", "start", "end"].every((k) => typeof v[k] === "number") &&
+    typeof v["kind"] === "string" &&
+    typeof v["original"] === "string" &&
+    typeof v["replacement"] === "string" &&
+    typeof v["description"] === "string"
+  );
+}
+
+/** The shape `specgate mutants` writes; enough of it to apply and report each change. */
+export function isValueMutantList(v: unknown): v is ValueMutantList {
+  return (
+    isRecord(v) &&
+    typeof v["schemaVersion"] === "string" &&
+    isRecord(v["files"]) &&
+    Array.isArray(v["mutants"]) &&
+    v["mutants"].every(isValueMutant)
+  );
 }
 
 function toPosix(p: string): string {
@@ -534,7 +558,9 @@ export async function main(argv: string[]): Promise<number> {
     return 2;
   }
   const root = resolve(values.root);
-  const list = JSON.parse(readFileSync(resolve(root, values.mutants), "utf8")) as ValueMutantList;
+  const listPath = resolve(root, values.mutants);
+  const list: unknown = JSON.parse(readFileSync(listPath, "utf8"));
+  if (!isValueMutantList(list)) throw new Error(`${listPath} is not a specgate mutants list`);
   if (values.only) {
     const only = new Set(values.only.split(","));
     list.mutants = list.mutants.filter((m) => only.has(m.id));
@@ -560,8 +586,4 @@ export async function main(argv: string[]): Promise<number> {
       `${Date.now() - t0} ms (baseline run ${baselineMs} ms)\nwrote ${out}\n`,
   );
   return 0;
-}
-
-if (import.meta.main ?? process.argv[1] === new URL(import.meta.url).pathname) {
-  process.exitCode = await main(process.argv.slice(2));
 }

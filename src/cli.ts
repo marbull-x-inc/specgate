@@ -3,6 +3,7 @@ import { parseArgs } from "node:util";
 import { writeAccepted } from "./accepted.ts";
 import { analyze, exitCodeFor, TOOL } from "./analyze.ts";
 import { initRepo } from "./commands/init.ts";
+import { mutate } from "./commands/mutate.ts";
 import { changedLinesSince, renderScope, scopeOf } from "./commands/scope.ts";
 import { loadConfig } from "./config/load.ts";
 import { renderDocs, writeDocs } from "./docs/index.ts";
@@ -19,6 +20,8 @@ Commands
   docs       Render code-derived Markdown from the IR
   mutants    List value changes for a mutation runner (.specgate/mutants.json); runs no test
   scope      Units changed since --since <ref>, as Stryker --mutate ranges and value-mutant ids
+  mutate     Run the value mutants: mutants, then your --command per change, then check.
+             The only command that runs tests (specgate mutate --help for its options)
   mcp        Serve the Model Context Protocol on stdin / stdout (tools: check, unit, units, rules)
 
 Options
@@ -44,6 +47,13 @@ Options
 `;
 
 export async function main(argv: string[]): Promise<number> {
+  // mutate has its own options; it runs the two static commands in process around the runner.
+  if (argv[0] === "mutate") {
+    return mutate(argv.slice(1), {
+      mutants: (args) => main(["mutants", ...args]),
+      check: (args) => main(["check", ...args]),
+    });
+  }
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,

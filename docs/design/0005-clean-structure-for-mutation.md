@@ -241,7 +241,8 @@ adds a side effect shows it even when the comment was updated.
 
 ### 5. Test completeness
 
-specgate still runs no tests (0002, 0003). It reads reports written in the same CI job.
+The static commands still run no tests (0002, 0003): `check` reads reports written in the same
+CI job. Only `specgate mutate` (0004), invoked on purpose, runs the user's test command.
 
 **Linking.** A test is linked to a unit when its body calls the unit, directly or through a
 function of the test file, resolved by the checker. Titles no longer carry ids.
@@ -281,7 +282,7 @@ survivors, not scores:
 - Any other unit: a `fail` only if it has more survivors than in the baseline (ratchet).
 
 **Scope.** `specgate scope --since <ref>` prints the lines owned by changed units in the forms
-that Stryker's `--mutate` and `specgate-mutate` take. Pull requests mutate that scope; a
+that Stryker's `--mutate` and `specgate mutate run --only` take. Pull requests mutate that scope; a
 scheduled run mutates everything and refreshes the baseline.
 
 Value mutants (0004) change code, not prose, and stay. Their findings name the value and the
@@ -421,10 +422,10 @@ value mutants to sites, which phase 7 reuses.
   baseline for the ratchet.
 - `mutation-design-leak`, `pbt-missing` (`pbt.require`).
 - `specgate scope --since <ref>`: owned line ranges of changed units, printed for Stryker and
-  `specgate-mutate`.
+  `specgate mutate run --only` (then the separate `specgate-mutate` package).
 - Step Summary: per unit, tests passed, mutants killed / survived / accepted, property tests yes
   or no, side effects.
-- Done: an integration test that runs `scope → specgate-mutate → check` on the example.
+- Done: an integration test that runs `scope → specgate mutate → check` on the example.
 
 ### Phase 8 — removal and IR v2
 

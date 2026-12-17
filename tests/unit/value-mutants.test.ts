@@ -1,6 +1,10 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { analyze, TOOL } from "../../src/analyze.ts";
+import { main } from "../../src/cli.ts";
+import { type ConfigInput, defineConfig, parseConfig } from "../../src/config/schema.ts";
+import { listValueMutants, type ValueMutantList } from "../../src/mutants/index.ts";
 import {
   commandFor,
   mutatedText,
@@ -9,11 +13,7 @@ import {
   selectTests,
   toReport,
   type ValueMutant,
-} from "../../packages/specgate-mutate/src/runner.ts";
-import { analyze, TOOL } from "../../src/analyze.ts";
-import { main } from "../../src/cli.ts";
-import { type ConfigInput, defineConfig, parseConfig } from "../../src/config/schema.ts";
-import { listValueMutants, type ValueMutantList } from "../../src/mutants/index.ts";
+} from "../../src/mutate/runner.ts";
 import { workDir } from "../helpers/paths.ts";
 
 function project(files: Record<string, string>): string {
