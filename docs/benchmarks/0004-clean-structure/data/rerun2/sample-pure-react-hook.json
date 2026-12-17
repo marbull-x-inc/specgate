@@ -1,0 +1,187 @@
+{
+  "rule": "pure-react-hook",
+  "findings": 115,
+  "reviewed": 20,
+  "sample": [
+    {
+      "project": "ahooks",
+      "index": 12,
+      "rule": "pure-react-hook",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "line": 41,
+      "unit": "useCounter",
+      "message": "useCounter: \"useState\" calls the hook `useState`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 16,
+      "rule": "pure-react-hook",
+      "file": "packages/@mantine/hooks/src/use-counter/use-counter.ts",
+      "line": 48,
+      "unit": "useCounter",
+      "message": "useCounter: \"useCallback\" calls the hook `useCallback`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 51,
+      "rule": "pure-react-hook",
+      "file": "packages/@mantine/hooks/src/use-toggle/use-toggle.ts",
+      "line": 15,
+      "unit": "useToggle",
+      "message": "useToggle: \"useReducer\" calls the hook `useReducer`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "mantine-hooks",
+      "index": 29,
+      "rule": "pure-react-hook",
+      "file": "packages/@mantine/hooks/src/use-disclosure/use-disclosure.ts",
+      "line": 49,
+      "unit": "useDisclosure",
+      "message": "useDisclosure: \"useCallback\" calls the hook `useCallback`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 147,
+      "rule": "pure-react-hook",
+      "file": "src/useForm.ts",
+      "line": 183,
+      "unit": "useForm",
+      "message": "useForm: \"React.useEffect\" calls the hook `useEffect`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 150,
+      "rule": "pure-react-hook",
+      "file": "src/useForm.ts",
+      "line": 207,
+      "unit": "useForm",
+      "message": "useForm: \"React.useEffect\" calls the hook `useEffect`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 137,
+      "rule": "pure-react-hook",
+      "file": "src/useForm.ts",
+      "line": 65,
+      "unit": "useForm",
+      "message": "useForm: \"React.useRef\" calls the hook `useRef`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 107,
+      "rule": "pure-react-hook",
+      "file": "src/useController.ts",
+      "line": 164,
+      "unit": "useController",
+      "message": "useController: \"React.useCallback\" calls the hook `useCallback`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 152,
+      "rule": "pure-react-hook",
+      "file": "src/useForm.ts",
+      "line": 239,
+      "unit": "useForm",
+      "message": "useForm: \"React.useEffect\" calls the hook `useEffect`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 141,
+      "rule": "pure-react-hook",
+      "file": "src/useForm.ts",
+      "line": 69,
+      "unit": "useForm",
+      "message": "useForm: \"React.useRef\" calls the hook `useRef`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 166,
+      "rule": "pure-react-hook",
+      "file": "src/useWatch.ts",
+      "line": 160,
+      "unit": "useWatch",
+      "message": "useWatch: \"React.useRef\" calls the hook `useRef`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 161,
+      "rule": "pure-react-hook",
+      "file": "src/useWatch.ts",
+      "line": 142,
+      "unit": "useWatch",
+      "message": "useWatch: \"React.useRef\" calls the hook `useRef`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 138,
+      "rule": "pure-react-hook",
+      "file": "src/useForm.ts",
+      "line": 66,
+      "unit": "useForm",
+      "message": "useForm: \"React.useRef\" calls the hook `useRef`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 139,
+      "rule": "pure-react-hook",
+      "file": "src/useForm.ts",
+      "line": 67,
+      "unit": "useForm",
+      "message": "useForm: \"React.useRef\" calls the hook `useRef`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hook-form",
+      "index": 103,
+      "rule": "pure-react-hook",
+      "file": "src/useController.ts",
+      "line": 97,
+      "unit": "useController",
+      "message": "useController: \"React.useRef\" calls the hook `useRef`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 14,
+      "rule": "pure-react-hook",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 75,
+      "unit": "HotkeysProvider",
+      "message": "HotkeysProvider: \"useCallback\" calls the hook `useCallback`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 90,
+      "rule": "pure-react-hook",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 62,
+      "unit": "useRecordHotkeys",
+      "message": "useRecordHotkeys: \"useEffect\" calls the hook `useEffect`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 11,
+      "rule": "pure-react-hook",
+      "file": "packages/react-hotkeys-hook/src/lib/HotkeysProvider.tsx",
+      "line": 52,
+      "unit": "HotkeysProvider",
+      "message": "HotkeysProvider: \"useCallback\" calls the hook `useCallback`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 83,
+      "rule": "pure-react-hook",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 13,
+      "unit": "useRecordHotkeys",
+      "message": "useRecordHotkeys: \"useState\" calls the hook `useState`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    },
+    {
+      "project": "react-hotkeys-hook",
+      "index": 84,
+      "rule": "pure-react-hook",
+      "file": "packages/react-hotkeys-hook/src/lib/useRecordHotkeys.ts",
+      "line": 14,
+      "unit": "useRecordHotkeys",
+      "message": "useRecordHotkeys: \"useState\" calls the hook `useState`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls"
+    }
+  ]
+}

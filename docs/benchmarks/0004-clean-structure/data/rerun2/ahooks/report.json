@@ -1,0 +1,6957 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T12:29:33.378Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ahooks",
+  "revision": "a0c33c21caefda40753fe4b3cbb3b1efbabd1a79",
+  "configHash": "e5d3bca5ba9ab453",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "useBoolean",
+      "kind": "function",
+      "operation": "useBoolean",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "fileClass": "pure",
+      "line": 15,
+      "endLine": 30,
+      "referencedBy": [
+        "packages/hooks/src/useHover/index.ts"
+      ],
+      "summary": "ok.default the state starts at `defaultValue`, false when it is not given ok.actions `toggle` switches the state, `set` sets it to the given value, `setTrue` to true and `setFalse` to false",
+      "params": [
+        {
+          "name": "defaultValue",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": "[boolean, Actions]",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "useToggle"
+      ],
+      "decisions": [],
+      "implHash": "f96c76fc0b7f591f",
+      "hasDoc": true,
+      "tests": [
+        "packages/hooks/src/useBoolean/__tests__/index.spec.ts:8",
+        "packages/hooks/src/useBoolean/__tests__/index.spec.ts:47"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "1f1a02064491b2ef21d93ba921791cd9611bda66ebd29c334577b58da8f27ae8"
+    },
+    {
+      "id": "useCounter",
+      "kind": "function",
+      "operation": "useCounter",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "fileClass": "pure",
+      "line": 38,
+      "endLine": 83,
+      "referencedBy": [],
+      "summary": "ok.initial the value starts at `initialValue`, 0 when it is not given ok.inc `inc` adds `delta` to the value, 1 when it is not given; `dec` subtracts it ok.bounds the value never goes above `max` or below `min` ok.set `set` sets the value to a number, or to what a function of the current value returns ok.reset `reset` sets the value back to `initialValue`",
+      "params": [
+        {
+          "name": "initialValue",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "options",
+          "type": "Options",
+          "optional": true
+        }
+      ],
+      "returns": "readonly [number, { readonly inc: (this: unknown, delta?: number | undefined) => void; readonly dec: (this: unknown, delta?: number | undefined) => void; readonly set: (this: unknown, value: ValueParam) => void; readonly reset: (this: unknown) => void; }]",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "helperRanges": [
+        {
+          "line": 19,
+          "endLine": 29
+        },
+        {
+          "line": 48,
+          "endLine": 56
+        }
+      ],
+      "implHash": "1fbc2bb530506f59",
+      "hasDoc": true,
+      "tests": [
+        "packages/hooks/src/useCounter/__tests__/index.spec.ts:9",
+        "packages/hooks/src/useCounter/__tests__/index.spec.ts:15"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "f747db2fa7fe7232b0359c02a48073c367d84b90eebd05138dc6f21720e8a0d9"
+    },
+    {
+      "id": "useToggle",
+      "kind": "function",
+      "operation": "useToggle",
+      "file": "packages/hooks/src/useToggle/index.ts",
+      "fileClass": "pure",
+      "line": 16,
+      "endLine": 44,
+      "referencedBy": [
+        "packages/hooks/src/useBoolean/index.ts"
+      ],
+      "summary": "ok.default the state starts at `defaultValue`, false when it is not given ok.toggle `toggle` switches the state between `defaultValue` and `reverseValue` ok.set `set` sets the state to the given value ok.left-right `setLeft` sets the state to `defaultValue`; `setRight` sets it to `reverseValue`, or to the reverse of `defaultValue` when `reverseValue` is not given",
+      "params": [
+        {
+          "name": "defaultValue",
+          "type": "D",
+          "optional": true
+        },
+        {
+          "name": "reverseValue",
+          "type": "R",
+          "optional": true
+        }
+      ],
+      "returns": "(D | R | { toggle: () => void; set: (value: D | R) => void; setLeft: () => void; setRight: () => void; })[]",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "069045dcd298ce8a",
+      "hasDoc": true,
+      "tests": [
+        "packages/hooks/src/useToggle/__tests__/index.spec.ts:12",
+        "packages/hooks/src/useToggle/__tests__/index.spec.ts:17",
+        "packages/hooks/src/useToggle/__tests__/index.spec.ts:32"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "caa6ef4916401266ef20bb7429078c0d8cbc121f6c95d849416741393aa1f4dd"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "packages/hooks/src/__tests__/refTypes.spec.ts",
+      "line": 41,
+      "titles": [
+        "ref return type declarations",
+        "%s should expose a non-nullable mutable ref"
+      ],
+      "status": "each",
+      "bodyHash": "8ea53aa9867897d0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createDeepCompareEffect/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "createDeepCompareEffect",
+        "should work for useEffect"
+      ],
+      "status": "test",
+      "bodyHash": "de2cd2c6017d70f4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createDeepCompareEffect/__tests__/index.spec.ts",
+      "line": 34,
+      "titles": [
+        "createDeepCompareEffect",
+        "should work for useLayoutEffect"
+      ],
+      "status": "test",
+      "bodyHash": "87e408e9fde267f3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createDeepCompareEffect/__tests__/index.spec.ts",
+      "line": 61,
+      "titles": [
+        "createDeepCompareEffect",
+        "deps is undefined should rerender in useEffect"
+      ],
+      "status": "test",
+      "bodyHash": "4002fc0ad67bbdf9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createDeepCompareEffect/__tests__/index.spec.ts",
+      "line": 77,
+      "titles": [
+        "createDeepCompareEffect",
+        "deps is undefined should rerender in useLayoutEffect"
+      ],
+      "status": "test",
+      "bodyHash": "f2f189cfeffe4539",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createUpdateEffect/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "createUpdateEffect",
+        "should work for useEffect"
+      ],
+      "status": "test",
+      "bodyHash": "93e4d8cd4bd227ee",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createUpdateEffect/__tests__/index.spec.ts",
+      "line": 21,
+      "titles": [
+        "createUpdateEffect",
+        "should work for useLayoutEffect"
+      ],
+      "status": "test",
+      "bodyHash": "cb75cde7e29ab7c3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createUseStorageState/__tests__/index.spec.ts",
+      "line": 68,
+      "titles": [
+        "useStorageState",
+        "should get defaultValue for a given key"
+      ],
+      "status": "test",
+      "bodyHash": "0ba291786a4292dd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createUseStorageState/__tests__/index.spec.ts",
+      "line": 76,
+      "titles": [
+        "useStorageState",
+        "should get default and set value for a given key"
+      ],
+      "status": "test",
+      "bodyHash": "52e923e36df6ce7c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createUseStorageState/__tests__/index.spec.ts",
+      "line": 87,
+      "titles": [
+        "useStorageState",
+        "should remove value for a given key"
+      ],
+      "status": "test",
+      "bodyHash": "cda624714475509c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createUseStorageState/__tests__/index.spec.ts",
+      "line": 104,
+      "titles": [
+        "useStorageState",
+        "should not read storage in SSR when getInitialValueInEffect is true"
+      ],
+      "status": "test",
+      "bodyHash": "1b44008c303b7fb4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/createUseStorageState/__tests__/index.spec.ts",
+      "line": 125,
+      "titles": [
+        "useStorageState",
+        "should read storage in SSR when getInitialValueInEffect is false"
+      ],
+      "status": "test",
+      "bodyHash": "4bac24beba1e2e37",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 73,
+      "titles": [
+        "useAntdTable",
+        "should fetch after first render"
+      ],
+      "status": "test",
+      "bodyHash": "2be4e56098e7b31f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 88,
+      "titles": [
+        "useAntdTable",
+        "should defaultParams work"
+      ],
+      "status": "test",
+      "bodyHash": "22b9ab22c1e16954",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 114,
+      "titles": [
+        "useAntdTable",
+        "should stop the query when validate fields failed"
+      ],
+      "status": "test",
+      "bodyHash": "0b28f5bd63b149e1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 136,
+      "titles": [
+        "useAntdTable",
+        "should submit transformed values from ProForm"
+      ],
+      "status": "test",
+      "bodyHash": "52ef97f7cfd2045c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 164,
+      "titles": [
+        "useAntdTable",
+        "should ready work"
+      ],
+      "status": "test",
+      "bodyHash": "af905bd05aad556b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 208,
+      "titles": [
+        "useAntdTable",
+        "should antd v3 work"
+      ],
+      "status": "test",
+      "bodyHash": "559b2461bac4f8f6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 264,
+      "titles": [
+        "useAntdTable",
+        "should reset pageSize in defaultParams"
+      ],
+      "status": "test",
+      "bodyHash": "e41d234917870fbf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 308,
+      "titles": [
+        "useAntdTable",
+        "should reset pageSize in defaultPageSize"
+      ],
+      "status": "test",
+      "bodyHash": "e38ede6bde48386c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 351,
+      "titles": [
+        "useAntdTable",
+        "search submit use default params"
+      ],
+      "status": "test",
+      "bodyHash": "8cd3ece26951e968",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAntdTable/__tests__/index.spec.ts",
+      "line": 378,
+      "titles": [
+        "useAntdTable",
+        "should defaultParams work with manual is true"
+      ],
+      "status": "test",
+      "bodyHash": "e49f166dc7413e15",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAsyncEffect/__tests__/index.spec.ts",
+      "line": 8,
+      "titles": [
+        "useAsyncEffect",
+        "should work without clean up"
+      ],
+      "status": "test",
+      "bodyHash": "2bf8c0c96dd59bcc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAsyncEffect/__tests__/index.spec.ts",
+      "line": 24,
+      "titles": [
+        "useAsyncEffect",
+        "should work with yield break"
+      ],
+      "status": "test",
+      "bodyHash": "1eaaf866f68e497a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAsyncEffect/__tests__/index.spec.ts",
+      "line": 71,
+      "titles": [
+        "useAsyncEffect",
+        "should run a synchronous cleanup on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "c0186821ecca02a6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useAsyncEffect/__tests__/index.spec.ts",
+      "line": 82,
+      "titles": [
+        "useAsyncEffect",
+        "should clean up before rerunning after a dependency change"
+      ],
+      "status": "test",
+      "bodyHash": "2a88823eaacfc82c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useBoolean/__tests__/index.spec.ts",
+      "line": 8,
+      "titles": [
+        "useBoolean",
+        "test on methods"
+      ],
+      "status": "test",
+      "bodyHash": "47221066ae87997a",
+      "calls": [
+        "useBoolean"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useBoolean/__tests__/index.spec.ts",
+      "line": 47,
+      "titles": [
+        "useBoolean",
+        "test on default value"
+      ],
+      "status": "test",
+      "bodyHash": "d04482d6d0f39a20",
+      "calls": [
+        "useBoolean"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useClickAway/__tests__/index.spec.ts",
+      "line": 24,
+      "titles": [
+        "useClickAway",
+        "test on dom optional"
+      ],
+      "status": "test",
+      "bodyHash": "157d1aaf324ee137",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useClickAway/__tests__/index.spec.ts",
+      "line": 49,
+      "titles": [
+        "useClickAway",
+        "should works on multiple target"
+      ],
+      "status": "test",
+      "bodyHash": "5274260ea474d67e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useClickAway/__tests__/index.spec.ts",
+      "line": 70,
+      "titles": [
+        "useClickAway",
+        "respects the enabled option"
+      ],
+      "status": "test",
+      "bodyHash": "a2de1f7f6bf51dcf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useClickAway/__tests__/index.spec.ts",
+      "line": 96,
+      "titles": [
+        "useClickAway",
+        "accepts eventName in the options object"
+      ],
+      "status": "test",
+      "bodyHash": "d652542b89fd2807",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useClickAway/__tests__/index.spec.ts",
+      "line": 112,
+      "titles": [
+        "useClickAway",
+        "defaults to click and enabled with an empty options object"
+      ],
+      "status": "test",
+      "bodyHash": "b88e715afa3eda3e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useClickAway/__tests__/index.spec.ts",
+      "line": 122,
+      "titles": [
+        "useClickAway",
+        "updates event arrays and cleans up listeners with %s arguments"
+      ],
+      "status": "each",
+      "bodyHash": "2455751e07a429fb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useControllableValue/__tests__/index.spec.ts",
+      "line": 10,
+      "titles": [
+        "useControllableValue",
+        "defaultValue should work"
+      ],
+      "status": "test",
+      "bodyHash": "1ff79d6f20cba516",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useControllableValue/__tests__/index.spec.ts",
+      "line": 15,
+      "titles": [
+        "useControllableValue",
+        "value should work"
+      ],
+      "status": "test",
+      "bodyHash": "04e085e65d2da352",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useControllableValue/__tests__/index.spec.ts",
+      "line": 20,
+      "titles": [
+        "useControllableValue",
+        "state should be undefined"
+      ],
+      "status": "test",
+      "bodyHash": "6201f3a048a692fe",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useControllableValue/__tests__/index.spec.ts",
+      "line": 25,
+      "titles": [
+        "useControllableValue",
+        "onChange should work"
+      ],
+      "status": "test",
+      "bodyHash": "664f07a458570d5d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useControllableValue/__tests__/index.spec.ts",
+      "line": 43,
+      "titles": [
+        "useControllableValue",
+        "test on state update"
+      ],
+      "status": "test",
+      "bodyHash": "806b5cd818b5e7ef",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useControllableValue/__tests__/index.spec.ts",
+      "line": 56,
+      "titles": [
+        "useControllableValue",
+        "test set state"
+      ],
+      "status": "test",
+      "bodyHash": "e6cf6de11509e599",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useControllableValue/__tests__/index.spec.ts",
+      "line": 74,
+      "titles": [
+        "useControllableValue",
+        "type inference should work"
+      ],
+      "status": "test",
+      "bodyHash": "ec9a9460fda78fc9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCookieState/__tests__/index.spec.tsx",
+      "line": 17,
+      "titles": [
+        "useCookieState",
+        "getKey should work"
+      ],
+      "status": "test",
+      "bodyHash": "df37819decb13f12",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCookieState/__tests__/index.spec.tsx",
+      "line": 39,
+      "titles": [
+        "useCookieState",
+        "should support undefined"
+      ],
+      "status": "test",
+      "bodyHash": "0aaf672923654c66",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCookieState/__tests__/index.spec.tsx",
+      "line": 62,
+      "titles": [
+        "useCookieState",
+        "should support empty string"
+      ],
+      "status": "test",
+      "bodyHash": "f2c1fa9629bacb68",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCookieState/__tests__/index.spec.tsx",
+      "line": 72,
+      "titles": [
+        "useCookieState",
+        "should remove a cookie with a custom path from $name"
+      ],
+      "status": "each",
+      "bodyHash": "ee6f48e8e4fbe405",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCookieState/__tests__/index.spec.tsx",
+      "line": 101,
+      "titles": [
+        "useCookieState",
+        "should support function updater"
+      ],
+      "status": "test",
+      "bodyHash": "f11242981d0805ee",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCookieState/__tests__/index.spec.tsx",
+      "line": 113,
+      "titles": [
+        "useCookieState",
+        "using the same cookie name"
+      ],
+      "status": "test",
+      "bodyHash": "a3ff1d3a46257de6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 19,
+      "titles": [
+        "useCountDown",
+        "should initialize correctly with undefined targetDate"
+      ],
+      "status": "test",
+      "bodyHash": "6718e39ef80558c2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 34,
+      "titles": [
+        "useCountDown",
+        "should initialize correctly with correct targetDate"
+      ],
+      "status": "test",
+      "bodyHash": "3ee6704dc49fa70c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 45,
+      "titles": [
+        "useCountDown",
+        "should work manually"
+      ],
+      "status": "test",
+      "bodyHash": "4a6fe5c9f46227f9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 72,
+      "titles": [
+        "useCountDown",
+        "should work automatically"
+      ],
+      "status": "test",
+      "bodyHash": "8e031758eebbc15b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 94,
+      "titles": [
+        "useCountDown",
+        "should work stop"
+      ],
+      "status": "test",
+      "bodyHash": "f7e5606e25d2a252",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 120,
+      "titles": [
+        "useCountDown",
+        "it onEnd should work"
+      ],
+      "status": "test",
+      "bodyHash": "507eb395b4e567be",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 133,
+      "titles": [
+        "useCountDown",
+        "timeLeft should be 0 when target date less than current time"
+      ],
+      "status": "test",
+      "bodyHash": "1d72ecda694bc907",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 140,
+      "titles": [
+        "useCountDown",
+        "should initialize correctly with undefined leftTime"
+      ],
+      "status": "test",
+      "bodyHash": "6718e39ef80558c2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 155,
+      "titles": [
+        "useCountDown",
+        "should initialize correctly with correct leftTime"
+      ],
+      "status": "test",
+      "bodyHash": "ec1fb6c121278ada",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 163,
+      "titles": [
+        "useCountDown",
+        "should work manually"
+      ],
+      "status": "test",
+      "bodyHash": "704f0986c813d133",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 190,
+      "titles": [
+        "useCountDown",
+        "should work automatically"
+      ],
+      "status": "test",
+      "bodyHash": "ad94078dcf6b80f5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 209,
+      "titles": [
+        "useCountDown",
+        "should work stop"
+      ],
+      "status": "test",
+      "bodyHash": "804a9dae9bc0b9e1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 227,
+      "titles": [
+        "useCountDown",
+        "it onEnd should work"
+      ],
+      "status": "test",
+      "bodyHash": "229fea3495fd4ce7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 236,
+      "titles": [
+        "useCountDown",
+        "timeLeft should be 0 when leftTime less than current time"
+      ],
+      "status": "test",
+      "bodyHash": "9dd20255f5d34c49",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCountDown/__tests__/index.spec.ts",
+      "line": 241,
+      "titles": [
+        "useCountDown",
+        "run with timeLeft should not be reset after targetDate changed"
+      ],
+      "status": "test",
+      "bodyHash": "309269d8cf71bc47",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCounter/__tests__/index.spec.ts",
+      "line": 9,
+      "titles": [
+        "useCounter",
+        "should init counter"
+      ],
+      "status": "test",
+      "bodyHash": "112c210c84417970",
+      "calls": [
+        "useCounter"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCounter/__tests__/index.spec.ts",
+      "line": 15,
+      "titles": [
+        "useCounter",
+        "should max, min, actions work"
+      ],
+      "status": "test",
+      "bodyHash": "72627c6f6482a0f1",
+      "calls": [
+        "useCounter"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useCreation/__tests__/index.spec.ts",
+      "line": 28,
+      "titles": [
+        "useCreation",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "00eb49e5ae30ea47",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDebounce/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "useDebounce",
+        "useDebounce wait:200ms"
+      ],
+      "status": "test",
+      "bodyHash": "3a95f924361723a1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDebounceEffect/__tests__/index.spec.ts",
+      "line": 9,
+      "titles": [
+        "useDebounceEffect",
+        "useDebounceEffect should work"
+      ],
+      "status": "test",
+      "bodyHash": "670461775e5bcca8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDebounceEffect/__tests__/index.spec.ts",
+      "line": 53,
+      "titles": [
+        "useDebounceEffect",
+        "should cancel timeout on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "771f79a21c11ddbd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDebounceFn/__tests__/index.spec.ts",
+      "line": 22,
+      "titles": [
+        "useDebounceFn",
+        "run, cancel and flush should work"
+      ],
+      "status": "test",
+      "bodyHash": "ed02cb59a89be9e8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDeepCompareEffect/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "useDeepCompareEffect",
+        "test deep compare"
+      ],
+      "status": "test",
+      "bodyHash": "e77692b236ffb5e2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDeepCompareLayoutEffect/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "useDeepCompareLayoutEffect",
+        "test deep compare"
+      ],
+      "status": "test",
+      "bodyHash": "8fb500c007f12cc0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDocumentVisibility/__tests__/index.spec.ts",
+      "line": 22,
+      "titles": [
+        "useDocumentVisibility",
+        "isBrowser effect correct"
+      ],
+      "status": "test",
+      "bodyHash": "791138152b85e64a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDocumentVisibility/__tests__/index.spec.ts",
+      "line": 30,
+      "titles": [
+        "useDocumentVisibility",
+        "visibilitychange update correct "
+      ],
+      "status": "test",
+      "bodyHash": "9eef611505d17b3d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrag/__tests__/index.spec.ts",
+      "line": 25,
+      "titles": [
+        "useDrag",
+        "should add/remove listener on mount/unmount"
+      ],
+      "status": "test",
+      "bodyHash": "eb4a6dc50a20e864",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrag/__tests__/index.spec.ts",
+      "line": 35,
+      "titles": [
+        "useDrag",
+        "should trigger drag callback"
+      ],
+      "status": "test",
+      "bodyHash": "ffdd622647465d33",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrag/__tests__/index.spec.ts",
+      "line": 62,
+      "titles": [
+        "useDrag",
+        "should not work when target don't support addEventListener method"
+      ],
+      "status": "test",
+      "bodyHash": "377f7530f5002b4c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 44,
+      "titles": [
+        "useDrop",
+        "should not work when target don't support addEventListener method"
+      ],
+      "status": "test",
+      "bodyHash": "26f22d8e1b84aee2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 56,
+      "titles": [
+        "useDrop",
+        "should add/remove listener on mount/unmount"
+      ],
+      "status": "test",
+      "bodyHash": "fa997f48f9c6075e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 70,
+      "titles": [
+        "useDrop",
+        "should call callback"
+      ],
+      "status": "test",
+      "bodyHash": "93cb5b339f040223",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 92,
+      "titles": [
+        "useDrop",
+        "should call onText on drop"
+      ],
+      "status": "test",
+      "bodyHash": "91b64e5ffbc4a01a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 110,
+      "titles": [
+        "useDrop",
+        "should call onFiles on drop"
+      ],
+      "status": "test",
+      "bodyHash": "f78f66eab4d2c40f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 122,
+      "titles": [
+        "useDrop",
+        "should call onUri on drop"
+      ],
+      "status": "test",
+      "bodyHash": "fa4bec25ef8e0e21",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 138,
+      "titles": [
+        "useDrop",
+        "should call onDom on drop"
+      ],
+      "status": "test",
+      "bodyHash": "1e2efd386f65606d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDrop/__tests__/index.spec.ts",
+      "line": 165,
+      "titles": [
+        "useDrop",
+        "should call onText on paste"
+      ],
+      "status": "test",
+      "bodyHash": "576df6c92e3cf7e5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDynamicList/__tests__/index.spec.ts",
+      "line": 17,
+      "titles": [
+        "useDynamicList",
+        "getKey should work"
+      ],
+      "status": "test",
+      "bodyHash": "b5583e6450c6c6cd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDynamicList/__tests__/index.spec.ts",
+      "line": 25,
+      "titles": [
+        "useDynamicList",
+        "methods should work"
+      ],
+      "status": "test",
+      "bodyHash": "febbac355c50bd92",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDynamicList/__tests__/index.spec.ts",
+      "line": 124,
+      "titles": [
+        "useDynamicList",
+        "same items should have different keys"
+      ],
+      "status": "test",
+      "bodyHash": "3df88b178511449f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDynamicList/__tests__/index.spec.ts",
+      "line": 149,
+      "titles": [
+        "useDynamicList",
+        "initialValue changes"
+      ],
+      "status": "test",
+      "bodyHash": "46e6832cce5f9558",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDynamicList/__tests__/index.spec.ts",
+      "line": 173,
+      "titles": [
+        "useDynamicList",
+        "sortList"
+      ],
+      "status": "test",
+      "bodyHash": "9062beefd3204fb3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useDynamicList/__tests__/index.spec.ts",
+      "line": 204,
+      "titles": [
+        "useDynamicList",
+        "sortList should preserve falsy values while removing empty entries"
+      ],
+      "status": "test",
+      "bodyHash": "aaf56e815993cfd6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventEmitter/__tests__/index.spec.ts",
+      "line": 23,
+      "titles": [
+        "useEventEmitter",
+        "emit and subscribe should work"
+      ],
+      "status": "test",
+      "bodyHash": "b3f07fd963164cf8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventListener/__tests__/index.spec.ts",
+      "line": 18,
+      "titles": [
+        "useEventListener",
+        "test on click listener"
+      ],
+      "status": "test",
+      "bodyHash": "48f9893a2ef29069",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventListener/__tests__/index.spec.ts",
+      "line": 37,
+      "titles": [
+        "useEventListener",
+        "test on event list listener"
+      ],
+      "status": "test",
+      "bodyHash": "f603ef501cb564f1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventListener/__tests__/index.spec.ts",
+      "line": 65,
+      "titles": [
+        "useEventListener",
+        "test \"enable\" parameter"
+      ],
+      "status": "test",
+      "bodyHash": "e3060cfb8b17ad65",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventListener/__tests__/index.spec.ts",
+      "line": 87,
+      "titles": [
+        "useEventListener",
+        "should support ref target with explicit event generic"
+      ],
+      "status": "test",
+      "bodyHash": "e10eb42058bf37df",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventTarget/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useEventTarget",
+        "should work without initial value"
+      ],
+      "status": "test",
+      "bodyHash": "3883fcf947d02caf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventTarget/__tests__/index.spec.ts",
+      "line": 15,
+      "titles": [
+        "useEventTarget",
+        "should work with initial value"
+      ],
+      "status": "test",
+      "bodyHash": "51cadd58e5eb73bb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventTarget/__tests__/index.spec.ts",
+      "line": 28,
+      "titles": [
+        "useEventTarget",
+        "should work with transformer"
+      ],
+      "status": "test",
+      "bodyHash": "8cf26479407b10b8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useEventTarget/__tests__/index.spec.ts",
+      "line": 42,
+      "titles": [
+        "useEventTarget",
+        "should be able to transform to any type"
+      ],
+      "status": "test",
+      "bodyHash": "8ec7417392ab8f99",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 13,
+      "titles": [
+        "useExternal",
+        "should load a script"
+      ],
+      "status": "test",
+      "bodyHash": "aa515399e1b8df6e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 28,
+      "titles": [
+        "useExternal",
+        "should load a css"
+      ],
+      "status": "test",
+      "bodyHash": "e0f99021d0fa3c00",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 43,
+      "titles": [
+        "useExternal",
+        "status should be unset without path"
+      ],
+      "status": "test",
+      "bodyHash": "10472f7fac7ca3d5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 48,
+      "titles": [
+        "useExternal",
+        "should infer %s resources with a query or fragment"
+      ],
+      "status": "each",
+      "bodyHash": "9f37ca830e55bfbf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 70,
+      "titles": [
+        "useExternal",
+        "should reuse an existing %s resource with a query"
+      ],
+      "status": "each",
+      "bodyHash": "b4c3e787a4840a35",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 84,
+      "titles": [
+        "useExternal",
+        "status should be error when load failed"
+      ],
+      "status": "test",
+      "bodyHash": "cdfb0e974d6bdd03",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 93,
+      "titles": [
+        "useExternal",
+        "should throw error when provide unsupported type"
+      ],
+      "status": "test",
+      "bodyHash": "15d5db190a940aaa",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 99,
+      "titles": [
+        "useExternal",
+        "should not load again when the js exists"
+      ],
+      "status": "test",
+      "bodyHash": "2420f6e5466c1d8d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 112,
+      "titles": [
+        "useExternal",
+        "should not load again when the css exists"
+      ],
+      "status": "test",
+      "bodyHash": "8926cdf88ccc0ebb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 125,
+      "titles": [
+        "useExternal",
+        "should remove when not use"
+      ],
+      "status": "test",
+      "bodyHash": "e652cc59ab3aa33d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 134,
+      "titles": [
+        "useExternal",
+        "should not remove when keepWhenUnused is true"
+      ],
+      "status": "test",
+      "bodyHash": "028a882e18c2f3f4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useExternal/__tests__/index.spec.ts",
+      "line": 147,
+      "titles": [
+        "useExternal",
+        "css preload should work in IE Edge"
+      ],
+      "status": "test",
+      "bodyHash": "f6243ca37be55b12",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFavicon/__tests__/index.spec.tsx",
+      "line": 6,
+      "titles": [
+        "useFavicon",
+        "should set the favicon"
+      ],
+      "status": "test",
+      "bodyHash": "ac27ff35e72934f6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFavicon/__tests__/index.spec.tsx",
+      "line": 12,
+      "titles": [
+        "useFavicon",
+        "should support svg/png/ico/gif"
+      ],
+      "status": "test",
+      "bodyHash": "1de8cc5fa5b9a5dc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFavicon/__tests__/index.spec.tsx",
+      "line": 31,
+      "titles": [
+        "useFavicon",
+        "should infer the image type without the URL suffix %s"
+      ],
+      "status": "each",
+      "bodyHash": "da387d56e155867b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFocusWithin/__tests__/index.spec.tsx",
+      "line": 33,
+      "titles": [
+        "useFocusWithin",
+        "should call onFocus/onBlur"
+      ],
+      "status": "test",
+      "bodyHash": "6a815804504958d4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFocusWithin/__tests__/index.spec.tsx",
+      "line": 43,
+      "titles": [
+        "useFocusWithin",
+        "should call onChange"
+      ],
+      "status": "test",
+      "bodyHash": "4aed35751325ba57",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 65,
+      "titles": [
+        "useFullscreen",
+        "enterFullscreen/exitFullscreen should be work"
+      ],
+      "status": "test",
+      "bodyHash": "59d16350cd647df8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 86,
+      "titles": [
+        "useFullscreen",
+        "toggleFullscreen should be work"
+      ],
+      "status": "test",
+      "bodyHash": "75f46c01717a4b6d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 107,
+      "titles": [
+        "useFullscreen",
+        "onExit/onEnter should be called"
+      ],
+      "status": "test",
+      "bodyHash": "064e6b0f6efbe953",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 133,
+      "titles": [
+        "useFullscreen",
+        "onExit/onEnter should not be called"
+      ],
+      "status": "test",
+      "bodyHash": "253a8fee69f7d4ae",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 166,
+      "titles": [
+        "useFullscreen",
+        "pageFullscreen should be work"
+      ],
+      "status": "test",
+      "bodyHash": "a46d3860a4c13baf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 199,
+      "titles": [
+        "useFullscreen",
+        "enterFullscreen should not work when target is not element"
+      ],
+      "status": "test",
+      "bodyHash": "6ca017793b010343",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 208,
+      "titles": [
+        "useFullscreen",
+        "should remove event listener when unmount"
+      ],
+      "status": "test",
+      "bodyHash": "98bfde43b53b74a2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 215,
+      "titles": [
+        "useFullscreen",
+        "`isFullscreen` should be false when use `document.exitFullscreen`"
+      ],
+      "status": "test",
+      "bodyHash": "8a6bea76197aa21c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFullscreen/__tests__/index.spec.ts",
+      "line": 233,
+      "titles": [
+        "useFullscreen",
+        "mutli element full screen should be correct"
+      ],
+      "status": "test",
+      "bodyHash": "a575aa0dbcbf04e1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFusionTable/__tests__/index.spec.ts",
+      "line": 78,
+      "titles": [
+        "useFusionTable",
+        "should get table & pagination props"
+      ],
+      "status": "test",
+      "bodyHash": "45e3a06ee3d07524",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFusionTable/__tests__/index.spec.ts",
+      "line": 93,
+      "titles": [
+        "useFusionTable",
+        "should get table data when page change"
+      ],
+      "status": "test",
+      "bodyHash": "7f4d2e8437234a0a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFusionTable/__tests__/index.spec.ts",
+      "line": 112,
+      "titles": [
+        "useFusionTable",
+        "search should work when set field instance"
+      ],
+      "status": "test",
+      "bodyHash": "2b3bacf8be28d55c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFusionTable/__tests__/index.spec.ts",
+      "line": 141,
+      "titles": [
+        "useFusionTable",
+        "defaultParams should be work"
+      ],
+      "status": "test",
+      "bodyHash": "1ba0066ed149c7c2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFusionTable/__tests__/index.spec.ts",
+      "line": 155,
+      "titles": [
+        "useFusionTable",
+        "cache should be work"
+      ],
+      "status": "test",
+      "bodyHash": "4a79c6a06d91a9ea",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFusionTable/__tests__/index.spec.ts",
+      "line": 187,
+      "titles": [
+        "useFusionTable",
+        "onSort should be work"
+      ],
+      "status": "test",
+      "bodyHash": "89fd1426adafa151",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useFusionTable/__tests__/index.spec.ts",
+      "line": 196,
+      "titles": [
+        "useFusionTable",
+        "onFilter should be work"
+      ],
+      "status": "test",
+      "bodyHash": "d9249b3859b94ca6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useGetState/__tests__/index.spec.ts",
+      "line": 16,
+      "titles": [
+        "useGetState",
+        "should support initialValue"
+      ],
+      "status": "test",
+      "bodyHash": "1336b109cee24bf5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useGetState/__tests__/index.spec.ts",
+      "line": 21,
+      "titles": [
+        "useGetState",
+        "should support update"
+      ],
+      "status": "test",
+      "bodyHash": "321d57aef76bdd8b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useGetState/__tests__/index.spec.ts",
+      "line": 29,
+      "titles": [
+        "useGetState",
+        "should getState frozen"
+      ],
+      "status": "test",
+      "bodyHash": "52e86ffe769abb65",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "useHistoryTravel",
+        "should keep every value set in the same batch"
+      ],
+      "status": "test",
+      "bodyHash": "8e48e1fc83c3d2be",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 23,
+      "titles": [
+        "useHistoryTravel",
+        "should apply batched navigation in order"
+      ],
+      "status": "test",
+      "bodyHash": "6a07d735ffca7dd7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 44,
+      "titles": [
+        "useHistoryTravel",
+        "should set a value after a batched reset"
+      ],
+      "status": "test",
+      "bodyHash": "3faf10f454b043b2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 58,
+      "titles": [
+        "useHistoryTravel",
+        "should discard the redo history when updating after a batched back"
+      ],
+      "status": "test",
+      "bodyHash": "5d04d50cfa1f3d29",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 74,
+      "titles": [
+        "useHistoryTravel",
+        "should respect max length within a batch"
+      ],
+      "status": "test",
+      "bodyHash": "b98e3daa68b741c1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 88,
+      "titles": [
+        "useHistoryTravel",
+        "should leave the value unchanged when navigation has nowhere to go"
+      ],
+      "status": "test",
+      "bodyHash": "eb28464f80c9654e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 102,
+      "titles": [
+        "useHistoryTravel",
+        "should work without initial value"
+      ],
+      "status": "test",
+      "bodyHash": "30dfa1681f7be7e2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 111,
+      "titles": [
+        "useHistoryTravel",
+        "should work with null and undefined without initial value"
+      ],
+      "status": "test",
+      "bodyHash": "789b69be48568bf9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 131,
+      "titles": [
+        "useHistoryTravel",
+        "should work with initial value"
+      ],
+      "status": "test",
+      "bodyHash": "26b511bcfd349377",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 140,
+      "titles": [
+        "useHistoryTravel",
+        "should work with null and undefined with initial value"
+      ],
+      "status": "test",
+      "bodyHash": "fabe1a9955868cbb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 155,
+      "titles": [
+        "useHistoryTravel",
+        "back and forward should work"
+      ],
+      "status": "test",
+      "bodyHash": "118ef01e98e6846b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 178,
+      "titles": [
+        "useHistoryTravel",
+        "go should work for negative step"
+      ],
+      "status": "test",
+      "bodyHash": "710b0d467368d82a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 199,
+      "titles": [
+        "useHistoryTravel",
+        "go should work for positive step"
+      ],
+      "status": "test",
+      "bodyHash": "59860cfcffe45c3a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 224,
+      "titles": [
+        "useHistoryTravel",
+        "reset should reset state to initial by default"
+      ],
+      "status": "test",
+      "bodyHash": "f8c96c372163e68e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 248,
+      "titles": [
+        "useHistoryTravel",
+        "reset should reset state to new initial if provided"
+      ],
+      "status": "test",
+      "bodyHash": "4aa1150235515ad1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 272,
+      "titles": [
+        "useHistoryTravel",
+        "reset new initial value should work with undefined"
+      ],
+      "status": "test",
+      "bodyHash": "583fda57f9386738",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 296,
+      "titles": [
+        "useHistoryTravel",
+        "should work without max length"
+      ],
+      "status": "test",
+      "bodyHash": "4bb3600d00619a00",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHistoryTravel/__tests__/index.spec.ts",
+      "line": 309,
+      "titles": [
+        "useHistoryTravel",
+        "should work with max length"
+      ],
+      "status": "test",
+      "bodyHash": "2ffbcaca77c12dc4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useHover/__tests__/index.spec.tsx",
+      "line": 6,
+      "titles": [
+        "useHover",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "b81c0008226a79b4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInViewport/__tests__/index.spec.ts",
+      "line": 40,
+      "titles": [
+        "useInViewport",
+        "should work when target is in viewport"
+      ],
+      "status": "test",
+      "bodyHash": "b7c03bd33e07fe79",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInViewport/__tests__/index.spec.ts",
+      "line": 57,
+      "titles": [
+        "useInViewport",
+        "should work when target array is in viewport and has a callback"
+      ],
+      "status": "test",
+      "bodyHash": "7f20fd552e3fee61",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInViewport/__tests__/index.spec.ts",
+      "line": 89,
+      "titles": [
+        "useInViewport",
+        "should not work when target is null"
+      ],
+      "status": "test",
+      "bodyHash": "4890875522c28ab1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInViewport/__tests__/index.spec.ts",
+      "line": 94,
+      "titles": [
+        "useInViewport",
+        "should disconnect when unmount"
+      ],
+      "status": "test",
+      "bodyHash": "7d3543f9a8494441",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 78,
+      "titles": [
+        "useInfiniteScroll",
+        "should auto load"
+      ],
+      "status": "test",
+      "bodyHash": "86c5803f077415aa",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 87,
+      "titles": [
+        "useInfiniteScroll",
+        "loadMore should be work"
+      ],
+      "status": "test",
+      "bodyHash": "6cd871c3c4d8f83a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 101,
+      "titles": [
+        "useInfiniteScroll",
+        "noMore should be true when isNoMore is true"
+      ],
+      "status": "test",
+      "bodyHash": "202d21065c0c16db",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 118,
+      "titles": [
+        "useInfiniteScroll",
+        "should auto load when scroll to bottom"
+      ],
+      "status": "test",
+      "bodyHash": "fcfbe5104602b480",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 162,
+      "titles": [
+        "useInfiniteScroll",
+        "should auto load when scroll to top"
+      ],
+      "status": "test",
+      "bodyHash": "bf18b8600d20c4c8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 226,
+      "titles": [
+        "useInfiniteScroll",
+        "reload should be work"
+      ],
+      "status": "test",
+      "bodyHash": "c02f0916a3ae5391",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 238,
+      "titles": [
+        "useInfiniteScroll",
+        "reload should be triggered when reloadDeps change"
+      ],
+      "status": "test",
+      "bodyHash": "df885df3130bcd26",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 260,
+      "titles": [
+        "useInfiniteScroll",
+        "reload data should be latest"
+      ],
+      "status": "test",
+      "bodyHash": "9b07f5b3299b48c0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 292,
+      "titles": [
+        "useInfiniteScroll",
+        "mutate should be work"
+      ],
+      "status": "test",
+      "bodyHash": "093a40d07b1e4333",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 307,
+      "titles": [
+        "useInfiniteScroll",
+        "cancel should be work"
+      ],
+      "status": "test",
+      "bodyHash": "866ed6f88759dddd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 317,
+      "titles": [
+        "useInfiniteScroll",
+        "cancel should clear loadingMore after %s and allow loading again"
+      ],
+      "status": "each",
+      "bodyHash": "496a7f1e4e70eec6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 362,
+      "titles": [
+        "useInfiniteScroll",
+        "cancelled $outcome should not affect a new request (settleBeforeNew: $settleBeforeNew)"
+      ],
+      "status": "each",
+      "bodyHash": "6949cce7ffe08240",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 420,
+      "titles": [
+        "useInfiniteScroll",
+        "cancel should allow scrolling to load more again"
+      ],
+      "status": "test",
+      "bodyHash": "8d0caca36d93f71a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 465,
+      "titles": [
+        "useInfiniteScroll",
+        "onBefore/onSuccess/onFinally should be called"
+      ],
+      "status": "test",
+      "bodyHash": "1df0c41414871eaa",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 482,
+      "titles": [
+        "useInfiniteScroll",
+        "onError should be called when throw error"
+      ],
+      "status": "test",
+      "bodyHash": "fc48c57502406946",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 496,
+      "titles": [
+        "useInfiniteScroll",
+        "loadMoreAsync should be work"
+      ],
+      "status": "test",
+      "bodyHash": "ac15f0a9b9b17500",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 510,
+      "titles": [
+        "useInfiniteScroll",
+        "reloadAsync should be work"
+      ],
+      "status": "test",
+      "bodyHash": "5c3099cb4f41924a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 526,
+      "titles": [
+        "useInfiniteScroll",
+        "loading should be true when reload after loadMore"
+      ],
+      "status": "test",
+      "bodyHash": "e8a2a9a9c4f5ac75",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 549,
+      "titles": [
+        "useInfiniteScroll",
+        "loading should be true when reloadAsync after loadMore"
+      ],
+      "status": "test",
+      "bodyHash": "ea977a847f502643",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 572,
+      "titles": [
+        "useInfiniteScroll",
+        "list can be null or undefined"
+      ],
+      "status": "test",
+      "bodyHash": "cc80b183799feb52",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 597,
+      "titles": [
+        "useInfiniteScroll",
+        "error result"
+      ],
+      "status": "test",
+      "bodyHash": "dcb6e89308c39e50",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 608,
+      "titles": [
+        "useInfiniteScroll",
+        "reloadAsync should reset data and restart from page=1"
+      ],
+      "status": "test",
+      "bodyHash": "9dfe13d12e6f02ba",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 645,
+      "titles": [
+        "useInfiniteScroll",
+        "service should be called only once when scrolling to bottom multiple times quickly"
+      ],
+      "status": "test",
+      "bodyHash": "122ce199374100c9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 704,
+      "titles": [
+        "useInfiniteScroll",
+        "should auto loadMore after initial load when container is not full, and second request receives the latest finalData"
+      ],
+      "status": "test",
+      "bodyHash": "0911cbbba716c31c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 744,
+      "titles": [
+        "useInfiniteScroll",
+        "mutate should not trigger extra loadMore"
+      ],
+      "status": "test",
+      "bodyHash": "a3d1478446051fca",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 784,
+      "titles": [
+        "useInfiniteScroll",
+        "should not auto loadMore after receiving an empty page"
+      ],
+      "status": "test",
+      "bodyHash": "568167f944b776e8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 819,
+      "titles": [
+        "useInfiniteScroll",
+        "should keep filling the container with separate completion updates: %s"
+      ],
+      "status": "each",
+      "bodyHash": "1ec1fad6c37fd8fc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 865,
+      "titles": [
+        "useInfiniteScroll",
+        "should stop on an empty subsequent page and allow manual loading afterwards"
+      ],
+      "status": "test",
+      "bodyHash": "0c3ca7b1e76b4e2f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 919,
+      "titles": [
+        "useInfiniteScroll",
+        "target resize",
+        "should ignore the initial resize notification after a fast empty first page"
+      ],
+      "status": "test",
+      "bodyHash": "1af87f386451a066",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 941,
+      "titles": [
+        "useInfiniteScroll",
+        "target resize",
+        "should load more when the target becomes larger and the content no longer fills it"
+      ],
+      "status": "test",
+      "bodyHash": "1e271d2602591e81",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 968,
+      "titles": [
+        "useInfiniteScroll",
+        "target resize",
+        "should not load more on resize while a request is in flight"
+      ],
+      "status": "test",
+      "bodyHash": "7869995a9fbb6160",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 997,
+      "titles": [
+        "useInfiniteScroll",
+        "target resize",
+        "should not load more on resize when there is no more data"
+      ],
+      "status": "test",
+      "bodyHash": "c277b411376b213e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 1025,
+      "titles": [
+        "useInfiniteScroll",
+        "target resize",
+        "should not load more on resize before the first page is loaded"
+      ],
+      "status": "test",
+      "bodyHash": "3918149c5a1f8cd3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 1044,
+      "titles": [
+        "useInfiniteScroll",
+        "target resize",
+        "should check viewport resize for document and remove the listener on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "19a07a705d244c79",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 1075,
+      "titles": [
+        "useInfiniteScroll",
+        "target resize",
+        "should disconnect the observer on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "0a6d2190b0e57671",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInterval/__tests__/index.spec.ts",
+      "line": 18,
+      "titles": [
+        "useInterval",
+        "interval should work"
+      ],
+      "status": "test",
+      "bodyHash": "fd4d4ce0413ba4fa",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInterval/__tests__/index.spec.ts",
+      "line": 26,
+      "titles": [
+        "useInterval",
+        "interval should stop"
+      ],
+      "status": "test",
+      "bodyHash": "2ab81ec8408a765e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInterval/__tests__/index.spec.ts",
+      "line": 38,
+      "titles": [
+        "useInterval",
+        "immediate in options should work"
+      ],
+      "status": "test",
+      "bodyHash": "c05761266fe8ecd9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useInterval/__tests__/index.spec.ts",
+      "line": 47,
+      "titles": [
+        "useInterval",
+        "interval should be clear"
+      ],
+      "status": "test",
+      "bodyHash": "b708a3b16b6641b7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useIsomorphicLayoutEffect/__tests__/index.spec.ts",
+      "line": 9,
+      "titles": [
+        "useIsomorphicLayoutEffect",
+        "cheak return value"
+      ],
+      "status": "test",
+      "bodyHash": "55857de5b0fd0988",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 12,
+      "titles": [
+        "useKeyPress ",
+        "test single key"
+      ],
+      "status": "test",
+      "bodyHash": "2afbe95fb61607cb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 19,
+      "titles": [
+        "useKeyPress ",
+        "test standard key aliases"
+      ],
+      "status": "test",
+      "bodyHash": "839a5c155f1b87ea",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 27,
+      "titles": [
+        "useKeyPress ",
+        "test standard vs legacy key aliases"
+      ],
+      "status": "test",
+      "bodyHash": "4938f3dca7dd0b3a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 61,
+      "titles": [
+        "useKeyPress ",
+        "test modifier key"
+      ],
+      "status": "test",
+      "bodyHash": "5e08482a9171ea3a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 68,
+      "titles": [
+        "useKeyPress ",
+        "test combination keys"
+      ],
+      "status": "test",
+      "bodyHash": "f79aa03749d125bb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 81,
+      "titles": [
+        "useKeyPress ",
+        "test combination keys by exact match"
+      ],
+      "status": "test",
+      "bodyHash": "c1381579f4d6d5fe",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 115,
+      "titles": [
+        "useKeyPress ",
+        "test multiple keys"
+      ],
+      "status": "test",
+      "bodyHash": "602d0b6ab17d8dd5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 123,
+      "titles": [
+        "useKeyPress ",
+        "meta key should be work in keyup event"
+      ],
+      "status": "test",
+      "bodyHash": "4322f00b4bbb8560",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 134,
+      "titles": [
+        "useKeyPress ",
+        "shift key should work in keyup event with exactMatch"
+      ],
+      "status": "test",
+      "bodyHash": "8841379a2291650a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 146,
+      "titles": [
+        "useKeyPress ",
+        "ctrl key should work in keyup event with exactMatch"
+      ],
+      "status": "test",
+      "bodyHash": "423c9393f0164133",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 158,
+      "titles": [
+        "useKeyPress ",
+        "alt key should work in keyup event with exactMatch"
+      ],
+      "status": "test",
+      "bodyHash": "0ad69029a95ae602",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 170,
+      "titles": [
+        "useKeyPress ",
+        "%s should work in keyup event"
+      ],
+      "status": "each",
+      "bodyHash": "0a65611aaf671a50",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 187,
+      "titles": [
+        "useKeyPress ",
+        "modifier key keyup should respect other held modifiers with exactMatch"
+      ],
+      "status": "test",
+      "bodyHash": "15aa34eace42df88",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 204,
+      "titles": [
+        "useKeyPress ",
+        "test `keyFilter` function parameter"
+      ],
+      "status": "test",
+      "bodyHash": "6a0881eba8cd8c43",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useKeyPress/__tests__/index.spec.tsx",
+      "line": 226,
+      "titles": [
+        "useKeyPress ",
+        "test key in `eventHandler` parameter"
+      ],
+      "status": "test",
+      "bodyHash": "7ddcb8d2ebe863a6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLatest/__tests__/index.spec.ts",
+      "line": 8,
+      "titles": [
+        "useLatest",
+        "useLatest with basic variable should work"
+      ],
+      "status": "test",
+      "bodyHash": "b21e03c8964059fb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLatest/__tests__/index.spec.ts",
+      "line": 21,
+      "titles": [
+        "useLatest",
+        "useLatest with reference variable should work"
+      ],
+      "status": "test",
+      "bodyHash": "e15c5227b06b9ac0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 19,
+      "titles": [
+        "useLocalStorageState",
+        "getKey should work"
+      ],
+      "status": "test",
+      "bodyHash": "a224c59dec444e31",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 36,
+      "titles": [
+        "useLocalStorageState",
+        "should support object"
+      ],
+      "status": "test",
+      "bodyHash": "bf903dae1d8ea622",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 59,
+      "titles": [
+        "useLocalStorageState",
+        "should support number"
+      ],
+      "status": "test",
+      "bodyHash": "122524ebd7a0f3b1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 76,
+      "titles": [
+        "useLocalStorageState",
+        "should support boolean"
+      ],
+      "status": "test",
+      "bodyHash": "186f64dfecdce767",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 93,
+      "titles": [
+        "useLocalStorageState",
+        "should support null"
+      ],
+      "status": "test",
+      "bodyHash": "85d4c42b17d85687",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 105,
+      "titles": [
+        "useLocalStorageState",
+        "should support function updater"
+      ],
+      "status": "test",
+      "bodyHash": "f8781385657e5c49",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 115,
+      "titles": [
+        "useLocalStorageState",
+        "should sync state when changes"
+      ],
+      "status": "test",
+      "bodyHash": "abf48d8d78957882",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLocalStorageState/__tests__/index.spec.ts",
+      "line": 134,
+      "titles": [
+        "useLocalStorageState",
+        "should not rerender when setting the same reference"
+      ],
+      "status": "test",
+      "bodyHash": "ff81b799ff3e266c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLockFn/__tests__/index.spec.ts",
+      "line": 28,
+      "titles": [
+        "useLockFn",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "874fb8142997dc94",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLockFn/__tests__/index.spec.ts",
+      "line": 45,
+      "titles": [
+        "useLockFn",
+        "should same"
+      ],
+      "status": "test",
+      "bodyHash": "e13843a7f125a541",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLongPress/__tests__/index.spec.ts",
+      "line": 48,
+      "titles": [
+        "useLongPress",
+        "uses pointer events when available"
+      ],
+      "status": "test",
+      "bodyHash": "2fb74f09ff858e69",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLongPress/__tests__/index.spec.ts",
+      "line": 71,
+      "titles": [
+        "useLongPress",
+        "ignores events from a different pointer"
+      ],
+      "status": "test",
+      "bodyHash": "e8a9736a647d5b51",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLongPress/__tests__/index.spec.ts",
+      "line": 91,
+      "titles": [
+        "useLongPress",
+        "longPress callback correct"
+      ],
+      "status": "test",
+      "bodyHash": "22d5c345e8311415",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLongPress/__tests__/index.spec.ts",
+      "line": 105,
+      "titles": [
+        "useLongPress",
+        "click callback correct"
+      ],
+      "status": "test",
+      "bodyHash": "1e3c09dac38108bc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLongPress/__tests__/index.spec.ts",
+      "line": 120,
+      "titles": [
+        "useLongPress",
+        "longPress and click callback correct"
+      ],
+      "status": "test",
+      "bodyHash": "b3b3bc86b0682402",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLongPress/__tests__/index.spec.ts",
+      "line": 136,
+      "titles": [
+        "useLongPress",
+        "onLongPress should not be called when over the threshold"
+      ],
+      "status": "test",
+      "bodyHash": "a9d73c9b946380ae",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useLongPress/__tests__/index.spec.ts",
+      "line": 153,
+      "titles": [
+        "useLongPress",
+        "should not work when target don't support addEventListener method"
+      ],
+      "status": "test",
+      "bodyHash": "b9d2a6f4f7956976",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 8,
+      "titles": [
+        "useMap",
+        "should init map and utils"
+      ],
+      "status": "test",
+      "bodyHash": "9a2cf3eb64f8a94c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 28,
+      "titles": [
+        "useMap",
+        "should init empty map if not initial object provided"
+      ],
+      "status": "test",
+      "bodyHash": "507a58c195b983bb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 36,
+      "titles": [
+        "useMap",
+        "should get corresponding value for initial provided key"
+      ],
+      "status": "test",
+      "bodyHash": "d0b8424a518fddb8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 51,
+      "titles": [
+        "useMap",
+        "should get corresponding value for existing provided key"
+      ],
+      "status": "test",
+      "bodyHash": "7ab427ff43d70e93",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 69,
+      "titles": [
+        "useMap",
+        "should get undefined for non-existing provided key"
+      ],
+      "status": "test",
+      "bodyHash": "2c1584a53bf274ee",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 84,
+      "titles": [
+        "useMap",
+        "should set new key-value pair"
+      ],
+      "status": "test",
+      "bodyHash": "fdb140c44a7ea524",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 102,
+      "titles": [
+        "useMap",
+        "should override current value if setting existing key"
+      ],
+      "status": "test",
+      "bodyHash": "fe98eaae0c453690",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 119,
+      "titles": [
+        "useMap",
+        "should set new map"
+      ],
+      "status": "test",
+      "bodyHash": "b0be951614118285",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 145,
+      "titles": [
+        "useMap",
+        "remove should be work"
+      ],
+      "status": "test",
+      "bodyHash": "3b4cba491ef9b3c9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMap/__tests__/index.spec.ts",
+      "line": 173,
+      "titles": [
+        "useMap",
+        "reset should be work"
+      ],
+      "status": "test",
+      "bodyHash": "fe8b42923d1fdf78",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMemoizedFn/__tests__/index.spec.ts",
+      "line": 21,
+      "titles": [
+        "useMemoizedFn",
+        "useMemoizedFn should work"
+      ],
+      "status": "test",
+      "bodyHash": "27a987ea24be8136",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMount/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useMount",
+        "test mount"
+      ],
+      "status": "test",
+      "bodyHash": "090e3c239b55eeaf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMount/__tests__/index.spec.ts",
+      "line": 25,
+      "titles": [
+        "useMount",
+        "test mount with async function"
+      ],
+      "status": "test",
+      "bodyHash": "5873ebd11e4a5e66",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMount/__tests__/index.spec.ts",
+      "line": 35,
+      "titles": [
+        "useMount",
+        "test mount with async function that returns cleanup"
+      ],
+      "status": "test",
+      "bodyHash": "62b8ad9f5c6a571f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMouse/__tests__/index.spec.ts",
+      "line": 17,
+      "titles": [
+        "useMouse",
+        "on mouseMove"
+      ],
+      "status": "test",
+      "bodyHash": "7f3783b84e20a840",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMouse/__tests__/index.spec.ts",
+      "line": 31,
+      "titles": [
+        "useMouse",
+        "should be work with target"
+      ],
+      "status": "test",
+      "bodyHash": "80714b6aee02f215",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMutationObserver/__tests__/index.spec.ts",
+      "line": 19,
+      "titles": [
+        "useMutationObserver",
+        "should callback work when target style be changed"
+      ],
+      "status": "test",
+      "bodyHash": "6f41681ac3c7ce21",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMutationObserver/__tests__/index.spec.ts",
+      "line": 27,
+      "titles": [
+        "useMutationObserver",
+        "should callback work when target node tree be changed"
+      ],
+      "status": "test",
+      "bodyHash": "e9af7d1607e3a072",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMutationObserver/__tests__/index.spec.ts",
+      "line": 36,
+      "titles": [
+        "useMutationObserver",
+        "should not work when target is null"
+      ],
+      "status": "test",
+      "bodyHash": "2d896733ca9d6012",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useMutationObserver/__tests__/index.spec.ts",
+      "line": 44,
+      "titles": [
+        "useMutationObserver",
+        "should use the latest callback without replacing the observer"
+      ],
+      "status": "test",
+      "bodyHash": "7d7b49af150e3748",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useNetwork/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useNetwork",
+        "toggle network state"
+      ],
+      "status": "test",
+      "bodyHash": "96ad717d2b1315cb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePagination/__tests__/index.spec.ts",
+      "line": 30,
+      "titles": [
+        "usePagination",
+        "should fetch after first render"
+      ],
+      "status": "test",
+      "bodyHash": "1e4bae1d3a168c97",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePagination/__tests__/index.spec.ts",
+      "line": 46,
+      "titles": [
+        "usePagination",
+        "should action work"
+      ],
+      "status": "test",
+      "bodyHash": "431519fdcbddccf8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePagination/__tests__/index.spec.ts",
+      "line": 93,
+      "titles": [
+        "usePagination",
+        "should refreshDeps work"
+      ],
+      "status": "test",
+      "bodyHash": "5348165d564da6dc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePagination/__tests__/index.spec.ts",
+      "line": 125,
+      "titles": [
+        "usePagination",
+        "should default params work"
+      ],
+      "status": "test",
+      "bodyHash": "e7a9f5bc2d5dbe07",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePrevious/__tests__/index.spec.ts",
+      "line": 16,
+      "titles": [
+        "usePrevious",
+        "should return undefined on init"
+      ],
+      "status": "test",
+      "bodyHash": "eec97d095d193733",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePrevious/__tests__/index.spec.ts",
+      "line": 20,
+      "titles": [
+        "usePrevious",
+        "should update previous value only after render with different value"
+      ],
+      "status": "test",
+      "bodyHash": "b7b595e2ae48e52b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePrevious/__tests__/index.spec.ts",
+      "line": 40,
+      "titles": [
+        "usePrevious",
+        "should not update previous value if current value is the same"
+      ],
+      "status": "test",
+      "bodyHash": "0b2d42dcb87b03a8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePrevious/__tests__/index.spec.ts",
+      "line": 49,
+      "titles": [
+        "usePrevious",
+        "should work fine with `undefined` values"
+      ],
+      "status": "test",
+      "bodyHash": "f759129057c6f37d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/usePrevious/__tests__/index.spec.ts",
+      "line": 66,
+      "titles": [
+        "usePrevious",
+        "should receive a predicate as a second parameter that will compare prev and current"
+      ],
+      "status": "test",
+      "bodyHash": "9416e3d25c331bb0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafInterval/__tests__/index.spec.ts",
+      "line": 23,
+      "titles": [
+        "useRafInterval",
+        "interval should work"
+      ],
+      "status": "test",
+      "bodyHash": "9db7f09e2ecb379f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafInterval/__tests__/index.spec.ts",
+      "line": 31,
+      "titles": [
+        "useRafInterval",
+        "delay is undefined should stop"
+      ],
+      "status": "test",
+      "bodyHash": "574319624c1b1598",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafInterval/__tests__/index.spec.ts",
+      "line": 40,
+      "titles": [
+        "useRafInterval",
+        "immediate in options should work"
+      ],
+      "status": "test",
+      "bodyHash": "7883899ecccf9006",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafInterval/__tests__/index.spec.ts",
+      "line": 49,
+      "titles": [
+        "useRafInterval",
+        "interval should be clear"
+      ],
+      "status": "test",
+      "bodyHash": "4e1c9a783e5c30bb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafInterval/__tests__/index.spec.ts",
+      "line": 61,
+      "titles": [
+        "useRafInterval",
+        "execute clear in the callback and interval should be clear"
+      ],
+      "status": "test",
+      "bodyHash": "d7b66a8900a7f85f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafInterval/__tests__/node.spec.ts",
+      "line": 22,
+      "titles": [
+        "useRafInterval",
+        "should downgrade to setInterval when requstAnimationFrame is undefined"
+      ],
+      "status": "test",
+      "bodyHash": "a39e44c68571e078",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafState/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "useRafState",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "17fe9218075c14a4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafTimeout/__tests__/index.spec.ts",
+      "line": 22,
+      "titles": [
+        "useRafTimeout",
+        "timeout should work"
+      ],
+      "status": "test",
+      "bodyHash": "0465f48c4d39f81b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafTimeout/__tests__/index.spec.ts",
+      "line": 30,
+      "titles": [
+        "useRafTimeout",
+        "timeout should stop when delay is undefined"
+      ],
+      "status": "test",
+      "bodyHash": "574319624c1b1598",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafTimeout/__tests__/index.spec.ts",
+      "line": 39,
+      "titles": [
+        "useRafTimeout",
+        "timeout should be clear"
+      ],
+      "status": "test",
+      "bodyHash": "b7ec810f723bab44",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRafTimeout/__tests__/node.spec.ts",
+      "line": 20,
+      "titles": [
+        "useRafTimeout",
+        "should downgrade to setTimeout when requstAnimationFrame is undefined"
+      ],
+      "status": "test",
+      "bodyHash": "15d181750b138d23",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 84,
+      "titles": [
+        "test useReactive feature",
+        "test count"
+      ],
+      "status": "test",
+      "bodyHash": "d0508c4adcdd0dc1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 117,
+      "titles": [
+        "test useReactive feature",
+        "test array"
+      ],
+      "status": "test",
+      "bodyHash": "328c17c0d8d448ed",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 142,
+      "titles": [
+        "test useReactive feature",
+        "test special objects"
+      ],
+      "status": "test",
+      "bodyHash": "4580528ebbad38b0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 198,
+      "titles": [
+        "test useReactive feature",
+        "test JSX element"
+      ],
+      "status": "test",
+      "bodyHash": "fd287c1af1e988be",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 213,
+      "titles": [
+        "test useReactive feature",
+        "test read-only and non-configurable data property"
+      ],
+      "status": "test",
+      "bodyHash": "62c842685603253a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 228,
+      "titles": [
+        "test useReactive feature",
+        "test input1"
+      ],
+      "status": "test",
+      "bodyHash": "b6a1ba16fd80d9b6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 244,
+      "titles": [
+        "test useReactive feature",
+        "delete object property"
+      ],
+      "status": "test",
+      "bodyHash": "af477cbc2f7e719d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 257,
+      "titles": [
+        "test useReactive feature",
+        "access from self to prototype chain"
+      ],
+      "status": "test",
+      "bodyHash": "36f6e955f2607bc6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 24,
+      "titles": [
+        "useRequest",
+        "useRequest should auto run"
+      ],
+      "status": "test",
+      "bodyHash": "e9fbd02f992d4fe8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 104,
+      "titles": [
+        "useRequest",
+        "useRequest should be manually triggered"
+      ],
+      "status": "test",
+      "bodyHash": "5e9e17b77bc03e6c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 134,
+      "titles": [
+        "useRequest",
+        "useRequest runAsync should work"
+      ],
+      "status": "test",
+      "bodyHash": "174f265bf9964a5c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 180,
+      "titles": [
+        "useRequest",
+        "useRequest mutate should work"
+      ],
+      "status": "test",
+      "bodyHash": "7939ee0ceeb33be4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 196,
+      "titles": [
+        "useRequest",
+        "runAsync should resolve immediately when ready=false"
+      ],
+      "status": "test",
+      "bodyHash": "ddf1f5ac22d495e8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 253,
+      "titles": [
+        "useRequest",
+        "runAsync should reject with a CancelledError when cancel is called"
+      ],
+      "status": "test",
+      "bodyHash": "a6379026b1066dd1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 286,
+      "titles": [
+        "useRequest",
+        "isCancelledError should recognize only a true cancellation marker"
+      ],
+      "status": "test",
+      "bodyHash": "8c1a0d2bb221634a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 293,
+      "titles": [
+        "useRequest",
+        "runAsync should reject the superseded call that settles first"
+      ],
+      "status": "test",
+      "bodyHash": "c9362eb8f0e48e54",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 326,
+      "titles": [
+        "useRequest",
+        "runAsync should reject the superseded call that settles last"
+      ],
+      "status": "test",
+      "bodyHash": "beadb12e4137d6f3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 358,
+      "titles": [
+        "useRequest",
+        "runAsync should report a superseded rejection as cancelled, not as the service error"
+      ],
+      "status": "test",
+      "bodyHash": "a4fc1159bfbe096a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 385,
+      "titles": [
+        "useRequest",
+        "run should stay silent when the request is cancelled"
+      ],
+      "status": "test",
+      "bodyHash": "5a4a0572ffe70078",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 402,
+      "titles": [
+        "useRequest",
+        "useRequest defaultParams should work"
+      ],
+      "status": "test",
+      "bodyHash": "020183fc8526da94",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/index.spec.ts",
+      "line": 419,
+      "titles": [
+        "useRequest",
+        "should infer default parameter types from service"
+      ],
+      "status": "test",
+      "bodyHash": "824f43544ad03a45",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 16,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin ready should work"
+      ],
+      "status": "test",
+      "bodyHash": "9ab51a97cf170f48",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 47,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin manual=false ready=true work fine"
+      ],
+      "status": "test",
+      "bodyHash": "baab62baab1c343f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 76,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin manual=false ready=false work fine"
+      ],
+      "status": "test",
+      "bodyHash": "4c54fd5915ce1666",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 101,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin manual=false ready&defaultParams work fine"
+      ],
+      "status": "test",
+      "bodyHash": "318ffca534b19d1c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 140,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin manual=true ready work fine"
+      ],
+      "status": "test",
+      "bodyHash": "b3586fb758577081",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 169,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin manual=false refreshDeps should work"
+      ],
+      "status": "test",
+      "bodyHash": "9ab51a97cf170f48",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 200,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin manual=true refreshDeps should work"
+      ],
+      "status": "test",
+      "bodyHash": "bab66a0ea3b1364c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 218,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin refreshDepsAction should work"
+      ],
+      "status": "test",
+      "bodyHash": "fb81c7866d0500d7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useAutoRunPlugin.spec.ts",
+      "line": 261,
+      "titles": [
+        "useAutoRunPlugin",
+        "useAutoRunPlugin ready & refreshDeps change same time work fine"
+      ],
+      "status": "test",
+      "bodyHash": "74487f227dfc8549",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 26,
+      "titles": [
+        "useCachePlugin",
+        "useRequest cacheKey should work"
+      ],
+      "status": "test",
+      "bodyHash": "08eeb0913488447d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 44,
+      "titles": [
+        "useCachePlugin",
+        "useRequest staleTime should work"
+      ],
+      "status": "test",
+      "bodyHash": "d69326ced0b586cf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 75,
+      "titles": [
+        "useCachePlugin",
+        "useRequest cacheTime should work"
+      ],
+      "status": "test",
+      "bodyHash": "c2b07872ec6ddaad",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 107,
+      "titles": [
+        "useCachePlugin",
+        "clearCache should work"
+      ],
+      "status": "test",
+      "bodyHash": "a995d410b3b513c4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 118,
+      "titles": [
+        "useCachePlugin",
+        "clearCache/setCache should work"
+      ],
+      "status": "test",
+      "bodyHash": "6e3c2b6e29f73582",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 148,
+      "titles": [
+        "useCachePlugin",
+        "setCache/getCache should work"
+      ],
+      "status": "test",
+      "bodyHash": "c8412aa455293484",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 171,
+      "titles": [
+        "useCachePlugin",
+        "cache should work when change data immediately"
+      ],
+      "status": "test",
+      "bodyHash": "9e647c52654682f0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useCachePlugin.spec.tsx",
+      "line": 187,
+      "titles": [
+        "useCachePlugin",
+        "error should reset with activeKey"
+      ],
+      "status": "test",
+      "bodyHash": "0d36bfd3560b494c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useDebouncePlugin.spec.ts",
+      "line": 14,
+      "titles": [
+        "useDebouncePlugin",
+        "useDebouncePlugin should work"
+      ],
+      "status": "test",
+      "bodyHash": "82cea676825f1485",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useDebouncePlugin.spec.ts",
+      "line": 77,
+      "titles": [
+        "useDebouncePlugin",
+        "runAsync should reject a queued call when cancel is called"
+      ],
+      "status": "test",
+      "bodyHash": "68717650eb281ffe",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useDebouncePlugin.spec.ts",
+      "line": 102,
+      "titles": [
+        "useDebouncePlugin",
+        "runAsync should reject a queued call when it is superseded"
+      ],
+      "status": "test",
+      "bodyHash": "b8967b2bb29a6881",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useDebouncePlugin.spec.ts",
+      "line": 130,
+      "titles": [
+        "useDebouncePlugin",
+        "runAsync should reject a queued call when ready becomes false"
+      ],
+      "status": "test",
+      "bodyHash": "c39ddfa20636735e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useDebouncePlugin.spec.ts",
+      "line": 161,
+      "titles": [
+        "useDebouncePlugin",
+        "useDebouncePlugin should bypass debounce when ready is false"
+      ],
+      "status": "test",
+      "bodyHash": "89368bea4f65b656",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useDebouncePlugin.spec.ts",
+      "line": 207,
+      "titles": [
+        "useDebouncePlugin",
+        "runAsync should reject a call suppressed when trailing is false"
+      ],
+      "status": "test",
+      "bodyHash": "fd1c2d9987a0b3a9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useLoadingDelayPlugin.spec.ts",
+      "line": 20,
+      "titles": [
+        "useLoadingDelayPlugin",
+        "useLoadingDelayPlugin should work"
+      ],
+      "status": "test",
+      "bodyHash": "d5d3178057a6d7f9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useLoadingDelayPlugin.spec.ts",
+      "line": 51,
+      "titles": [
+        "useLoadingDelayPlugin",
+        "useLoadingDelayPlugin should no update loading when ready is false"
+      ],
+      "status": "test",
+      "bodyHash": "6c574623e59e4779",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useLoadingDelayPlugin.spec.ts",
+      "line": 67,
+      "titles": [
+        "useLoadingDelayPlugin",
+        "useLoadingDelayPlugin should update loading when ready is undefined"
+      ],
+      "status": "test",
+      "bodyHash": "9ac75411f747eaef",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/usePollingPlugin.spec.ts",
+      "line": 16,
+      "titles": [
+        "usePollingPlugin",
+        "usePollingPlugin pollingInterval=100 pollingWhenHidden=true  should work"
+      ],
+      "status": "test",
+      "bodyHash": "2402c9b117b21188",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/usePollingPlugin.spec.ts",
+      "line": 79,
+      "titles": [
+        "usePollingPlugin",
+        "usePollingPlugin pollingErrorRetryCount=3 should work"
+      ],
+      "status": "test",
+      "bodyHash": "23322fa80007d7f6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useRefreshOnWindowFocusPlugin.spec.ts",
+      "line": 18,
+      "titles": [
+        "useRefreshOnWindowFocusPlugin",
+        "useRefreshOnWindowFocusPlugin should work"
+      ],
+      "status": "test",
+      "bodyHash": "850458cba2138029",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useRefreshOnWindowFocusPlugin.spec.ts",
+      "line": 46,
+      "titles": [
+        "useRefreshOnWindowFocusPlugin",
+        "fix: multiple unsubscriptions should not delete the last subscription listener "
+      ],
+      "status": "test",
+      "bodyHash": "cceac72bf0f29e18",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useRetryPlugin.spec.ts",
+      "line": 17,
+      "titles": [
+        "useRetryPlugin",
+        "useRetryPlugin should work"
+      ],
+      "status": "test",
+      "bodyHash": "20b23f9691e42c76",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useThrottlePlugin.spec.ts",
+      "line": 15,
+      "titles": [
+        "useThrottlePlugin",
+        "useThrottlePlugin should work"
+      ],
+      "status": "test",
+      "bodyHash": "0c73f92096c7c423",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useThrottlePlugin.spec.ts",
+      "line": 45,
+      "titles": [
+        "useThrottlePlugin",
+        "runAsync should respect leading and trailing options without rerender"
+      ],
+      "status": "test",
+      "bodyHash": "8d6a6ae0f1d2d0d4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useThrottlePlugin.spec.ts",
+      "line": 70,
+      "titles": [
+        "useThrottlePlugin",
+        "runAsync should preserve a trailing call with the latest params"
+      ],
+      "status": "test",
+      "bodyHash": "29245f8ad833d6e8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useThrottlePlugin.spec.ts",
+      "line": 98,
+      "titles": [
+        "useThrottlePlugin",
+        "runAsync should reject a queued call when cancel is called"
+      ],
+      "status": "test",
+      "bodyHash": "de00591500c95b4d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useThrottlePlugin.spec.ts",
+      "line": 123,
+      "titles": [
+        "useThrottlePlugin",
+        "runAsync should reject a queued call when it is superseded"
+      ],
+      "status": "test",
+      "bodyHash": "80a179175cf420e5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useRequest/__tests__/useThrottlePlugin.spec.ts",
+      "line": 151,
+      "titles": [
+        "useThrottlePlugin",
+        "runAsync should reject a call suppressed when trailing is false"
+      ],
+      "status": "test",
+      "bodyHash": "db6e958f12000c5f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 17,
+      "titles": [
+        "useResetState",
+        "should support initialValue"
+      ],
+      "status": "test",
+      "bodyHash": "23b67d47c484f59e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 24,
+      "titles": [
+        "useResetState",
+        "should support functional initialValue"
+      ],
+      "status": "test",
+      "bodyHash": "7f267517726013ba",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 31,
+      "titles": [
+        "useResetState",
+        "should preserve function values when initializing and resetting"
+      ],
+      "status": "test",
+      "bodyHash": "03199f57ce482946",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 52,
+      "titles": [
+        "useResetState",
+        "should reset state"
+      ],
+      "status": "test",
+      "bodyHash": "f577cb66da894222",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 72,
+      "titles": [
+        "useResetState",
+        "should support function update"
+      ],
+      "status": "test",
+      "bodyHash": "8711e798adf37883",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 82,
+      "titles": [
+        "useResetState",
+        "should keep random initial state"
+      ],
+      "status": "test",
+      "bodyHash": "e9dc471393e2565f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 99,
+      "titles": [
+        "useResetState",
+        "should support random functional initialValue"
+      ],
+      "status": "test",
+      "bodyHash": "935cc171b20c71e4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useResponsive/__tests__/index.spec.ts",
+      "line": 16,
+      "titles": [
+        "useResponsive",
+        "should response to window width changes"
+      ],
+      "status": "test",
+      "bodyHash": "754bd32e16587d19",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSafeState/__tests__/index.spec.ts",
+      "line": 15,
+      "titles": [
+        "useSetState",
+        "should support initialValue"
+      ],
+      "status": "test",
+      "bodyHash": "23b67d47c484f59e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSafeState/__tests__/index.spec.ts",
+      "line": 22,
+      "titles": [
+        "useSetState",
+        "should support update"
+      ],
+      "status": "test",
+      "bodyHash": "6b3b718bb2ed53fc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSafeState/__tests__/index.spec.ts",
+      "line": 30,
+      "titles": [
+        "useSetState",
+        "should not support update when unmount"
+      ],
+      "status": "test",
+      "bodyHash": "3296c0e76891301e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useScroll/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useScroll",
+        "document body"
+      ],
+      "status": "test",
+      "bodyHash": "d89c123a5de47297",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 30,
+      "titles": [
+        "useSelections",
+        "should rebuild the selection when the key property changes"
+      ],
+      "status": "test",
+      "bodyHash": "797d9bbadc1230e7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 53,
+      "titles": [
+        "useSelections",
+        "should use the latest key function to deselect an item"
+      ],
+      "status": "test",
+      "bodyHash": "6f822c807bb32bfe",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 71,
+      "titles": [
+        "useSelections",
+        "defaultSelected should work correct"
+      ],
+      "status": "test",
+      "bodyHash": "9bd5ee24e7d064d0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 85,
+      "titles": [
+        "useSelections",
+        "select and unSelect should work correct"
+      ],
+      "status": "test",
+      "bodyHash": "3ba4e5c95e86f6d0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 111,
+      "titles": [
+        "useSelections",
+        "toggle should work correct"
+      ],
+      "status": "test",
+      "bodyHash": "1fa271dc6c308925",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 134,
+      "titles": [
+        "useSelections",
+        "selectAll and unSelectAll should work correct"
+      ],
+      "status": "test",
+      "bodyHash": "743ca16be04052e2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 160,
+      "titles": [
+        "useSelections",
+        "toggleAll should work correct"
+      ],
+      "status": "test",
+      "bodyHash": "45d597210e73bb7c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 188,
+      "titles": [
+        "useSelections",
+        "setSelected should work correct"
+      ],
+      "status": "test",
+      "bodyHash": "99a8b247d5b9aac1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 233,
+      "titles": [
+        "useSelections",
+        "legacy parameter should work in <4.0"
+      ],
+      "status": "test",
+      "bodyHash": "d0e2246797828ec7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSelections/__tests__/index.spec.ts",
+      "line": 240,
+      "titles": [
+        "useSelections",
+        "clearAll should work correct"
+      ],
+      "status": "test",
+      "bodyHash": "c0feba634c48df54",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSessionStorageState/__tests__/index.spec.ts",
+      "line": 15,
+      "titles": [
+        "useSessionStorageState",
+        "should support object"
+      ],
+      "status": "test",
+      "bodyHash": "bf903dae1d8ea622",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSessionStorageState/__tests__/index.spec.ts",
+      "line": 38,
+      "titles": [
+        "useSessionStorageState",
+        "should support function updater"
+      ],
+      "status": "test",
+      "bodyHash": "f8781385657e5c49",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 8,
+      "titles": [
+        "useSet",
+        "should init set and utils"
+      ],
+      "status": "test",
+      "bodyHash": "42cc994aa73e715a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 20,
+      "titles": [
+        "useSet",
+        "should init empty set if no initial set provided"
+      ],
+      "status": "test",
+      "bodyHash": "993aa618fe254f88",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 28,
+      "titles": [
+        "useSet",
+        "should have an initially provided key"
+      ],
+      "status": "test",
+      "bodyHash": "9d76603ce40b3017",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 40,
+      "titles": [
+        "useSet",
+        "should have an added key"
+      ],
+      "status": "test",
+      "bodyHash": "1dfc1da4507fdc46",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 55,
+      "titles": [
+        "useSet",
+        "should get false for non-existing key"
+      ],
+      "status": "test",
+      "bodyHash": "2eea3f51ed9a870e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 67,
+      "titles": [
+        "useSet",
+        "should add a new key"
+      ],
+      "status": "test",
+      "bodyHash": "dbb3fc501e57a803",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 78,
+      "titles": [
+        "useSet",
+        "should work if setting existing key"
+      ],
+      "status": "test",
+      "bodyHash": "f8d3f97e205cd32d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 89,
+      "titles": [
+        "useSet",
+        "should remove existing key"
+      ],
+      "status": "test",
+      "bodyHash": "c12280268238b48b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 100,
+      "titles": [
+        "useSet",
+        "should do nothing if removing non-existing key"
+      ],
+      "status": "test",
+      "bodyHash": "eb2ecdc3b3206437",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 111,
+      "titles": [
+        "useSet",
+        "should reset to initial set provided"
+      ],
+      "status": "test",
+      "bodyHash": "030e35e625c54acd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSet/__tests__/index.spec.ts",
+      "line": 128,
+      "titles": [
+        "useSet",
+        "should memoized its utils methods"
+      ],
+      "status": "test",
+      "bodyHash": "1e64c7eba675f219",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSetState/__tests__/index.spec.ts",
+      "line": 15,
+      "titles": [
+        "useSetState",
+        "should support initialValue"
+      ],
+      "status": "test",
+      "bodyHash": "23b67d47c484f59e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSetState/__tests__/index.spec.ts",
+      "line": 22,
+      "titles": [
+        "useSetState",
+        "should support object"
+      ],
+      "status": "test",
+      "bodyHash": "a4857472118cfcb0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSetState/__tests__/index.spec.ts",
+      "line": 32,
+      "titles": [
+        "useSetState",
+        "should support function update"
+      ],
+      "status": "test",
+      "bodyHash": "8711e798adf37883",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSetState/__tests__/index.spec.ts",
+      "line": 42,
+      "titles": [
+        "useSetState",
+        "should support empty initial state"
+      ],
+      "status": "test",
+      "bodyHash": "83db6721c9a0c7a9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSetState/__tests__/index.spec.ts",
+      "line": 60,
+      "titles": [
+        "useSetState",
+        "should expose empty initial state as partial"
+      ],
+      "status": "test",
+      "bodyHash": "bbef89e96e57575a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSize/__tests__/index.spec.tsx",
+      "line": 32,
+      "titles": [
+        "useSize",
+        "should work when target is a mounted DOM"
+      ],
+      "status": "test",
+      "bodyHash": "90c97817e72add9c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSize/__tests__/index.spec.tsx",
+      "line": 37,
+      "titles": [
+        "useSize",
+        "should work when target is a `MutableRefObject`"
+      ],
+      "status": "test",
+      "bodyHash": "e4d5d2e80224a1cc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSize/__tests__/index.spec.tsx",
+      "line": 66,
+      "titles": [
+        "useSize",
+        "should not work when target is null"
+      ],
+      "status": "test",
+      "bodyHash": "bdfecde28780af30",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useSize/__tests__/index.spec.tsx",
+      "line": 72,
+      "titles": [
+        "useSize",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "a386e309958a0e76",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTextSelection/__tests__/index.spec.ts",
+      "line": 62,
+      "titles": [
+        "useTextSelection",
+        "on textSelection"
+      ],
+      "status": "test",
+      "bodyHash": "bbdbc637a338dabe",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTextSelection/__tests__/index.spec.ts",
+      "line": 85,
+      "titles": [
+        "useTextSelection",
+        "keep/cancel the selected text range"
+      ],
+      "status": "test",
+      "bodyHash": "ede9b19a783b790d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 32,
+      "titles": [
+        "useTheme",
+        "themeMode init"
+      ],
+      "status": "test",
+      "bodyHash": "ca8ab443b031cf1d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 37,
+      "titles": [
+        "useTheme",
+        "reads the stored %s mode"
+      ],
+      "status": "each",
+      "bodyHash": "644898f4c2af1ee7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 44,
+      "titles": [
+        "useTheme",
+        "falls back to system when no mode is stored"
+      ],
+      "status": "test",
+      "bodyHash": "eeac2e839c18e482",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 50,
+      "titles": [
+        "useTheme",
+        "persists mode changes and keeps the setter stable across key changes"
+      ],
+      "status": "test",
+      "bodyHash": "5ac7c47a4f8f2fce",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 70,
+      "titles": [
+        "useTheme",
+        "does not access storage for key %s"
+      ],
+      "status": "each",
+      "bodyHash": "914a41365059e92a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 82,
+      "titles": [
+        "useTheme",
+        "setThemeMode light"
+      ],
+      "status": "test",
+      "bodyHash": "503c34379dc827e7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 89,
+      "titles": [
+        "useTheme",
+        "setThemeMode dark"
+      ],
+      "status": "test",
+      "bodyHash": "1a0887762459f3c5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 96,
+      "titles": [
+        "useTheme",
+        "setThemeMode system"
+      ],
+      "status": "test",
+      "bodyHash": "7d479948b686c771",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 102,
+      "titles": [
+        "useTheme",
+        "follows system theme changes and removes the listener on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "fdde397eb3a516bc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 132,
+      "titles": [
+        "useTheme",
+        "works when media query listener APIs are unavailable"
+      ],
+      "status": "test",
+      "bodyHash": "8a9f81d331a16b1c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/index.spec.ts",
+      "line": 148,
+      "titles": [
+        "useTheme",
+        "falls back to addListener/removeListener when addEventListener is not available (Safari ≤13)"
+      ],
+      "status": "test",
+      "bodyHash": "f61e46727e2427b5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/ssr.spec.tsx",
+      "line": 16,
+      "titles": [
+        "useTheme on the server",
+        "ignores the storage key when browser storage is unavailable"
+      ],
+      "status": "test",
+      "bodyHash": "c62476911b86064a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/ssr.spec.tsx",
+      "line": 21,
+      "titles": [
+        "useTheme on the server",
+        "ignores storage provided by the server runtime"
+      ],
+      "status": "test",
+      "bodyHash": "a03591c92a1c36e6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTheme/__tests__/ssr.spec.tsx",
+      "line": 29,
+      "titles": [
+        "useTheme on the server",
+        "does not write to server storage (available: %s)"
+      ],
+      "status": "each",
+      "bodyHash": "4a0d5c05eeeb7004",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useThrottle/__tests__/index.spec.ts",
+      "line": 9,
+      "titles": [
+        "useThrottle",
+        "default useThrottle should work"
+      ],
+      "status": "test",
+      "bodyHash": "26c825ee48cb3857",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useThrottle/__tests__/index.spec.ts",
+      "line": 32,
+      "titles": [
+        "useThrottle",
+        "leading:false & trailing:false of options useThrottle should work"
+      ],
+      "status": "test",
+      "bodyHash": "e836960f1f5c3627",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useThrottle/__tests__/index.spec.ts",
+      "line": 59,
+      "titles": [
+        "useThrottle",
+        "leading:true & trailing:false of options useThrottle should work"
+      ],
+      "status": "test",
+      "bodyHash": "63bab84f6a665066",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useThrottle/__tests__/index.spec.ts",
+      "line": 89,
+      "titles": [
+        "useThrottle",
+        "leading:false & trailing:true of options useThrottle should work"
+      ],
+      "status": "test",
+      "bodyHash": "05d975c7efecfe96",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useThrottleEffect/__tests__/index.spec.ts",
+      "line": 9,
+      "titles": [
+        "useThrottleEffect",
+        "useThrottleEffect should work"
+      ],
+      "status": "test",
+      "bodyHash": "ac8521a47acb25a0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useThrottleEffect/__tests__/index.spec.ts",
+      "line": 50,
+      "titles": [
+        "useThrottleEffect",
+        "should cancel timeout on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "bfafa8b88d9c9758",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useThrottleFn/__tests__/index.spec.ts",
+      "line": 17,
+      "titles": [
+        "useThrottleFn",
+        "run, cancel and flush should work"
+      ],
+      "status": "test",
+      "bodyHash": "3745ee2a5084176e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTimeout/__tests__/index.spec.ts",
+      "line": 16,
+      "titles": [
+        "useTimeout",
+        "timeout should work"
+      ],
+      "status": "test",
+      "bodyHash": "2d0c0b55877af69f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTimeout/__tests__/index.spec.ts",
+      "line": 26,
+      "titles": [
+        "useTimeout",
+        "timeout should stop"
+      ],
+      "status": "test",
+      "bodyHash": "2ab81ec8408a765e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTimeout/__tests__/index.spec.ts",
+      "line": 38,
+      "titles": [
+        "useTimeout",
+        "timeout should be clear"
+      ],
+      "status": "test",
+      "bodyHash": "d24342d143ad82e2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTitle/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useTitle",
+        "should update document title"
+      ],
+      "status": "test",
+      "bodyHash": "98c042e6e1548dff",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTitle/__tests__/index.spec.ts",
+      "line": 16,
+      "titles": [
+        "useTitle",
+        "should restore document title on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "e280d7797295f712",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTitle/__tests__/index.spec.ts",
+      "line": 29,
+      "titles": [
+        "useTitle",
+        "should not restore document title on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "f54ca2bc9675eb2c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useToggle/__tests__/index.spec.ts",
+      "line": 12,
+      "titles": [
+        "useToggle",
+        "test on init"
+      ],
+      "status": "test",
+      "bodyHash": "ae413890add132e5",
+      "calls": [
+        "useToggle"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useToggle/__tests__/index.spec.ts",
+      "line": 17,
+      "titles": [
+        "useToggle",
+        "test on methods"
+      ],
+      "status": "test",
+      "bodyHash": "921350b618dec0b4",
+      "calls": [
+        "useToggle"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useToggle/__tests__/index.spec.ts",
+      "line": 32,
+      "titles": [
+        "useToggle",
+        "test on optional"
+      ],
+      "status": "test",
+      "bodyHash": "d2fb1000b91f970f",
+      "calls": [
+        "useToggle"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTrackedEffect/__tests__/index.spec.ts",
+      "line": 29,
+      "titles": [
+        "useTrackedEffect",
+        "should run provided effect and return single changed dependency's index "
+      ],
+      "status": "test",
+      "bodyHash": "50c4adec7efb7962",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTrackedEffect/__tests__/index.spec.ts",
+      "line": 43,
+      "titles": [
+        "useTrackedEffect",
+        "should run provided effect and return correct dependencies (previous and current)"
+      ],
+      "status": "test",
+      "bodyHash": "39c2a6c19c208f0b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTrackedEffect/__tests__/index.spec.ts",
+      "line": 65,
+      "titles": [
+        "useTrackedEffect",
+        " should run provided effect and return multiple changed dependecy's indexes"
+      ],
+      "status": "test",
+      "bodyHash": "ba1b3b964b7ac139",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTrackedEffect/__tests__/index.spec.ts",
+      "line": 86,
+      "titles": [
+        "useTrackedEffect",
+        "should run provided effect and return empty if no dependency changed"
+      ],
+      "status": "test",
+      "bodyHash": "8a4199fb74408222",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTrackedEffect/__tests__/index.spec.ts",
+      "line": 99,
+      "titles": [
+        "useTrackedEffect",
+        "should run provided effect and make sure reference equality is correct"
+      ],
+      "status": "test",
+      "bodyHash": "d7c6aef8e70aaac0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useTrackedEffect/__tests__/index.spec.ts",
+      "line": 113,
+      "titles": [
+        "useTrackedEffect",
+        "should run clean-up provided on unmount as a normal useEffect"
+      ],
+      "status": "test",
+      "bodyHash": "9e8a0c699554d69c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUnmount/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useUnmount",
+        "useUnmount should work"
+      ],
+      "status": "test",
+      "bodyHash": "8faa67e059fadb67",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUnmountedRef/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useUnmountedRef",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "24622aaa642fa685",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUpdate/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "useUpdate",
+        "should update"
+      ],
+      "status": "test",
+      "bodyHash": "ffdd2da94e3e42bf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUpdate/__tests__/index.spec.ts",
+      "line": 24,
+      "titles": [
+        "useUpdate",
+        "should return same update function"
+      ],
+      "status": "test",
+      "bodyHash": "b0ebd49ea28fb6c4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUpdateEffect/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useUpdateEffect",
+        "test on mounted"
+      ],
+      "status": "test",
+      "bodyHash": "5534c7f3e84cdbd5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUpdateEffect/__tests__/index.spec.ts",
+      "line": 17,
+      "titles": [
+        "useUpdateEffect",
+        "test on optional"
+      ],
+      "status": "test",
+      "bodyHash": "e7efc9d8389df947",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUpdateLayoutEffect/__tests__/index.spec.ts",
+      "line": 6,
+      "titles": [
+        "useUpdateLayoutEffect",
+        "test on mounted"
+      ],
+      "status": "test",
+      "bodyHash": "e3e7e55ba44f3bcf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useUpdateLayoutEffect/__tests__/index.spec.ts",
+      "line": 17,
+      "titles": [
+        "useUpdateLayoutEffect",
+        "test on optional"
+      ],
+      "status": "test",
+      "bodyHash": "6855bb4ee59e019d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useVirtualList/__tests__/index.spec.ts",
+      "line": 36,
+      "titles": [
+        "useVirtualList",
+        "virtual list render",
+        "test return list size"
+      ],
+      "status": "test",
+      "bodyHash": "1bfeb749e5157d1e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useVirtualList/__tests__/index.spec.ts",
+      "line": 52,
+      "titles": [
+        "useVirtualList",
+        "virtual list render",
+        "test with fixed height"
+      ],
+      "status": "test",
+      "bodyHash": "ca2fc451b08a2c6a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useVirtualList/__tests__/index.spec.ts",
+      "line": 70,
+      "titles": [
+        "useVirtualList",
+        "virtual list render",
+        "test with dynamic height"
+      ],
+      "status": "test",
+      "bodyHash": "c1332385ca50b8d1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useWebSocket/__tests__/index.spec.ts",
+      "line": 16,
+      "titles": [
+        "useWebSocket",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "95d6dff19d2a94e6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useWebSocket/__tests__/index.spec.ts",
+      "line": 49,
+      "titles": [
+        "useWebSocket",
+        "disconnect should work"
+      ],
+      "status": "test",
+      "bodyHash": "d92951db20251455",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useWebSocket/__tests__/index.spec.ts",
+      "line": 64,
+      "titles": [
+        "useWebSocket",
+        "useWebSocket should be manually triggered"
+      ],
+      "status": "test",
+      "bodyHash": "143da8b1db8dc7b3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useWebSocket/__tests__/index.spec.ts",
+      "line": 88,
+      "titles": [
+        "useWebSocket",
+        "should not call connect when initial socketUrl is empty"
+      ],
+      "status": "test",
+      "bodyHash": "bddf79a0134c7af9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useWebSocket/__tests__/index.spec.ts",
+      "line": 115,
+      "titles": [
+        "useWebSocket",
+        "change socketUrl should connect correctly"
+      ],
+      "status": "test",
+      "bodyHash": "74066fb7363bccbc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/useWhyDidYouUpdate/__tests__/index.spec.ts",
+      "line": 7,
+      "titles": [
+        "useWhyDidYouUpdate",
+        "should work"
+      ],
+      "status": "test",
+      "bodyHash": "19594e1b64394457",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 14,
+      "titles": [
+        "shared utils methods",
+        "isBoolean"
+      ],
+      "status": "test",
+      "bodyHash": "eda909b802cbdd77",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 22,
+      "titles": [
+        "shared utils methods",
+        "isFunction"
+      ],
+      "status": "test",
+      "bodyHash": "4f86f0499ab891b5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 30,
+      "titles": [
+        "shared utils methods",
+        "isNumber"
+      ],
+      "status": "test",
+      "bodyHash": "128a600ae705c7a5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 39,
+      "titles": [
+        "shared utils methods",
+        "isObject"
+      ],
+      "status": "test",
+      "bodyHash": "aa7621ce2f2fa8cd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 50,
+      "titles": [
+        "shared utils methods",
+        "isString"
+      ],
+      "status": "test",
+      "bodyHash": "0b5dcf0c3f0d0365",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 58,
+      "titles": [
+        "shared utils methods",
+        "isUndef"
+      ],
+      "status": "test",
+      "bodyHash": "d6cfe6fd13653d44",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 67,
+      "titles": [
+        "shared utils methods",
+        "isNonNullable"
+      ],
+      "status": "test",
+      "bodyHash": "8b6ecf58f3918d0d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 77,
+      "titles": [
+        "shared utils methods",
+        "isThenable"
+      ],
+      "status": "test",
+      "bodyHash": "dfa5f16a54e2bf71",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-type-property",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "line": 5,
+      "unit": "useBoolean",
+      "message": "property \"setTrue\" of Actions has no doc comment; Actions is part of the contract of useBoolean",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "line": 6,
+      "unit": "useBoolean",
+      "message": "property \"setFalse\" of Actions has no doc comment; Actions is part of the contract of useBoolean",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "line": 7,
+      "unit": "useBoolean",
+      "message": "property \"set\" of Actions has no doc comment; Actions is part of the contract of useBoolean",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "line": 8,
+      "unit": "useBoolean",
+      "message": "property \"toggle\" of Actions has no doc comment; Actions is part of the contract of useBoolean",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "line": 15,
+      "unit": "useBoolean",
+      "message": "function useBoolean has no @param for parameter \"defaultValue\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "line": 15,
+      "unit": "useBoolean",
+      "message": "function useBoolean returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-react-hook",
+      "message": "useBoolean: \"useMemo\" calls the hook `useMemo`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+      "file": "packages/hooks/src/useBoolean/index.ts",
+      "line": 18,
+      "unit": "useBoolean",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "line": 6,
+      "unit": "useCounter",
+      "message": "property \"min\" of Options has no doc comment; Options is part of the contract of useCounter",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "line": 7,
+      "unit": "useCounter",
+      "message": "property \"max\" of Options has no doc comment; Options is part of the contract of useCounter",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "line": 38,
+      "unit": "useCounter",
+      "message": "function useCounter has no @param for parameter \"initialValue\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "line": 38,
+      "unit": "useCounter",
+      "message": "function useCounter has no @param for parameter \"options\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "line": 38,
+      "unit": "useCounter",
+      "message": "function useCounter returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-react-hook",
+      "message": "useCounter: \"useState\" calls the hook `useState`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+      "file": "packages/hooks/src/useCounter/index.ts",
+      "line": 41,
+      "unit": "useCounter",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"useInfiniteScroll list can be null or undefined\" uses Math.random(); inject a clock, random source, scheduler or port fake instead",
+      "file": "packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts",
+      "line": 578,
+      "test": "useInfiniteScroll list can be null or undefined",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"test useReactive feature test special objects\" uses new Date(); inject a clock, random source, scheduler or port fake instead",
+      "file": "packages/hooks/src/useReactive/__tests__/index.spec.tsx",
+      "line": 154,
+      "test": "test useReactive feature test special objects",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"useResetState should keep random initial state\" uses Math.random(); inject a clock, random source, scheduler or port fake instead",
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 83,
+      "test": "useResetState should keep random initial state",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"useResetState should support random functional initialValue\" uses Math.random(); inject a clock, random source, scheduler or port fake instead",
+      "file": "packages/hooks/src/useResetState/__tests__/index.spec.ts",
+      "line": 100,
+      "test": "useResetState should support random functional initialValue",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/hooks/src/useToggle/index.ts",
+      "line": 16,
+      "unit": "useToggle",
+      "message": "function useToggle has no @param for parameter \"defaultValue\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "packages/hooks/src/useToggle/index.ts",
+      "line": 16,
+      "unit": "useToggle",
+      "message": "function useToggle has no @param for parameter \"reverseValue\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "packages/hooks/src/useToggle/index.ts",
+      "line": 16,
+      "unit": "useToggle",
+      "message": "function useToggle returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-react-hook",
+      "message": "useToggle: \"useState\" calls the hook `useState`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+      "file": "packages/hooks/src/useToggle/index.ts",
+      "line": 23,
+      "unit": "useToggle",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-react-hook",
+      "message": "useToggle: \"useMemo\" calls the hook `useMemo`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+      "file": "packages/hooks/src/useToggle/index.ts",
+      "line": 25,
+      "unit": "useToggle",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"useWebSocket should work\" uses Date.now(); inject a clock, random source, scheduler or port fake instead",
+      "file": "packages/hooks/src/useWebSocket/__tests__/index.spec.ts",
+      "line": 30,
+      "test": "useWebSocket should work",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"shared utils methods isObject\" uses new Date(); inject a clock, random source, scheduler or port fake instead",
+      "file": "packages/hooks/src/utils/__tests__/index.spec.ts",
+      "line": 43,
+      "test": "shared utils methods isObject",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 3,
+    "unitsWithoutTest": 0,
+    "tests": 438,
+    "testsWithoutUnit": 431,
+    "findings": {
+      "fail": 24,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "packages/hooks/src/useBoolean/index.ts",
+      "class": "pure"
+    },
+    {
+      "path": "packages/hooks/src/useCounter/index.ts",
+      "class": "pure"
+    },
+    {
+      "path": "packages/hooks/src/useToggle/index.ts",
+      "class": "pure"
+    }
+  ]
+}

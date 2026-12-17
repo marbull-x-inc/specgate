@@ -1,0 +1,29 @@
+specgate check (advisory): 15 units (0 without a test), 3185 tests
+  fail 23 · warn 0 · info 0
+  ❌ [test-nondeterministic] library/src/actions/gtValue/gtValue.test.ts:169 "gtValue should return dataset without issues for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/gtValue/gtValue.test.ts:512 "gtValue should return dataset with issues for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/ltValue/ltValue.test.ts:150 "ltValue should return dataset without issues for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/ltValue/ltValue.test.ts:444 "ltValue should return dataset with issues for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/maxValue/maxValue.test.ts:173 "maxValue should return dataset without issues for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/maxValue/maxValue.test.ts:453 "maxValue should return dataset with issues for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/minValue/minValue.test.ts:164 "minValue should return dataset without issues for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/minValue/minValue.test.ts:465 "minValue should return dataset with issues for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/notValue/notValue.test.ts:155 "notValue should return dataset with issues for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/notValue/notValue.test.ts:364 "notValue should return dataset with issues for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/toDate/toDate.test.ts:51 "toDate should transform to date for date" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/value/value.test.ts:119 "value should return dataset without issues for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/value/value.test.ts:301 "value should return dataset with issues for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/values/values.test.ts:154 "values should return dataset without issues for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/actions/values/values.test.ts:373 "values should return dataset with issues for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/schemas/date/date.test.ts:50 "date should return dataset without issues for current date" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/schemas/instance/instance.test.ts:58 "instance should return dataset without issues for valid instances" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/schemas/intersect/intersect.test.ts:94 "intersect should return dataset without issues for valid values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/schemas/intersect/intersectAsync.test.ts:95 "intersectAsync should return dataset without issues for valid values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/schemas/intersect/utils/_merge/_merge.test.ts:7 "_merge should return dataset with value for valid primitives" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/schemas/intersect/utils/_merge/_merge.test.ts:36 "_merge should return dataset with value for valid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/schemas/intersect/utils/_merge/_merge.test.ts:237 "_merge should return dataset with issue for invalid dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] library/src/utils/_stringify/_stringify.test.ts:44 "_stringify should return Date constructor name" uses new Date(); inject a clock, random source, scheduler or port fake instead
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/valibot/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/valibot/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/valibot/.specgate-0004/report.sarif
