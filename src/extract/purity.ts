@@ -27,6 +27,7 @@ export type PurityRuleId =
   | "pure-hidden-injection"
   | "pure-param-mutation"
   | "pure-instance-mutation"
+  | "pure-react-hook"
   | "throw-non-error"
   | "call-unresolved";
 
@@ -124,6 +125,14 @@ const INTL_CONSTRUCTORS: ReadonlySet<string> = new Set([
   "DurationFormat",
 ]);
 
+/**
+ * Packages whose `use*` exports are hooks: React, `react-dom` (`useFormStatus`) and Preact, whose
+ * `preact/hooks` and `preact/compat` follow the same model. `@types/react` counts as `react`.
+ */
+const HOOK_PACKAGES: ReadonlySet<string> = new Set(["react", "react-dom", "preact"]);
+/** `use`, `useState`, `useId`; not `user` or `usage`. */
+const HOOK_NAME = /^use(?:[A-Z0-9]|$)/;
+
 const ARRAY_MUTATORS: ReadonlySet<string> = new Set([
   "push",
   "pop",
@@ -212,6 +221,10 @@ export function extractPurity(
   const logModules = new Set(pure.log);
   const locators = new Set(pure.locators);
   const out: PurityViolation[] = [];
+  const hookCallers = functionsReachingHooks(
+    host,
+    pureFiles.flatMap((file) => host.program.getSourceFile(absoluteFrom(config.root, file)) ?? []),
+  );
 
   for (const file of pureFiles) {
     const sf = host.program.getSourceFile(absoluteFrom(config.root, file));
@@ -421,6 +434,25 @@ export function extractPurity(
         }
         if (path === "Object.assign" && args[0] !== undefined) reportStateChange(args[0], node);
       }
+      // Hooks: a call that runs only while React renders a component.
+      if (ts.isCallExpression(node)) {
+        const hook = frameworkHookOf(host, node);
+        const callee = host.calleeOf(node);
+        if (hook !== undefined)
+          report(
+            "pure-react-hook",
+            node,
+            node.expression.getText(sf),
+            `calls the hook \`${hook}\`, which runs only while React renders a component`,
+          );
+        else if (callee !== undefined && hookCallers.has(callee))
+          report(
+            "pure-react-hook",
+            node,
+            node.expression.getText(sf),
+            `calls \`${node.expression.getText(sf)}\`, which calls a React hook`,
+          );
+      }
       // Locators: a call that fetches an implementation from a container.
       const calleeText = callee.getText(sf);
       const calleeName = ts.isPropertyAccessExpression(callee)
@@ -473,16 +505,91 @@ export function extractPurity(
   return out.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.rule.localeCompare(b.rule));
 }
 
+/** The package a file under `node_modules` belongs to; `@types/foo` is `foo`, `@types/a__b` is `@a/b`. */
+function packageOfFile(fileName: string): string | undefined {
+  const normalized = fileName.replaceAll("\\", "/");
+  const marker = "/node_modules/";
+  const at = normalized.lastIndexOf(marker);
+  if (at < 0) return undefined;
+  const name = packageName(normalized.slice(at + marker.length));
+  if (!name.startsWith("@types/")) return name;
+  const bare = name.slice("@types/".length);
+  return bare.includes("__") ? `@${bare.replace("__", "/")}` : bare;
+}
+
+/**
+ * The hook a call reaches when the checker resolves it to a `use*` export of a package in
+ * `HOOK_PACKAGES`; decided from the declaration, so a local `useX` or another package's `useX`
+ * is not one.
+ */
+function frameworkHookOf(host: ProgramHost, call: ts.CallExpression): string | undefined {
+  const declaration = host.calleeOf(call);
+  if (declaration === undefined) return undefined;
+  const file = declaration.getSourceFile();
+  if (!file.isDeclarationFile) return undefined;
+  const pkg = packageOfFile(file.fileName);
+  if (pkg === undefined || !HOOK_PACKAGES.has(pkg)) return undefined;
+  const name = ts.getNameOfDeclaration(declaration);
+  return name !== undefined && ts.isIdentifier(name) && HOOK_NAME.test(name.text) ? name.text : undefined;
+}
+
+/** The function, method or arrow function whose body holds `node`; undefined at module level. */
+function enclosingFunction(node: ts.Node): ts.SignatureDeclaration | undefined {
+  for (let current = node.parent; !ts.isSourceFile(current); current = current.parent)
+    if (ts.isFunctionLike(current)) return current;
+  return undefined;
+}
+
+/**
+ * Functions of `pure` files that call a hook, directly or through other functions of `pure`
+ * files (a custom hook built on `useState`, and the hooks built on that one). The nodes are the
+ * declarations `ProgramHost.calleeOf` returns for calls to them.
+ */
+function functionsReachingHooks(host: ProgramHost, files: readonly ts.SourceFile[]): ReadonlySet<ts.Node> {
+  const reaching = new Set<ts.Node>();
+  const edges: Array<readonly [ts.Node, ts.Node]> = [];
+  for (const sf of files) {
+    const visit = (node: ts.Node): void => {
+      if (ts.isCallExpression(node)) {
+        const caller = enclosingFunction(node);
+        if (caller !== undefined) {
+          const callee = host.calleeOf(node);
+          if (frameworkHookOf(host, node) !== undefined) reaching.add(caller);
+          else if (callee !== undefined && !callee.getSourceFile().isDeclarationFile) edges.push([caller, callee]);
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+  }
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const [caller, callee] of edges)
+      if (reaching.has(callee) && !reaching.has(caller)) {
+        reaching.add(caller);
+        changed = true;
+      }
+  }
+  return reaching;
+}
+
 /** The first line of a multi-line expression, with "…" when the rest is cut. */
 function oneLine(text: string): string {
   const [first = "", ...rest] = text.split("\n");
   return rest.length > 0 ? `${first.trimEnd()} …` : first;
 }
 
-/** Whether `node` sits in a top-level statement that is not a declaration (those are reported whole). */
+/**
+ * Whether `node` runs as part of a top-level statement that is not a declaration (those are
+ * reported whole). The search stops at a function body: code in a function the statement defines
+ * (a listener an IIFE registers) runs later, and its changes are reported on their own.
+ */
 function inImportStatement(node: ts.Node): boolean {
   let current = node;
-  while (!ts.isSourceFile(current.parent)) current = current.parent;
+  while (!ts.isSourceFile(current.parent)) {
+    current = current.parent;
+    if (ts.isFunctionLike(current)) return false;
+  }
   return ts.isStatement(current) && !isDeclarationStatement(current);
 }
 
