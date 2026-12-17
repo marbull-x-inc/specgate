@@ -438,4 +438,55 @@ export function* own(): Generator<number> {
     });
     expect(found).toEqual({ own: ["EmptyError"] });
   });
+
+  test("@throws in every doc comment before an io declaration counts, not only the last", async () => {
+    const found = await thrown({
+      "src/errors.ts": ERRORS,
+      "src/infra/store.ts": `import type { LimitError } from "./../errors";
+/** @throws {@link LimitError} when the store is full */
+/** Saves a value. */
+export function save(n: number): void {
+  void n;
+}
+`,
+      "src/put.ts": `import { save } from "./infra/store";
+export function put(n: number): void {
+  save(n);
+}
+`,
+    });
+    expect(found).toEqual({ put: ["LimitError"] });
+  });
+
+  test("a call to an overloaded pure function scans the implementation, not the signatures' @throws", async () => {
+    const found = await thrown({
+      "src/errors.ts": ERRORS,
+      "src/parse.ts": `import { EmptyError } from "./errors";
+function parse(text: string): number;
+/** @throws {@link LimitError} documented on a signature, never thrown */
+function parse(text: string, strict: boolean): number;
+/** @throws {@link HardLimitError} documented on the implementation, never thrown */
+function parse(text: string, strict?: boolean): number {
+  if (strict && text === "") throw new EmptyError("empty");
+  return text.length;
+}
+class Reader {
+  read(text: string): number;
+  /** @throws {@link LimitError} documented on a signature, never thrown */
+  read(text: string, strict: boolean): number;
+  read(text: string, strict?: boolean): number {
+    if (strict && text === "") throw new EmptyError("empty");
+    return text.length;
+  }
+}
+export function viaOverload(text: string): number {
+  return parse(text, true);
+}
+export function viaMethodOverload(text: string): number {
+  return new Reader().read(text, true);
+}
+`,
+    });
+    expect(found).toEqual({ viaOverload: ["EmptyError"], viaMethodOverload: ["EmptyError"] });
+  });
 });
