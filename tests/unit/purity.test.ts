@@ -652,6 +652,48 @@ export function useFlag(): boolean {
 });
 
 describe("findings", () => {
+  test("a tag matches a call quoted with or without (), and an unrelated quote stays unused", async () => {
+    const dir = project({
+      "src/time.ts": `/**
+ * @acceptFinding pure-clock "Date.now()" the audit log records wall time by design
+ */
+export function withParens(): number {
+  return Date.now();
+}
+/**
+ * @acceptFinding pure-clock "Date.now" the audit log records wall time by design
+ */
+export function withoutParens(): number {
+  return Date.now();
+}
+/**
+ * @acceptFinding pure-clock "new Date" the audit log records wall time by design
+ */
+export function constructed(): Date {
+  return new Date();
+}
+/**
+ * @acceptFinding pure-clock "performance.now()" the audit log records wall time by design
+ */
+export function unrelated(): number {
+  return Date.now();
+}
+`,
+    });
+    const report = await reportOf(dir);
+    const clock = report.findings
+      .filter((f) => f.rule === "pure-clock")
+      .map((f) => [f.unit ?? "", f.severity, f.accepted ?? false] as const)
+      .sort((a, b) => a[0].localeCompare(b[0]));
+    expect(clock).toEqual([
+      ["constructed", "info", true],
+      ["unrelated", "fail", false],
+      ["withoutParens", "info", true],
+      ["withParens", "info", true],
+    ]);
+    expect(report.findings.filter((f) => f.rule === "accept-tag-unused").map((f) => f.unit)).toEqual(["unrelated"]);
+  });
+
   test("carry the unit and can be accepted by a tag, with or without pure in the config", async () => {
     const dir = project({
       "src/time.ts": `/**

@@ -165,7 +165,8 @@ options' type (a `reduce` seed, a `{ timeZone: string }` parameter). An optional
 string`, or one typed `string | undefined`, is still reported: the zone may be the machine's.
 
 Each finding quotes the expression as written; `@acceptFinding pure-clock "Date.now" <reason>` on
-the enclosing unit accepts it. Single-file checks that need no type information (floating
+the enclosing unit accepts it. A trailing `()` in the tag may be written or left out:
+`"Date.now()"` matches the finding that quotes `"Date.now"`. Single-file checks that need no type information (floating
 promises, swallowed `catch`, unbounded loops, complexity) are left to Biome or ESLint
 (`specgate init --lint` writes the settings).
 
