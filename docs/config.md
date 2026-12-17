@@ -343,8 +343,9 @@ A call the checker cannot resolve adds nothing; `call-unresolved` reports it.
 ## Completeness gate
 
 With `pure` set, `mutation.report` and a baseline report (the default `.specgate/report.json` or
-`--baseline`), `mutant-survived` is a `fail` for a unit that is new or whose `implHash` changed
-since the baseline, and for any unit with more survivors (`survived` plus `noCoverage`) than the
+`--baseline`), `mutant-survived` is a `fail` for a unit that is new or whose `codeHash` (its body,
+the helpers it reaches and the module-level constants it reads) changed since the baseline
+(`implHash` when the baseline predates `codeHash`), and for any unit with more survivors (`survived` plus `noCoverage`) than the
 baseline had. Other survivors keep the configured severity. A stale baseline (`baseline-stale`)
 turns the gate off. An accepted finding (`@acceptFinding`, `--accept-baseline`) stays accepted.
 

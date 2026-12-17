@@ -6,6 +6,7 @@ import { type ChangedLines, renderScope, scopeOf } from "../../src/commands/scop
 import { type ConfigInput, defineConfig } from "../../src/config/schema.ts";
 import type { MutationCounts, Report, Unit } from "../../src/ir/schema.ts";
 import type { MappedMutant } from "../../src/mutation/report.ts";
+import { renderStepSummary } from "../../src/report/index.ts";
 import { evaluateRules } from "../../src/rules/index.ts";
 import { workDir } from "../helpers/paths.ts";
 
@@ -225,6 +226,8 @@ test("sub by example", () => {
     });
     const report = await reportOf(dir, { pbt: { require: ["src/core/**"] } });
     expect(report.findings.filter((f) => f.rule === "pbt-missing").map((f) => f.unit)).toEqual(["sub"]);
+    const property = Object.fromEntries(report.units.map((u) => [u.id, u.property]));
+    expect(property).toEqual({ add: true, sub: false, mul: true, free: false });
     const none = await reportOf(dir);
     expect(none.findings.filter((f) => f.rule === "pbt-missing")).toEqual([]);
   });
@@ -289,5 +292,26 @@ describe("scope", () => {
     const changed: ChangedLines = new Map([["src/a.ts", "all"]]);
     expect(scopeOf([a, b], changed).ranges).toEqual(["src/a.ts:1-9", "src/a.ts:20-25"]);
     expect(renderScope(scopeOf([a, b], new Map()), "HEAD")).toBe("scope: no function or method changed since HEAD\n");
+  });
+});
+
+describe("Step Summary: completeness by unit", () => {
+  test("tests and outcomes, mutants with accepted, property and side effects; absent without such facts", () => {
+    const a = unit("place", "h", {
+      tests: ["tests/a.test.ts:3", "tests/a.test.ts:9"],
+      testOutcomes: { passed: 1, failed: 1, skipped: 0, missing: 0 },
+      mutation: { killed: 4, survived: 1, noCoverage: 1, ignored: 0 },
+      property: true,
+      sideEffects: ["orders", "deps.mail"],
+    });
+    const b = unit("pure", "h", { sideEffects: [] });
+    const report = baselineOf([a, b]);
+    report.findings = [{ rule: "mutant-survived", severity: "info", message: "m", unit: "place", accepted: true }];
+    const summary = renderStepSummary(report);
+    expect(summary).toContain("| `place` | 1/2 passed, 1 failed | 4 / 2 / 1 | yes | `orders`, `deps.mail` |");
+    expect(summary).toContain("| `pure` | — | — | — | none |");
+    expect(renderStepSummary(baselineOf([unit("plain", "h", { tests: ["t:1"], property: false })]))).not.toContain(
+      "Completeness by unit",
+    );
   });
 });

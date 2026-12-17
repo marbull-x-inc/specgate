@@ -80,6 +80,7 @@ export function renderStepSummary(report: Report): string {
       );
     lines.push("", "</details>", "");
   }
+  lines.push(...completenessTable(report));
   lines.push("<details><summary>Guarantee matrix</summary>", "");
   lines.push("| Unit | Guarantee | Kind | Tests |", "|---|---|---|---|");
   for (const unit of report.units) {
@@ -98,6 +99,61 @@ export function renderStepSummary(report: Report): string {
 }
 
 const escapeCell = markdownTableCell;
+
+/**
+ * Per unit, what design 0005 asks of its tests: linked tests and their outcomes, mutants killed,
+ * surviving and accepted, whether a property test runs, and the bindings it changes. Only units
+ * with at least one of these facts; nothing when no unit has any.
+ */
+function completenessTable(report: Report): string[] {
+  const accepted = new Map<string, number>();
+  for (const f of report.findings)
+    if (f.rule === "mutant-survived" && f.accepted && f.unit !== undefined)
+      accepted.set(f.unit, (accepted.get(f.unit) ?? 0) + 1);
+  const shown = report.units.some(
+    (u) =>
+      u.mutation !== undefined || u.testOutcomes !== undefined || u.sideEffects !== undefined || u.property === true,
+  );
+  if (!shown) return [];
+  const withMutants = report.units.some((u) => u.mutation !== undefined);
+  const rows: string[] = [];
+  for (const u of report.units) {
+    if (u.tests === undefined && u.mutation === undefined && u.sideEffects === undefined) continue;
+    const o = u.testOutcomes;
+    const tests =
+      u.tests === undefined
+        ? "—"
+        : o === undefined
+          ? `${u.tests.length}`
+          : [
+              `${o.passed}/${u.tests.length} passed`,
+              ...(o.failed > 0 ? [`${o.failed} failed`] : []),
+              ...(o.skipped > 0 ? [`${o.skipped} skipped`] : []),
+              ...(o.missing > 0 ? [`${o.missing} not in results`] : []),
+            ].join(", ");
+    const m = u.mutation;
+    const mutants = m === undefined ? "—" : `${m.killed} / ${m.survived + m.noCoverage} / ${accepted.get(u.id) ?? 0}`;
+    const property = u.property === undefined ? "—" : u.property ? "yes" : "no";
+    const effects =
+      u.sideEffects === undefined
+        ? "—"
+        : u.sideEffects.length === 0
+          ? "none"
+          : u.sideEffects.map((b) => `\`${b}\``).join(", ");
+    rows.push(`| \`${u.id}\` | ${tests} |${withMutants ? ` ${mutants} |` : ""} ${property} | ${effects} |`);
+  }
+  if (rows.length === 0) return [];
+  return [
+    "<details><summary>Completeness by unit</summary>",
+    "",
+    `| Unit | Tests |${withMutants ? " Mutants killed / survived / accepted |" : ""} Property test | Side effects |`,
+    `|---|---|${withMutants ? "---|" : ""}---|---|`,
+    ...rows,
+    "",
+    "</details>",
+    "",
+  ];
+}
 
 const SARIF_LEVEL: Record<Severity, string> = { fail: "error", warn: "warning", info: "note" };
 

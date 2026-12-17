@@ -134,7 +134,25 @@ export const zUnit = z.object({
     .describe(
       "Tests whose body calls the unit (file:line), directly, through a function of the test file or an each table, resolved by the checker; functions and methods only",
     ),
+  testOutcomes: z
+    .object({
+      passed: z.number().int(),
+      failed: z.number().int(),
+      skipped: z.number().int(),
+      missing: z.number().int(),
+    })
+    .optional()
+    .describe("Outcomes of the linked tests in tests.results; missing counts tests the results do not name"),
+  property: z.boolean().optional().describe("Whether a linked test runs a property (fc.assert, fc.check)"),
+  sideEffects: z
+    .array(z.string())
+    .optional()
+    .describe("Port bindings the unit reaches a @command method on, computed from the code; pure files only"),
   implHash: z.string().describe("sha256 of the implementation body text"),
+  codeHash: z
+    .string()
+    .optional()
+    .describe("sha256 of the body, the helpers it reaches and the module-level constants it reads"),
   guarantees: z.array(zGuarantee),
   examples: z.array(zExample),
   supersedes: z.string().optional(),

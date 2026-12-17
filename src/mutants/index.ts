@@ -98,7 +98,9 @@ function regionsOf(units: readonly Unit[]): Map<string, Region[]> {
     out.set(file, [...(out.get(file) ?? []), r]);
   };
   for (const unit of units) {
-    if (unit.guarantees.length === 0 || (unit.kind !== "function" && unit.kind !== "method")) continue;
+    // Units with guarantees, and (design 0005) units a test calls.
+    const owned = unit.guarantees.length > 0 || (unit.tests?.length ?? 0) > 0;
+    if (!owned || (unit.kind !== "function" && unit.kind !== "method")) continue;
     push(unit.file, { unit, place: "body", line: unit.line, endLine: unit.endLine });
     for (const h of unit.helperRanges ?? []) push(unit.file, { unit, place: "helper", ...h });
     for (const c of unit.constantRanges ?? [])
@@ -117,7 +119,7 @@ function regionsOf(units: readonly Unit[]): Map<string, Region[]> {
 }
 
 /**
- * Lists the value mutants of every unit with guarantees.
+ * Lists the value mutants of every unit with guarantees or a linked test.
  * @returns The list `specgate mutants` writes, mutants sorted by file and offset.
  */
 export function listValueMutants(
