@@ -179,8 +179,27 @@ export interface Unit {
    * absent when no test calls it.
    */
   tests?: string[];
+  /**
+   * Outcomes of the linked tests in `tests.results` (design 0005): a test that failed, one that
+   * was skipped, one that passed, one the results do not name. Absent without `tests.results` or
+   * linked tests.
+   */
+  testOutcomes?: { passed: number; failed: number; skipped: number; missing: number };
+  /** Whether a linked test runs a property (`fc.assert`, `fc.check`); absent when no test calls the unit. */
+  property?: boolean;
+  /**
+   * Port bindings the unit reaches a `@command` method on, computed from the code (design 0005).
+   * Absent when `pure` is unset or the unit is not in a `pure` file; empty when it changes nothing.
+   */
+  sideEffects?: string[];
   /** sha256 of the implementation body text */
   implHash: string;
+  /**
+   * sha256 of the code the unit owns: its body, the helpers it reaches and the module-level
+   * constants it reads (the lines `specgate scope` and the mutant mapping use). Functions and
+   * methods; the completeness gate compares it with the baseline when both have it.
+   */
+  codeHash?: string;
   guarantees: Guarantee[];
   examples: Example[];
   supersedes?: string;

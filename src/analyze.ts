@@ -8,10 +8,10 @@ import { packageEntries } from "./extract/entries.ts";
 import { extractExceptions } from "./extract/exceptions.ts";
 import { createProgramHost, type ProgramHost } from "./extract/program.ts";
 import { extractPurity } from "./extract/purity.ts";
-import { extractSideEffects } from "./extract/side-effects.ts";
+import { extractSideEffects, type SideEffectUnit } from "./extract/side-effects.ts";
 import { extractStructure } from "./extract/structure.ts";
 import { type ExtractedUnit, extractSurface } from "./extract/surface.ts";
-import { extractTests } from "./extract/tests/index.ts";
+import { extractTests, type TestBody } from "./extract/tests/index.ts";
 import { createTsdocParser } from "./extract/tsdoc-parser.ts";
 import { type FileEntry, isReport, type Report, type Unit } from "./ir/schema.ts";
 import { valueMeasurement, valueOriginals } from "./mutants/index.ts";
@@ -28,7 +28,7 @@ import { readRevision } from "./provenance/revision.ts";
 import { resolveReferences } from "./resolve/identifiers.ts";
 import { evaluateRules } from "./rules/index.ts";
 import { VALUE_MUTATOR } from "./rules/mutation.ts";
-import { readTestResults } from "./tests-report/index.ts";
+import { readTestResults, outcomeOf as testOutcomeOf } from "./tests-report/index.ts";
 import { sha256 } from "./util/hash.ts";
 import { expandGlobs, fileExists, globToRegExp } from "./util/paths.ts";
 
@@ -202,6 +202,8 @@ export async function analyze(config: Config, options: AnalyzeOptions = {}): Pro
       : undefined;
 
   const testResults = readTestResults(config);
+  annotateCompleteness(units, testExtraction.cases, testResults, sideEffects);
+  annotateCodeHash(units, config.root);
 
   const docMessages = [
     ...surface.docMessages,
@@ -284,6 +286,58 @@ export function exitCodeFor(report: Report, strict = false): number {
 }
 
 /** Whether a path is a surface file of class `pure`; a file outside the surface is not. */
+/** `Unit.codeHash`: the unit's own text hash plus the lines of its helpers and read constants. */
+function annotateCodeHash(units: readonly Unit[], root: string): void {
+  const lines = new Map<string, string[] | undefined>();
+  const linesOf = (file: string): string[] | undefined => {
+    if (!lines.has(file)) {
+      try {
+        lines.set(file, readFileSync(resolve(root, file), "utf8").split("\n"));
+      } catch {
+        lines.set(file, undefined);
+      }
+    }
+    return lines.get(file);
+  };
+  const text = (file: string, line: number, endLine: number): string =>
+    (linesOf(file) ?? []).slice(line - 1, endLine).join("\n");
+  for (const unit of units) {
+    if (unit.kind !== "function" && unit.kind !== "method") continue;
+    const parts = [
+      unit.implHash,
+      ...(unit.helperRanges ?? []).map((r) => text(unit.file, r.line, r.endLine)),
+      ...(unit.constantRanges ?? []).map((r) => `${r.file}\n${text(r.file, r.line, r.endLine)}`),
+    ];
+    unit.codeHash = sha256(parts.join("\n\u0000"));
+  }
+}
+
+/** Per-unit facts for the completeness table of the Step Summary (design 0005, phase 7). */
+function annotateCompleteness(
+  units: readonly Unit[],
+  cases: readonly TestBody[],
+  results: ReturnType<typeof readTestResults>,
+  sideEffects: readonly SideEffectUnit[] | undefined,
+): void {
+  const byUnit = new Map<string, TestBody[]>();
+  for (const t of cases) for (const id of t.calls) byUnit.set(id, [...(byUnit.get(id) ?? []), t]);
+  const computed = new Map((sideEffects ?? []).map((s) => [s.id, s.computed] as const));
+  for (const unit of units) {
+    if (unit.kind !== "function" && unit.kind !== "method") continue;
+    const linked = byUnit.get(unit.id);
+    if (linked !== undefined) {
+      unit.property = linked.some((t) => t.properties);
+      if (results !== undefined && results.errors.length === 0) {
+        const outcomes = { passed: 0, failed: 0, skipped: 0, missing: 0 };
+        for (const t of linked) outcomes[testOutcomeOf(results.results, t.file, t.titles) ?? "missing"] += 1;
+        unit.testOutcomes = outcomes;
+      }
+    }
+    const effects = computed.get(unit.id);
+    if (effects !== undefined) unit.sideEffects = [...effects];
+  }
+}
+
 function matchesAny(globs: readonly string[]): (path: string) => boolean {
   const patterns = globs.map(globToRegExp);
   return (path) => patterns.some((re) => re.test(path));

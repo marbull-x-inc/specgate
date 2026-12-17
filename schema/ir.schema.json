@@ -408,9 +408,57 @@
               "type": "string"
             }
           },
+          "testOutcomes": {
+            "description": "Outcomes of the linked tests in tests.results; missing counts tests the results do not name",
+            "type": "object",
+            "properties": {
+              "passed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "skipped": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "missing": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "passed",
+              "failed",
+              "skipped",
+              "missing"
+            ],
+            "additionalProperties": false
+          },
+          "property": {
+            "description": "Whether a linked test runs a property (fc.assert, fc.check)",
+            "type": "boolean"
+          },
+          "sideEffects": {
+            "description": "Port bindings the unit reaches a @command method on, computed from the code; pure files only",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "implHash": {
             "type": "string",
             "description": "sha256 of the implementation body text"
+          },
+          "codeHash": {
+            "description": "sha256 of the body, the helpers it reaches and the module-level constants it reads",
+            "type": "string"
           },
           "guarantees": {
             "type": "array",

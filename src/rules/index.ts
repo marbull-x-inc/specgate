@@ -400,7 +400,8 @@ export const ALL_RULES: readonly RuleId[] = RULE_IDS;
 
 /**
  * The completeness gate of design 0005: with `pure` set and a baseline from this revision line,
- * a `mutant-survived` finding is a `fail` when its unit is new or its implementation changed, or
+ * a `mutant-survived` finding is a `fail` when its unit is new or its code changed (`codeHash`:
+ * body, helpers and read constants; `implHash` against an older baseline), or
  * when the unit has more survivors (Survived plus NoCoverage) than in the baseline (the ratchet).
  * Otherwise it keeps its configured severity.
  */
@@ -415,7 +416,12 @@ function completenessGate(ctx: RuleContext): (unitId: string) => boolean {
     const unit = now.get(unitId);
     if (unit === undefined) return false;
     const base = before.get(unitId);
-    if (base === undefined || base.implHash !== unit.implHash) return true;
+    if (base === undefined) return true;
+    const changed =
+      base.codeHash !== undefined && unit.codeHash !== undefined
+        ? base.codeHash !== unit.codeHash
+        : base.implHash !== unit.implHash;
+    if (changed) return true;
     const was = survivors(base);
     const is = survivors(unit);
     return was !== undefined && is !== undefined && is > was;
