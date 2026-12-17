@@ -241,9 +241,8 @@ test("the unit itself", () => {
       "test-expected-from-impl tests/math.test.ts:13 clamp",
       "test-expected-from-impl tests/math.test.ts:6 clamp",
       "test-expected-from-impl tests/math.test.ts:9 clamp",
+      // `double` builds the expected value: it is not under test, so LIMIT is not paired with it.
       "test-expected-from-impl tests/math.test.ts:9 clamp",
-      // `double` builds the expected value, so the test calls it too; LIMIT is of its module.
-      "test-expected-from-impl tests/math.test.ts:9 double",
     ]);
   });
 
