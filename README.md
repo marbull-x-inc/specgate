@@ -172,7 +172,7 @@ Every command takes `--cwd <dir>` (repository root) and, except `init` and `mcp`
 | `test-results-unreadable`         | warn    | An input of `tests.results` is missing or not a JUnit XML or Jest / Vitest JSON report, so `test-failed` did not run. Point `tests.results` at the file the runner writes in the same job.                                                                                                                          |
 | `test-expected-from-impl`         | fail    | A test compares a unit's result with a constant or function of the unit's own module, so the expected value moves with the implementation. Write the expected value as a literal in the test.                                                                                                                       |
 | `test-mocks-pure`                 | fail    | A test mocks a `pure` module (`vi.mock`, `jest.mock`, `mock.module`). Call the real code; fake only ports, passed in as parameters.                                                                                                                                                                                 |
-| `test-nondeterministic`           | fail    | A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.                                                                                                                                                     |
+| `test-nondeterministic`           | warn    | A test reads the clock, a random source, a timer or the network (`Date.now`, `Math.random`, `setTimeout`, `fetch`, …). Pass fixed values or fake ports instead.                                                                                                                                                     |
 | `test-no-assertion`               | fail    | A test calls no `expect`, `assert` or `fc.assert`, and no Testing Library `getBy*` or `findBy*` query (one throws when nothing matches), in its body or in a function of the test file it calls. Assert on the result.                                                                                              |
 | `test-tautology`                  | warn    | A linked test takes its cases from the collection the unit checks membership in, so removing an element cannot fail it. Write the expected values in the test.                                                                                                                                                      |
 | `pbt-missing`                     | fail    | A function or method in a file that `pbt.require` matches is called by no test that runs a property (`fc.assert` or `fc.check`). Add a property-based test for it.                                                                                                                                                  |
@@ -197,6 +197,11 @@ rule runs on every check: the rules about `pure` files apply to whatever the con
 `pbt-missing` needs `pbt.require`, and `operation-removed` and the completeness gate need a
 baseline report. `specgate mcp`'s `rules` tool returns the same table with the
 severity your config sets.
+
+`test-nondeterministic` defaults to `warn`. In benchmark 0004 all 40 reviewed findings were real
+reads of the clock, a random source, a timer or the network, but in 37 of them the assertion did
+not depend on the value read, so the test could not fail because of it. Set it to `fail` in
+`rules` if your tests should never read them.
 
 ### Adopting in a repository with history
 

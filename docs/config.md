@@ -30,6 +30,11 @@ key it knows with a value of the wrong shape is an error.
 | `rules`    | `{}`              | Severity per rule id: `"fail"`, `"warn"`, `"info"`, `"off"`. Unlisted rules keep their default (see the README's rule table).                                                 |
 | `presets`  | unset             | Partial configs applied first, in order: preset objects, or in JSON the name of a built-in preset (`"ddd-ts"`). See [Presets](#presets).                                      |
 
+Most rules default to `fail`. `test-nondeterministic` defaults to `warn`: benchmark 0004 found all
+40 reviewed reads of the clock, a random source, a timer or the network real, but in 37 the
+assertion did not depend on the value read. Set `rules: { "test-nondeterministic": "fail" }` to
+make every such read fail.
+
 ## `surface`
 
 | Option             | Default                                         | Meaning                                                                                                                                                                                                                                                                                    |
