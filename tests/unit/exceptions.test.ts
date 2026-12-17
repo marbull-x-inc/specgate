@@ -537,4 +537,84 @@ export function viaMethodOverload(text: string): number {
     });
     expect(found).toEqual({ viaOverload: ["EmptyError"], viaMethodOverload: ["EmptyError"] });
   });
+
+  describe("a call to an overloaded io function reads the @throws of every signature and of the implementation", () => {
+    /** The doc-throws findings of two documented pure callers, and the `throws` computed for each. */
+    const callerOf = async (store: string, documented: readonly string[]) => {
+      const doc = documented.map((name) => ` * @throws {@link ${name}} when the store fails\n`).join("");
+      const report = await reportOf({
+        "src/errors.ts": ERRORS,
+        "src/infra/store.ts": store,
+        "src/put.ts": `import { save, Store } from "./infra/store";
+import type { EmptyError, LimitError, HardLimitError } from "./errors";
+/**
+ * Saves n.
+ * @param n - the number
+${doc} */
+export function put(n: number): void {
+  save(n);
+}
+/**
+ * Saves n through a store.
+ * @param n - the number
+${doc} */
+export function putVia(n: number): void {
+  new Store().save(n);
+}
+export type Unused = EmptyError | LimitError | HardLimitError;
+`,
+      });
+      return {
+        findings: report.findings
+          .filter((f) => f.rule === "doc-throws" && f.file === "src/put.ts")
+          .map((f) => f.message),
+        throws: report.units.filter((u) => u.file === "src/put.ts").map((u) => [...(u.throws ?? [])].sort()),
+      };
+    };
+    const store = (onSignature: string, onImplementation: string): string => `/** @packageDocumentation Storage. */
+import type { EmptyError, LimitError, HardLimitError } from "./../errors";
+export type Unused = EmptyError | LimitError | HardLimitError;
+export function save(n: number): void;
+${onSignature}export function save(n: number, force: boolean): void;
+${onImplementation}export function save(n: number, force?: boolean): void {
+  void n;
+  void force;
+}
+export class Store {
+  save(n: number): void;
+  ${onSignature}save(n: number, force: boolean): void;
+  ${onImplementation}save(n: number, force?: boolean): void {
+    void n;
+    void force;
+  }
+}
+`;
+
+    test("@throws on the implementation only", async () => {
+      const found = await callerOf(store("", "/** @throws {@link LimitError} when full */\n"), ["LimitError"]);
+      expect(found.findings).toEqual([]);
+      expect(found.throws).toEqual([["LimitError"], ["LimitError"]]);
+    });
+
+    test("@throws on a signature the call does not resolve to", async () => {
+      const found = await callerOf(store("/** @throws {@link EmptyError} when empty */\n", ""), ["EmptyError"]);
+      expect(found.findings).toEqual([]);
+      expect(found.throws).toEqual([["EmptyError"], ["EmptyError"]]);
+    });
+
+    test("@throws on both: their union, reported as missing when undocumented", async () => {
+      const both = store(
+        "/** @throws {@link EmptyError} when empty */\n",
+        "/** @throws {@link HardLimitError} when full */\n",
+      );
+      const documented = await callerOf(both, ["EmptyError", "HardLimitError"]);
+      expect(documented.findings).toEqual([]);
+      expect(documented.throws).toEqual([
+        ["EmptyError", "HardLimitError"],
+        ["EmptyError", "HardLimitError"],
+      ]);
+      const undocumented = await callerOf(both, []);
+      expect(undocumented.findings).toHaveLength(4);
+    });
+  });
 });

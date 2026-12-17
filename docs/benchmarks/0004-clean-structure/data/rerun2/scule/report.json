@@ -1,0 +1,945 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T12:30:02.071Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/scule",
+  "revision": "5bc68048caad7c0e7de35842c83a510e8e1a7c4f",
+  "configHash": "3d029f9cecc0e9fb",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "isUppercase",
+      "kind": "function",
+      "operation": "isUppercase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 15,
+      "endLine": 20,
+      "referencedBy": [],
+      "summary": "",
+      "params": [
+        {
+          "name": "char",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returns": "boolean | undefined",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "char",
+          "member": "toLowerCase",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "NUMBER_CHAR_RE",
+          "file": "src/index.ts",
+          "line": 12,
+          "endLine": 12
+        }
+      ],
+      "implHash": "449d6da69da81abb",
+      "hasDoc": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "265db988aed001a4695459b0f22947ef9a714e3cb6c6e705defec4ce0642013c"
+    },
+    {
+      "id": "splitByCase",
+      "kind": "function",
+      "operation": "splitByCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 28,
+      "endLine": 87,
+      "referencedBy": [],
+      "summary": "ok.default-splitters without `splitters`, splits `str` at each of \"-\", \"_\", \"/\" and \".\" and leaves the splitters out of the result ok.case-change splits where the case changes from lower to upper or from upper to lower, and keeps the case of each part ok.numbers digits are not a case change ok.custom-splitters with `splitters`, splits at those characters instead of the defaults",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "separators",
+          "type": "Separator",
+          "optional": true
+        }
+      ],
+      "returns": "SplitByCase<T, Separator[number]>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "isUppercase"
+      ],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "STR_SPLITTERS",
+          "file": "src/index.ts",
+          "line": 13,
+          "endLine": 13
+        }
+      ],
+      "implHash": "e628ed4756145dce",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:16"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "5375d1d22bdf26a010da770fbb023e928da48b382e492ae8c220d7aaf25d8538"
+    },
+    {
+      "id": "upperFirst",
+      "kind": "function",
+      "operation": "upperFirst",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 92,
+      "endLine": 94,
+      "referencedBy": [],
+      "summary": "ok.first returns `str` with its first character in upper case and the rest unchanged (\"hello world!\" gives \"Hello world!\")",
+      "params": [
+        {
+          "name": "str",
+          "type": "S",
+          "optional": false
+        }
+      ],
+      "returns": "Capitalize<S>",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "str",
+          "member": "slice",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "976d8a19856f1d6c",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:92"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "df816403f40edd9c6463df53bfdc75db7d27fbcd7d537d4371fe87650b6292b6"
+    },
+    {
+      "id": "lowerFirst",
+      "kind": "function",
+      "operation": "lowerFirst",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 99,
+      "endLine": 101,
+      "referencedBy": [],
+      "summary": "ok.first returns `str` with its first character in lower case and the rest unchanged (\"Hello world!\" gives \"hello world!\")",
+      "params": [
+        {
+          "name": "str",
+          "type": "S",
+          "optional": false
+        }
+      ],
+      "returns": "Uncapitalize<S>",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "str",
+          "member": "slice",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "4870c2b3150854d0",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:102"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "1957c25a0864c3e3cb6db8de99fe9c8a834ac5a9f0a176aad710984bf2a08768"
+    },
+    {
+      "id": "pascalCase",
+      "kind": "function",
+      "operation": "pascalCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 108,
+      "endLine": 122,
+      "referencedBy": [],
+      "summary": "ok.join splits `str` like `splitByCase` and joins the parts with the first letter of each in upper case (\"foo-bar_baz\" gives \"FooBarBaz\") ok.preserve an uppercase letter followed by other uppercase letters is kept (\"FooBAR\" keeps \"BAR\") ok.normalize with `normalize` true, each part has only its first letter in upper case",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": true
+        },
+        {
+          "name": "opts",
+          "type": "UserCaseOptions",
+          "optional": true
+        }
+      ],
+      "returns": "\"\" | PascalCase<T, UserCaseOptions[\"normalize\"]>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "splitByCase",
+        "upperFirst"
+      ],
+      "decisions": [],
+      "implHash": "1b421220027e690e",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:45"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "2256ddadb39aa877b4627a8f70f36fa8fff3678908c491b26826db7a6c63b1d2"
+    },
+    {
+      "id": "camelCase",
+      "kind": "function",
+      "operation": "camelCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 128,
+      "endLine": 141,
+      "referencedBy": [],
+      "summary": "ok.join splits `str` and joins the parts by camelCase: the first part starts in lower case, every later part in upper case (\"foo-bar_baz\" gives \"fooBarBaz\") ok.normalize with `normalize` true, each part has only its first letter in upper case before the first letter of the result is lowered",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": true
+        },
+        {
+          "name": "opts",
+          "type": "UserCaseOptions",
+          "optional": true
+        }
+      ],
+      "returns": "CamelCase<T, UserCaseOptions[\"normalize\"]>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "lowerFirst",
+        "pascalCase"
+      ],
+      "decisions": [],
+      "implHash": "7a2bab33b6bdbcb2",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:59"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "0cab240dd82f6bc934e7242c096853a95a7bf01c005cc57617ff0b28af86acc1"
+    },
+    {
+      "id": "kebabCase",
+      "kind": "function",
+      "operation": "kebabCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 147,
+      "endLine": 164,
+      "referencedBy": [],
+      "summary": "ok.join splits `str` and joins the parts in lower case with \"-\" (\"fooBar_Baz\" gives \"foo-bar-baz\") ok.lower the case of the input is not preserved",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": true
+        },
+        {
+          "name": "joiner",
+          "type": "Joiner",
+          "optional": true
+        }
+      ],
+      "returns": "\"\" | KebabCase<T, Joiner>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "splitByCase"
+      ],
+      "decisions": [],
+      "implHash": "7f26f3698b0f4a8c",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:68"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "4d1a874a34e20b7efa93dae476998c11ac182874a8b8aa22020da54b9b1e6ba7"
+    },
+    {
+      "id": "snakeCase",
+      "kind": "function",
+      "operation": "snakeCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 169,
+      "endLine": 175,
+      "referencedBy": [],
+      "summary": "ok.join splits `str` and joins the parts in lower case with \"_\" (\"foo-barBaz\" gives \"foo_bar_baz\")",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": true
+        }
+      ],
+      "returns": "SnakeCase<T>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "kebabCase"
+      ],
+      "decisions": [],
+      "implHash": "cf325d56cb1b09c1",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:83"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "cef5bf334fd58d4b1276eec77aeddfe0f2061a6f040e5df9297ef682a995f6ec"
+    },
+    {
+      "id": "flatCase",
+      "kind": "function",
+      "operation": "flatCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 180,
+      "endLine": 186,
+      "referencedBy": [],
+      "summary": "ok.join splits `str` and joins the parts in lower case with no separator (\"foo-barBaz\" gives \"foobarbaz\")",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": true
+        }
+      ],
+      "returns": "FlatCase<T>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "kebabCase"
+      ],
+      "decisions": [],
+      "implHash": "6a7be5bf339df694",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:149"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "28c4c850bf73d23218654b7b413ccdaa838e84babca898171cd7e1a5fab819e3"
+    },
+    {
+      "id": "trainCase",
+      "kind": "function",
+      "operation": "trainCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 193,
+      "endLine": 206,
+      "referencedBy": [],
+      "summary": "ok.join splits `str` and joins the parts with \"-\", each starting in upper case (\"FooBARb\" gives \"Foo-Ba-Rb\") ok.preserve an uppercase letter followed by other uppercase letters is kept (\"WWWAuthenticate\" gives \"WWW-Authenticate\") ok.normalize with `normalize` true, each part has only its first letter in upper case",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": true
+        },
+        {
+          "name": "opts",
+          "type": "UserCaseOptions",
+          "optional": true
+        }
+      ],
+      "returns": "TrainCase<T, UserCaseOptions[\"normalize\"]>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "splitByCase",
+        "upperFirst"
+      ],
+      "decisions": [],
+      "implHash": "0b3853e71f314a1a",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:112",
+        "test/scule.test.ts:127"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "d231079eeaeb370af14b9db87469342d7921b407f0303a71ea9fce36f0269c5a"
+    },
+    {
+      "id": "titleCase",
+      "kind": "function",
+      "operation": "titleCase",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 215,
+      "endLine": 235,
+      "referencedBy": [],
+      "summary": "ok.join splits `str` and joins the parts with a space, each capitalised (\"this-IS-aTitle\" gives \"This is a Title\") ok.minor-words minor words such as \"a\", \"for\" and \"to\" stay in lower case",
+      "params": [
+        {
+          "name": "str",
+          "type": "T",
+          "optional": true
+        },
+        {
+          "name": "opts",
+          "type": "UserCaseOptions",
+          "optional": true
+        }
+      ],
+      "returns": "TrainCase<T, UserCaseOptions[\"normalize\"]>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "splitByCase",
+        "upperFirst"
+      ],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "titleCaseExceptions",
+          "file": "src/index.ts",
+          "line": 208,
+          "endLine": 209
+        }
+      ],
+      "implHash": "632832d64bc039bd",
+      "hasDoc": true,
+      "tests": [
+        "test/scule.test.ts:137"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "5c0e35930ea536af5bcd3f6ed447d18de584049b178e9e0cb8c4d996d7ed7f12"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "test/scule.test.ts",
+      "line": 16,
+      "titles": [
+        "splitByCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "d2bceb0a46b8faad",
+      "calls": [
+        "splitByCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 45,
+      "titles": [
+        "pascalCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "381567de5a84066a",
+      "calls": [
+        "pascalCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 59,
+      "titles": [
+        "camelCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "a5091fb831375629",
+      "calls": [
+        "camelCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 68,
+      "titles": [
+        "kebabCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "dcfa0642ec41fa0f",
+      "calls": [
+        "kebabCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 83,
+      "titles": [
+        "snakeCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "a666d03e3847d3d8",
+      "calls": [
+        "snakeCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 92,
+      "titles": [
+        "upperFirst",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "8fc0ee514c5010b7",
+      "calls": [
+        "upperFirst"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 102,
+      "titles": [
+        "lowerFirst",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "b7cda9d067f9bfc2",
+      "calls": [
+        "lowerFirst"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 112,
+      "titles": [
+        "trainCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "30aa4becf818f5eb",
+      "calls": [
+        "trainCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 127,
+      "titles": [
+        "trainCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "5fbdda8f212353ab",
+      "calls": [
+        "trainCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 137,
+      "titles": [
+        "titleCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "20e9a2d7d7332624",
+      "calls": [
+        "titleCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/scule.test.ts",
+      "line": 149,
+      "titles": [
+        "flatCase",
+        "%s => %s"
+      ],
+      "status": "each",
+      "bodyHash": "f409c809d3a3be13",
+      "calls": [
+        "flatCase"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "unit-no-test",
+      "message": "isUppercase is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/index.ts",
+      "line": 15,
+      "unit": "isUppercase",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-summary",
+      "file": "src/index.ts",
+      "line": 15,
+      "unit": "isUppercase",
+      "message": "function isUppercase has no doc comment; write one with a summary",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 15,
+      "unit": "isUppercase",
+      "message": "function isUppercase has no @param for parameter \"char\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 15,
+      "unit": "isUppercase",
+      "message": "function isUppercase returns a value but has no @returns; it must name `undefined`",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 28,
+      "unit": "splitByCase",
+      "message": "function splitByCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 28,
+      "unit": "splitByCase",
+      "message": "function splitByCase has no @param for parameter \"separators\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 28,
+      "unit": "splitByCase",
+      "message": "function splitByCase returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 92,
+      "unit": "upperFirst",
+      "message": "function upperFirst has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 92,
+      "unit": "upperFirst",
+      "message": "function upperFirst returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 99,
+      "unit": "lowerFirst",
+      "message": "function lowerFirst has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 99,
+      "unit": "lowerFirst",
+      "message": "function lowerFirst returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 108,
+      "unit": "pascalCase",
+      "message": "function pascalCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 108,
+      "unit": "pascalCase",
+      "message": "function pascalCase has no @param for parameter \"opts\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 108,
+      "unit": "pascalCase",
+      "message": "function pascalCase returns a value but has no @returns; it must name `\"\"`",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "pascalCase: \"p.toLowerCase\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/index.ts",
+      "line": 119,
+      "unit": "pascalCase",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 128,
+      "unit": "camelCase",
+      "message": "function camelCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 128,
+      "unit": "camelCase",
+      "message": "function camelCase has no @param for parameter \"opts\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 128,
+      "unit": "camelCase",
+      "message": "function camelCase returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 147,
+      "unit": "kebabCase",
+      "message": "function kebabCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 147,
+      "unit": "kebabCase",
+      "message": "function kebabCase has no @param for parameter \"joiner\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 147,
+      "unit": "kebabCase",
+      "message": "function kebabCase returns a value but has no @returns; it must name `\"\"`",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "kebabCase: \"p.toLowerCase\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/index.ts",
+      "line": 161,
+      "unit": "kebabCase",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 169,
+      "unit": "snakeCase",
+      "message": "function snakeCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 169,
+      "unit": "snakeCase",
+      "message": "function snakeCase returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 180,
+      "unit": "flatCase",
+      "message": "function flatCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 180,
+      "unit": "flatCase",
+      "message": "function flatCase returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 193,
+      "unit": "trainCase",
+      "message": "function trainCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 193,
+      "unit": "trainCase",
+      "message": "function trainCase has no @param for parameter \"opts\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 193,
+      "unit": "trainCase",
+      "message": "function trainCase returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "trainCase: \"p.toLowerCase\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/index.ts",
+      "line": 204,
+      "unit": "trainCase",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 215,
+      "unit": "titleCase",
+      "message": "function titleCase has no @param for parameter \"str\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/index.ts",
+      "line": 215,
+      "unit": "titleCase",
+      "message": "function titleCase has no @param for parameter \"opts\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 215,
+      "unit": "titleCase",
+      "message": "function titleCase returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "titleCase: \"p.toLowerCase\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/index.ts",
+      "line": 231,
+      "unit": "titleCase",
+      "severity": "fail"
+    },
+    {
+      "rule": "call-unresolved",
+      "message": "titleCase: \"p.toLowerCase\" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked",
+      "file": "src/index.ts",
+      "line": 232,
+      "unit": "titleCase",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 11,
+    "unitsWithoutTest": 1,
+    "tests": 11,
+    "testsWithoutUnit": 0,
+    "findings": {
+      "fail": 35,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/index.ts",
+      "class": "pure"
+    }
+  ]
+}

@@ -1,0 +1,3270 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T12:29:40.543Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/express-rate-limit",
+  "revision": "b0d0c1f7cfaf44b8c73d6f82cbff0ce09bb3dffb",
+  "configHash": "6a559861523ed917",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "ipKeyGenerator",
+      "kind": "function",
+      "operation": "ipKeyGenerator",
+      "file": "source/ip-key-generator.ts",
+      "fileClass": "io",
+      "line": 28,
+      "endLine": 64,
+      "referencedBy": [
+        "source/index.ts",
+        "source/rate-limit.ts"
+      ],
+      "summary": "Returns the IP address itself for IPv4, or a CIDR-notation subnet for IPv6. If you write a custom keyGenerator that allows a fallback to IP address for unauthenticated users, return ipKeyGenerator(req.ip) rather than just req.ip. For more information, {@see Options.ipv6Subnet}.",
+      "params": [
+        {
+          "name": "ip",
+          "type": "string",
+          "optional": false,
+          "doc": "The IP address to process, usually request.ip."
+        },
+        {
+          "name": "ipv6Subnet",
+          "type": "number | false",
+          "optional": true,
+          "doc": "The subnet mask for IPv6 addresses."
+        }
+      ],
+      "returns": "string",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "ipv4CompatibleSubnet",
+          "file": "source/ip-key-generator.ts",
+          "line": 7,
+          "endLine": 7
+        }
+      ],
+      "implHash": "db23540c6147ba25",
+      "hasDoc": true,
+      "tests": [
+        "test/library/ip-key-generator-test.ts:4",
+        "test/library/ip-key-generator-test.ts:9",
+        "test/library/ip-key-generator-test.ts:14",
+        "test/library/ip-key-generator-test.ts:25",
+        "test/library/ip-key-generator-test.ts:41",
+        "test/library/ip-key-generator-test.ts:46",
+        "test/library/ip-key-generator-test.ts:52",
+        "test/library/ip-key-generator-test.ts:58",
+        "test/library/ip-key-generator-test.ts:64",
+        "test/library/ip-key-generator-test.ts:70",
+        "test/library/ip-key-generator-test.ts:74",
+        "test/library/validation-test.ts:624"
+      ],
+      "property": false,
+      "codeHash": "944df3bd8dd758347777936d59480b687adb3362f3eae0f6b49c0d44e457d3e1"
+    },
+    {
+      "id": "rateLimit",
+      "kind": "function",
+      "operation": "rateLimit",
+      "file": "source/rate-limit.ts",
+      "fileClass": "io",
+      "line": 355,
+      "endLine": 651,
+      "referencedBy": [
+        "source/index.ts"
+      ],
+      "summary": "Create an instance of IP rate-limiting middleware for Express.",
+      "params": [
+        {
+          "name": "passedOptions",
+          "type": "Partial<Options>",
+          "optional": true,
+          "doc": "Options to configure the rate limiter."
+        }
+      ],
+      "returns": "RateLimitRequestHandler",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "constant",
+          "expression": "60 * 1000",
+          "line": 207,
+          "values": [
+            "60"
+          ],
+          "names": []
+        },
+        {
+          "kind": "constant",
+          "expression": "60 * 1000",
+          "line": 207,
+          "values": [
+            "1000"
+          ],
+          "names": []
+        },
+        {
+          "kind": "constant",
+          "expression": "1000 * 60 * 60 * 24",
+          "line": 220,
+          "values": [
+            "24"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "seconds < 60",
+          "line": 222,
+          "values": [
+            "60"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "hours < 24",
+          "line": 224,
+          "values": [
+            "24"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "`${limit}-in-${duration}`",
+          "line": 227,
+          "values": [
+            "-in-"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "response.statusCode < 400",
+          "line": 233,
+          "values": [
+            "400"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "'express-rate-limit: async error during store initialization.'",
+          "line": 387,
+          "values": [
+            "express-rate-limit: async error during store initialization."
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "'close'",
+          "line": 406,
+          "values": [
+            "close"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "'finish'",
+          "line": 410,
+          "values": [
+            "finish"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "'error'",
+          "line": 414,
+          "values": [
+            "error"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'draft-6'",
+          "line": 518,
+          "values": [
+            "draft-6"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'draft-7'",
+          "line": 524,
+          "values": [
+            "draft-7"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'draft-8'",
+          "line": 531,
+          "values": [
+            "draft-8"
+          ],
+          "names": []
+        }
+      ],
+      "helperRanges": [
+        {
+          "line": 41,
+          "endLine": 45
+        },
+        {
+          "line": 54,
+          "endLine": 96
+        },
+        {
+          "line": 140,
+          "endLine": 147
+        },
+        {
+          "line": 156,
+          "endLine": 315
+        },
+        {
+          "line": 328,
+          "endLine": 335
+        },
+        {
+          "line": 556,
+          "endLine": 570
+        }
+      ],
+      "constantRanges": [
+        {
+          "name": "ConsoleLogger",
+          "file": "source/console-logger.ts",
+          "line": 3,
+          "endLine": 10
+        }
+      ],
+      "implHash": "d79f48102dc7f183",
+      "hasDoc": true,
+      "tests": [
+        "test/library/headers-test.ts:25",
+        "test/library/headers-test.ts:49",
+        "test/library/headers-test.ts:67",
+        "test/library/headers-test.ts:83",
+        "test/library/headers-test.ts:103",
+        "test/library/headers-test.ts:145",
+        "test/library/headers-test.ts:166",
+        "test/library/headers-test.ts:178",
+        "test/library/headers-test.ts:191",
+        "test/library/headers-test.ts:204",
+        "test/library/headers-test.ts:245",
+        "test/library/headers-test.ts:284",
+        "test/library/headers-test.ts:301",
+        "test/library/headers-test.ts:321",
+        "test/library/headers-test.ts:342",
+        "test/library/headers-test.ts:364",
+        "test/library/middleware-test.ts:176",
+        "test/library/middleware-test.ts:182",
+        "test/library/middleware-test.ts:220",
+        "test/library/middleware-test.ts:234",
+        "test/library/middleware-test.ts:251",
+        "test/library/middleware-test.ts:269",
+        "test/library/middleware-test.ts:275",
+        "test/library/middleware-test.ts:287",
+        "test/library/middleware-test.ts:302",
+        "test/library/middleware-test.ts:321",
+        "test/library/middleware-test.ts:327",
+        "test/library/middleware-test.ts:342",
+        "test/library/middleware-test.ts:354",
+        "test/library/middleware-test.ts:372",
+        "test/library/middleware-test.ts:384",
+        "test/library/middleware-test.ts:396",
+        "test/library/middleware-test.ts:410",
+        "test/library/middleware-test.ts:464",
+        "test/library/middleware-test.ts:483",
+        "test/library/middleware-test.ts:497",
+        "test/library/middleware-test.ts:510",
+        "test/library/middleware-test.ts:522",
+        "test/library/middleware-test.ts:534",
+        "test/library/middleware-test.ts:556",
+        "test/library/middleware-test.ts:571",
+        "test/library/middleware-test.ts:585",
+        "test/library/middleware-test.ts:599",
+        "test/library/middleware-test.ts:609",
+        "test/library/middleware-test.ts:626",
+        "test/library/middleware-test.ts:648",
+        "test/library/middleware-test.ts:670",
+        "test/library/middleware-test.ts:725",
+        "test/library/middleware-test.ts:742",
+        "test/library/middleware-test.ts:760",
+        "test/library/middleware-test.ts:780",
+        "test/library/middleware-test.ts:799",
+        "test/library/middleware-test.ts:818",
+        "test/library/middleware-test.ts:835",
+        "test/library/middleware-test.ts:852",
+        "test/library/middleware-test.ts:869",
+        "test/library/middleware-test.ts:938",
+        "test/library/middleware-test.ts:980",
+        "test/library/middleware-test.ts:997",
+        "test/library/middleware-test.ts:1017",
+        "test/library/middleware-test.ts:1053",
+        "test/library/middleware-test.ts:1088",
+        "test/library/middleware-test.ts:1130",
+        "test/library/middleware-test.ts:1170",
+        "test/library/middleware-test.ts:1244",
+        "test/library/middleware-test.ts:1254",
+        "test/library/middleware-test.ts:1271",
+        "test/library/middleware-test.ts:1303",
+        "test/library/middleware-test.ts:1315",
+        "test/library/options-test.ts:36",
+        "test/library/options-test.ts:47",
+        "test/library/options-test.ts:57",
+        "test/library/options-test.ts:67",
+        "test/library/options-test.ts:77",
+        "test/library/options-test.ts:90",
+        "test/library/options-test.ts:114",
+        "test/library/options-test.ts:122"
+      ],
+      "property": false,
+      "codeHash": "c899c6e4988cca61ff11deef5206c639ed593117e9a53512b052095edfc674a3"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 25,
+      "titles": [
+        "headers test",
+        "should send correct `x-ratelimit-limit`, `x-ratelimit-remaining`, and `x-ratelimit-reset` headers"
+      ],
+      "status": "test",
+      "bodyHash": "5fc38eba7efb82a4",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 49,
+      "titles": [
+        "headers test",
+        "should send correct `ratelimit-*` headers for the standard headers draft 6"
+      ],
+      "status": "test",
+      "bodyHash": "5df2d355ea5f941b",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 67,
+      "titles": [
+        "headers test",
+        "should send policy and combined ratelimit headers for the standard draft 7"
+      ],
+      "status": "test",
+      "bodyHash": "313195bffa822bf5",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 83,
+      "titles": [
+        "headers test",
+        "should send correct headers for the standard draft 8"
+      ],
+      "status": "test",
+      "bodyHash": "2f6df626d0f00c1c",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 103,
+      "titles": [
+        "headers test",
+        "should send multiple headers correctly for the standard draft 8"
+      ],
+      "status": "test",
+      "bodyHash": "69d0a826b196736c",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 145,
+      "titles": [
+        "headers test",
+        "should override the quota name if specified for the standard draft 8"
+      ],
+      "status": "test",
+      "bodyHash": "727fea48ce3835ca",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 166,
+      "titles": [
+        "headers test",
+        "should return the `retry-after` header once IP has reached the max"
+      ],
+      "status": "test",
+      "bodyHash": "40d2f33113d2f04e",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 178,
+      "titles": [
+        "headers test",
+        "should use the `retryAfter` option as the `retry-after` header value when set to a number"
+      ],
+      "status": "test",
+      "bodyHash": "d574a49fe02b876a",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 191,
+      "titles": [
+        "headers test",
+        "should use the `retryAfter` option as the `retry-after` header value when set to a function"
+      ],
+      "status": "test",
+      "bodyHash": "7e16145513afea37",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 204,
+      "titles": [
+        "headers test",
+        "should not set the `retry-after` header if all headers have been disabled"
+      ],
+      "status": "test",
+      "bodyHash": "58a32e0fcb9018b3",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 220,
+      "titles": [
+        "headers test",
+        "should not attempt to set headers if request.headersSent is true"
+      ],
+      "status": "test",
+      "bodyHash": "bb71566e009c83da",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 245,
+      "titles": [
+        "headers test",
+        "should not send headers for an incorrect draft number"
+      ],
+      "status": "test",
+      "bodyHash": "26a174cae13b48f3",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 284,
+      "titles": [
+        "headers test",
+        "support for stores that do not provide reset time",
+        "should set the `retry-after` header to the value of `windowMs` in seconds instead"
+      ],
+      "status": "test",
+      "bodyHash": "71e0c0858c055895",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 301,
+      "titles": [
+        "headers test",
+        "ratelimit-header-parser compatibility",
+        "should emit legacy headers that ratelimit-header-parser can read"
+      ],
+      "status": "test",
+      "bodyHash": "d0ef311bc8a1dc57",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 321,
+      "titles": [
+        "headers test",
+        "ratelimit-header-parser compatibility",
+        "should emit standard draft-6 headers that ratelimit-header-parser can read"
+      ],
+      "status": "test",
+      "bodyHash": "9f9598da15a8bb48",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 342,
+      "titles": [
+        "headers test",
+        "ratelimit-header-parser compatibility",
+        "should emit a standard draft 7 combined header that ratelimit-header-parser can parse"
+      ],
+      "status": "test",
+      "bodyHash": "bdcbb6c149b23f42",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/headers-test.ts",
+      "line": 364,
+      "titles": [
+        "headers test",
+        "should send RateLimit-Reset header with value 0 when window has just expired for draft-6"
+      ],
+      "status": "test",
+      "bodyHash": "ff065f10ee057e6f",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 4,
+      "titles": [
+        "ipKeyGenerator",
+        "should return an IPv4 address unchanged"
+      ],
+      "status": "test",
+      "bodyHash": "e2a90ca6e084e94d",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 9,
+      "titles": [
+        "ipKeyGenerator",
+        "should return an IPv4 address mapped to IPv6 as an IPv4 address"
+      ],
+      "status": "test",
+      "bodyHash": "c92a757f2fef85df",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 14,
+      "titles": [
+        "ipKeyGenerator",
+        "should return an IPv4 address mapped to IPv6 as an IPv4 address regardless of notation"
+      ],
+      "status": "test",
+      "bodyHash": "9df2c950fa44dd13",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 25,
+      "titles": [
+        "ipKeyGenerator",
+        "should apply ipv6Subnet to an IPv6 address that merely ends in dotted-quad notation"
+      ],
+      "status": "test",
+      "bodyHash": "f648de31eeb4e87c",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 41,
+      "titles": [
+        "ipKeyGenerator",
+        "should apply ipv6Subnet to addresses in the IPv4-compatible range that are not written in dotted-quad notation"
+      ],
+      "status": "test",
+      "bodyHash": "061f80ecd3ca582d",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 46,
+      "titles": [
+        "ipKeyGenerator",
+        "should return an IPv6 address unchanged with ipv6Subnet set to false"
+      ],
+      "status": "test",
+      "bodyHash": "9d1ef6b0f9ca8761",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 52,
+      "titles": [
+        "ipKeyGenerator",
+        "should apply ipv6Subnet only a true IPv6 address"
+      ],
+      "status": "test",
+      "bodyHash": "afa355b0c2032b69",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 58,
+      "titles": [
+        "ipKeyGenerator",
+        "should apply a default /56 netmask to an IPv6 address"
+      ],
+      "status": "test",
+      "bodyHash": "06eeb72eeff04861",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 64,
+      "titles": [
+        "ipKeyGenerator",
+        "should apply a /63 netmask to an IPv6 address"
+      ],
+      "status": "test",
+      "bodyHash": "a2d66ea08b0ef0dc",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 70,
+      "titles": [
+        "ipKeyGenerator",
+        "should accept abbreviated IPv6 addresses"
+      ],
+      "status": "test",
+      "bodyHash": "a5d357592632bd47",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/ip-key-generator-test.ts",
+      "line": 74,
+      "titles": [
+        "ipKeyGenerator",
+        "should return an IPv6 address normalized but otherwise unchanged with a /128 netmask"
+      ],
+      "status": "test",
+      "bodyHash": "eef8e14c060e97e3",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/logger-test.ts",
+      "line": 17,
+      "titles": [
+        "ConsoleLogger",
+        "error",
+        "forwards the call to the console"
+      ],
+      "status": "test",
+      "bodyHash": "6559964c2a589ad3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/logger-test.ts",
+      "line": 23,
+      "titles": [
+        "ConsoleLogger",
+        "error",
+        "logs the message first if provided"
+      ],
+      "status": "test",
+      "bodyHash": "9b422312fa4864ed",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/logger-test.ts",
+      "line": 33,
+      "titles": [
+        "ConsoleLogger",
+        "warn",
+        "forwards the call to the console"
+      ],
+      "status": "test",
+      "bodyHash": "3bb0046f0890d7ac",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/logger-test.ts",
+      "line": 39,
+      "titles": [
+        "ConsoleLogger",
+        "warn",
+        "logs the message first if provided"
+      ],
+      "status": "test",
+      "bodyHash": "64758759158e02fb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 27,
+      "titles": [
+        "memory store test",
+        "returns the current hit count and reset time for a key"
+      ],
+      "status": "test",
+      "bodyHash": "82634bfb95181610",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 41,
+      "titles": [
+        "memory store test",
+        "sets the value to 1 on first call to `increment`"
+      ],
+      "status": "test",
+      "bodyHash": "43c1dd7ae4f5d7dc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 50,
+      "titles": [
+        "memory store test",
+        "increments the key for the store when `increment` is called"
+      ],
+      "status": "test",
+      "bodyHash": "7987ae0d60395d13",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 61,
+      "titles": [
+        "memory store test",
+        "decrements the key for the store when `decrement` is called"
+      ],
+      "status": "test",
+      "bodyHash": "447086ccac4628d4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 74,
+      "titles": [
+        "memory store test",
+        "does not decrement the key below 0 when `decrement` is called"
+      ],
+      "status": "test",
+      "bodyHash": "c87f597c9d19f0b8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 88,
+      "titles": [
+        "memory store test",
+        "resetKey should remove the key from storage"
+      ],
+      "status": "test",
+      "bodyHash": "0af120482d24e1d4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 106,
+      "titles": [
+        "memory store test",
+        "resets the count for a key in the store when `resetKey` is called"
+      ],
+      "status": "test",
+      "bodyHash": "1891114c0ccfa867",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 118,
+      "titles": [
+        "memory store test",
+        "resets the count for all keys in the store when `resetAll` is called"
+      ],
+      "status": "test",
+      "bodyHash": "2991dcc7cd03737e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 134,
+      "titles": [
+        "memory store test",
+        "clears the timer when `shutdown` is called"
+      ],
+      "status": "test",
+      "bodyHash": "74b634d6618ef4ee",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 143,
+      "titles": [
+        "memory store test",
+        "resets the count for all the keys in the store when the timeout is reached"
+      ],
+      "status": "test",
+      "bodyHash": "543de13e871bf942",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 159,
+      "titles": [
+        "memory store test",
+        "can run in electron where setInterval does not return a Timeout object with an unset function"
+      ],
+      "status": "test",
+      "bodyHash": "29d13a920fe022b1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 182,
+      "titles": [
+        "memory store test",
+        "should automatically clear previously set intervals"
+      ],
+      "status": "test",
+      "bodyHash": "2997107157894079",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 191,
+      "titles": [
+        "memory store test",
+        "should move clients from previous to current"
+      ],
+      "status": "test",
+      "bodyHash": "4d51856cc3af7276",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/memory-store-test.ts",
+      "line": 212,
+      "titles": [
+        "memory store test",
+        "does not allow a Client object to be assigned to two keys"
+      ],
+      "status": "test",
+      "bodyHash": "7a38200af3ef78a1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 176,
+      "titles": [
+        "middleware test",
+        "should not modify the options object passed"
+      ],
+      "status": "test",
+      "bodyHash": "8ce7a45b294326a8",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 182,
+      "titles": [
+        "middleware test",
+        "should call `init` even if no requests have come in"
+      ],
+      "status": "test",
+      "bodyHash": "e6bae0a21b6f1613",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 220,
+      "titles": [
+        "middleware test",
+        "async store init",
+        "should handle resolving async init"
+      ],
+      "status": "test",
+      "bodyHash": "aeb1c2e768386c4e",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 234,
+      "titles": [
+        "middleware test",
+        "async store init",
+        "should handle rejecting async init and log error"
+      ],
+      "status": "test",
+      "bodyHash": "33fb00b53ebc941b",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 251,
+      "titles": [
+        "middleware test",
+        "async store init",
+        "should catch synchronous errors thrown from store.init()"
+      ],
+      "status": "test",
+      "bodyHash": "7fc6115c41047a0a",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 269,
+      "titles": [
+        "middleware test",
+        "should let the first request through"
+      ],
+      "status": "test",
+      "bodyHash": "125a655e3313d100",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 275,
+      "titles": [
+        "middleware test",
+        "should refuse additional connections once IP has reached the max"
+      ],
+      "status": "test",
+      "bodyHash": "e2b8c13faa48a5a8",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 287,
+      "titles": [
+        "middleware test",
+        "should (eventually) accept new connections from a blocked IP"
+      ],
+      "status": "test",
+      "bodyHash": "ef1af9e127c0bfac",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 302,
+      "titles": [
+        "middleware test",
+        "should work repeatedly"
+      ],
+      "status": "test",
+      "bodyHash": "869dbfaee6997f7a",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 321,
+      "titles": [
+        "middleware test",
+        "should block all requests if max is set to 0"
+      ],
+      "status": "test",
+      "bodyHash": "a456b5fb98acd62c",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 327,
+      "titles": [
+        "middleware test",
+        "should show the provided message instead of the default message when max connections are reached"
+      ],
+      "status": "test",
+      "bodyHash": "d0f1ada4b0605bcc",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 342,
+      "titles": [
+        "middleware test",
+        "should allow the error status code to be customized"
+      ],
+      "status": "test",
+      "bodyHash": "f0f5533fec8b9e51",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 354,
+      "titles": [
+        "middleware test",
+        "should allow responding with a JSON message"
+      ],
+      "status": "test",
+      "bodyHash": "b62b1c1bab276671",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 372,
+      "titles": [
+        "middleware test",
+        "should allow message to be a function"
+      ],
+      "status": "test",
+      "bodyHash": "2b62f2b10dba8c0c",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 384,
+      "titles": [
+        "middleware test",
+        "should allow message to be a function that returns a promise"
+      ],
+      "status": "test",
+      "bodyHash": "a844fc837308a02d",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 396,
+      "titles": [
+        "middleware test",
+        "should use a custom handler when specified"
+      ],
+      "status": "test",
+      "bodyHash": "51c332a438bb9f8b",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 410,
+      "titles": [
+        "middleware test",
+        "should forward errors from %s using `next()`"
+      ],
+      "status": "each",
+      "bodyHash": "3f08113ac67e59ed",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 464,
+      "titles": [
+        "middleware test",
+        "should allow custom key generators"
+      ],
+      "status": "test",
+      "bodyHash": "d62fe932daa4b67d",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 483,
+      "titles": [
+        "middleware test",
+        "should allow custom skip function"
+      ],
+      "status": "test",
+      "bodyHash": "9333dfb4e26dcb20",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 497,
+      "titles": [
+        "middleware test",
+        "should allow custom skip function that returns a promise"
+      ],
+      "status": "test",
+      "bodyHash": "15408b72f9a32944",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 510,
+      "titles": [
+        "middleware test",
+        "should allow max to be a function"
+      ],
+      "status": "test",
+      "bodyHash": "39b2b1f10279b0d0",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 522,
+      "titles": [
+        "middleware test",
+        "should allow max to be a function that returns a promise"
+      ],
+      "status": "test",
+      "bodyHash": "c34356a4e9b9364a",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 534,
+      "titles": [
+        "middleware test",
+        "should calculate the remaining hits"
+      ],
+      "status": "test",
+      "bodyHash": "dc4c9707f3e3131d",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 556,
+      "titles": [
+        "middleware test",
+        "should call `increment` on the store (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "8aa60a463e7784a6",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 571,
+      "titles": [
+        "middleware test",
+        "should call `resetKey` on the store (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "558a3a7af8026aef",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 585,
+      "titles": [
+        "middleware test",
+        "should call `get` on the store (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "1c2583a7a0445465",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 599,
+      "titles": [
+        "middleware test",
+        "should throw an error if `get` does not exist on the store (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "517b7790d1ed2bab",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 609,
+      "titles": [
+        "middleware test",
+        "should decrement hits when requests succeed and `skipSuccessfulRequests` is set to true (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "b8e215dbd3f50576",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 626,
+      "titles": [
+        "middleware test",
+        "should decrement hits when request finishes before `resetTime` with `skipSuccessfulRequests`"
+      ],
+      "status": "test",
+      "bodyHash": "a42902b08a666373",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 648,
+      "titles": [
+        "middleware test",
+        "should not decrement hits when request finishes after `resetTime` with `skipSuccessfulRequests`"
+      ],
+      "status": "test",
+      "bodyHash": "696f66bb8b944985",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 670,
+      "titles": [
+        "middleware test",
+        "should not decrement hits when request finishes after window reset with real MemoryStore and skipFailedRequests"
+      ],
+      "status": "test",
+      "bodyHash": "5b1ef02ae1cbe87e",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 725,
+      "titles": [
+        "middleware test",
+        "should not decrement hits when requests fail and `skipSuccessfulRequests` is set to true (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "7c49d9f36be0b9f0",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 742,
+      "titles": [
+        "middleware test",
+        "should decrement hits when requests succeed, `skipSuccessfulRequests` is set to true and a custom `requestWasSuccessful` method used (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "057eae04e822612b",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 760,
+      "titles": [
+        "middleware test",
+        "should not decrement hits when requests fail, `skipSuccessfulRequests` is set to true and a custom `requestWasSuccessful` method used (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "693170fda8968264",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 780,
+      "titles": [
+        "middleware test",
+        "should decrement hits when requests succeed, `skipSuccessfulRequests` is set to true and a custom `requestWasSuccessful` method used (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "d9694c1a45592f41",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 799,
+      "titles": [
+        "middleware test",
+        "should not decrement hits when requests fail, `skipSuccessfulRequests` is set to true and a custom `requestWasSuccessful` method used (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "6fd9735e53bb7739",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 818,
+      "titles": [
+        "middleware test",
+        "should decrement hits when requests fail and `skipFailedRequests` is set to true (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "406bedd443dd0696",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 835,
+      "titles": [
+        "middleware test",
+        "should not decrement hits when requests succeed and `skipFailedRequests` is set to true (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "2db4ba703e74c567",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 852,
+      "titles": [
+        "middleware test",
+        "should decrement hits when requests fail, `skipFailedRequests` is set to true and a custom `requestWasSuccessful` method used that returns a promise (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "5914433a9a0d398a",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 869,
+      "titles": [
+        "middleware test",
+        "should decrement hits when response closes and `skipFailedRequests` is set to true (%s store) (server)"
+      ],
+      "status": "each",
+      "bodyHash": "8dbfb7f6a94b645e",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 938,
+      "titles": [
+        "middleware test",
+        "should decrement hits when response closes and `skipFailedRequests` is set to true (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "c33181c82e83a946",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 980,
+      "titles": [
+        "middleware test",
+        "should decrement hits when response emits an error and `skipFailedRequests` is set to true (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "418239f0342ec0b1",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 997,
+      "titles": [
+        "middleware test",
+        "should decrement hits when rate limit is reached and `skipFailedRequests` is set to true (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "1bdf1e69f063253f",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1017,
+      "titles": [
+        "middleware test",
+        "should forward errors in the handler using `next()` (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "de0254b6db2bc9a7",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1053,
+      "titles": [
+        "middleware test",
+        "should forward errors in `skip()` using `next()` (%s store)"
+      ],
+      "status": "each",
+      "bodyHash": "8ae62b4d4a5c6f35",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1088,
+      "titles": [
+        "middleware test",
+        "should pass the number of hits and the limit to the next request handler in the `request.rateLimit` property"
+      ],
+      "status": "test",
+      "bodyHash": "82a1e388655b49b6",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1130,
+      "titles": [
+        "middleware test",
+        "should pass the number of hits and the limit to the next request handler with a custom property"
+      ],
+      "status": "test",
+      "bodyHash": "d89f6401f214e98a",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1170,
+      "titles": [
+        "middleware test",
+        "should handle two rate-limiters with different `requestPropertyNames` operating independently"
+      ],
+      "status": "test",
+      "bodyHash": "97458b50f20d149c",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1244,
+      "titles": [
+        "middleware test",
+        "should not pass if the store throws an error by default"
+      ],
+      "status": "test",
+      "bodyHash": "4f1c19ad8f30019b",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1254,
+      "titles": [
+        "middleware test",
+        "should pass if the store throws an error and passOnStoreError is true"
+      ],
+      "status": "test",
+      "bodyHash": "e68f536ce8e99b0d",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1271,
+      "titles": [
+        "middleware test",
+        "should only call next once when passOnStoreError causes it to skip limiting"
+      ],
+      "status": "test",
+      "bodyHash": "674001b31776a2b0",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1303,
+      "titles": [
+        "middleware test",
+        "with the logger set",
+        "should use the logger instead of the console on validation errors"
+      ],
+      "status": "test",
+      "bodyHash": "f1e6204f7f923c69",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/middleware-test.ts",
+      "line": 1315,
+      "titles": [
+        "middleware test",
+        "with the logger set",
+        "should use the logger instead of the console when the store throws an error and passOnStoreError is true"
+      ],
+      "status": "test",
+      "bodyHash": "721990a05a74edf7",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 32,
+      "titles": [
+        "options test",
+        "should allow an empty options object"
+      ],
+      "status": "test",
+      "bodyHash": "230c73eface7003e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 36,
+      "titles": [
+        "options test",
+        "should ignore options that are set to `undefined`"
+      ],
+      "status": "test",
+      "bodyHash": "04058ad79334cb5a",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 47,
+      "titles": [
+        "options test",
+        "should allow the use of pre-6.x headers options"
+      ],
+      "status": "test",
+      "bodyHash": "f30440f639eae34e",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 57,
+      "titles": [
+        "options test",
+        "should allow the use of the `max` option"
+      ],
+      "status": "test",
+      "bodyHash": "188588add5648e80",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 67,
+      "titles": [
+        "options test",
+        "should allow the use of the `limit` option"
+      ],
+      "status": "test",
+      "bodyHash": "6479aaed33d67a96",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 77,
+      "titles": [
+        "options test",
+        "should not allow the use of an invalid store"
+      ],
+      "status": "test",
+      "bodyHash": "4e632d937645e973",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 90,
+      "titles": [
+        "options test",
+        "should not call `init` if it is not a function"
+      ],
+      "status": "test",
+      "bodyHash": "0ae318f5ecf58c68",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 114,
+      "titles": [
+        "options test",
+        "should not allow an invalid standardHeaders option"
+      ],
+      "status": "test",
+      "bodyHash": "b6d584ae153b4032",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": false,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/options-test.ts",
+      "line": 122,
+      "titles": [
+        "options test",
+        "should not allow an invalid logger implemenation to be provided"
+      ],
+      "status": "test",
+      "bodyHash": "591e48ee6b19575f",
+      "calls": [
+        "rateLimit"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 25,
+      "titles": [
+        "validations tests",
+        "ip",
+        "should allow a valid IPv4"
+      ],
+      "status": "test",
+      "bodyHash": "be78a95a9d3369dd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 30,
+      "titles": [
+        "validations tests",
+        "ip",
+        "should allow a valid IPv6"
+      ],
+      "status": "test",
+      "bodyHash": "e535595786c1f24a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 35,
+      "titles": [
+        "validations tests",
+        "ip",
+        "should log an error for an invalid IP"
+      ],
+      "status": "test",
+      "bodyHash": "030b95a0f82027ee",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 40,
+      "titles": [
+        "validations tests",
+        "ip",
+        "should log an error for an undefined IP"
+      ],
+      "status": "test",
+      "bodyHash": "e47f39b2a27a97ab",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 45,
+      "titles": [
+        "validations tests",
+        "ip",
+        "should log an error for an IPv4 with a port"
+      ],
+      "status": "test",
+      "bodyHash": "fff4e5bb0fe32316",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 50,
+      "titles": [
+        "validations tests",
+        "ip",
+        "should log an error for an IPv6 with a port"
+      ],
+      "status": "test",
+      "bodyHash": "d0c528ade949ed7c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 57,
+      "titles": [
+        "validations tests",
+        "trustProxy",
+        "should log an error on \"trust proxy\" = true"
+      ],
+      "status": "test",
+      "bodyHash": "2d445a00f4d3acfd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 62,
+      "titles": [
+        "validations tests",
+        "trustProxy",
+        "should not log an error on \"trust proxy\" = %s"
+      ],
+      "status": "each",
+      "bodyHash": "dd4aee7be6d8f1a2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 74,
+      "titles": [
+        "validations tests",
+        "xForwardedFor",
+        "should not log an error only with headers %j and \"trust proxy\" = %s"
+      ],
+      "status": "each",
+      "bodyHash": "29cecd381149a223",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 86,
+      "titles": [
+        "validations tests",
+        "xForwardedFor",
+        "should log an error with x-forwarded-for header and \"trust proxy\" = false"
+      ],
+      "status": "test",
+      "bodyHash": "8c184f536247c5c7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 96,
+      "titles": [
+        "validations tests",
+        "forwardedHeader",
+        "should not log an error when the Forwarded header is unset"
+      ],
+      "status": "test",
+      "bodyHash": "77944bc546994062",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 105,
+      "titles": [
+        "validations tests",
+        "forwardedHeader",
+        "should log an error when the Forwarded header is set"
+      ],
+      "status": "test",
+      "bodyHash": "2076cd13ca3d7870",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 116,
+      "titles": [
+        "validations tests",
+        "forwardedHeader",
+        "should not log an error when request.ip has been set to a non-default value"
+      ],
+      "status": "test",
+      "bodyHash": "28f7f2416e14be20",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 127,
+      "titles": [
+        "validations tests",
+        "positiveHits",
+        "should log an error if hits is non-numeric"
+      ],
+      "status": "test",
+      "bodyHash": "e76fe190e5cd5046",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 132,
+      "titles": [
+        "validations tests",
+        "positiveHits",
+        "should log an error if hits is less than 1"
+      ],
+      "status": "test",
+      "bodyHash": "ea9ceb8a2875fa47",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 137,
+      "titles": [
+        "validations tests",
+        "positiveHits",
+        "should log an error if hits is not an integer"
+      ],
+      "status": "test",
+      "bodyHash": "9269faeec979f214",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 142,
+      "titles": [
+        "validations tests",
+        "positiveHits",
+        "should not log an error if hits is a positive integer"
+      ],
+      "status": "test",
+      "bodyHash": "6e1d73a40cf2f086",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 157,
+      "titles": [
+        "validations tests",
+        "unsharedStore",
+        "should log an error if a store instance is used in two limiters"
+      ],
+      "status": "test",
+      "bodyHash": "5d4858d70bb509f5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 170,
+      "titles": [
+        "validations tests",
+        "unsharedStore",
+        "should log a different error for stores without local keys"
+      ],
+      "status": "test",
+      "bodyHash": "eb94f928cc7f899c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 184,
+      "titles": [
+        "validations tests",
+        "unsharedStore",
+        "should not log an error if multiple store instances are used"
+      ],
+      "status": "test",
+      "bodyHash": "fc31ff7616725374",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 207,
+      "titles": [
+        "validations tests",
+        "singleCount",
+        "should log an error if a request is double-counted with a MemoryStore"
+      ],
+      "status": "test",
+      "bodyHash": "3fcbb3a441b6815b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 222,
+      "titles": [
+        "validations tests",
+        "singleCount",
+        "should log an error if a request is double-counted with an external store"
+      ],
+      "status": "test",
+      "bodyHash": "f0bb17722195f8aa",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 237,
+      "titles": [
+        "validations tests",
+        "singleCount",
+        "should not log an error if a request is double-counted with separate instances of MemoryStore"
+      ],
+      "status": "test",
+      "bodyHash": "e8e29bc4fb1fdb2f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 248,
+      "titles": [
+        "validations tests",
+        "singleCount",
+        "should log an error if a request is double-counted with separate instances of an external store"
+      ],
+      "status": "test",
+      "bodyHash": "086908df28eef2c8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 263,
+      "titles": [
+        "validations tests",
+        "singleCount",
+        "should not log an error for multiple requests from the same key"
+      ],
+      "status": "test",
+      "bodyHash": "070243ddc317f5e0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 275,
+      "titles": [
+        "validations tests",
+        "singleCount",
+        "should not log an error if a request is double-counted with separate instances of an external store with different prefixes"
+      ],
+      "status": "test",
+      "bodyHash": "df0678344c43f95c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 290,
+      "titles": [
+        "validations tests",
+        "limit",
+        "should log a warning if max is set to 0"
+      ],
+      "status": "test",
+      "bodyHash": "1058a2516fdd35ee",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 295,
+      "titles": [
+        "validations tests",
+        "limit",
+        "should not log a warning if max is set to a non zero number"
+      ],
+      "status": "test",
+      "bodyHash": "89ae980d557a88ad",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 302,
+      "titles": [
+        "validations tests",
+        "onLimitReached",
+        "should log a warning if onLimitReached is set"
+      ],
+      "status": "test",
+      "bodyHash": "6fdfd0cd7452b191",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 308,
+      "titles": [
+        "validations tests",
+        "onLimitReached",
+        "should not log a warning if onLimitReached is unset"
+      ],
+      "status": "test",
+      "bodyHash": "97123e1b69ea9713",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 316,
+      "titles": [
+        "validations tests",
+        "draft_polli_ratelimit_headers",
+        "should log a warning if draft_polli_ratelimit_headers is set"
+      ],
+      "status": "test",
+      "bodyHash": "1d1289dbee69a4ea",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 322,
+      "titles": [
+        "validations tests",
+        "draft_polli_ratelimit_headers",
+        "should not log a warning if draft_polli_ratelimit_headers is %s"
+      ],
+      "status": "each",
+      "bodyHash": "f173204de9d9d97a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 333,
+      "titles": [
+        "validations tests",
+        "headersDraftVersion",
+        "should log an error if standardHeaders is an unsupported version"
+      ],
+      "status": "test",
+      "bodyHash": "4e393270b9fd71f9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 338,
+      "titles": [
+        "validations tests",
+        "headersDraftVersion",
+        "should not log an error a valid version is passed as standardHeaders"
+      ],
+      "status": "test",
+      "bodyHash": "4a5f6eb160cce49e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 345,
+      "titles": [
+        "validations tests",
+        "headersResetTime",
+        "should log an error if resetTime is omitted"
+      ],
+      "status": "test",
+      "bodyHash": "c32b7ccae8aae497",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 350,
+      "titles": [
+        "validations tests",
+        "headersResetTime",
+        "should not log an error if resetTime is set"
+      ],
+      "status": "test",
+      "bodyHash": "52e4e1d23a09c9b4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 357,
+      "titles": [
+        "validations tests",
+        "knownOptions",
+        "should log an error if an unknown option is passed in"
+      ],
+      "status": "test",
+      "bodyHash": "57d1b002ec216e7a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 366,
+      "titles": [
+        "validations tests",
+        "validationsConfig",
+        "should log an error if an unknown validation is disabled"
+      ],
+      "status": "test",
+      "bodyHash": "e92dcc890263c89e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 372,
+      "titles": [
+        "validations tests",
+        "validationsConfig",
+        "should log an error if an unknown validation is enabled"
+      ],
+      "status": "test",
+      "bodyHash": "9b51df27675c8acd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 380,
+      "titles": [
+        "validations tests",
+        "validationsConfig",
+        "should not log an error if only valid keys are set"
+      ],
+      "status": "test",
+      "bodyHash": "e4a393be1eea25ed",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 393,
+      "titles": [
+        "validations tests",
+        "validationsConfig",
+        "should not run if disabled by config"
+      ],
+      "status": "test",
+      "bodyHash": "88e6f5c8edc588f0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 405,
+      "titles": [
+        "validations tests",
+        "validationsConfig",
+        "should not run if disabled by default"
+      ],
+      "status": "test",
+      "bodyHash": "4d10a997f3114b21",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 417,
+      "titles": [
+        "validations tests",
+        "validationsConfig",
+        "should run if enabled by config with default: false"
+      ],
+      "status": "test",
+      "bodyHash": "fc3367add5b47de4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 435,
+      "titles": [
+        "validations tests",
+        "disable",
+        "should initialize disabled when passed false"
+      ],
+      "status": "test",
+      "bodyHash": "6008a4bfb4e8dc4e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 442,
+      "titles": [
+        "validations tests",
+        "disable",
+        "should do nothing after disable() is called"
+      ],
+      "status": "test",
+      "bodyHash": "3e66a06e683ad45f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 451,
+      "titles": [
+        "validations tests",
+        "creationStack",
+        "should log an error if called in an express request handler with a memory store"
+      ],
+      "status": "test",
+      "bodyHash": "e6aeb86a66d53ef0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 469,
+      "titles": [
+        "validations tests",
+        "creationStack",
+        "should log a different error when used with an external store"
+      ],
+      "status": "test",
+      "bodyHash": "a7b4a87dd3a4097f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 487,
+      "titles": [
+        "validations tests",
+        "creationStack",
+        "should not log an error if called elsewhere"
+      ],
+      "status": "test",
+      "bodyHash": "9f4b427b263d6a1c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 501,
+      "titles": [
+        "validations tests",
+        "ipv6Subnet",
+        "should allow numbers in the 32-64 range: %d"
+      ],
+      "status": "each",
+      "bodyHash": "46fbc23d7df144c8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 509,
+      "titles": [
+        "validations tests",
+        "ipv6Subnet",
+        "should allow false"
+      ],
+      "status": "test",
+      "bodyHash": "87f2fbfd9e0e4f39",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 515,
+      "titles": [
+        "validations tests",
+        "ipv6Subnet",
+        "should error on numbers below 32"
+      ],
+      "status": "test",
+      "bodyHash": "ad8569070e1a41d0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 523,
+      "titles": [
+        "validations tests",
+        "ipv6Subnet",
+        "should error on numbers above 64"
+      ],
+      "status": "test",
+      "bodyHash": "4149c15587e652d8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 531,
+      "titles": [
+        "validations tests",
+        "ipv6Subnet",
+        "should error on non-integer numbers"
+      ],
+      "status": "test",
+      "bodyHash": "25f1cba453bcbd23",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 539,
+      "titles": [
+        "validations tests",
+        "ipv6Subnet",
+        "should error on undefined (return value from configured function)"
+      ],
+      "status": "test",
+      "bodyHash": "6cff900b22c0ab81",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 549,
+      "titles": [
+        "validations tests",
+        "ipv6SubnetOrKeyGenerator",
+        "should allow one or the other (or none): %j"
+      ],
+      "status": "each",
+      "bodyHash": "b551242af1775a2d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 559,
+      "titles": [
+        "validations tests",
+        "ipv6SubnetOrKeyGenerator",
+        "should warn on both"
+      ],
+      "status": "test",
+      "bodyHash": "a4f4404bb6b6b750",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 572,
+      "titles": [
+        "validations tests",
+        "ipv6SubnetOrKeyGenerator",
+        "should warn on both when ipv6Subnet is false"
+      ],
+      "status": "test",
+      "bodyHash": "8071353e488e5d4f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 587,
+      "titles": [
+        "validations tests",
+        "keyGeneratorIpFallback",
+        "should skip on undefined keyGenerator"
+      ],
+      "status": "test",
+      "bodyHash": "ce2dd47ee811810f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 593,
+      "titles": [
+        "validations tests",
+        "keyGeneratorIpFallback",
+        "should not warn on a keyGenerator that does not use req.ip or request.ip"
+      ],
+      "status": "test",
+      "bodyHash": "f2dd35cb896f144e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 602,
+      "titles": [
+        "validations tests",
+        "keyGeneratorIpFallback",
+        "should warn on a keyGenerator that uses req.ip"
+      ],
+      "status": "test",
+      "bodyHash": "81de87be76aa09df",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 613,
+      "titles": [
+        "validations tests",
+        "keyGeneratorIpFallback",
+        "should warn on a keyGenerator that uses request.ip"
+      ],
+      "status": "test",
+      "bodyHash": "94e904f3637b6769",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 624,
+      "titles": [
+        "validations tests",
+        "keyGeneratorIpFallback",
+        "should not warn on a keyGenerator that uses request.ip and ipKeyGenerator"
+      ],
+      "status": "test",
+      "bodyHash": "71919555e261048f",
+      "calls": [
+        "ipKeyGenerator"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 635,
+      "titles": [
+        "validations tests",
+        "windowMs",
+        "should not warn on in-range values"
+      ],
+      "status": "test",
+      "bodyHash": "ac6d30977c3b77cb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/library/validation-test.ts",
+      "line": 641,
+      "titles": [
+        "validations tests",
+        "windowMs",
+        "should warn on large values"
+      ],
+      "status": "test",
+      "bodyHash": "84a75e6d58a6531a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-io-file",
+      "file": "source/ip-key-generator.ts",
+      "line": 1,
+      "message": "source/ip-key-generator.ts is an io file without a @packageDocumentation comment; say what it connects to",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-io-file",
+      "file": "source/rate-limit.ts",
+      "line": 1,
+      "message": "source/rate-limit.ts is an io file without a @packageDocumentation comment; say what it connects to",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"headers test should send correct `x-ratelimit-limit`, `x-ratelimit-remaining`, and `x-ratelimit-reset` headers\" uses Date.now(); inject a clock, random source, scheduler or port fake instead",
+      "file": "test/library/headers-test.ts",
+      "line": 34,
+      "test": "headers test should send correct `x-ratelimit-limit`, `x-ratelimit-remaining`, and `x-ratelimit-reset` headers",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"headers test should not attempt to set headers if request.headersSent is true\" uses new Date(); inject a clock, random source, scheduler or port fake instead",
+      "file": "test/library/headers-test.ts",
+      "line": 229,
+      "test": "headers test should not attempt to set headers if request.headersSent is true",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"headers test should send RateLimit-Reset header with value 0 when window has just expired for draft-6\" uses Date.now(); inject a clock, random source, scheduler or port fake instead",
+      "file": "test/library/headers-test.ts",
+      "line": 371,
+      "test": "headers test should send RateLimit-Reset header with value 0 when window has just expired for draft-6",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-no-assertion",
+      "message": "\"options test should not allow an invalid standardHeaders option\" calls no expect, assert or fc.assert; it passes whatever the code does",
+      "file": "test/library/options-test.ts",
+      "line": 114,
+      "test": "options test should not allow an invalid standardHeaders option",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"validations tests headersResetTime should not log an error if resetTime is set\" uses new Date(); inject a clock, random source, scheduler or port fake instead",
+      "file": "test/library/validation-test.ts",
+      "line": 351,
+      "test": "validations tests headersResetTime should not log an error if resetTime is set",
+      "severity": "fail"
+    },
+    {
+      "rule": "tsdoc-syntax",
+      "message": "The TSDoc tag \"@see\" is not an inline tag; it must not be enclosed in \"{ }\" braces",
+      "file": "source/ip-key-generator.ts",
+      "line": 15,
+      "severity": "warn"
+    }
+  ],
+  "summary": {
+    "units": 2,
+    "unitsWithoutTest": 0,
+    "tests": 172,
+    "testsWithoutUnit": 83,
+    "findings": {
+      "fail": 7,
+      "warn": 1,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "source/ip-key-generator.ts",
+      "class": "io"
+    },
+    {
+      "path": "source/rate-limit.ts",
+      "class": "io"
+    },
+    {
+      "path": "source/time-constants.ts",
+      "class": "pure"
+    }
+  ]
+}
