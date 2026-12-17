@@ -1,0 +1,13 @@
+specgate check (advisory): 4 units (0 without a test), 167 tests
+  fail 7 · warn 0 · info 0
+  ❌ [doc-returns] src/index.ts:51 function ms returns a value but has no @returns
+  ❌ [doc-throws] src/index.ts:51 ms can throw "TypeError" but no @throws {@link TypeError} names it
+  ❌ [doc-throws] src/index.ts:67 parse can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/index.ts:67 parse can throw "TypeError" but no @throws {@link TypeError} names it
+  ❌ [doc-throws] src/index.ts:157 parseStrict can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-throws] src/index.ts:157 parseStrict can throw "TypeError" but no @throws {@link TypeError} names it
+  ❌ [doc-throws] src/index.ts:227 format can throw "Error" but no @throws {@link Error} names it
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ms/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ms/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ms/.specgate-0004/report.sarif

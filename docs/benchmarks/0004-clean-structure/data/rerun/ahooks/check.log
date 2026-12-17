@@ -1,0 +1,26 @@
+specgate check (advisory): 3 units (0 without a test), 438 tests
+  fail 20 · warn 0 · info 0
+  ❌ [doc-type-property] packages/hooks/src/useBoolean/index.ts:5 property "setTrue" of Actions has no doc comment; Actions is part of the contract of useBoolean
+  ❌ [doc-type-property] packages/hooks/src/useBoolean/index.ts:6 property "setFalse" of Actions has no doc comment; Actions is part of the contract of useBoolean
+  ❌ [doc-type-property] packages/hooks/src/useBoolean/index.ts:7 property "set" of Actions has no doc comment; Actions is part of the contract of useBoolean
+  ❌ [doc-type-property] packages/hooks/src/useBoolean/index.ts:8 property "toggle" of Actions has no doc comment; Actions is part of the contract of useBoolean
+  ❌ [doc-param] packages/hooks/src/useBoolean/index.ts:15 function useBoolean has no @param for parameter "defaultValue"
+  ❌ [doc-returns] packages/hooks/src/useBoolean/index.ts:15 function useBoolean returns a value but has no @returns
+  ❌ [doc-type-property] packages/hooks/src/useCounter/index.ts:6 property "min" of Options has no doc comment; Options is part of the contract of useCounter
+  ❌ [doc-type-property] packages/hooks/src/useCounter/index.ts:7 property "max" of Options has no doc comment; Options is part of the contract of useCounter
+  ❌ [doc-param] packages/hooks/src/useCounter/index.ts:38 function useCounter has no @param for parameter "initialValue"
+  ❌ [doc-param] packages/hooks/src/useCounter/index.ts:38 function useCounter has no @param for parameter "options"
+  ❌ [doc-returns] packages/hooks/src/useCounter/index.ts:38 function useCounter returns a value but has no @returns
+  ❌ [test-nondeterministic] packages/hooks/src/useInfiniteScroll/__tests__/index.spec.ts:578 "useInfiniteScroll list can be null or undefined" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] packages/hooks/src/useReactive/__tests__/index.spec.tsx:154 "test useReactive feature test special objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] packages/hooks/src/useResetState/__tests__/index.spec.ts:83 "useResetState should keep random initial state" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] packages/hooks/src/useResetState/__tests__/index.spec.ts:100 "useResetState should support random functional initialValue" uses Math.random(); inject a clock, random source, scheduler or port fake instead
+  ❌ [doc-param] packages/hooks/src/useToggle/index.ts:16 function useToggle has no @param for parameter "defaultValue"
+  ❌ [doc-param] packages/hooks/src/useToggle/index.ts:16 function useToggle has no @param for parameter "reverseValue"
+  ❌ [doc-returns] packages/hooks/src/useToggle/index.ts:16 function useToggle returns a value but has no @returns
+  ❌ [test-nondeterministic] packages/hooks/src/useWebSocket/__tests__/index.spec.ts:30 "useWebSocket should work" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] packages/hooks/src/utils/__tests__/index.spec.ts:43 "shared utils methods isObject" uses new Date(); inject a clock, random source, scheduler or port fake instead
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ahooks/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ahooks/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ahooks/.specgate-0004/report.sarif
