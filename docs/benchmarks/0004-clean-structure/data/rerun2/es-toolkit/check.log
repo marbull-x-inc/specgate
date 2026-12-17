@@ -1,0 +1,103 @@
+specgate check (advisory): 17 units (0 without a test), 5118 tests
+  fail 88 · warn 9 · info 0
+  ❌ [test-nondeterministic] src/compat/_internal/getTag.spec.ts:15 "getTag function should return the tag of the value" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/function/debounce.spec.ts:351 "debounce should support `maxWait` in a tight loop" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/function/debounce.spec.ts:375 "debounce should queue a trailing call for subsequent debounced calls after `maxWait`" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/function/delay.spec.ts:13 "delay should delay `func` execution" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/function/throttle.spec.ts:83 "throttle should trigger a call when invoked repeatedly${}" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/function/throttle.spec.ts:84 "throttle should trigger a call when invoked repeatedly${}" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/math/max.spec.ts:21 "max should work with Date objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/math/maxBy.spec.ts:6 "maxBy should work with Date objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/math/min.spec.ts:21 "min should work with Date objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/math/minBy.spec.ts:6 "minBy should work with Date objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/object/clone.spec.ts:81 "clone should clone date objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/object/cloneDeep.spec.ts:127 "cloneDeep should clone date objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/object/cloneWith.spec.ts:104 "cloneWith should clone date objects with customizer" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/object/cloneWith.spec.ts:203 "cloneWith should clone date objects when customizer returns undefined" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/object/get.spec.ts:144 "get should return the default value for `undefined` values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/object/merge.spec.ts:239 "merge should assign non array/buffer/typed-array/plain-object source values directly" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/object/result.spec.ts:173 "result should return the default value for `undefined` values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isArguments.spec.ts:26 "isArguments should return `false` for non `arguments` objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isArray.spec.ts:40 "isArray should return `false` for non-arrays" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isArrayBuffer.spec.ts:24 "isArrayBuffer should return `false` for non array buffers" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isArrayLike.spec.ts:28 "isArrayLike should return `false` for non-arrays" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isArrayLikeObject.spec.ts:27 "isArrayLikeObject should return `false` for non array-like objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isBoolean.spec.ts:25 "isBoolean should return `false` for non-booleans" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isBuffer.spec.ts:27 "isBuffer should return `false` for non-buffers" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isDate.spec.ts:11 "isDate should return `true` for dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isElement.spec.ts:37 "isElement should return `false` for non DOM elements" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isError.spec.ts:23 "isError should return 'false' for non-error objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isFunction.spec.ts:59 "isFunction should return `false` for non-functions" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isInteger.spec.ts:78 "isInteger function should return `false` for non-numeric values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isMap.spec.ts:25 "isMap returns false if the value is not a Map" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isNative.spec.ts:50 "isNative should return `false` for non-native methods" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isNil.spec.ts:34 "isNil should return `false` for non-nullish values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isNull.spec.ts:25 "isNull should return `false` for non `null` values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isNumber.spec.ts:49 "isNumber should return `false` for non-numbers" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isObject.spec.ts:16 "isObject should return `true` if value is an object" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isObjectLike.spec.ts:14 "isObjectLike should return `true` for objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isRegExp.spec.ts:30 "isRegExp returns `false` for non-RegExp values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isSafeInteger.spec.ts:89 "isSafeInteger function should return `false` for non-numeric values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isSet.spec.ts:25 "isSet should return `false` for non-sets" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isString.spec.ts:24 "isString returns false if the value is not string" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isSymbol.spec.ts:23 "isSymbol should return `false` for non-symbols" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isTypedArray.spec.ts:33 "isTypedArray should return `false` for non typed arrays" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isUndefined.spec.ts:22 "isUndefined should return `false` for non `undefined` values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isWeakMap.spec.ts:20 "isWeakMap should return `false` for non weak maps" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/predicate/isWeakSet.spec.ts:19 "isWeakSet should return `false` for non weak sets" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/string/trimEnd.spec.ts:104 "trimEnd should trim long runs of trailing whitespace in linear time" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/compat/util/now.spec.ts:7 "now should return the number of milliseconds that have elapsed since the Unix epoch" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/fp/flowAsync.spec.ts:59 "flowAsync awaits every step in order" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/function/debounce.spec.ts:168 "debounce should not add multiple abort event listeners" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/function/memoize.spec.ts:14 "memoize should memoize results of an unary function" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/function/retry.spec.ts:27 "retry should retry with the specified delay between attempts" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/function/retry.spec.ts:51 "retry should retry with a dynamic delay function based on attempt count" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/function/throttle.spec.ts:193 "throttle should invoke function periodically during continuous calls with trailing edge only" uses setInterval(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/clone.spec.ts:98 "clone should clone dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/clone.spec.ts:121 "clone should shallow clone nested objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/cloneDeep.spec.ts:57 "cloneDeep should deep clone nested objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/cloneDeep.spec.ts:73 "cloneDeep should clone dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/deepFreeze.spec.ts:72 "deepFreeze should freeze Date and RegExp objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/flattenObject.spec.ts:16 "flattenObject flattens primitive values correctly" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/flattenObject.spec.ts:42 "flattenObject flattens multiple keys" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/merge.spec.ts:85 "merge should handle merging values that are neither arrays nor plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/toCamelCaseKeys.spec.ts:134 "camelizeKeys should have correct TypeScript types for non-plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/toCamelCaseKeys.spec.ts:162 "camelizeKeys should not recurse into NonPlainObject values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/toConstantCaseKeys.spec.ts:128 "constantizeKeys should have correct TypeScript types for non-plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/toKebabCaseKeys.spec.ts:128 "kebabizeKeys should have correct TypeScript types for non-plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/toPascalCaseKeys.spec.ts:128 "pascalizeKeys should have correct TypeScript types for non-plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/object/toSnakeCaseKeys.spec.ts:128 "snakeizeKeys should have correct TypeScript types for non-plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isDate.spec.ts:6 "isDate should return `true` for dates" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isDate.spec.ts:23 "isDate should work on date within object" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isEmptyObject.spec.ts:20 "isEmptyObject returns false for non-plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isError.spec.ts:23 "isError should return 'false' for non-error objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isFunction.spec.ts:59 "isFunction should return `false` for non-functions" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isJSON.spec.ts:30 "isJSON returns false if the value is not a string" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isJSONValue.spec.ts:32 "isJSONValue should return false for invalid JSON values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isJSONValue.spec.ts:53 "isJSONArray should return false for invalid JSON arrays" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isJSONValue.spec.ts:71 "isJSONObject isJSONObject should return false for not valid value" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isPlainObject.spec.ts:12 "isPlainObject should return true for plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isPlainObject.spec.ts:70 "isPlainObject should return false for invalid plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isPrimitive.spec.ts:17 "isPrimitive returns `false` for values that are not primitives" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isRegExp.spec.ts:19 "isRegExp returns `false` for non-RegExp values" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/predicate/isSymbol.spec.ts:24 "isSymbol returns `false` for values that are not symbols" uses new Date(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/promise/allKeyed.spec.ts:49 "allKeyed should resolve promises concurrently, not sequentially" uses Date.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/promise/allKeyed.spec.ts:52 "allKeyed should resolve promises concurrently, not sequentially" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/promise/delay.spec.ts:7 "delay pauses an async function for a given time" uses performance.now(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/promise/delay.spec.ts:18 "delay should cancel the delay if aborted via AbortSignal" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [test-nondeterministic] src/promise/withTimeout.spec.ts:41 "withTimeout lifts the time limit when the signal is aborted, resolving with the run result" uses setTimeout(); inject a clock, random source, scheduler or port fake instead
+  ❌ [doc-throws] src/string/trim.ts:4 trim can throw "Error" but no @throws {@link Error} names it
+  ❌ [doc-param] src/string/words.ts:43 function words documents @param "pattern", but has no parameter of that name
+  ⚠️ [tsdoc-syntax] src/string/escapeRegExp.ts:14 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/escapeRegExp.ts:14 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/pascalCase.ts:21 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/snakeCase.ts:23 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/trim.ts:17 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/trim.ts:17 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/trim.ts:17 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/trim.ts:17 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+  ⚠️ [tsdoc-syntax] src/string/trim.ts:17 The "@" character looks like part of a TSDoc tag; use a backslash to escape it
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/es-toolkit/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/es-toolkit/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/es-toolkit/.specgate-0004/report.sarif

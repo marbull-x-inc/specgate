@@ -166,3 +166,17 @@ run script took an optional output directory for it), and `scripts/rerun-compare
 each reviewed finding to the re-run by rule, file, line, unit, test and message, carrying its
 original verdict over. No finding was judged again; new findings are counted, not judged. Results
 are in `report.md`, "Re-run after PR #96".
+
+### 5. Re-run after PR #98 (2026-12-17, after the report)
+
+PR #97 (overload `@throws`, the new rule `pure-react-hook`, the `pure-module-state` regression
+fix) and PR #98 (`JSON.stringify`'s `TypeError`, inherited `@param` names, Testing Library
+queries as assertions) changed the findings again. The 17 projects were checked with specgate
+`0906837`, with the same clones, patch and configs. The results go to `data/rerun2/<project>/`.
+The original results and the first re-run are not changed. `scripts/rerun-compare.mjs` now takes
+the re-run directory and, optionally, an earlier re-run to match against. Its default output
+(`data/rerun/compare.json`) is unchanged. Reviewed findings carry their original verdict over,
+and none was judged again. The new rule `pure-react-hook` had no findings in the original run,
+so 20 of its 115 findings were drawn with `scripts/sample-rerun.mjs`, using the same seed scheme
+and stratification as `sample.mjs`. They were judged with the oracle above, and the verdicts went
+to `data/rerun2/verdicts-pure-react-hook.json`. Results are in `report.md`, "Re-run after PR #98".

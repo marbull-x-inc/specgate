@@ -1,0 +1,4475 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T12:30:07.884Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/zustand",
+  "revision": "382d29c485e67018c06e75ec7235130d0968522c",
+  "configHash": "b71f27f8623f12d1",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "createJSONStorage",
+      "kind": "function",
+      "operation": "createJSONStorage",
+      "file": "src/middleware/persist.ts",
+      "fileClass": "pure",
+      "line": 35,
+      "endLine": 65,
+      "referencedBy": [
+        "src/middleware.ts"
+      ],
+      "summary": "ok.json reads values with `JSON.parse` and writes them with `JSON.stringify` through the storage the getter returns ok.lazy the getter is called only when the storage is first accessed, not when `createJSONStorage` is called",
+      "params": [
+        {
+          "name": "getStorage",
+          "type": "() => StateStorage<R>",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "JsonStorageOptions",
+          "optional": true
+        }
+      ],
+      "returns": "PersistStorage<S, unknown> | undefined",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "helperRanges": [
+        {
+          "line": 48,
+          "endLine": 53
+        }
+      ],
+      "implHash": "6a53980b868a547f",
+      "hasDoc": true,
+      "tests": [
+        "tests/persistAsync.test.tsx:55",
+        "tests/persistAsync.test.tsx:109",
+        "tests/persistAsync.test.tsx:148",
+        "tests/persistAsync.test.tsx:216",
+        "tests/persistAsync.test.tsx:271",
+        "tests/persistAsync.test.tsx:334",
+        "tests/persistAsync.test.tsx:375",
+        "tests/persistAsync.test.tsx:422",
+        "tests/persistAsync.test.tsx:474",
+        "tests/persistAsync.test.tsx:518",
+        "tests/persistAsync.test.tsx:573",
+        "tests/persistAsync.test.tsx:612",
+        "tests/persistAsync.test.tsx:643",
+        "tests/persistAsync.test.tsx:720",
+        "tests/persistAsync.test.tsx:760",
+        "tests/persistAsync.test.tsx:814",
+        "tests/persistAsync.test.tsx:861",
+        "tests/persistAsync.test.tsx:935",
+        "tests/persistAsync.test.tsx:981",
+        "tests/persistAsync.test.tsx:1023",
+        "tests/persistSync.test.tsx:41",
+        "tests/persistSync.test.tsx:77",
+        "tests/persistSync.test.tsx:98",
+        "tests/persistSync.test.tsx:136",
+        "tests/persistSync.test.tsx:173",
+        "tests/persistSync.test.tsx:200",
+        "tests/persistSync.test.tsx:232",
+        "tests/persistSync.test.tsx:266",
+        "tests/persistSync.test.tsx:295",
+        "tests/persistSync.test.tsx:335",
+        "tests/persistSync.test.tsx:359",
+        "tests/persistSync.test.tsx:424",
+        "tests/persistSync.test.tsx:441",
+        "tests/persistSync.test.tsx:478",
+        "tests/persistSync.test.tsx:498",
+        "tests/persistSync.test.tsx:521",
+        "tests/persistSync.test.tsx:541",
+        "tests/persistSync.test.tsx:635",
+        "tests/persistSync.test.tsx:659",
+        "tests/persistSync.test.tsx:691"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "d8c4de8c9eb9326975210422798371ea60a580af59c9dde0f0ac5c69f4dbec54"
+    },
+    {
+      "id": "persist",
+      "kind": "function",
+      "operation": "persist",
+      "file": "src/middleware/persist.ts",
+      "fileClass": "pure",
+      "line": 418,
+      "endLine": 418,
+      "referencedBy": [
+        "src/middleware.ts"
+      ],
+      "summary": "ok.name the state is written to the storage under the key `name` ok.shape the stored value holds the state and the `version` ok.default-storage without `storage`, uses `createJSONStorage` over `localStorage` ok.partialize with `partialize`, only the state it returns is persisted ok.version a stored state whose version differs from `version` is not used as is ok.migrate when the versions differ, `migrate` is called with the persisted state and its version, and its result is used ok.merge without `merge`, the persisted state is shallow-merged into the current state on rehydration ok.skip-hydration `skipHydration` defaults to false; when true, the state is not rehydrated on initialisation until `rehydrate` is called ok.on-rehydrate `onRehydrateStorage` is called before rehydration, and the function it returns is called after it",
+      "params": [
+        {
+          "name": "initializer",
+          "type": "StateCreator<T, [...Mps, [\"zustand/persist\", unknown]], Mcs>",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "PersistOptions<T, U, unknown>",
+          "optional": false
+        }
+      ],
+      "returns": "StateCreator<T, Mps, [[\"zustand/persist\", U], ...Mcs]>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "createJSONStorage"
+      ],
+      "decisions": [],
+      "helperRanges": [
+        {
+          "line": 162,
+          "endLine": 189
+        },
+        {
+          "line": 191,
+          "endLine": 380
+        },
+        {
+          "line": 225,
+          "endLine": 231
+        },
+        {
+          "line": 257,
+          "endLine": 339
+        }
+      ],
+      "implHash": "0674f02ffe7842f4",
+      "hasDoc": true,
+      "tests": [
+        "tests/devtools.test.tsx:199",
+        "tests/middlewareTypes.test.tsx:274",
+        "tests/middlewareTypes.test.tsx:302",
+        "tests/middlewareTypes.test.tsx:329",
+        "tests/middlewareTypes.test.tsx:502",
+        "tests/middlewareTypes.test.tsx:533",
+        "tests/middlewareTypes.test.tsx:597",
+        "tests/middlewareTypes.test.tsx:636",
+        "tests/middlewareTypes.test.tsx:678",
+        "tests/middlewareTypes.test.tsx:728",
+        "tests/middlewareTypes.test.tsx:770",
+        "tests/persistAsync.test.tsx:55",
+        "tests/persistAsync.test.tsx:109",
+        "tests/persistAsync.test.tsx:148",
+        "tests/persistAsync.test.tsx:216",
+        "tests/persistAsync.test.tsx:271",
+        "tests/persistAsync.test.tsx:334",
+        "tests/persistAsync.test.tsx:375",
+        "tests/persistAsync.test.tsx:422",
+        "tests/persistAsync.test.tsx:474",
+        "tests/persistAsync.test.tsx:518",
+        "tests/persistAsync.test.tsx:573",
+        "tests/persistAsync.test.tsx:612",
+        "tests/persistAsync.test.tsx:643",
+        "tests/persistAsync.test.tsx:669",
+        "tests/persistAsync.test.tsx:720",
+        "tests/persistAsync.test.tsx:760",
+        "tests/persistAsync.test.tsx:814",
+        "tests/persistAsync.test.tsx:861",
+        "tests/persistAsync.test.tsx:935",
+        "tests/persistAsync.test.tsx:981",
+        "tests/persistAsync.test.tsx:1023",
+        "tests/persistAsync.test.tsx:1082",
+        "tests/persistAsync.test.tsx:1109",
+        "tests/persistAsync.test.tsx:1137",
+        "tests/persistAsync.test.tsx:1174",
+        "tests/persistAsync.test.tsx:1195",
+        "tests/persistSync.test.tsx:41",
+        "tests/persistSync.test.tsx:77",
+        "tests/persistSync.test.tsx:98",
+        "tests/persistSync.test.tsx:136",
+        "tests/persistSync.test.tsx:173",
+        "tests/persistSync.test.tsx:200",
+        "tests/persistSync.test.tsx:232",
+        "tests/persistSync.test.tsx:266",
+        "tests/persistSync.test.tsx:295",
+        "tests/persistSync.test.tsx:335",
+        "tests/persistSync.test.tsx:359",
+        "tests/persistSync.test.tsx:424",
+        "tests/persistSync.test.tsx:441",
+        "tests/persistSync.test.tsx:478",
+        "tests/persistSync.test.tsx:498",
+        "tests/persistSync.test.tsx:521",
+        "tests/persistSync.test.tsx:541",
+        "tests/persistSync.test.tsx:589",
+        "tests/persistSync.test.tsx:635",
+        "tests/persistSync.test.tsx:659",
+        "tests/persistSync.test.tsx:691",
+        "tests/persistSync.test.tsx:739",
+        "tests/types.test.tsx:199",
+        "tests/types.test.tsx:219"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "bac5a2996fdc55f979aa7167bca36bc40bcd52ee5891a4d8be88ae24ed2888b5"
+    },
+    {
+      "id": "createStore",
+      "kind": "function",
+      "operation": "createStore",
+      "file": "src/vanilla.ts",
+      "fileClass": "pure",
+      "line": 107,
+      "endLine": 108,
+      "referencedBy": [
+        "src/react.ts",
+        "src/traditional.ts"
+      ],
+      "summary": "ok.api returns a store exposing `setState`, `getState`, `getInitialState` and `subscribe` ok.initial `getState` and `getInitialState` return the state the state creator returned, before any update ok.merge `setState` with an object shallow-merges it into the current state by default ok.replace `setState` with `replace` true replaces the state with the given one ok.updater `setState` with a function calls it with the current state and merges what it returns ok.subscribe a listener passed to `subscribe` is called whenever the state updates, and the function `subscribe` returns removes it",
+      "params": [
+        {
+          "name": "createState",
+          "type": "StateCreator<T, [], Mos, T>",
+          "optional": false
+        }
+      ],
+      "returns": "CreateStoreImpl | Mutate<StoreApi<T>, Mos>",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "helperRanges": [
+        {
+          "line": 60,
+          "endLine": 97
+        }
+      ],
+      "implHash": "fdeae9ff5d5bc079",
+      "hasDoc": true,
+      "tests": [
+        "tests/devtools.test.tsx:132",
+        "tests/devtools.test.tsx:155",
+        "tests/devtools.test.tsx:161",
+        "tests/devtools.test.tsx:168",
+        "tests/devtools.test.tsx:199",
+        "tests/devtools.test.tsx:249",
+        "tests/devtools.test.tsx:278",
+        "tests/devtools.test.tsx:370",
+        "tests/devtools.test.tsx:426",
+        "tests/devtools.test.tsx:441",
+        "tests/devtools.test.tsx:454",
+        "tests/devtools.test.tsx:471",
+        "tests/devtools.test.tsx:491",
+        "tests/devtools.test.tsx:539",
+        "tests/devtools.test.tsx:557",
+        "tests/devtools.test.tsx:576",
+        "tests/devtools.test.tsx:598",
+        "tests/devtools.test.tsx:635",
+        "tests/devtools.test.tsx:652",
+        "tests/devtools.test.tsx:685",
+        "tests/devtools.test.tsx:702",
+        "tests/devtools.test.tsx:735",
+        "tests/devtools.test.tsx:759",
+        "tests/devtools.test.tsx:796",
+        "tests/devtools.test.tsx:811",
+        "tests/devtools.test.tsx:831",
+        "tests/devtools.test.tsx:858",
+        "tests/devtools.test.tsx:925",
+        "tests/devtools.test.tsx:936",
+        "tests/devtools.test.tsx:948",
+        "tests/devtools.test.tsx:979",
+        "tests/devtools.test.tsx:992",
+        "tests/devtools.test.tsx:1010",
+        "tests/devtools.test.tsx:1031",
+        "tests/devtools.test.tsx:1062",
+        "tests/devtools.test.tsx:1081",
+        "tests/devtools.test.tsx:1125",
+        "tests/devtools.test.tsx:1190",
+        "tests/devtools.test.tsx:1230",
+        "tests/devtools.test.tsx:1326",
+        "tests/devtools.test.tsx:1381",
+        "tests/devtools.test.tsx:1426",
+        "tests/devtools.test.tsx:1456",
+        "tests/devtools.test.tsx:1501",
+        "tests/devtools.test.tsx:1555",
+        "tests/devtools.test.tsx:1692",
+        "tests/devtools.test.tsx:1739",
+        "tests/devtools.test.tsx:1788",
+        "tests/devtools.test.tsx:1867",
+        "tests/devtools.test.tsx:1968",
+        "tests/devtools.test.tsx:2034",
+        "tests/devtools.test.tsx:2129",
+        "tests/devtools.test.tsx:2196",
+        "tests/devtools.test.tsx:2284",
+        "tests/devtools.test.tsx:2375",
+        "tests/devtools.test.tsx:2488",
+        "tests/devtools.test.tsx:2526",
+        "tests/devtools.test.tsx:2580",
+        "tests/devtools.test.tsx:2636",
+        "tests/devtools.test.tsx:2684",
+        "tests/devtools.test.tsx:2742",
+        "tests/devtools.test.tsx:2770",
+        "tests/devtools.test.tsx:2806",
+        "tests/devtools.test.tsx:2843",
+        "tests/devtools.test.tsx:2872",
+        "tests/devtools.test.tsx:2881",
+        "tests/devtools.test.tsx:2909",
+        "tests/immer.test.tsx:64",
+        "tests/middlewareTypes.test.tsx:60",
+        "tests/middlewareTypes.test.tsx:118",
+        "tests/middlewareTypes.test.tsx:153",
+        "tests/middlewareTypes.test.tsx:223",
+        "tests/middlewareTypes.test.tsx:251",
+        "tests/middlewareTypes.test.tsx:274",
+        "tests/persistAsync.test.tsx:1082",
+        "tests/persistAsync.test.tsx:1109",
+        "tests/persistAsync.test.tsx:1137",
+        "tests/persistAsync.test.tsx:1174",
+        "tests/persistAsync.test.tsx:1195",
+        "tests/vanilla/basic.test.ts:13",
+        "tests/vanilla/basic.test.ts:46",
+        "tests/vanilla/basic.test.ts:56",
+        "tests/vanilla/basic.test.ts:73",
+        "tests/vanilla/basic.test.ts:80",
+        "tests/vanilla/basic.test.ts:99",
+        "tests/vanilla/basic.test.ts:109",
+        "tests/vanilla/basic.test.ts:122",
+        "tests/vanilla/basic.test.ts:132",
+        "tests/vanilla/basic.test.ts:140",
+        "tests/vanilla/subscribe.test.tsx:6",
+        "tests/vanilla/subscribe.test.tsx:16",
+        "tests/vanilla/subscribe.test.tsx:26",
+        "tests/vanilla/subscribe.test.tsx:38",
+        "tests/vanilla/subscribe.test.tsx:51",
+        "tests/vanilla/subscribe.test.tsx:63",
+        "tests/vanilla/subscribe.test.tsx:76",
+        "tests/vanilla/subscribe.test.tsx:93",
+        "tests/vanilla/subscribe.test.tsx:124"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "24dbfebff7a57b0f8989125f4bf2809fb288afd09d0d4c7081b4e2e1aec7e616"
+    },
+    {
+      "id": "shallow",
+      "kind": "function",
+      "operation": "shallow",
+      "file": "src/vanilla/shallow.ts",
+      "fileClass": "pure",
+      "line": 56,
+      "endLine": 82,
+      "referencedBy": [
+        "src/react/shallow.ts",
+        "src/shallow.ts"
+      ],
+      "summary": "ok.primitives for primitive values returns true when they are the same value and false otherwise, like `Object.is` ok.objects for two objects returns true when they have the same top-level keys and each top-level value is the same by reference ok.nested returns false when a top-level value is a different object with equal contents ok.prototype returns false when the two objects have different prototypes ok.sets for two Sets returns true when they hold the same entries ok.maps for two Maps returns true when they hold the same keys mapped to the same values",
+      "params": [
+        {
+          "name": "valueA",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "valueB",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returns": "boolean",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "helperRanges": [
+        {
+          "line": 1,
+          "endLine": 2
+        },
+        {
+          "line": 4,
+          "endLine": 10
+        },
+        {
+          "line": 12,
+          "endLine": 27
+        },
+        {
+          "line": 30,
+          "endLine": 46
+        }
+      ],
+      "implHash": "b498cbc49c086607",
+      "hasDoc": true,
+      "tests": [
+        "tests/vanilla/shallow.test.tsx:5",
+        "tests/vanilla/shallow.test.tsx:16",
+        "tests/vanilla/shallow.test.tsx:30",
+        "tests/vanilla/shallow.test.tsx:44",
+        "tests/vanilla/shallow.test.tsx:108",
+        "tests/vanilla/shallow.test.tsx:129",
+        "tests/vanilla/shallow.test.tsx:145",
+        "tests/vanilla/shallow.test.tsx:169",
+        "tests/vanilla/shallow.test.tsx:174",
+        "tests/vanilla/shallow.test.tsx:188",
+        "tests/vanilla/shallow.test.tsx:199",
+        "tests/vanilla/shallow.test.tsx:208",
+        "tests/vanilla/shallow.test.tsx:228"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "c0b31fbf5e9a6d0180b0e7f7a4e72253b6b98bb151fded3545d1c4d64c4396eb"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 22,
+      "titles": [
+        "creates a store hook and api object"
+      ],
+      "status": "test",
+      "bodyHash": "ace1a8b605af0af2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 50,
+      "titles": [
+        "uses the store with no args"
+      ],
+      "status": "test",
+      "bodyHash": "7487e01883fd5ebc",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 71,
+      "titles": [
+        "uses the store with selectors"
+      ],
+      "status": "test",
+      "bodyHash": "923e519fec333491",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 93,
+      "titles": [
+        "uses the store with a selector and equality checker"
+      ],
+      "status": "test",
+      "bodyHash": "927ba931d1cc9fba",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 131,
+      "titles": [
+        "only re-renders if selected state has changed"
+      ],
+      "status": "test",
+      "bodyHash": "225a840487edd1d2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 166,
+      "titles": [
+        "can batch updates"
+      ],
+      "status": "test",
+      "bodyHash": "3fece2b16baeaf6c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 192,
+      "titles": [
+        "can update the selector"
+      ],
+      "status": "test",
+      "bodyHash": "cd3e5b9265d194ab",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 219,
+      "titles": [
+        "can update the equality checker"
+      ],
+      "status": "test",
+      "bodyHash": "36a890fbea0b81d5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 262,
+      "titles": [
+        "can call useBoundStore with progressively more arguments"
+      ],
+      "status": "test",
+      "bodyHash": "a7351b31e247b24c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 321,
+      "titles": [
+        "can throw an error in selector"
+      ],
+      "status": "test",
+      "bodyHash": "06147bf6077d6a0f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 370,
+      "titles": [
+        "can throw an error in equality checker"
+      ],
+      "status": "test",
+      "bodyHash": "79418bbf49f2364a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 420,
+      "titles": [
+        "can get the store"
+      ],
+      "status": "test",
+      "bodyHash": "a012c40f2c878674",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 436,
+      "titles": [
+        "can set the store"
+      ],
+      "status": "test",
+      "bodyHash": "3bf86361254e5ef9",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 459,
+      "titles": [
+        "both NaN should not update"
+      ],
+      "status": "test",
+      "bodyHash": "1ed01d1b9d7111ce",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 470,
+      "titles": [
+        "can set the store without merging"
+      ],
+      "status": "test",
+      "bodyHash": "070bd60a9faefbc2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 482,
+      "titles": [
+        "only calls selectors when necessary with static selector"
+      ],
+      "status": "test",
+      "bodyHash": "15288753a95b4cc6",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 520,
+      "titles": [
+        "only calls selectors when necessary (traditional)"
+      ],
+      "status": "test",
+      "bodyHash": "bf2cfdded6f0da02",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 564,
+      "titles": [
+        "ensures parent components subscribe before children"
+      ],
+      "status": "test",
+      "bodyHash": "2b281984c60f0cad",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 614,
+      "titles": [
+        "ensures the correct subscriber is removed on unmount"
+      ],
+      "status": "test",
+      "bodyHash": "a4a4eebf90123dce",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 659,
+      "titles": [
+        "ensures a subscriber is not mistakenly overwritten"
+      ],
+      "status": "test",
+      "bodyHash": "1feaa2cca4953886",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 703,
+      "titles": [
+        "works with non-object state"
+      ],
+      "status": "test",
+      "bodyHash": "698739da0d038761",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/basic.test.tsx",
+      "line": 729,
+      "titles": [
+        "works with \"undefined\" state"
+      ],
+      "status": "test",
+      "bodyHash": "d5901fb618f6a212",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 132,
+      "titles": [
+        "connects to the extension by passing the options and initializes"
+      ],
+      "status": "test",
+      "bodyHash": "d591bb0727073487",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 155,
+      "titles": [
+        "If there is no extension installed...",
+        "does not throw"
+      ],
+      "status": "test",
+      "bodyHash": "b6305d7717cf7c6a",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 161,
+      "titles": [
+        "If there is no extension installed...",
+        "does not warn"
+      ],
+      "status": "test",
+      "bodyHash": "2100e7a7c170e9f0",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 168,
+      "titles": [
+        "When state changes...",
+        "sends { type: setStateName || 'anonymous`, ...rest } as the action with current state"
+      ],
+      "status": "test",
+      "bodyHash": "62209b26c580b03c",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 199,
+      "titles": [
+        "preserves external action names and payloads with persist"
+      ],
+      "status": "test",
+      "bodyHash": "bcbfddb4b79a5906",
+      "calls": [
+        "createStore",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 249,
+      "titles": [
+        "When state changes with automatic setter inferring...",
+        "sends { type: setStateName || 'setCount`, ...rest } as the action with current state"
+      ],
+      "status": "test",
+      "bodyHash": "a6a7acb86390affd",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 278,
+      "titles": [
+        "When state changes with automatic setter inferring...",
+        "infers caller name from V8 stack format — $label"
+      ],
+      "status": "each",
+      "bodyHash": "c973ef30e3d9abdb",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 370,
+      "titles": [
+        "When state changes with automatic setter inferring...",
+        "infers caller name from Firefox/SpiderMonkey stack format"
+      ],
+      "status": "test",
+      "bodyHash": "fa1aaa741044530f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 426,
+      "titles": [
+        "when it receives a message of type...",
+        "ACTION...",
+        "does nothing"
+      ],
+      "status": "test",
+      "bodyHash": "f9c2a9f84e4e5361",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 441,
+      "titles": [
+        "when it receives a message of type...",
+        "ACTION...",
+        "unless action type is __setState"
+      ],
+      "status": "test",
+      "bodyHash": "ba2de2c49bf37dba",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 454,
+      "titles": [
+        "when it receives a message of type...",
+        "ACTION...",
+        "does nothing even if there is `api.dispatch`"
+      ],
+      "status": "test",
+      "bodyHash": "792cb1b36f36827e",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 471,
+      "titles": [
+        "when it receives a message of type...",
+        "ACTION...",
+        "dispatches with `api.dispatch` when `api.dispatchFromDevtools` is set to true"
+      ],
+      "status": "test",
+      "bodyHash": "9a10cf31bd7107d9",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 491,
+      "titles": [
+        "when it receives a message of type...",
+        "ACTION...",
+        "does not throw for unsupported payload"
+      ],
+      "status": "test",
+      "bodyHash": "4d61d2d5272157dd",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 539,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "RESET, it inits with initial state"
+      ],
+      "status": "test",
+      "bodyHash": "4b14c72454624050",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 557,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "COMMIT, it inits with current state"
+      ],
+      "status": "test",
+      "bodyHash": "436f7e18cb1c0b62",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 576,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "ROLLBACK...",
+        "updates state without recording and inits with `message.state`"
+      ],
+      "status": "test",
+      "bodyHash": "3ee7118d2a7ea962",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 598,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "ROLLBACK...",
+        "does not throw for unparsable `message.state`"
+      ],
+      "status": "test",
+      "bodyHash": "dc58272ea4803aad",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 635,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "JUMP_TO_STATE...",
+        "updates state without recording with `message.state`"
+      ],
+      "status": "test",
+      "bodyHash": "1c6aece857904abf",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 652,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "JUMP_TO_STATE...",
+        "does not throw for unparsable `message.state`"
+      ],
+      "status": "test",
+      "bodyHash": "83477f7a248f10d3",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 685,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "JUMP_TO_ACTION...",
+        "updates state without recording with `message.state`"
+      ],
+      "status": "test",
+      "bodyHash": "af65308ba2fc799f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 702,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "JUMP_TO_ACTION...",
+        "does not throw for unparsable `message.state`"
+      ],
+      "status": "test",
+      "bodyHash": "174a89406dab42f6",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 735,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "IMPORT_STATE, it updates state without recording and inits the last computedState"
+      ],
+      "status": "test",
+      "bodyHash": "1eb0a0cc513a2d79",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 759,
+      "titles": [
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "PAUSE_RECORDING, it toggles the sending of actions"
+      ],
+      "status": "test",
+      "bodyHash": "f2f917b7a2519af6",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 796,
+      "titles": [
+        "when it receives a message of type...",
+        "serialize.reviver option...",
+        "applies reviver to ACTION `__setState` payload"
+      ],
+      "status": "test",
+      "bodyHash": "5b0afc97fa7777fa",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 811,
+      "titles": [
+        "when it receives a message of type...",
+        "serialize.reviver option...",
+        "applies reviver to `message.state` on JUMP_TO_STATE"
+      ],
+      "status": "test",
+      "bodyHash": "538caeebf27dad8f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 831,
+      "titles": [
+        "when it receives a message of type...",
+        "serialize.reviver option...",
+        "applies reviver to `message.state` on ROLLBACK"
+      ],
+      "status": "test",
+      "bodyHash": "fda7fe6cfbe25cd8",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 858,
+      "titles": [
+        "with redux middleware",
+        "works as expected"
+      ],
+      "status": "test",
+      "bodyHash": "590d15d1ecfe6d6d",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 902,
+      "titles": [
+        "with redux middleware",
+        "[DEV-ONLY] warns about misusage"
+      ],
+      "status": "test",
+      "bodyHash": "846d74e976a0ef7e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 925,
+      "titles": [
+        "different envs",
+        "works in non-browser env"
+      ],
+      "status": "test",
+      "bodyHash": "a76b8fd8c93d606d",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 936,
+      "titles": [
+        "different envs",
+        "works in react native env"
+      ],
+      "status": "test",
+      "bodyHash": "cef79f363e6c03b5",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 948,
+      "titles": [
+        "preserves isRecording after setting from devtools"
+      ],
+      "status": "test",
+      "bodyHash": "2f5d5e50afa91faa",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 979,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` undefined in `devtools` options",
+        "should create separate connection for each devtools store with .connect call"
+      ],
+      "status": "test",
+      "bodyHash": "d659088d1737ea8e",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 992,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` undefined in `devtools` options",
+        "should call .init on each different connection object"
+      ],
+      "status": "test",
+      "bodyHash": "413e76055a618c8f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1010,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` undefined in `devtools` options",
+        "when `store` property was provided in `devtools` call in options",
+        "should create single connection for all internal calls of .connect and `store` is not passed to .connect"
+      ],
+      "status": "test",
+      "bodyHash": "863fb1679ee2cff0",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1031,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` undefined in `devtools` options",
+        "when `store` property was provided in `devtools` call in options",
+        "should call `.init` on single connection with combined states after each `create(devtools` call"
+      ],
+      "status": "test",
+      "bodyHash": "56e41c9106ee8894",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1062,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` provided in `devtools` options",
+        "when same `name` is provided to all stores in devtools options",
+        "should call .connect of redux extension with `name` that was passed from `devtools` options"
+      ],
+      "status": "test",
+      "bodyHash": "737d666c122a4ef8",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1081,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` provided in `devtools` options",
+        "when different `name` props were provided for different group of stores in devtools options",
+        "should call .connect of redux extension with `name` that was passed from `devtools` options"
+      ],
+      "status": "test",
+      "bodyHash": "d2958c10f834f031",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1125,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` provided in `devtools` options",
+        "when different `name` props were provided for different group of stores in devtools options",
+        "should call `.init` on single connection with combined states after each `create(devtools` call"
+      ],
+      "status": "test",
+      "bodyHash": "cdc805b3077d777f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1190,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` provided in `devtools` options",
+        "when different `name` props were provided for different group of stores in devtools options",
+        "preserves isRecording after setting from devtools on proper connection subscriber"
+      ],
+      "status": "test",
+      "bodyHash": "5663c71c83f7fda9",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1230,
+      "titles": [
+        "when redux connection was called on multiple stores with `name` provided in `devtools` options",
+        "when different `name` props were provided for different group of stores in devtools options",
+        "with redux middleware",
+        "works as expected"
+      ],
+      "status": "test",
+      "bodyHash": "7ec0dea0ead9991f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1326,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "When state changes...",
+        "sends { type: setStateName || 'anonymous`, ...rest } as the action with current state, isolated from other connections"
+      ],
+      "status": "test",
+      "bodyHash": "c660d22e3375aebd",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1381,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "ACTION...",
+        "does nothing, connections isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "add8d35235b4b8ad",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1426,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "ACTION...",
+        "unless action type is __setState, connections isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "3c01bb731be6ffd1",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1456,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "ACTION...",
+        "does nothing even if there is `api.dispatch`, connections isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "3beb443c42e5b14e",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1501,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "ACTION...",
+        "dispatches with `api.dispatch` when `api.dispatchFromDevtools` is set to true, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "2098153b5b4c85fd",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1555,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "ACTION...",
+        "does not throw for unsupported payload, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "dc3fab8a52476445",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1692,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "RESET, it inits with initial state, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "38f37212cb6012fa",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1739,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "DISPATCH and payload of type...",
+        "COMMIT, it inits with current state, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "3f8eb5dbcd28b80b",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1788,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "ROLLBACK...",
+        "updates state without recording and inits with `message.state, connections are isolated from each other`"
+      ],
+      "status": "test",
+      "bodyHash": "53bb73b0cc4063b3",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1867,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "ROLLBACK...",
+        "does not throw for unparsable `message.state`, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "99a0a894dfff7a6f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 1968,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "JUMP_TO_STATE...",
+        "updates state without recording with `message.state`, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "7cc5d2b53a0c02f2",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2034,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "JUMP_TO_STATE...",
+        "does not throw for unparsable `message.state`, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "29107c9c2b3cc798",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2129,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "JUMP_TO_ACTION...",
+        "updates state without recording with `message.state`, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "023b3bef73a3fe71",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2196,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "JUMP_TO_ACTION...",
+        "does not throw for unparsable `message.state`, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "a435cffa049108d3",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2284,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "JUMP_TO_ACTION...",
+        "IMPORT_STATE, it updates state without recording and inits the last computedState, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "9666c2496535839c",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2375,
+      "titles": [
+        "when create devtools was called multiple times with `name` option undefined",
+        "when it receives a message of type...",
+        "JUMP_TO_ACTION...",
+        "PAUSE_RECORDING, it toggles the sending of actions, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "33dc23bcd8132df4",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2488,
+      "titles": [
+        "when create devtools was called multiple times with `name` and `store` options defined",
+        "when `type` was provided in store state methods as option",
+        "When state changes...",
+        "sends { type: setStateName || 'anonymous`, ...rest } as the action with current state"
+      ],
+      "status": "test",
+      "bodyHash": "ad4da808d6683e68",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2526,
+      "titles": [
+        "when create devtools was called multiple times with `name` and `store` options defined",
+        "when `type` was provided in store state methods as option",
+        "when it receives a message of type...",
+        "ACTION...",
+        "does nothing, connections isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "92f494f12051b08f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2580,
+      "titles": [
+        "when create devtools was called multiple times with `name` and `store` options defined",
+        "when `type` was provided in store state methods as option",
+        "when it receives a message of type...",
+        "ACTION...",
+        "unless action type is __setState, connections isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "d322f72f1f2df26a",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2636,
+      "titles": [
+        "when create devtools was called multiple times with `name` and `store` options defined",
+        "when `type` was provided in store state methods as option",
+        "when it receives a message of type...",
+        "ACTION...",
+        "does nothing even if there is `api.dispatch`, connections isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "71aed8956409e86c",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2684,
+      "titles": [
+        "when create devtools was called multiple times with `name` and `store` options defined",
+        "when `type` was provided in store state methods as option",
+        "when it receives a message of type...",
+        "ACTION...",
+        "dispatches with `api.dispatch` when `api.dispatchFromDevtools` is set to true, connections are isolated from each other"
+      ],
+      "status": "test",
+      "bodyHash": "be0e1c4405f6dd5a",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2742,
+      "titles": [
+        "cleanup",
+        "should preserve a replacement store when the original store is cleaned up"
+      ],
+      "status": "test",
+      "bodyHash": "ab9ebf3ba3daca07",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2770,
+      "titles": [
+        "cleanup",
+        "should preserve other stores on a shared connection after %i cleanup calls"
+      ],
+      "status": "each",
+      "bodyHash": "5237ac279f6da5fe",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2806,
+      "titles": [
+        "cleanup",
+        "should close a shared connection only after its last store is cleaned up"
+      ],
+      "status": "test",
+      "bodyHash": "aa55f9a0f7ad3d72",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2843,
+      "titles": [
+        "cleanup",
+        "should close an untracked connection while a tracked connection uses the same name"
+      ],
+      "status": "test",
+      "bodyHash": "9e25e89d31890aea",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2872,
+      "titles": [
+        "cleanup",
+        "should unsubscribe from devtools when cleanup is called"
+      ],
+      "status": "test",
+      "bodyHash": "dbf80240a0309123",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2881,
+      "titles": [
+        "cleanup",
+        "should remove store from tracked connection after cleanup"
+      ],
+      "status": "test",
+      "bodyHash": "72903d87f76b5c57",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/devtools.test.tsx",
+      "line": 2909,
+      "titles": [
+        "actionsDenylist",
+        "should pass actionsDenylist option to Redux DevTools"
+      ],
+      "status": "test",
+      "bodyHash": "97a82fdf7b5181b9",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/immer.test.tsx",
+      "line": 7,
+      "titles": [
+        "immer middleware",
+        "should mutate state via an immer draft (function updater)"
+      ],
+      "status": "test",
+      "bodyHash": "d6be68db3c5eab26",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/immer.test.tsx",
+      "line": 23,
+      "titles": [
+        "immer middleware",
+        "should not apply produce when updater is not a function"
+      ],
+      "status": "test",
+      "bodyHash": "5c1a9574bfbaa04d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/immer.test.tsx",
+      "line": 33,
+      "titles": [
+        "immer middleware",
+        "should replace the entire state when replace flag is true"
+      ],
+      "status": "test",
+      "bodyHash": "fdd6f577fc9dd6e3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/immer.test.tsx",
+      "line": 41,
+      "titles": [
+        "immer middleware",
+        "should produce nested state updates via a draft without mutating the previous state"
+      ],
+      "status": "test",
+      "bodyHash": "738890e85b99d9ec",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/immer.test.tsx",
+      "line": 64,
+      "titles": [
+        "immer middleware",
+        "should work with vanilla createStore"
+      ],
+      "status": "test",
+      "bodyHash": "bafb43ef6f57849a",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 41,
+      "titles": [
+        "counter state spec (no middleware)",
+        "no middleware"
+      ],
+      "status": "test",
+      "bodyHash": "aad853474e00fb64",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 60,
+      "titles": [
+        "counter state spec (single middleware)",
+        "immer"
+      ],
+      "status": "test",
+      "bodyHash": "b9b827993b7d9ffe",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 118,
+      "titles": [
+        "counter state spec (single middleware)",
+        "redux"
+      ],
+      "status": "test",
+      "bodyHash": "37dcde74731780a6",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 153,
+      "titles": [
+        "counter state spec (single middleware)",
+        "devtools"
+      ],
+      "status": "test",
+      "bodyHash": "fb6e429a50943aa4",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 183,
+      "titles": [
+        "counter state spec (single middleware)",
+        "devtools #2700"
+      ],
+      "status": "test",
+      "bodyHash": "e9de65e90755b9f1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 201,
+      "titles": [
+        "counter state spec (single middleware)",
+        "devtools #3510"
+      ],
+      "status": "test",
+      "bodyHash": "a9afab6b82234e4f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 223,
+      "titles": [
+        "counter state spec (single middleware)",
+        "subscribeWithSelector"
+      ],
+      "status": "test",
+      "bodyHash": "08786218d08fedc9",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 251,
+      "titles": [
+        "counter state spec (single middleware)",
+        "combine"
+      ],
+      "status": "test",
+      "bodyHash": "35b354adaadc75a0",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 274,
+      "titles": [
+        "counter state spec (single middleware)",
+        "persist"
+      ],
+      "status": "test",
+      "bodyHash": "41ec787a726f5fb9",
+      "calls": [
+        "createStore",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 302,
+      "titles": [
+        "counter state spec (single middleware)",
+        "persist with partialize"
+      ],
+      "status": "test",
+      "bodyHash": "3d25a86856aa8216",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 329,
+      "titles": [
+        "counter state spec (single middleware)",
+        "persist without custom api (#638)"
+      ],
+      "status": "test",
+      "bodyHash": "b7f4ec351db1f489",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 353,
+      "titles": [
+        "counter state spec (double middleware)",
+        "immer & devtools"
+      ],
+      "status": "test",
+      "bodyHash": "283c4c0860540aa7",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 387,
+      "titles": [
+        "counter state spec (double middleware)",
+        "devtools & redux"
+      ],
+      "status": "test",
+      "bodyHash": "2139e6394b538f45",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 423,
+      "titles": [
+        "counter state spec (double middleware)",
+        "devtools & combine"
+      ],
+      "status": "test",
+      "bodyHash": "8232f8dd795e2b5a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 447,
+      "titles": [
+        "counter state spec (double middleware)",
+        "subscribeWithSelector & combine"
+      ],
+      "status": "test",
+      "bodyHash": "895a55999cf4691e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 471,
+      "titles": [
+        "counter state spec (double middleware)",
+        "devtools & subscribeWithSelector"
+      ],
+      "status": "test",
+      "bodyHash": "c57fb86643c2a1ad",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 502,
+      "titles": [
+        "counter state spec (double middleware)",
+        "devtools & persist"
+      ],
+      "status": "test",
+      "bodyHash": "856b68a10100ee8b",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 533,
+      "titles": [
+        "counter state spec (triple middleware)",
+        "devtools & persist & immer"
+      ],
+      "status": "test",
+      "bodyHash": "437804550d3baf2f",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 565,
+      "titles": [
+        "counter state spec (triple middleware)",
+        "devtools & subscribeWithSelector & combine"
+      ],
+      "status": "test",
+      "bodyHash": "02fea36556bb1352",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 597,
+      "titles": [
+        "counter state spec (triple middleware)",
+        "devtools & subscribeWithSelector & persist"
+      ],
+      "status": "test",
+      "bodyHash": "02ce75f37aa78cde",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 636,
+      "titles": [
+        "counter state spec (quadruple middleware)",
+        "devtools & subscribeWithSelector & persist & immer (#616)"
+      ],
+      "status": "test",
+      "bodyHash": "b0c1111d697da376",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 678,
+      "titles": [
+        "more complex state spec with subscribeWithSelector",
+        "#619, #632"
+      ],
+      "status": "test",
+      "bodyHash": "eef42cf85028414e",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 703,
+      "titles": [
+        "more complex state spec with subscribeWithSelector",
+        "#631"
+      ],
+      "status": "test",
+      "bodyHash": "a3ab967781abdcc1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 728,
+      "titles": [
+        "more complex state spec with subscribeWithSelector",
+        "#650"
+      ],
+      "status": "test",
+      "bodyHash": "37d8d8113af4c8af",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 770,
+      "titles": [
+        "create with explicitly annotated mutators",
+        "subscribeWithSelector & persist"
+      ],
+      "status": "test",
+      "bodyHash": "e19e569a8179ac00",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/middlewareTypes.test.tsx",
+      "line": 812,
+      "titles": [
+        "single middleware with sliced store",
+        "immer with slices where slice type differs from store (#3371)"
+      ],
+      "status": "test",
+      "bodyHash": "192df91de77b4d29",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 55,
+      "titles": [
+        "persist middleware with async configuration",
+        "can rehydrate state"
+      ],
+      "status": "test",
+      "bodyHash": "2b15ee040c4a5dae",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 109,
+      "titles": [
+        "persist middleware with async configuration",
+        "can throw rehydrate error"
+      ],
+      "status": "test",
+      "bodyHash": "d315ed6a77311473",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 148,
+      "titles": [
+        "persist middleware with async configuration",
+        "can persist state"
+      ],
+      "status": "test",
+      "bodyHash": "0de974785b2cdc0e",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 216,
+      "titles": [
+        "persist middleware with async configuration",
+        "can async migrate persisted state"
+      ],
+      "status": "test",
+      "bodyHash": "cb7baf0826073315",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 271,
+      "titles": [
+        "persist middleware with async configuration",
+        "can merge partial persisted state"
+      ],
+      "status": "test",
+      "bodyHash": "fc77ec188bd2ef0e",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 334,
+      "titles": [
+        "persist middleware with async configuration",
+        "can correctly handle a missing migrate function"
+      ],
+      "status": "test",
+      "bodyHash": "16a4eea3e64408f6",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 375,
+      "titles": [
+        "persist middleware with async configuration",
+        "can throw migrate error"
+      ],
+      "status": "test",
+      "bodyHash": "e1d70199bf3e62e0",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 422,
+      "titles": [
+        "persist middleware with async configuration",
+        "passes the latest state to onRehydrateStorage and onHydrate on first hydrate"
+      ],
+      "status": "test",
+      "bodyHash": "015687427fd253f2",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 474,
+      "titles": [
+        "persist middleware with async configuration",
+        "gives the merged state to onRehydrateStorage"
+      ],
+      "status": "test",
+      "bodyHash": "be361328f3b9f234",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 518,
+      "titles": [
+        "persist middleware with async configuration",
+        "can custom merge the stored state"
+      ],
+      "status": "test",
+      "bodyHash": "ab57537cafdd4bdd",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 573,
+      "titles": [
+        "persist middleware with async configuration",
+        "can merge the state when the storage item doesn't have a version"
+      ],
+      "status": "test",
+      "bodyHash": "29ee1c4787dcc376",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 612,
+      "titles": [
+        "persist middleware with async configuration",
+        "can manually rehydrate through the api"
+      ],
+      "status": "test",
+      "bodyHash": "71079dd35dc75d5d",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 643,
+      "titles": [
+        "persist middleware with async configuration",
+        "can check if the store has been hydrated through the api"
+      ],
+      "status": "test",
+      "bodyHash": "ed2eb7327aaeba34",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 669,
+      "titles": [
+        "persist middleware with async configuration",
+        "can skip initial hydration"
+      ],
+      "status": "test",
+      "bodyHash": "87a4289f1c645b79",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 720,
+      "titles": [
+        "persist middleware with async configuration",
+        "handles state updates during onRehydrateStorage"
+      ],
+      "status": "test",
+      "bodyHash": "56602b89d2957358",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 760,
+      "titles": [
+        "persist middleware with async configuration",
+        "passes latest state to post-rehydration callback after hydration-triggered updates"
+      ],
+      "status": "test",
+      "bodyHash": "74f5887efe15ee6f",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 814,
+      "titles": [
+        "persist middleware with async configuration",
+        "can rehydrate state with custom deserialized Map"
+      ],
+      "status": "test",
+      "bodyHash": "cc854c1765c4a6bb",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 861,
+      "titles": [
+        "persist middleware with async configuration",
+        "can persist state with custom serialization of Map"
+      ],
+      "status": "test",
+      "bodyHash": "1806f9a943946f95",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 935,
+      "titles": [
+        "persist middleware with async configuration",
+        "should handle multiple concurrent rehydrate calls (only last one wins)"
+      ],
+      "status": "test",
+      "bodyHash": "ddb88da7a67cfd08",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 981,
+      "titles": [
+        "persist middleware with async configuration",
+        "should not overwrite user state changes made during async hydration"
+      ],
+      "status": "test",
+      "bodyHash": "952cd6e0fc8bf6b1",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 1023,
+      "titles": [
+        "persist middleware with async configuration",
+        "should abort hydration with async migration when newer hydration starts"
+      ],
+      "status": "test",
+      "bodyHash": "5bf21fe1cc7cfb6e",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 1082,
+      "titles": [
+        "persist clearStorage hydration generation",
+        "keeps a cleared delayed stored value from hydrating state"
+      ],
+      "status": "test",
+      "bodyHash": "7acfbe05f739f329",
+      "calls": [
+        "createStore",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 1109,
+      "titles": [
+        "persist clearStorage hydration generation",
+        "keeps a cleared delayed migration from hydrating state"
+      ],
+      "status": "test",
+      "bodyHash": "549f5d1c23ac1220",
+      "calls": [
+        "createStore",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 1137,
+      "titles": [
+        "persist clearStorage hydration generation",
+        "revokes the active hydration even when storage removal throws"
+      ],
+      "status": "test",
+      "bodyHash": "093e11a3f15979b0",
+      "calls": [
+        "createStore",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 1174,
+      "titles": [
+        "persist clearStorage hydration generation",
+        "does not reset live state when clearing after hydration"
+      ],
+      "status": "test",
+      "bodyHash": "4bcecdbb8dac0fba",
+      "calls": [
+        "createStore",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistAsync.test.tsx",
+      "line": 1195,
+      "titles": [
+        "persist clearStorage hydration generation",
+        "suppresses stale completion signals and allows a later hydration"
+      ],
+      "status": "test",
+      "bodyHash": "441aa34f7068fc52",
+      "calls": [
+        "createStore",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 41,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can rehydrate state"
+      ],
+      "status": "test",
+      "bodyHash": "a6d9a362652e8d30",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 77,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can throw rehydrate error"
+      ],
+      "status": "test",
+      "bodyHash": "21a7bdb6e595c9e7",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 98,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can persist state"
+      ],
+      "status": "test",
+      "bodyHash": "addc822f6ef71c97",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 136,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can non-async migrate persisted state"
+      ],
+      "status": "test",
+      "bodyHash": "988efdcab91b5519",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 173,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can correctly handle a missing migrate function"
+      ],
+      "status": "test",
+      "bodyHash": "f5724a6d19f2d7e2",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 200,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can throw migrate error"
+      ],
+      "status": "test",
+      "bodyHash": "e226991cd937305d",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 232,
+      "titles": [
+        "persist middleware with sync configuration",
+        "passes the latest state to onRehydrateStorage and onHydrate on first hydrate"
+      ],
+      "status": "test",
+      "bodyHash": "e2bc53344d2f18f0",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 266,
+      "titles": [
+        "persist middleware with sync configuration",
+        "gives the merged state to onRehydrateStorage"
+      ],
+      "status": "test",
+      "bodyHash": "3cbcc335cd0313b4",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 295,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can custom merge the stored state"
+      ],
+      "status": "test",
+      "bodyHash": "594bb4ac1b3b5b5e",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 335,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can merge the state when the storage item doesn't have a version"
+      ],
+      "status": "test",
+      "bodyHash": "df24ec4a8c48c3ae",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 359,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can filter the persisted value"
+      ],
+      "status": "test",
+      "bodyHash": "391a172ecc13b1c7",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 424,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can access the options through the api"
+      ],
+      "status": "test",
+      "bodyHash": "4d1d24ee2b4b372e",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 441,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can change the options through the api"
+      ],
+      "status": "test",
+      "bodyHash": "1fc963eb53a40aba",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 478,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can clear the storage through the api"
+      ],
+      "status": "test",
+      "bodyHash": "c9d6c243d5ac2f0f",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 498,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can manually rehydrate through the api"
+      ],
+      "status": "test",
+      "bodyHash": "ca74fa556fb7017a",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 521,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can check if the store has been hydrated through the api"
+      ],
+      "status": "test",
+      "bodyHash": "154eea8fef469bb7",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 541,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can wait for rehydration through the api"
+      ],
+      "status": "test",
+      "bodyHash": "bf2d409c8018b3dc",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 589,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can skip initial hydration"
+      ],
+      "status": "test",
+      "bodyHash": "3e863d01feda275e",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 635,
+      "titles": [
+        "persist middleware with sync configuration",
+        "handles state updates during onRehydrateStorage"
+      ],
+      "status": "test",
+      "bodyHash": "a20ef4eb6a9a2b0c",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 659,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can rehydrate state with custom deserialized Map"
+      ],
+      "status": "test",
+      "bodyHash": "94e783bf6c6767e5",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 691,
+      "titles": [
+        "persist middleware with sync configuration",
+        "can persist state with custom serialization of Map"
+      ],
+      "status": "test",
+      "bodyHash": "a9a6dd8d8f136c10",
+      "calls": [
+        "createJSONStorage",
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/persistSync.test.tsx",
+      "line": 739,
+      "titles": [
+        "persist middleware with sync configuration",
+        "does not call setItem when hydrating from its own storage"
+      ],
+      "status": "test",
+      "bodyHash": "c8d26d1b5a46b22f",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/shallow.test.tsx",
+      "line": 9,
+      "titles": [
+        "types",
+        "works with useBoundStore and array selector (#1107)"
+      ],
+      "status": "test",
+      "bodyHash": "679dc7c06610b56c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/shallow.test.tsx",
+      "line": 20,
+      "titles": [
+        "types",
+        "works with useBoundStore and string selector (#1107)"
+      ],
+      "status": "test",
+      "bodyHash": "b15550236e60ee1b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/shallow.test.tsx",
+      "line": 61,
+      "titles": [
+        "useShallow",
+        "input and output selectors always return shallow equal values"
+      ],
+      "status": "test",
+      "bodyHash": "90a29141427fc8f0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/shallow.test.tsx",
+      "line": 91,
+      "titles": [
+        "useShallow",
+        "returns the previously computed instance when possible"
+      ],
+      "status": "test",
+      "bodyHash": "98fabe83cce9dc4b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/shallow.test.tsx",
+      "line": 121,
+      "titles": [
+        "useShallow",
+        "only re-renders if selector output has changed according to shallow"
+      ],
+      "status": "test",
+      "bodyHash": "d00fd58e6e5b50e2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/shallow.test.tsx",
+      "line": 160,
+      "titles": [
+        "useShallow",
+        "does not cause stale closure issues"
+      ],
+      "status": "test",
+      "bodyHash": "33489d694b11bd4d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/ssr.test.tsx",
+      "line": 35,
+      "titles": [
+        "ssr behavior with react 18+",
+        "should handle different states between server and client correctly"
+      ],
+      "status": "test",
+      "bodyHash": "4d543f7ecc0e2b06",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/ssr.test.tsx",
+      "line": 65,
+      "titles": [
+        "ssr behavior with react 18+",
+        "should not have hydration errors"
+      ],
+      "status": "test",
+      "bodyHash": "048eb3522ccd022a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 6,
+      "titles": [
+        "subscribe()",
+        "should correctly have access to subscribe"
+      ],
+      "status": "test",
+      "bodyHash": "21266c2be62cc102",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 11,
+      "titles": [
+        "subscribe()",
+        "should not be called if new state identity is the same"
+      ],
+      "status": "test",
+      "bodyHash": "aee84cb1d24a0fa5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 21,
+      "titles": [
+        "subscribe()",
+        "should be called if new state identity is different"
+      ],
+      "status": "test",
+      "bodyHash": "a81d79452ea6bbed",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 31,
+      "titles": [
+        "subscribe()",
+        "should not be called when state slice is the same"
+      ],
+      "status": "test",
+      "bodyHash": "f1e189cccd51b341",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 41,
+      "titles": [
+        "subscribe()",
+        "should be called when state slice changes"
+      ],
+      "status": "test",
+      "bodyHash": "0067cebb43291c65",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 52,
+      "titles": [
+        "subscribe()",
+        "should not be called when equality checker returns true"
+      ],
+      "status": "test",
+      "bodyHash": "f162f72949435195",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 62,
+      "titles": [
+        "subscribe()",
+        "should be called when equality checker returns false"
+      ],
+      "status": "test",
+      "bodyHash": "195a5da0d4221c9e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 73,
+      "titles": [
+        "subscribe()",
+        "should unsubscribe correctly"
+      ],
+      "status": "test",
+      "bodyHash": "c38fa355ae0a1d9b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 88,
+      "titles": [
+        "subscribe()",
+        "should call listener immediately when fireImmediately is true"
+      ],
+      "status": "test",
+      "bodyHash": "05c1848787a7f950",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 99,
+      "titles": [
+        "subscribe()",
+        "should pass previous and current state to listener"
+      ],
+      "status": "test",
+      "bodyHash": "3976174a3de02b36",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 109,
+      "titles": [
+        "subscribe()",
+        "should handle multiple subscribers"
+      ],
+      "status": "test",
+      "bodyHash": "ddd14754d2d89ceb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/subscribe.test.tsx",
+      "line": 122,
+      "titles": [
+        "subscribe()",
+        "should not notify unsubscribed listener while other listeners remain"
+      ],
+      "status": "test",
+      "bodyHash": "18acb1e76731c785",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/types.test.tsx",
+      "line": 11,
+      "titles": [
+        "can use exposed types"
+      ],
+      "status": "test",
+      "bodyHash": "fd99a210bc68bc17",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/types.test.tsx",
+      "line": 109,
+      "titles": [
+        "should have correct (partial) types for setState"
+      ],
+      "status": "test",
+      "bodyHash": "b567b6846016e136",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/types.test.tsx",
+      "line": 138,
+      "titles": [
+        "should allow for different partial keys to be returnable from setState"
+      ],
+      "status": "test",
+      "bodyHash": "77ec655d51269be5",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/types.test.tsx",
+      "line": 181,
+      "titles": [
+        "state is covariant"
+      ],
+      "status": "test",
+      "bodyHash": "3e9113429169a810",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/types.test.tsx",
+      "line": 199,
+      "titles": [
+        "StateCreator<T, [StoreMutatorIdentfier, unknown][]> is StateCreator<T, []>"
+      ],
+      "status": "test",
+      "bodyHash": "5759689bb1076fc1",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/types.test.tsx",
+      "line": 219,
+      "titles": [
+        "StateCreator subtyping"
+      ],
+      "status": "test",
+      "bodyHash": "f4e34d4b88df43e2",
+      "calls": [
+        "persist"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/types.test.tsx",
+      "line": 239,
+      "titles": [
+        "set state exists on store with readonly store"
+      ],
+      "status": "test",
+      "bodyHash": "cf9cc4dca6680a40",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 13,
+      "titles": [
+        "create a store"
+      ],
+      "status": "test",
+      "bodyHash": "d4ca5f95fe28942c",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 46,
+      "titles": [
+        "uses the store"
+      ],
+      "status": "test",
+      "bodyHash": "ca91829bf314c59b",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 56,
+      "titles": [
+        "can get the store"
+      ],
+      "status": "test",
+      "bodyHash": "97526ff8f13b6fd1",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 73,
+      "titles": [
+        "can get the initial state"
+      ],
+      "status": "test",
+      "bodyHash": "21a811e11fc71d92",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 80,
+      "titles": [
+        "can set the store"
+      ],
+      "status": "test",
+      "bodyHash": "bd6611f6d1d1536c",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 99,
+      "titles": [
+        "both NaN should not update"
+      ],
+      "status": "test",
+      "bodyHash": "71a3dd4b361df428",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 109,
+      "titles": [
+        "can set the store without merging"
+      ],
+      "status": "test",
+      "bodyHash": "d89f2c620543937f",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 122,
+      "titles": [
+        "can set the object store to null"
+      ],
+      "status": "test",
+      "bodyHash": "4c067dd4db22ab3c",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 132,
+      "titles": [
+        "can set the non-object store to null"
+      ],
+      "status": "test",
+      "bodyHash": "1a68a696e29cba41",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/basic.test.ts",
+      "line": 140,
+      "titles": [
+        "works with non-object state"
+      ],
+      "status": "test",
+      "bodyHash": "96ff4d70a0c6914d",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 5,
+      "titles": [
+        "shallow",
+        "compares primitive values"
+      ],
+      "status": "test",
+      "bodyHash": "398985225f766907",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 16,
+      "titles": [
+        "shallow",
+        "compares objects"
+      ],
+      "status": "test",
+      "bodyHash": "4847eb318d5eac78",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 30,
+      "titles": [
+        "shallow",
+        "compares arrays"
+      ],
+      "status": "test",
+      "bodyHash": "02d8704a543a7c21",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 44,
+      "titles": [
+        "shallow",
+        "compares Maps"
+      ],
+      "status": "test",
+      "bodyHash": "6d32435efe4659da",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 108,
+      "titles": [
+        "shallow",
+        "compares Sets"
+      ],
+      "status": "test",
+      "bodyHash": "fe528e059e68fe09",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 129,
+      "titles": [
+        "shallow",
+        "compares functions"
+      ],
+      "status": "test",
+      "bodyHash": "8f8d6d62f49c2812",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 145,
+      "titles": [
+        "shallow",
+        "compares URLSearchParams"
+      ],
+      "status": "test",
+      "bodyHash": "7f14fbf92dbe5964",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 169,
+      "titles": [
+        "shallow",
+        "should work with nested arrays (#2794)"
+      ],
+      "status": "test",
+      "bodyHash": "491dd8ad80082a56",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 174,
+      "titles": [
+        "shallow",
+        "should work with undefined (#3204)"
+      ],
+      "status": "test",
+      "bodyHash": "354680a9742049fa",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 188,
+      "titles": [
+        "mixed cases",
+        "compares different data structures"
+      ],
+      "status": "test",
+      "bodyHash": "e971a43807460859",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 199,
+      "titles": [
+        "generators",
+        "pure iterable"
+      ],
+      "status": "test",
+      "bodyHash": "a7d20431b66035ef",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 208,
+      "titles": [
+        "generators",
+        "pure iterable with different values returns false"
+      ],
+      "status": "test",
+      "bodyHash": "d246695781449722",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/shallow.test.tsx",
+      "line": 228,
+      "titles": [
+        "unsupported cases",
+        "date"
+      ],
+      "status": "test",
+      "bodyHash": "a36917016dab1d3c",
+      "calls": [
+        "shallow"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 6,
+      "titles": [
+        "subscribe()",
+        "should not be called if new state identity is the same"
+      ],
+      "status": "test",
+      "bodyHash": "bb3777a73e8b19d4",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 16,
+      "titles": [
+        "subscribe()",
+        "should be called if new state identity is different"
+      ],
+      "status": "test",
+      "bodyHash": "9a906d86dc1d3daa",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 26,
+      "titles": [
+        "subscribe()",
+        "should not be called when state slice is the same"
+      ],
+      "status": "test",
+      "bodyHash": "c1933ada86467113",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 38,
+      "titles": [
+        "subscribe()",
+        "should be called when state slice changes"
+      ],
+      "status": "test",
+      "bodyHash": "6fdcc6501584a9a3",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 51,
+      "titles": [
+        "subscribe()",
+        "should not be called when equality checker returns true"
+      ],
+      "status": "test",
+      "bodyHash": "1bfecc338bbffec3",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 63,
+      "titles": [
+        "subscribe()",
+        "should be called when equality checker returns false"
+      ],
+      "status": "test",
+      "bodyHash": "b0fcaf3614f229bd",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 76,
+      "titles": [
+        "subscribe()",
+        "should unsubscribe correctly"
+      ],
+      "status": "test",
+      "bodyHash": "4c18b0b36e859ee0",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 93,
+      "titles": [
+        "subscribe()",
+        "should keep consistent behavior with equality check"
+      ],
+      "status": "test",
+      "bodyHash": "82d111ebcc52002d",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "tests/vanilla/subscribe.test.tsx",
+      "line": 124,
+      "titles": [
+        "subscribe()",
+        "should call listener immediately when fireImmediately is true"
+      ],
+      "status": "test",
+      "bodyHash": "7bfa8510576e44fe",
+      "calls": [
+        "createStore"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-type-property",
+      "file": "src/middleware/persist.ts",
+      "line": 19,
+      "unit": "createJSONStorage",
+      "message": "property \"getItem\" of PersistStorage has no doc comment; PersistStorage is part of the contract of createJSONStorage",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/middleware/persist.ts",
+      "line": 22,
+      "unit": "createJSONStorage",
+      "message": "property \"setItem\" of PersistStorage has no doc comment; PersistStorage is part of the contract of createJSONStorage",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/middleware/persist.ts",
+      "line": 23,
+      "unit": "createJSONStorage",
+      "message": "property \"removeItem\" of PersistStorage has no doc comment; PersistStorage is part of the contract of createJSONStorage",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/middleware/persist.ts",
+      "line": 35,
+      "unit": "createJSONStorage",
+      "message": "function createJSONStorage has no @param for parameter \"getStorage\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/middleware/persist.ts",
+      "line": 35,
+      "unit": "createJSONStorage",
+      "message": "function createJSONStorage has no @param for parameter \"options\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/middleware/persist.ts",
+      "line": 35,
+      "unit": "createJSONStorage",
+      "message": "function createJSONStorage returns a value but has no @returns; it must name `undefined`",
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-io-global",
+      "message": "src/middleware/persist.ts: \"window.localStorage\" performs I/O through a global; receive a port as a parameter",
+      "file": "src/middleware/persist.ts",
+      "line": 194,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-log",
+      "message": "src/middleware/persist.ts: \"console.warn\" logs; return the information and log it in an io file",
+      "file": "src/middleware/persist.ts",
+      "line": 215,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-param-mutation",
+      "message": "src/middleware/persist.ts: \"api.setState = (...args) => { …\" changes the caller's `api`; mutates an argument; return a new value instead",
+      "file": "src/middleware/persist.ts",
+      "line": 235,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-param-mutation",
+      "message": "src/middleware/persist.ts: \"api.getInitialState = () => configResult\" changes the caller's `api`; mutates an argument; return a new value instead",
+      "file": "src/middleware/persist.ts",
+      "line": 249,
+      "severity": "fail"
+    },
+    {
+      "rule": "pure-log",
+      "message": "src/middleware/persist.ts: \"console.error\" logs; return the information and log it in an io file",
+      "file": "src/middleware/persist.ts",
+      "line": 291,
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/middleware/persist.ts",
+      "line": 418,
+      "unit": "persist",
+      "message": "function persist has no @param for parameter \"initializer\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/middleware/persist.ts",
+      "line": 418,
+      "unit": "persist",
+      "message": "function persist has no @param for parameter \"options\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/middleware/persist.ts",
+      "line": 418,
+      "unit": "persist",
+      "message": "function persist returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/vanilla.ts",
+      "line": 10,
+      "unit": "createStore",
+      "message": "property \"setState\" of StoreApi has no doc comment; StoreApi is part of the contract of createStore",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/vanilla.ts",
+      "line": 11,
+      "unit": "createStore",
+      "message": "property \"getState\" of StoreApi has no doc comment; StoreApi is part of the contract of createStore",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/vanilla.ts",
+      "line": 12,
+      "unit": "createStore",
+      "message": "property \"getInitialState\" of StoreApi has no doc comment; StoreApi is part of the contract of createStore",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/vanilla.ts",
+      "line": 13,
+      "unit": "createStore",
+      "message": "property \"subscribe\" of StoreApi has no doc comment; StoreApi is part of the contract of createStore",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/vanilla.ts",
+      "line": 107,
+      "unit": "createStore",
+      "message": "function createStore has no @param for parameter \"createState\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/vanilla.ts",
+      "line": 107,
+      "unit": "createStore",
+      "message": "function createStore returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/vanilla/shallow.ts",
+      "line": 56,
+      "unit": "shallow",
+      "message": "function shallow has no @param for parameter \"valueA\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/vanilla/shallow.ts",
+      "line": 56,
+      "unit": "shallow",
+      "message": "function shallow has no @param for parameter \"valueB\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/vanilla/shallow.ts",
+      "line": 56,
+      "unit": "shallow",
+      "message": "function shallow returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "test-nondeterministic",
+      "message": "\"can use exposed types\" uses Math.random(); inject a clock, random source, scheduler or port fake instead",
+      "file": "tests/types.test.tsx",
+      "line": 90,
+      "test": "can use exposed types",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 4,
+    "unitsWithoutTest": 0,
+    "tests": 228,
+    "testsWithoutUnit": 63,
+    "findings": {
+      "fail": 24,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/middleware/persist.ts",
+      "class": "pure"
+    },
+    {
+      "path": "src/vanilla.ts",
+      "class": "pure"
+    },
+    {
+      "path": "src/vanilla/shallow.ts",
+      "class": "pure"
+    }
+  ]
+}

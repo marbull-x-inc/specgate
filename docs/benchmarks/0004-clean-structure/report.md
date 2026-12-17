@@ -301,3 +301,134 @@ value's type has only primitives other than `BigInt` and no replacer function is
 three findings go away; ufo's and hono's stay. A project without `tsdoc.jsdoc` now also gets
 `TypeError` from `JSON.stringify` on an object, which it did not see before. The counts and
 verdicts recorded above are unchanged; the benchmark was not re-run for this.
+
+## Re-run after PR #98
+
+The re-run above used `72944cf`, before PR #97. The 17 projects were checked again with specgate
+`0906837` (main after PR #97 and PR #98), with the same clones, patch and configs (protocol,
+deviation 5). This measures PR #97 (overload `@throws`, `pure-react-hook`, the `pure-module-state`
+regression fix) and PR #98 (`JSON.stringify`'s `TypeError`, inherited `@param` names, Testing
+Library queries as assertions). The data is in `data/rerun2/<project>/`. `data/rerun2/compare.json`
+comes from `scripts/rerun-compare.mjs rerun2 rerun`. As before, it matches each of the 467 reviewed
+findings and carries its original verdict over. Its `sincePrevious` section also matches the
+re-run against the first re-run, finding by finding.
+
+| Original verdict | Reviewed | Still reported | Gone |
+| ---------------- | -------: | -------------: | ---: |
+| real             |      337 |            330 |    7 |
+| false            |      110 |              4 |  106 |
+| config           |       20 |             20 |    0 |
+
+All findings: 826 in the first re-run, 896 now (2,443 in the original run). The 70 more are 115
+`pure-react-hook` findings and 4 `pure-module-state` findings, less 31 `test-no-assertion`, 16
+`doc-param` and 2 `doc-throws` findings (3 gone, 1 new). `specgate check` took 0.6–9.9 s per
+project (median 1.2 s). These times are not comparable with the first re-run: the machine's load
+average was above 100 during this run. Re-running mantine-hooks gave 6.6 s and 7.4 s, against
+4.6 s before.
+
+### Expectations
+
+| Expectation                                                                                             | Result                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| react-hotkeys-hook `pure-module-state`: `isHotkeyPressed.ts` lines 25, 29, 35, 42 are back (issue 19)   | Confirmed. All four `currentlyPressedKeys.clear()` findings are reported again with their original message. They match their reviewed findings (`real`) as kept.                                                                                              |
+| ms `doc-throws` `TypeError` gone on `ms`, `parse`, `parseStrict`; ufo and hono remain (issue 20)        | Confirmed. The three ms findings are gone, so the reviewed ms finding at line 51 (`false`) is now gone too. ufo `encodeQueryItem` and `stringifyQuery`, and hono `secureHeaders`, are still reported.                                                         |
+| neverthrow `doc-param`: the 8 "documents @param …, but has no parameter of that name" findings are gone | Confirmed. All 8 are gone: 6 name `f` and 2 name `config` (`Ok#_unsafeUnwrap`, `Err#_unsafeUnwrapErr`). Their 8 twins, "has no @param for parameter `_f`" (or `_`) on the same methods, are gone with them. 2 of those twins were reviewed as `real` (below). |
+| react-hook-form `test-no-assertion`, `watch.test.tsx:654`, is gone                                      | Confirmed. 30 more react-hook-form tests are gone with it, none reviewed. Each of the 31 calls a `getBy*`, `getAllBy*` or `findBy*` query.                                                                                                                    |
+
+### Per rule, against the first re-run
+
+Only the rules that changed are listed. `Gone` and `New` count findings with no match in the
+other re-run. The other 18 rules have the same findings in both re-runs.
+
+| Rule              | First re-run | Now | Gone | New |
+| ----------------- | -----------: | --: | ---: | --: |
+| pure-react-hook   |            0 | 115 |    0 | 115 |
+| test-no-assertion |           66 |  35 |   31 |   0 |
+| doc-param         |          140 | 124 |   16 |   0 |
+| pure-module-state |            6 |  10 |    0 |   4 |
+| doc-throws        |           30 |  28 |    3 |   1 |
+
+- **`pure-react-hook` (+115): the new rule from PR #97.** See below.
+- **`test-no-assertion` (−31): PR #98's Testing Library queries.** These are all react-hook-form
+  tests whose only check is a `getBy*` / `findBy*` query. 1 was reviewed (`false`, line 654). The
+  35 that remain are react-hook-form 30 (18 of them in `type.test.tsx`), react-hotkeys-hook 2,
+  mantine-hooks 1, express-rate-limit 1 and jotai 1. None of them was reviewed.
+- **`doc-param` (−16): PR #98's positional `@param` matching.** All 16 are on 8 neverthrow methods
+  (`Ok#orTee`, `Ok#orElse`, `Ok#_unsafeUnwrap`, `Err#andThrough`, `Err#andTee`,
+  `Err#asyncAndThen`, `Err#asyncMap`, `Err#_unsafeUnwrapErr`). Each method had two findings, as
+  in the first re-run. One said "documents `@param f`, but has no parameter of that name". The
+  other said "has no `@param` for parameter `_f`". The `@param f` inherited from `IResult` now
+  documents `_f`, the parameter at the same position, so both go away.
+- **`pure-module-state` (+4): PR #97's regression fix.** These are react-hotkeys-hook's four
+  findings above.
+- **`doc-throws` (−3, +1).** The 3 gone are ms's `TypeError` findings (PR #98). The new one is
+  jotai `useResetAtom.ts:10`: "useResetAtom can throw `Error`". It comes from PR #97's overload
+  change, and it is false (issue candidate 21, below).
+
+### Real findings that are gone (7)
+
+The five from the first re-run are still gone: react-hook-form `useFormContext.tsx:12` (the
+duplicate), neverthrow `test-expected-from-impl` lines 324, 336 and 429, and es-toolkit
+`kebabCase.ts:24` `doc-returns`. The reasons are unchanged. react-hotkeys-hook's four are back.
+Two more are gone:
+
+- **neverthrow, `doc-param`, `Ok#orElse` (line 392, `_f`) and `Err#_unsafeUnwrapErr` (line
+  573, `_`) (2): a policy change, as intended.** The original reviewer judged them `real` "even
+  counting the interface doc", because `IResult` names the parameter `f` (or `config`) and the
+  class names it `_f` (or `_`). PR #98 decided that an inherited `@param` documents the parameter
+  at its position, whatever that parameter is called. Under that rule the parameter is
+  documented. The verdicts are left as recorded, and they were right under the name rule they
+  were judged by.
+
+### False findings that remain (4)
+
+These are the 4 neverthrow findings the guarantee patch causes: `doc-param` on `Ok#andThen`,
+`Err#mapErr` and `Err#orElse`, and `doc-returns` on `Ok#isErr`. They stay, as expected.
+react-hook-form `watch.test.tsx:654` and ms `index.ts:51` are gone.
+
+### `pure-react-hook`
+
+There are 115 findings in five projects: react-hook-form 65 (`useFieldArray.ts` 19, `useForm.ts`
+18, `useController.ts` 13, `useWatch.ts` 13, `useFormContext.tsx` 2), react-hotkeys-hook 26
+(`useHotkeys.ts` 10, `HotkeysProvider.tsx` 8, `useRecordHotkeys.ts` 8), mantine-hooks 19
+(`use-pagination` 6, `use-counter` 5, `use-disclosure` 4, `use-os` 2, `use-queue` 1,
+`use-toggle` 1), ahooks 4 (`useToggle` 2, `useBoolean` 1, `useCounter` 1) and jotai 1
+(`useResetAtom.ts`, `useCallback`). These are the five projects issue candidate 18 expected.
+zustand allows `react` too, but its three `pure` files call no hook. The rule reports one finding
+per call. Most of them are `useCallback`/`React.useCallback` (38), `useRef`/`React.useRef` (27),
+`useEffect`/`React.useEffect` (14), `useState`/`React.useState` (14) and `useMemo`/`React.useMemo`
+(13).
+
+Six findings do not call a React export by its own name. Five go through a conditional alias,
+`typeof window !== 'undefined' ? useLayoutEffect : useEffect`: react-hook-form's
+`useIsomorphicLayoutEffect` (3), mantine's `useIsomorphicEffect` and react-hotkeys-hook's
+`useSafeLayoutEffect`. The checker resolves the alias to one branch, so the message names only
+`useEffect` (or `useLayoutEffect` for mantine). Both branches are hooks, so the claim holds. The
+sixth is react-hotkeys-hook's `useHotkeysContext`, a custom hook in another `pure` file that
+calls `useContext`.
+
+20 of the 115 findings were drawn with `scripts/sample-rerun.mjs` (seed `0004:pure-react-hook`,
+stratified by project as in `sample.mjs`; jotai's one finding was not drawn). Verdicts, with
+reasons, are in `data/rerun2/verdicts-pure-react-hook.json`. **All 20 are real.** Each line calls
+a hook imported from `react`: `useState`, `useReducer`, `useCallback`, `useEffect` or `useRef`
+directly or as `React.*`. Each sits in a function that is itself a hook, so it runs only during a
+render. None is `config`. The files are `pure` because of the mechanical `pure.allow: react`, and
+the finding is the rule's intended answer to that: list the file in `files.io`.
+
+The rule follows custom hooks only through functions of `pure` files, so it misses hooks reached
+through other files. Examples: jotai's `useResetAtom` calls `useSetAtom` (in
+`src/react/useSetAtom.ts`, outside the surface), and react-hook-form's `useController` calls
+`useFormControlContext` and `useFormState`. These are missed findings, not false ones. The file is
+reported anyway through its direct hook calls.
+
+### Issue candidates from this re-run
+
+| #   | Rule       | Cause                                                                                                                                                                                                                                                                                               | Example                                    |
+| --- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 21  | doc-throws | A callback passed to a function outside `pure` files (React's `useCallback`) is taken to run at the call. PR #97 now scans an overloaded function's implementation body, so jotai `useSetAtom`'s `throw` inside its `useCallback` setter is counted as thrown by `useSetAtom` and by `useResetAtom` | jotai `src/react/utils/useResetAtom.ts:10` |
+
+`runsAtCall` in `src/extract/exceptions.ts` takes any callee that is outside `pure` files, or has
+no body, to run the function it is given (the rest of issue 14). Before PR #97, the call resolved
+to a `useSetAtom` overload signature without `@throws`, so nothing was reported. `useCallback`,
+`useMemo` and `useEffect` store their callback, or run it later. A list of such package functions
+would clear this case.
