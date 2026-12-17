@@ -1,0 +1,73 @@
+specgate check (advisory): 11 units (0 without a test), 411 tests
+  fail 67 · warn 0 · info 0
+  ❌ [doc-param] src/react/utils/useResetAtom.ts:13 function useResetAtom has no @param for parameter "anAtom"
+  ❌ [doc-param] src/react/utils/useResetAtom.ts:13 function useResetAtom has no @param for parameter "options"
+  ❌ [doc-returns] src/react/utils/useResetAtom.ts:13 function useResetAtom returns a value but has no @returns
+  ❌ [pure-react-hook] src/react/utils/useResetAtom.ts:17 useResetAtom: "useSetAtom" calls `useSetAtom`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls
+  ❌ [pure-react-hook] src/react/utils/useResetAtom.ts:18 useResetAtom: "useCallback" calls the hook `useCallback`, which runs only while React renders a component; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls
+  ❌ [doc-type-property] src/vanilla/atom.ts:40 property "toString" of Atom has no doc comment; Atom is part of the contract of selectAtom
+  ❌ [doc-type-property] src/vanilla/atom.ts:41 property "read" of Atom has no doc comment; Atom is part of the contract of selectAtom
+  ❌ [doc-type-property] src/vanilla/atom.ts:42 property "debugLabel" of Atom has no doc comment; Atom is part of the contract of selectAtom
+  ❌ [doc-type-property] src/vanilla/atom.ts:60 property "write" of WritableAtom has no doc comment; WritableAtom is part of the contract of useResetAtom
+  ❌ [doc-type-property] src/vanilla/atom.ts:61 property "onMount" of WritableAtom has no doc comment; WritableAtom is part of the contract of useResetAtom
+  ❌ [doc-param] src/vanilla/utils/atomWithDefault.ts:19 function atomWithDefault has no @param for parameter "getDefault"
+  ❌ [doc-returns] src/vanilla/utils/atomWithDefault.ts:19 function atomWithDefault returns a value but has no @returns
+  ❌ [pure-env] src/vanilla/utils/atomWithDefault.ts:25 atomWithDefault: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [doc-param] src/vanilla/utils/atomWithLazy.ts:9 function atomWithLazy has no @param for parameter "makeInitial"
+  ❌ [doc-returns] src/vanilla/utils/atomWithLazy.ts:9 function atomWithLazy returns a value but has no @returns
+  ❌ [doc-param] src/vanilla/utils/atomWithRefresh.ts:19 function atomWithRefresh has no @param for parameter "read"
+  ❌ [doc-param] src/vanilla/utils/atomWithRefresh.ts:19 function atomWithRefresh has no @param for parameter "write"
+  ❌ [doc-returns] src/vanilla/utils/atomWithRefresh.ts:19 function atomWithRefresh returns a value but has no @returns
+  ❌ [pure-env] src/vanilla/utils/atomWithRefresh.ts:33 atomWithRefresh: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [pure-env] src/vanilla/utils/atomWithRefresh.ts:46 atomWithRefresh: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [doc-param] src/vanilla/utils/atomWithReset.ts:18 function atomWithReset has no @param for parameter "initialValue"
+  ❌ [doc-returns] src/vanilla/utils/atomWithReset.ts:18 function atomWithReset returns a value but has no @returns
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:25 property "getItem" of AsyncStorage has no doc comment; AsyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:26 property "setItem" of AsyncStorage has no doc comment; AsyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:27 property "removeItem" of AsyncStorage has no doc comment; AsyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:28 property "subscribe" of AsyncStorage has no doc comment; AsyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:32 property "getItem" of SyncStorage has no doc comment; SyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:33 property "setItem" of SyncStorage has no doc comment; SyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:34 property "removeItem" of SyncStorage has no doc comment; SyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-type-property] src/vanilla/utils/atomWithStorage.ts:35 property "subscribe" of SyncStorage has no doc comment; SyncStorage is part of the contract of createJSONStorage
+  ❌ [doc-summary] src/vanilla/utils/atomWithStorage.ts:52 function withStorageValidator has no doc comment; write one with a summary
+  ❌ [doc-param] src/vanilla/utils/atomWithStorage.ts:52 function withStorageValidator has no @param for parameter "validator"
+  ❌ [doc-returns] src/vanilla/utils/atomWithStorage.ts:52 function withStorageValidator returns a value but has no @returns
+  ❌ [doc-param] src/vanilla/utils/atomWithStorage.ts:93 function createJSONStorage has no @param for parameter "getStringStorage"
+  ❌ [doc-param] src/vanilla/utils/atomWithStorage.ts:93 function createJSONStorage has no @param for parameter "options"
+  ❌ [doc-returns] src/vanilla/utils/atomWithStorage.ts:93 function createJSONStorage returns a value but has no @returns
+  ❌ [pure-io-global] src/vanilla/utils/atomWithStorage.ts:109 createJSONStorage: "window.localStorage" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-env] src/vanilla/utils/atomWithStorage.ts:111 createJSONStorage: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [pure-log] src/vanilla/utils/atomWithStorage.ts:113 createJSONStorage: "console.warn" logs; return the information and log it in an io file
+  ❌ [pure-io-global] src/vanilla/utils/atomWithStorage.ts:174 createJSONStorage: "window.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] src/vanilla/utils/atomWithStorage.ts:175 createJSONStorage: "window.Storage" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] src/vanilla/utils/atomWithStorage.ts:178 createJSONStorage: "window.Storage" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] src/vanilla/utils/atomWithStorage.ts:186 createJSONStorage: "window.addEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [pure-io-global] src/vanilla/utils/atomWithStorage.ts:188 createJSONStorage: "window.removeEventListener" performs I/O through a global; receive a port as a parameter
+  ❌ [doc-param] src/vanilla/utils/atomWithStorage.ts:209 function atomWithStorage has no @param for parameter "key"
+  ❌ [doc-param] src/vanilla/utils/atomWithStorage.ts:209 function atomWithStorage has no @param for parameter "initialValue"
+  ❌ [doc-param] src/vanilla/utils/atomWithStorage.ts:209 function atomWithStorage has no @param for parameter "storage"
+  ❌ [doc-param] src/vanilla/utils/atomWithStorage.ts:209 function atomWithStorage has no @param for parameter "options"
+  ❌ [pure-env] src/vanilla/utils/atomWithStorage.ts:242 atomWithStorage: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [pure-env] src/vanilla/utils/constants.ts:6 src/vanilla/utils/constants.ts: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [pure-param-mutation] src/vanilla/utils/selectAtom.ts:5 src/vanilla/utils/selectAtom.ts: "m.set(k, c())" changes the caller's `m`; mutates an argument; return a new value instead
+  ❌ [doc-param] src/vanilla/utils/selectAtom.ts:23 function selectAtom has no @param for parameter "anAtom"
+  ❌ [doc-param] src/vanilla/utils/selectAtom.ts:23 function selectAtom has no @param for parameter "selector"
+  ❌ [doc-param] src/vanilla/utils/selectAtom.ts:23 function selectAtom has no @param for parameter "equalityFn"
+  ❌ [doc-returns] src/vanilla/utils/selectAtom.ts:23 function selectAtom returns a value but has no @returns
+  ❌ [pure-param-mutation] src/vanilla/utils/splitAtom.ts:12 src/vanilla/utils/splitAtom.ts: "m.set(k, c())" changes the caller's `m`; mutates an argument; return a new value instead
+  ❌ [doc-param] src/vanilla/utils/splitAtom.ts:46 function splitAtom has no @param for parameter "arrAtom"
+  ❌ [doc-param] src/vanilla/utils/splitAtom.ts:46 function splitAtom has no @param for parameter "keyExtractor"
+  ❌ [doc-returns] src/vanilla/utils/splitAtom.ts:46 function splitAtom returns a value but has no @returns
+  ❌ [pure-env] src/vanilla/utils/splitAtom.ts:151 splitAtom: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [pure-param-mutation] src/vanilla/utils/unwrap.ts:5 src/vanilla/utils/unwrap.ts: "m.set(k, c())" changes the caller's `m`; mutates an argument; return a new value instead
+  ❌ [doc-param] src/vanilla/utils/unwrap.ts:22 function unwrap has no @param for parameter "anAtom"
+  ❌ [doc-param] src/vanilla/utils/unwrap.ts:22 function unwrap has no @param for parameter "fallback"
+  ❌ [doc-returns] src/vanilla/utils/unwrap.ts:22 function unwrap returns a value but has no @returns
+  ❌ [pure-env] src/vanilla/utils/unwrap.ts:64 unwrap: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [pure-env] src/vanilla/utils/unwrap.ts:121 unwrap: "process.env" reads the process environment; receive the value as a parameter
+  ❌ [test-no-assertion] tests/react/utils/useHydrateAtoms.test.tsx:343 "types: useHydrateAtoms should enforce tuple/value/args types" calls no expect, assert or fc.assert; it passes whatever the code does
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/jotai/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/jotai/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/jotai/.specgate-0004/report.sarif

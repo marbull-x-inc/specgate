@@ -3,9 +3,12 @@
 //   node rule-precision.mjs [<re-run dir>]
 //
 // <re-run dir> is a directory under data/ with a compare.json from rerun-compare.mjs; it defaults
-// to rerun2. Nothing is judged again: the verdicts are those recorded in data/verdicts.json
-// (through compare.json) and, for rules that had no finding in the original run, the re-run's
-// verdicts-<rule>.json.
+// to rerun3. Nothing is judged again: the verdicts are those recorded in data/verdicts.json
+// (through compare.json) and those of every verdicts-*.json in a re-run directory up to this one
+// (data/rerun2/verdicts-pure-react-hook.json, data/rerun3/verdicts-new.json, ...). A re-run verdict
+// counts when its finding is still reported: same project, rule, file, unit, test and message, on
+// the same line or, failing that, another. A re-run verdict on a finding of the original sample
+// that is still reported is left out, so the recorded original verdict is not counted twice.
 //
 // Per rule: findings in the original run and in the re-run, the reviewed sample, its real / false
 // / config verdicts, how many of each are still reported in the re-run, and an estimate of the
@@ -21,7 +24,7 @@ import { fileURLToPath } from "node:url";
 const bench = dirname(dirname(fileURLToPath(import.meta.url)));
 const repo = dirname(dirname(dirname(bench)));
 const data = join(bench, "data");
-const dir = process.argv[2] ?? "rerun2";
+const dir = process.argv[2] ?? "rerun3";
 const rerun = join(data, dir);
 const compare = JSON.parse(readFileSync(join(rerun, "compare.json"), "utf8"));
 
@@ -44,19 +47,48 @@ function wilson(k, n) {
 const round = (x) => (x === undefined ? undefined : Math.round(x * 100) / 100);
 const still = (counts) => counts.kept + counts.moved + counts.reworded + counts.reattributed;
 
-// Reviewed findings of rules new in the re-run (no finding in the original run, so not in
-// compare.json's sample): data/<re-run dir>/verdicts-<rule>.json.
+// Findings of this re-run, by key, to find which re-run verdicts are still reported.
+const exact = (f) => [f.project, f.rule, f.file, f.line, f.unit ?? "", f.test ?? "", f.message].join("\u0000");
+const loose = (f) => [f.project, f.rule, f.file, f.unit ?? "", f.test ?? "", f.message].join("\u0000");
+const current = { exact: new Set(), loose: new Set() };
+for (const project of readdirSync(rerun)) {
+  const path = join(rerun, project, "report.json");
+  if (!existsSync(path)) continue;
+  for (const f of JSON.parse(readFileSync(path, "utf8")).findings) {
+    current.exact.add(exact({ project, ...f }));
+    current.loose.add(loose({ project, ...f }));
+  }
+}
+// Findings of the original sample that are still reported, by place, to leave out re-run
+// verdicts on the same finding.
+const place = (f) => [f.project, f.rule, f.file, f.line, f.unit ?? ""].join("\u0000");
+const sampled = new Set(compare.sample.filter((r) => r.status !== "gone").map(place));
+
+// Verdicts recorded in re-run directories up to this one (rerun, rerun2, ...), by rule.
+const order = (name) => (name === "rerun" ? 1 : Number(name.slice("rerun".length)));
 const extra = {};
-for (const name of readdirSync(rerun)) {
-  const m = name.match(/^verdicts-(.+)\.json$/);
-  if (!m) continue;
-  const list = JSON.parse(readFileSync(join(rerun, name), "utf8"));
-  extra[m[1]] = {
-    reviewed: list.length,
-    real: list.filter((v) => v.verdict === "real").length,
-    false: list.filter((v) => v.verdict === "false").length,
-    config: list.filter((v) => v.verdict === "config").length,
-  };
+const sources = {};
+for (const run of readdirSync(data).filter((name) => /^rerun\d*$/.test(name) && order(name) <= order(dir))) {
+  for (const name of readdirSync(join(data, run))) {
+    const m = name.match(/^verdicts-(.+)\.json$/);
+    if (!m) continue;
+    for (const v of JSON.parse(readFileSync(join(data, run, name), "utf8"))) {
+      const rule = v.rule ?? m[1];
+      extra[rule] ??= {
+        reviewed: 0,
+        recorded: { real: 0, false: 0, config: 0 },
+        stillReported: { real: 0, false: 0, config: 0 },
+      };
+      const e = extra[rule];
+      if (sampled.has(place({ ...v, rule }))) continue;
+      e.reviewed++;
+      e.recorded[v.verdict]++;
+      if (current.exact.has(exact({ ...v, rule })) || current.loose.has(loose({ ...v, rule })))
+        e.stillReported[v.verdict]++;
+      sources[rule] ??= new Set();
+      sources[rule].add(`${run}/${name}`);
+    }
+  }
 }
 
 // Findings per project in the re-run, to say how spread a rule's findings are.
@@ -75,30 +107,27 @@ for (const rule of Object.keys(severities)) {
   const c = compare.byRule[rule];
   const before = c?.findingsBefore ?? 0;
   const after = c?.findingsAfter ?? 0;
-  let row;
-  if (extra[rule] && before === 0) {
-    const e = extra[rule];
-    row = {
-      reviewed: e.reviewed,
-      original: { real: e.real, false: e.false, config: e.config },
-      stillReported: { real: e.real, false: e.false, config: e.config },
-      reviewedIn: dir,
-    };
-  } else {
-    const verdict = (v) => (c ? Object.values(c[v]).reduce((n, x) => n + x, 0) : 0);
-    row = {
-      reviewed: verdict("real") + verdict("false") + verdict("config"),
-      original: { real: verdict("real"), false: verdict("false"), config: verdict("config") },
-      stillReported: c
-        ? { real: still(c.real), false: still(c.false), config: still(c.config) }
-        : { real: 0, false: 0, config: 0 },
-      reviewedIn: "original",
-    };
-  }
+  const verdict = (v) => (c ? Object.values(c[v]).reduce((n, x) => n + x, 0) : 0);
+  const sample = { real: verdict("real"), false: verdict("false"), config: verdict("config") };
+  const sampleStill = c
+    ? { real: still(c.real), false: still(c.false), config: still(c.config) }
+    : { real: 0, false: 0, config: 0 };
+  const e = extra[rule] ?? {
+    reviewed: 0,
+    recorded: { real: 0, false: 0, config: 0 },
+    stillReported: { real: 0, false: 0, config: 0 },
+  };
+  const sum = (a, b) => ({ real: a.real + b.real, false: a.false + b.false, config: a.config + b.config });
+  const row = {
+    reviewed: sample.real + sample.false + sample.config + e.reviewed,
+    original: sum(sample, e.recorded),
+    stillReported: sum(sampleStill, e.stillReported),
+    reviewedIn: [...(sample.real + sample.false + sample.config ? ["original"] : []), ...(sources[rule] ?? [])],
+  };
   const { real, false: wrong } = row.stillReported;
   const n = real + wrong;
   const interval = wilson(real, n);
-  const originalJudged = row.original.real + row.original.false;
+  const originalJudged = sample.real + sample.false;
   rules.push({
     rule,
     severity: severities[rule],
@@ -108,7 +137,7 @@ for (const rule of Object.keys(severities)) {
     ...row,
     falseGone: row.original.false - row.stillReported.false,
     realGone: row.original.real - row.stillReported.real,
-    precisionOriginal: originalJudged ? round(row.original.real / originalJudged) : undefined,
+    precisionOriginal: originalJudged ? round(sample.real / originalJudged) : undefined,
     precisionNow: n ? round(real / n) : undefined,
     precisionNowInterval: interval?.map(round),
     judgedNow: n,

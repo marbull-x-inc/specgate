@@ -180,3 +180,17 @@ and none was judged again. The new rule `pure-react-hook` had no findings in the
 so 20 of its 115 findings were drawn with `scripts/sample-rerun.mjs`, using the same seed scheme
 and stratification as `sample.mjs`. They were judged with the oracle above, and the verdicts went
 to `data/rerun2/verdicts-pure-react-hook.json`. Results are in `report.md`, "Re-run after PR #98".
+
+### 6. Re-run after PR #100 (2026-12-17, after the report)
+
+PR #99 (the `@throws` of every overload of a function outside `pure` files) and PR #100 (the fix
+for issue candidate 21 and the wider hook reach of `pure-react-hook`) changed the findings again.
+The 17 projects were checked with specgate `095e8a4`, with the same clones, patch and configs.
+The results go to `data/rerun3/<project>/`, and `data/rerun3/compare.json` comes from
+`scripts/rerun-compare.mjs rerun3 rerun2`. The original results and the earlier re-runs are not
+changed. Reviewed findings carry their original verdict over, and none was judged again. The 17
+findings that are new since `rerun2`, all `pure-react-hook`, were judged in full with the oracle
+above, and the verdicts went to `data/rerun3/verdicts-new.json`. `scripts/rule-precision.mjs` now
+reads the verdict files of every re-run up to the one it is given, and counts a re-run verdict
+when its finding is still reported. Results are in `report.md`, "Re-run after PR #100", and
+`rule-review.md`.

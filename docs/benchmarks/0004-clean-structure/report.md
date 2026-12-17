@@ -444,3 +444,76 @@ no longer counts at the call. `useMemo(factory: () => T, deps): T` and `Array#ma
 U): U[]` take a function type, so their callbacks still count. With the fix, jotai's run loses
 only the `useResetAtom.ts:10` finding (67 to 66 findings, none new). The verdicts recorded above
 are unchanged.
+
+## Re-run after PR #100
+
+The re-run above used `0906837`. The 17 projects were checked again with specgate `095e8a4` (main
+after PR #99 and PR #100), with the same clones, patch and configs (protocol, deviation 6). This
+measures PR #99 (callers see the `@throws` of every overload of a function outside `pure` files)
+and PR #100 (issue candidate 21: a callback that a package signature returns as it is does not run
+at the call; `pure-react-hook` follows custom hooks into every `pure`-class file and through
+overloads). The data is in `data/rerun3/<project>/`. `data/rerun3/compare.json` comes from
+`scripts/rerun-compare.mjs rerun3 rerun2`: it matches each of the 467 reviewed findings and carries
+its original verdict over, and its `sincePrevious` section matches the re-run against `rerun2`.
+
+| Original verdict | Reviewed | Still reported | Gone |
+| ---------------- | -------: | -------------: | ---: |
+| real             |      337 |            330 |    7 |
+| false            |      110 |              4 |  106 |
+| config           |       20 |             20 |    0 |
+
+The reviewed findings are where they were in `rerun2`: the same 7 real findings are gone and the
+same 4 false ones (the guarantee patch's, neverthrow) remain. All findings: 896 in `rerun2`, 912
+now (2,443 in the original run). The 16 more are 17 new `pure-react-hook` findings less 1
+`doc-throws` finding. `specgate check` took 0.7–10.0 s per project (median 1.4 s); the load average
+was 60–70 during the run, so the times are not comparable with the first re-run either.
+
+### Expectations
+
+| Expectation                                                                                                                        | Result                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| jotai `doc-throws`, `useResetAtom.ts:10`, is gone (issue 21)                                                                       | Confirmed. It is the only finding of `rerun2` that `rerun3` does not report. No `doc-throws` finding is new.                                              |
+| `pure-react-hook` rises: jotai 1→2, react-hook-form 65→73, react-hotkeys-hook 26→28, mantine-hooks 19→20, ahooks 4→9; none is gone | Confirmed, project by project. All 115 findings of `rerun2` are kept with the same line and message, and the 17 new ones are the rise: 1 + 8 + 2 + 1 + 5. |
+
+### Per rule, against `rerun2`
+
+Only the rules that changed are listed. The other 21 rules with findings have the same findings in
+both re-runs, line and message included; no finding moved, was reworded or was reattributed.
+
+| Rule            | `rerun2` | Now | Gone | New |
+| --------------- | -------: | --: | ---: | --: |
+| pure-react-hook |      115 | 132 |    0 |  17 |
+| doc-throws      |       28 |  27 |    1 |   0 |
+
+- **`pure-react-hook` (+17): PR #100's hook reach.** Each new finding is a call to a custom hook
+  that the rule now follows (in a `pure`-class file outside the surface, or behind an
+  overload). The message says "calls `X`, which calls a React hook". By project:
+  react-hook-form 8 (`useFormControlContext` 3, `useResyncOnReconnect` 3, `useWatch` and
+  `useFormState` 1 each, in `useController.ts`, `useFieldArray.ts`, `useForm.ts` and
+  `useWatch.ts`), ahooks 5 (`useMemoizedFn` 4 in `useCounter`, and `useToggle` in `useBoolean`,
+  which is overloaded), react-hotkeys-hook 2 (`useDeepEqualMemo`, `useBoundHotkeysProxy` in
+  `useHotkeys.ts`), jotai 1 (`useSetAtom` in `useResetAtom.ts:17`, reached through the
+  `react.js` barrel) and mantine-hooks 1 (`useUncontrolled` in `use-pagination.ts`). The two
+  missed findings the previous section named, jotai's `useSetAtom` and react-hook-form's
+  `useFormControlContext` and `useFormState` in `useController`, are among them.
+- **`doc-throws` (−1): PR #100's fix for issue 21.** jotai `useResetAtom.ts:10` is gone. PR #99's
+  overload change brought no `doc-throws` finding on these projects.
+
+### Verdicts on the new findings
+
+All 17 new findings were judged with the protocol's oracle, outside its sample, as in the previous
+section. Verdicts, with reasons, are in `data/rerun3/verdicts-new.json`. **All 17 are real.** Each
+line calls the named custom hook, and that hook calls a hook imported from `react` (`useState`,
+`useRef`, `useMemo`, `useCallback` or `useContext`, directly or as `React.*`), or, for jotai's
+`useSetAtom`, `useCallback` and jotai's own `useStore`, which calls `useContext`. Each finding sits
+in a function that is itself a hook, so it runs only during a render. None is `config` beyond the
+mechanical `pure.allow: react` that makes these files `pure` in the first place, as for the rule's
+other findings.
+
+With these, `pure-react-hook` has 37 judged findings of 132 (20 sampled from `rerun2`, 17 new),
+all real. `doc-throws` has 27 findings: the 24 reviewed in the original sample and the 3 judged in
+"Outcome of issue candidate 20" (ufo 2, hono 1), all real.
+
+### Issue candidates from this re-run
+
+None. The re-run has no false finding that the earlier sections did not already list.
