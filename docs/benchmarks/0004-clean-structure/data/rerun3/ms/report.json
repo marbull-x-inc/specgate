@@ -1,0 +1,4023 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T13:03:55.676Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ms",
+  "revision": "4ff48cec099f0514c3e9bbca18706c9c21122bfb",
+  "configHash": "575f5e91832df477",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "ms",
+      "kind": "function",
+      "operation": "ms",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 51,
+      "endLine": 65,
+      "referencedBy": [],
+      "summary": "Parse or format the given value.",
+      "params": [
+        {
+          "name": "value",
+          "type": "StringValue | number",
+          "optional": false,
+          "doc": "The string or number to convert"
+        },
+        {
+          "name": "options",
+          "type": "Options",
+          "optional": true,
+          "doc": "Options for the conversion"
+        }
+      ],
+      "returns": "number | string",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "format",
+        "parse"
+      ],
+      "decisions": [],
+      "implHash": "cd2eafcae715f5bd",
+      "hasDoc": true,
+      "tests": [
+        "src/index.test.ts:5",
+        "src/index.test.ts:11",
+        "src/index.test.ts:15",
+        "src/index.test.ts:19",
+        "src/index.test.ts:23",
+        "src/index.test.ts:27",
+        "src/index.test.ts:31",
+        "src/index.test.ts:35",
+        "src/index.test.ts:39",
+        "src/index.test.ts:43",
+        "src/index.test.ts:47",
+        "src/index.test.ts:51",
+        "src/index.test.ts:60",
+        "src/index.test.ts:64",
+        "src/index.test.ts:68",
+        "src/index.test.ts:72",
+        "src/index.test.ts:77",
+        "src/index.test.ts:85",
+        "src/index.test.ts:91",
+        "src/index.test.ts:95",
+        "src/index.test.ts:99",
+        "src/index.test.ts:103",
+        "src/index.test.ts:107",
+        "src/index.test.ts:111",
+        "src/index.test.ts:115",
+        "src/index.test.ts:119",
+        "src/index.test.ts:123",
+        "src/index.test.ts:127",
+        "src/index.test.ts:131",
+        "src/index.test.ts:135",
+        "src/index.test.ts:143",
+        "src/index.test.ts:149",
+        "src/index.test.ts:155",
+        "src/index.test.ts:165",
+        "src/index.test.ts:175",
+        "src/index.test.ts:185",
+        "src/index.test.ts:195",
+        "src/index.test.ts:207",
+        "src/index.test.ts:225",
+        "src/index.test.ts:243",
+        "src/index.test.ts:253",
+        "src/index.test.ts:259",
+        "src/index.test.ts:265",
+        "src/index.test.ts:273",
+        "src/index.test.ts:281",
+        "src/index.test.ts:289",
+        "src/index.test.ts:297",
+        "src/index.test.ts:305",
+        "src/index.test.ts:315",
+        "src/index.test.ts:325",
+        "src/index.test.ts:335",
+        "src/index.test.ts:342",
+        "src/index.test.ts:349",
+        "src/index.test.ts:356",
+        "src/index.test.ts:363",
+        "src/index.test.ts:370",
+        "src/index.test.ts:376",
+        "src/index.test.ts:382"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [
+        "Error"
+      ],
+      "codeHash": "022531786c9c752a15246297b1253f73167096c349ff97b00785052d596d4aa8"
+    },
+    {
+      "id": "parse",
+      "kind": "function",
+      "operation": "parse",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 79,
+      "endLine": 155,
+      "referencedBy": [],
+      "summary": "Parse the given string and return milliseconds.",
+      "params": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false,
+          "doc": "A string to parse to milliseconds"
+        }
+      ],
+      "returns": "number",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "constant",
+          "expression": "s = 1000",
+          "line": 1,
+          "values": [
+            "1000"
+          ],
+          "names": [
+            "s"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "m = s * 60",
+          "line": 2,
+          "values": [
+            "60000"
+          ],
+          "names": [
+            "m"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "h = m * 60",
+          "line": 3,
+          "values": [
+            "3600000"
+          ],
+          "names": [
+            "h"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "d = h * 24",
+          "line": 4,
+          "values": [
+            "86400000"
+          ],
+          "names": [
+            "d"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "w = d * 7",
+          "line": 5,
+          "values": [
+            "604800000"
+          ],
+          "names": [
+            "w"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "y = d * 365.25",
+          "line": 6,
+          "values": [
+            "31557600000"
+          ],
+          "names": [
+            "y"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "mo = y / 12",
+          "line": 7,
+          "values": [
+            "2629800000"
+          ],
+          "names": [
+            "mo"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "expression": "str.length > 100",
+          "line": 80,
+          "values": [
+            "100"
+          ],
+          "names": [],
+          "length": true
+        },
+        {
+          "kind": "match",
+          "expression": "'years'",
+          "line": 107,
+          "values": [
+            "years"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'year'",
+          "line": 108,
+          "values": [
+            "year"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'yrs'",
+          "line": 109,
+          "values": [
+            "yrs"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'yr'",
+          "line": 110,
+          "values": [
+            "yr"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'y'",
+          "line": 111,
+          "values": [
+            "y"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'months'",
+          "line": 113,
+          "values": [
+            "months"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'month'",
+          "line": 114,
+          "values": [
+            "month"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'mo'",
+          "line": 115,
+          "values": [
+            "mo"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'weeks'",
+          "line": 117,
+          "values": [
+            "weeks"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'week'",
+          "line": 118,
+          "values": [
+            "week"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'w'",
+          "line": 119,
+          "values": [
+            "w"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'days'",
+          "line": 121,
+          "values": [
+            "days"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'day'",
+          "line": 122,
+          "values": [
+            "day"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'d'",
+          "line": 123,
+          "values": [
+            "d"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'hours'",
+          "line": 125,
+          "values": [
+            "hours"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'hour'",
+          "line": 126,
+          "values": [
+            "hour"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'hrs'",
+          "line": 127,
+          "values": [
+            "hrs"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'hr'",
+          "line": 128,
+          "values": [
+            "hr"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'h'",
+          "line": 129,
+          "values": [
+            "h"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'minutes'",
+          "line": 131,
+          "values": [
+            "minutes"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'minute'",
+          "line": 132,
+          "values": [
+            "minute"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'mins'",
+          "line": 133,
+          "values": [
+            "mins"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'min'",
+          "line": 134,
+          "values": [
+            "min"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'m'",
+          "line": 135,
+          "values": [
+            "m"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'seconds'",
+          "line": 137,
+          "values": [
+            "seconds"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'second'",
+          "line": 138,
+          "values": [
+            "second"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'secs'",
+          "line": 139,
+          "values": [
+            "secs"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'sec'",
+          "line": 140,
+          "values": [
+            "sec"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'s'",
+          "line": 141,
+          "values": [
+            "s"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'milliseconds'",
+          "line": 143,
+          "values": [
+            "milliseconds"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'millisecond'",
+          "line": 144,
+          "values": [
+            "millisecond"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'msecs'",
+          "line": 145,
+          "values": [
+            "msecs"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'msec'",
+          "line": 146,
+          "values": [
+            "msec"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "'ms'",
+          "line": 147,
+          "values": [
+            "ms"
+          ],
+          "names": []
+        }
+      ],
+      "constantRanges": [
+        {
+          "name": "s",
+          "file": "src/index.ts",
+          "line": 1,
+          "endLine": 1
+        },
+        {
+          "name": "m",
+          "file": "src/index.ts",
+          "line": 2,
+          "endLine": 2
+        },
+        {
+          "name": "h",
+          "file": "src/index.ts",
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "name": "d",
+          "file": "src/index.ts",
+          "line": 4,
+          "endLine": 4
+        },
+        {
+          "name": "w",
+          "file": "src/index.ts",
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "name": "y",
+          "file": "src/index.ts",
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "name": "mo",
+          "file": "src/index.ts",
+          "line": 7,
+          "endLine": 7
+        }
+      ],
+      "implHash": "a3d7c83002767c80",
+      "hasDoc": true,
+      "tests": [
+        "src/parse.test.ts:5",
+        "src/parse.test.ts:11",
+        "src/parse.test.ts:15",
+        "src/parse.test.ts:19",
+        "src/parse.test.ts:23",
+        "src/parse.test.ts:27",
+        "src/parse.test.ts:31",
+        "src/parse.test.ts:35",
+        "src/parse.test.ts:39",
+        "src/parse.test.ts:43",
+        "src/parse.test.ts:47",
+        "src/parse.test.ts:51",
+        "src/parse.test.ts:57",
+        "src/parse.test.ts:65",
+        "src/parse.test.ts:69",
+        "src/parse.test.ts:73",
+        "src/parse.test.ts:78",
+        "src/parse.test.ts:86",
+        "src/parse.test.ts:92",
+        "src/parse.test.ts:96",
+        "src/parse.test.ts:100",
+        "src/parse.test.ts:104",
+        "src/parse.test.ts:108",
+        "src/parse.test.ts:112",
+        "src/parse.test.ts:116",
+        "src/parse.test.ts:120",
+        "src/parse.test.ts:124",
+        "src/parse.test.ts:128",
+        "src/parse.test.ts:132",
+        "src/parse.test.ts:136",
+        "src/parse.test.ts:140",
+        "src/parse.test.ts:148",
+        "src/parse.test.ts:154",
+        "src/parse.test.ts:160",
+        "src/parse.test.ts:167",
+        "src/parse.test.ts:174",
+        "src/parse.test.ts:181",
+        "src/parse.test.ts:188",
+        "src/parse.test.ts:195",
+        "src/parse.test.ts:202"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [
+        "Error"
+      ],
+      "codeHash": "9bda770c5d743364dc67931dbd11b1d0358a434bac94b69775f1261bc76cb14f"
+    },
+    {
+      "id": "parseStrict",
+      "kind": "function",
+      "operation": "parseStrict",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 165,
+      "endLine": 167,
+      "referencedBy": [],
+      "summary": "Parse the given StringValue and return milliseconds.",
+      "params": [
+        {
+          "name": "value",
+          "type": "StringValue",
+          "optional": false,
+          "doc": "A typesafe StringValue to parse to milliseconds"
+        }
+      ],
+      "returns": "number",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "parse"
+      ],
+      "decisions": [],
+      "implHash": "54075a9dfb28464a",
+      "hasDoc": true,
+      "tests": [
+        "src/parse-strict.test.ts:5",
+        "src/parse-strict.test.ts:11",
+        "src/parse-strict.test.ts:15",
+        "src/parse-strict.test.ts:19",
+        "src/parse-strict.test.ts:23",
+        "src/parse-strict.test.ts:27",
+        "src/parse-strict.test.ts:31",
+        "src/parse-strict.test.ts:35",
+        "src/parse-strict.test.ts:39",
+        "src/parse-strict.test.ts:42",
+        "src/parse-strict.test.ts:46",
+        "src/parse-strict.test.ts:50",
+        "src/parse-strict.test.ts:54",
+        "src/parse-strict.test.ts:63",
+        "src/parse-strict.test.ts:76",
+        "src/parse-strict.test.ts:80",
+        "src/parse-strict.test.ts:84",
+        "src/parse-strict.test.ts:89",
+        "src/parse-strict.test.ts:97",
+        "src/parse-strict.test.ts:103",
+        "src/parse-strict.test.ts:107",
+        "src/parse-strict.test.ts:111",
+        "src/parse-strict.test.ts:115",
+        "src/parse-strict.test.ts:119",
+        "src/parse-strict.test.ts:123",
+        "src/parse-strict.test.ts:127",
+        "src/parse-strict.test.ts:131",
+        "src/parse-strict.test.ts:135",
+        "src/parse-strict.test.ts:139",
+        "src/parse-strict.test.ts:143",
+        "src/parse-strict.test.ts:147",
+        "src/parse-strict.test.ts:151",
+        "src/parse-strict.test.ts:159",
+        "src/parse-strict.test.ts:166",
+        "src/parse-strict.test.ts:173",
+        "src/parse-strict.test.ts:180",
+        "src/parse-strict.test.ts:187",
+        "src/parse-strict.test.ts:194",
+        "src/parse-strict.test.ts:201",
+        "src/parse-strict.test.ts:208",
+        "src/parse-strict.test.ts:215"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [
+        "Error"
+      ],
+      "codeHash": "9b94eeeeb9ccf744a2a891601c64f3141ce24e05d6982c342afbd70077f5d2ec"
+    },
+    {
+      "id": "format",
+      "kind": "function",
+      "operation": "format",
+      "file": "src/index.ts",
+      "fileClass": "pure",
+      "line": 237,
+      "endLine": 243,
+      "referencedBy": [],
+      "summary": "Format the given integer as a string.",
+      "params": [
+        {
+          "name": "ms",
+          "type": "number",
+          "optional": false,
+          "doc": "milliseconds"
+        },
+        {
+          "name": "options",
+          "type": "Options",
+          "optional": true,
+          "doc": "Options for the conversion"
+        }
+      ],
+      "returns": "string",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "constant",
+          "expression": "s = 1000",
+          "line": 1,
+          "values": [
+            "1000"
+          ],
+          "names": [
+            "s"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "m = s * 60",
+          "line": 2,
+          "values": [
+            "60000"
+          ],
+          "names": [
+            "m"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "h = m * 60",
+          "line": 3,
+          "values": [
+            "3600000"
+          ],
+          "names": [
+            "h"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "d = h * 24",
+          "line": 4,
+          "values": [
+            "86400000"
+          ],
+          "names": [
+            "d"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "w = d * 7",
+          "line": 5,
+          "values": [
+            "604800000"
+          ],
+          "names": [
+            "w"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "y = d * 365.25",
+          "line": 6,
+          "values": [
+            "31557600000"
+          ],
+          "names": [
+            "y"
+          ]
+        },
+        {
+          "kind": "constant",
+          "expression": "mo = y / 12",
+          "line": 7,
+          "values": [
+            "2629800000"
+          ],
+          "names": [
+            "mo"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "`${Math.round(ms / y)}y`",
+          "line": 175,
+          "values": [
+            "y"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "`${Math.round(ms / mo)}mo`",
+          "line": 178,
+          "values": [
+            "mo"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "`${Math.round(ms / w)}w`",
+          "line": 181,
+          "values": [
+            "w"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "`${Math.round(ms / d)}d`",
+          "line": 184,
+          "values": [
+            "d"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "`${Math.round(ms / h)}h`",
+          "line": 187,
+          "values": [
+            "h"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "`${Math.round(ms / m)}m`",
+          "line": 190,
+          "values": [
+            "m"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "msAbs >= y",
+          "line": 203,
+          "values": [
+            "31557600000"
+          ],
+          "names": [
+            "y"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "'year'",
+          "line": 204,
+          "values": [
+            "year"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "msAbs >= mo",
+          "line": 206,
+          "values": [
+            "2629800000"
+          ],
+          "names": [
+            "mo"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "'month'",
+          "line": 207,
+          "values": [
+            "month"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "msAbs >= w",
+          "line": 209,
+          "values": [
+            "604800000"
+          ],
+          "names": [
+            "w"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "'week'",
+          "line": 210,
+          "values": [
+            "week"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "msAbs >= d",
+          "line": 212,
+          "values": [
+            "86400000"
+          ],
+          "names": [
+            "d"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "'day'",
+          "line": 213,
+          "values": [
+            "day"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "msAbs >= h",
+          "line": 215,
+          "values": [
+            "3600000"
+          ],
+          "names": [
+            "h"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "'hour'",
+          "line": 216,
+          "values": [
+            "hour"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "msAbs >= m",
+          "line": 218,
+          "values": [
+            "60000"
+          ],
+          "names": [
+            "m"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "'minute'",
+          "line": 219,
+          "values": [
+            "minute"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "msAbs >= s",
+          "line": 221,
+          "values": [
+            "1000"
+          ],
+          "names": [
+            "s"
+          ]
+        },
+        {
+          "kind": "output",
+          "expression": "'second'",
+          "line": 222,
+          "values": [
+            "second"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "`${ms} ms`",
+          "line": 224,
+          "values": [
+            "ms"
+          ],
+          "names": []
+        },
+        {
+          "kind": "constant",
+          "expression": "n * 1.5",
+          "line": 254,
+          "values": [
+            "1.5"
+          ],
+          "names": []
+        },
+        {
+          "kind": "output",
+          "expression": "'s'",
+          "line": 255,
+          "values": [
+            "s"
+          ],
+          "names": []
+        }
+      ],
+      "helperRanges": [
+        {
+          "line": 172,
+          "endLine": 196
+        },
+        {
+          "line": 201,
+          "endLine": 225
+        },
+        {
+          "line": 248,
+          "endLine": 256
+        }
+      ],
+      "constantRanges": [
+        {
+          "name": "s",
+          "file": "src/index.ts",
+          "line": 1,
+          "endLine": 1
+        },
+        {
+          "name": "m",
+          "file": "src/index.ts",
+          "line": 2,
+          "endLine": 2
+        },
+        {
+          "name": "h",
+          "file": "src/index.ts",
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "name": "d",
+          "file": "src/index.ts",
+          "line": 4,
+          "endLine": 4
+        },
+        {
+          "name": "w",
+          "file": "src/index.ts",
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "name": "y",
+          "file": "src/index.ts",
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "name": "mo",
+          "file": "src/index.ts",
+          "line": 7,
+          "endLine": 7
+        }
+      ],
+      "implHash": "d0fe992e97d00fe0",
+      "hasDoc": true,
+      "tests": [
+        "src/format.test.ts:7",
+        "src/format.test.ts:13",
+        "src/format.test.ts:19",
+        "src/format.test.ts:29",
+        "src/format.test.ts:39",
+        "src/format.test.ts:49",
+        "src/format.test.ts:61",
+        "src/format.test.ts:73",
+        "src/format.test.ts:95",
+        "src/format.test.ts:117",
+        "src/format.test.ts:127",
+        "src/format.test.ts:133",
+        "src/format.test.ts:139",
+        "src/format.test.ts:147",
+        "src/format.test.ts:155",
+        "src/format.test.ts:163",
+        "src/format.test.ts:171",
+        "src/format.test.ts:179",
+        "src/format.test.ts:189",
+        "src/format.test.ts:199",
+        "src/format.test.ts:209",
+        "src/format.test.ts:216",
+        "src/format.test.ts:223",
+        "src/format.test.ts:230",
+        "src/format.test.ts:237",
+        "src/format.test.ts:244",
+        "src/format.test.ts:250",
+        "src/format.test.ts:256"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [
+        "Error"
+      ],
+      "codeHash": "a7a2a8683587eee206c868382eaa6df5f309e2da137a134552b700fd455342e6"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "src/format.test.ts",
+      "line": 7,
+      "titles": [
+        "format(number, { long: true })",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "118cc4e8630196e0",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 13,
+      "titles": [
+        "format(number, { long: true })",
+        "should support milliseconds"
+      ],
+      "status": "test",
+      "bodyHash": "8baf61fb170cb3ad",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 19,
+      "titles": [
+        "format(number, { long: true })",
+        "should support seconds"
+      ],
+      "status": "test",
+      "bodyHash": "3ccff62738f51e32",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 29,
+      "titles": [
+        "format(number, { long: true })",
+        "should support minutes"
+      ],
+      "status": "test",
+      "bodyHash": "edaf57e984656241",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 39,
+      "titles": [
+        "format(number, { long: true })",
+        "should support hours"
+      ],
+      "status": "test",
+      "bodyHash": "e82dbea27972cfb8",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 49,
+      "titles": [
+        "format(number, { long: true })",
+        "should support days"
+      ],
+      "status": "test",
+      "bodyHash": "9efa55f85da040ee",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 61,
+      "titles": [
+        "format(number, { long: true })",
+        "should support weeks"
+      ],
+      "status": "test",
+      "bodyHash": "a7d4f4b888fdea10",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 73,
+      "titles": [
+        "format(number, { long: true })",
+        "should support months"
+      ],
+      "status": "test",
+      "bodyHash": "e60228399cc97058",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 95,
+      "titles": [
+        "format(number, { long: true })",
+        "should support years"
+      ],
+      "status": "test",
+      "bodyHash": "b535c7633c2feae3",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 117,
+      "titles": [
+        "format(number, { long: true })",
+        "should round"
+      ],
+      "status": "test",
+      "bodyHash": "fed0abbd6e4c7e57",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 127,
+      "titles": [
+        "format(number)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "81aa72e43a1ba29d",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 133,
+      "titles": [
+        "format(number)",
+        "should support milliseconds"
+      ],
+      "status": "test",
+      "bodyHash": "c5c70ec7dd68a31a",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 139,
+      "titles": [
+        "format(number)",
+        "should support seconds"
+      ],
+      "status": "test",
+      "bodyHash": "348c5532f8d9a1dd",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 147,
+      "titles": [
+        "format(number)",
+        "should support minutes"
+      ],
+      "status": "test",
+      "bodyHash": "6814c65816820ac6",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 155,
+      "titles": [
+        "format(number)",
+        "should support hours"
+      ],
+      "status": "test",
+      "bodyHash": "df4c82d00ebc1093",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 163,
+      "titles": [
+        "format(number)",
+        "should support days"
+      ],
+      "status": "test",
+      "bodyHash": "baef7e8bc5429440",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 171,
+      "titles": [
+        "format(number)",
+        "should support weeks"
+      ],
+      "status": "test",
+      "bodyHash": "a1c495bb4a19a85d",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 179,
+      "titles": [
+        "format(number)",
+        "should support months"
+      ],
+      "status": "test",
+      "bodyHash": "141a1dea5e097e36",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 189,
+      "titles": [
+        "format(number)",
+        "should support years"
+      ],
+      "status": "test",
+      "bodyHash": "880422784bb162f0",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 199,
+      "titles": [
+        "format(number)",
+        "should round"
+      ],
+      "status": "test",
+      "bodyHash": "5f4c6769c6769494",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 209,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format(\"\")"
+      ],
+      "status": "test",
+      "bodyHash": "47a6a767f5f24fa4",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 216,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format(undefined)"
+      ],
+      "status": "test",
+      "bodyHash": "57b9677f1c0ee86d",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 223,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format(null)"
+      ],
+      "status": "test",
+      "bodyHash": "be3f9f57f7a4951d",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 230,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format([])"
+      ],
+      "status": "test",
+      "bodyHash": "d62b8c84c30c1d0f",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 237,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format({})"
+      ],
+      "status": "test",
+      "bodyHash": "22d21e243fe5dc2b",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 244,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format(NaN)"
+      ],
+      "status": "test",
+      "bodyHash": "e52d4e275d62db4b",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 250,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format(Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "4cedd7c5c98f648c",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/format.test.ts",
+      "line": 256,
+      "titles": [
+        "format(invalid inputs)",
+        "should throw an error, when format(-Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "2c00b7d4147e8b11",
+      "calls": [
+        "format"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 5,
+      "titles": [
+        "ms(string)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "e76cecc80b89ad88",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 11,
+      "titles": [
+        "ms(string)",
+        "should preserve ms"
+      ],
+      "status": "test",
+      "bodyHash": "2c9e1231781de152",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 15,
+      "titles": [
+        "ms(string)",
+        "should convert from m to ms"
+      ],
+      "status": "test",
+      "bodyHash": "f7a8011776ec6ae1",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 19,
+      "titles": [
+        "ms(string)",
+        "should convert from h to ms"
+      ],
+      "status": "test",
+      "bodyHash": "4cc8eac25ec02793",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 23,
+      "titles": [
+        "ms(string)",
+        "should convert d to ms"
+      ],
+      "status": "test",
+      "bodyHash": "e3995ab0f95148cf",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 27,
+      "titles": [
+        "ms(string)",
+        "should convert w to ms"
+      ],
+      "status": "test",
+      "bodyHash": "09ff89dc9015b31a",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 31,
+      "titles": [
+        "ms(string)",
+        "should convert s to ms"
+      ],
+      "status": "test",
+      "bodyHash": "98f4cc5dc9ad6a7d",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 35,
+      "titles": [
+        "ms(string)",
+        "should convert ms to ms"
+      ],
+      "status": "test",
+      "bodyHash": "dbc1c3fbbad4400e",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 39,
+      "titles": [
+        "ms(string)",
+        "should convert y to ms"
+      ],
+      "status": "test",
+      "bodyHash": "2fcfecea3c2ba550",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 43,
+      "titles": [
+        "ms(string)",
+        "should work with decimals"
+      ],
+      "status": "test",
+      "bodyHash": "40bc4cc19dd485d8",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 47,
+      "titles": [
+        "ms(string)",
+        "should work with multiple spaces"
+      ],
+      "status": "test",
+      "bodyHash": "9b353339abda21ad",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 51,
+      "titles": [
+        "ms(string)",
+        "should return NaN if invalid"
+      ],
+      "status": "test",
+      "bodyHash": "d4e885acb6e44635",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 60,
+      "titles": [
+        "ms(string)",
+        "should be case-insensitive"
+      ],
+      "status": "test",
+      "bodyHash": "03d0029d4c0338b9",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 64,
+      "titles": [
+        "ms(string)",
+        "should work with numbers starting with ."
+      ],
+      "status": "test",
+      "bodyHash": "cee8b0d01aa73c45",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 68,
+      "titles": [
+        "ms(string)",
+        "should work with negative integers"
+      ],
+      "status": "test",
+      "bodyHash": "7cf03698ce35f38c",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 72,
+      "titles": [
+        "ms(string)",
+        "should work with negative decimals"
+      ],
+      "status": "test",
+      "bodyHash": "a4c324862a15977c",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 77,
+      "titles": [
+        "ms(string)",
+        "should work with negative decimals starting with \".\""
+      ],
+      "status": "test",
+      "bodyHash": "b130f055d57ed49c",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 85,
+      "titles": [
+        "ms(long string)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "50bb48731eecec11",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 91,
+      "titles": [
+        "ms(long string)",
+        "should convert milliseconds to ms"
+      ],
+      "status": "test",
+      "bodyHash": "6c63823d4e73080c",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 95,
+      "titles": [
+        "ms(long string)",
+        "should convert msecs to ms"
+      ],
+      "status": "test",
+      "bodyHash": "3479fc2be468a030",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 99,
+      "titles": [
+        "ms(long string)",
+        "should convert sec to ms"
+      ],
+      "status": "test",
+      "bodyHash": "6f0e2d25891d56d2",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 103,
+      "titles": [
+        "ms(long string)",
+        "should convert from min to ms"
+      ],
+      "status": "test",
+      "bodyHash": "d1e88c7bef20644c",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 107,
+      "titles": [
+        "ms(long string)",
+        "should convert from hr to ms"
+      ],
+      "status": "test",
+      "bodyHash": "ec0cf4287954102d",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 111,
+      "titles": [
+        "ms(long string)",
+        "should convert days to ms"
+      ],
+      "status": "test",
+      "bodyHash": "2f200341cc087f88",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 115,
+      "titles": [
+        "ms(long string)",
+        "should convert weeks to ms"
+      ],
+      "status": "test",
+      "bodyHash": "a174f3286e7c4b6e",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 119,
+      "titles": [
+        "ms(long string)",
+        "should convert years to ms"
+      ],
+      "status": "test",
+      "bodyHash": "622e4c442efe2d08",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 123,
+      "titles": [
+        "ms(long string)",
+        "should work with decimals"
+      ],
+      "status": "test",
+      "bodyHash": "caf3e678feee4537",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 127,
+      "titles": [
+        "ms(long string)",
+        "should work with negative integers"
+      ],
+      "status": "test",
+      "bodyHash": "aed3e98e94fb85ae",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 131,
+      "titles": [
+        "ms(long string)",
+        "should work with negative decimals"
+      ],
+      "status": "test",
+      "bodyHash": "04aaf6feb9ebbf15",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 135,
+      "titles": [
+        "ms(long string)",
+        "should work with negative decimals starting with \".\""
+      ],
+      "status": "test",
+      "bodyHash": "6810af7d1994198a",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 143,
+      "titles": [
+        "ms(number, { long: true })",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "1744431f2f22d325",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 149,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support milliseconds"
+      ],
+      "status": "test",
+      "bodyHash": "5d08ebd28f3c31f8",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 155,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support seconds"
+      ],
+      "status": "test",
+      "bodyHash": "09574eef3fda37ca",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 165,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support minutes"
+      ],
+      "status": "test",
+      "bodyHash": "8ec1be6a55c1af27",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 175,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support hours"
+      ],
+      "status": "test",
+      "bodyHash": "c604a12655ffda07",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 185,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support days"
+      ],
+      "status": "test",
+      "bodyHash": "5de9a0b4c9e53bd8",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 195,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support weeks"
+      ],
+      "status": "test",
+      "bodyHash": "0d1ab8e2b8fa4eb5",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 207,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support months"
+      ],
+      "status": "test",
+      "bodyHash": "c0eddb462335fce7",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 225,
+      "titles": [
+        "ms(number, { long: true })",
+        "should support years"
+      ],
+      "status": "test",
+      "bodyHash": "7c400703d40a72e2",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 243,
+      "titles": [
+        "ms(number, { long: true })",
+        "should round"
+      ],
+      "status": "test",
+      "bodyHash": "a767aa2cc3f05eaf",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 253,
+      "titles": [
+        "ms(number)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "c858744c319de8f0",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 259,
+      "titles": [
+        "ms(number)",
+        "should support milliseconds"
+      ],
+      "status": "test",
+      "bodyHash": "44f52256eef70736",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 265,
+      "titles": [
+        "ms(number)",
+        "should support seconds"
+      ],
+      "status": "test",
+      "bodyHash": "f4fce023ada8ce60",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 273,
+      "titles": [
+        "ms(number)",
+        "should support minutes"
+      ],
+      "status": "test",
+      "bodyHash": "108e3fdd2d25891b",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 281,
+      "titles": [
+        "ms(number)",
+        "should support hours"
+      ],
+      "status": "test",
+      "bodyHash": "736f15eeadfd42b7",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 289,
+      "titles": [
+        "ms(number)",
+        "should support days"
+      ],
+      "status": "test",
+      "bodyHash": "38695d2bad14802b",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 297,
+      "titles": [
+        "ms(number)",
+        "should support weeks"
+      ],
+      "status": "test",
+      "bodyHash": "a9e385ea0b263f51",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 305,
+      "titles": [
+        "ms(number)",
+        "should support months"
+      ],
+      "status": "test",
+      "bodyHash": "6155605a6a3bdcdc",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 315,
+      "titles": [
+        "ms(number)",
+        "should support years"
+      ],
+      "status": "test",
+      "bodyHash": "0327a9e5bfd78bc6",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 325,
+      "titles": [
+        "ms(number)",
+        "should round"
+      ],
+      "status": "test",
+      "bodyHash": "59139f4715f0a0e6",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 335,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms(\"\")"
+      ],
+      "status": "test",
+      "bodyHash": "33bd9a57bda8c191",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 342,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms(undefined)"
+      ],
+      "status": "test",
+      "bodyHash": "54d04d5d42feaa5b",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 349,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms(null)"
+      ],
+      "status": "test",
+      "bodyHash": "7b430b9e51ca54f3",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 356,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms([])"
+      ],
+      "status": "test",
+      "bodyHash": "88bbee071fe4c95a",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 363,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms({})"
+      ],
+      "status": "test",
+      "bodyHash": "0239b5b9e86fc885",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 370,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms(NaN)"
+      ],
+      "status": "test",
+      "bodyHash": "828477a7869aa37e",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 376,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms(Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "210d454acc9d84c5",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/index.test.ts",
+      "line": 382,
+      "titles": [
+        "ms(invalid inputs)",
+        "should throw an error, when ms(-Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "1a65660d8bd6b1b5",
+      "calls": [
+        "ms"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 5,
+      "titles": [
+        "parseStrict(string)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "0e8a9e01999ad80e",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 11,
+      "titles": [
+        "parseStrict(string)",
+        "should preserve ms"
+      ],
+      "status": "test",
+      "bodyHash": "6ac71ae3d9e2a9ab",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 15,
+      "titles": [
+        "parseStrict(string)",
+        "should convert from m to ms"
+      ],
+      "status": "test",
+      "bodyHash": "37c2b71cbabfd42c",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 19,
+      "titles": [
+        "parseStrict(string)",
+        "should convert from h to ms"
+      ],
+      "status": "test",
+      "bodyHash": "6041cda3dbbdb6e8",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 23,
+      "titles": [
+        "parseStrict(string)",
+        "should convert d to ms"
+      ],
+      "status": "test",
+      "bodyHash": "d25b153e2e4b9c57",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 27,
+      "titles": [
+        "parseStrict(string)",
+        "should convert w to ms"
+      ],
+      "status": "test",
+      "bodyHash": "8dff32de58c5968a",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 31,
+      "titles": [
+        "parseStrict(string)",
+        "should convert s to ms"
+      ],
+      "status": "test",
+      "bodyHash": "ad43593f7b8cd6a8",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 35,
+      "titles": [
+        "parseStrict(string)",
+        "should convert ms to ms"
+      ],
+      "status": "test",
+      "bodyHash": "ee8dcfdb6afc1c02",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 39,
+      "titles": [
+        "parseStrict(string)",
+        "should convert mo to ms"
+      ],
+      "status": "test",
+      "bodyHash": "fe26a04790206bf6",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 42,
+      "titles": [
+        "parseStrict(string)",
+        "should convert y to ms"
+      ],
+      "status": "test",
+      "bodyHash": "3b7e7cd8785b7f4a",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 46,
+      "titles": [
+        "parseStrict(string)",
+        "should work with ms"
+      ],
+      "status": "test",
+      "bodyHash": "44d73acac9816f7a",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 50,
+      "titles": [
+        "parseStrict(string)",
+        "should work with multiple spaces"
+      ],
+      "status": "test",
+      "bodyHash": "0954c3a4ff1db9fa",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 54,
+      "titles": [
+        "parseStrict(string)",
+        "should return NaN if invalid"
+      ],
+      "status": "test",
+      "bodyHash": "da15e50a68dc21e1",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 63,
+      "titles": [
+        "parseStrict(string)",
+        "should be case-insensitive"
+      ],
+      "status": "test",
+      "bodyHash": "194330325f232b83",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 76,
+      "titles": [
+        "parseStrict(string)",
+        "should work with numbers starting with ."
+      ],
+      "status": "test",
+      "bodyHash": "c92890ba489a5dc5",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 80,
+      "titles": [
+        "parseStrict(string)",
+        "should work with negative integers"
+      ],
+      "status": "test",
+      "bodyHash": "47d88886bab700e4",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 84,
+      "titles": [
+        "parseStrict(string)",
+        "should work with negative decimals"
+      ],
+      "status": "test",
+      "bodyHash": "f5f45d91892dde57",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 89,
+      "titles": [
+        "parseStrict(string)",
+        "should work with negative decimals starting with \".\""
+      ],
+      "status": "test",
+      "bodyHash": "a1ff3a48dda9891c",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 97,
+      "titles": [
+        "parseStrict(long string)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "e50047179952816e",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 103,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert milliseconds to ms"
+      ],
+      "status": "test",
+      "bodyHash": "f330c5bb5059ef4b",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 107,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert msecs to ms"
+      ],
+      "status": "test",
+      "bodyHash": "7cdfb677ce445447",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 111,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert sec to ms"
+      ],
+      "status": "test",
+      "bodyHash": "268b2f3aaab1f540",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 115,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert from min to ms"
+      ],
+      "status": "test",
+      "bodyHash": "3989f12447485ce0",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 119,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert from hr to ms"
+      ],
+      "status": "test",
+      "bodyHash": "83002457bce2b711",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 123,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert days to ms"
+      ],
+      "status": "test",
+      "bodyHash": "3c290085012f9cd9",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 127,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert weeks to ms"
+      ],
+      "status": "test",
+      "bodyHash": "0f3d052afbf5b550",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 131,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert months to ms"
+      ],
+      "status": "test",
+      "bodyHash": "f3979c0bcd3a890f",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 135,
+      "titles": [
+        "parseStrict(long string)",
+        "should convert years to ms"
+      ],
+      "status": "test",
+      "bodyHash": "17eaa009cb66b64f",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 139,
+      "titles": [
+        "parseStrict(long string)",
+        "should work with decimals"
+      ],
+      "status": "test",
+      "bodyHash": "f088b076db5ed5f9",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 143,
+      "titles": [
+        "parseStrict(long string)",
+        "should work with negative integers"
+      ],
+      "status": "test",
+      "bodyHash": "240889db05b60e1c",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 147,
+      "titles": [
+        "parseStrict(long string)",
+        "should work with negative decimals"
+      ],
+      "status": "test",
+      "bodyHash": "a53f462e040e5da5",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 151,
+      "titles": [
+        "parseStrict(long string)",
+        "should work with negative decimals starting with \".\""
+      ],
+      "status": "test",
+      "bodyHash": "e9fa5cc241006a27",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 159,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict(\"\")"
+      ],
+      "status": "test",
+      "bodyHash": "9f2fdf6e767da952",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 166,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict(\"...>100 length string...\")"
+      ],
+      "status": "test",
+      "bodyHash": "aa1f4d3d381050bd",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 173,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict(undefined)"
+      ],
+      "status": "test",
+      "bodyHash": "decd117cf5c9daa5",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 180,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict(null)"
+      ],
+      "status": "test",
+      "bodyHash": "9c6800e87b89b1aa",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 187,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict([])"
+      ],
+      "status": "test",
+      "bodyHash": "08a1f3701b7a0413",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 194,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict({})"
+      ],
+      "status": "test",
+      "bodyHash": "a191702ba4ca156b",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 201,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict(NaN)"
+      ],
+      "status": "test",
+      "bodyHash": "10929740bd494f25",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 208,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict(Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "0d320cd4d5a68114",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse-strict.test.ts",
+      "line": 215,
+      "titles": [
+        "parseStrict(invalid inputs)",
+        "should throw an error, when parseStrict(-Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "4bd06a2b2381879c",
+      "calls": [
+        "parseStrict"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 5,
+      "titles": [
+        "parse(string)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "fb02d171b64bd423",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 11,
+      "titles": [
+        "parse(string)",
+        "should preserve ms"
+      ],
+      "status": "test",
+      "bodyHash": "ed6c6d69bdd6ce54",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 15,
+      "titles": [
+        "parse(string)",
+        "should convert from m to ms"
+      ],
+      "status": "test",
+      "bodyHash": "db593d7e1a088905",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 19,
+      "titles": [
+        "parse(string)",
+        "should convert from h to ms"
+      ],
+      "status": "test",
+      "bodyHash": "06ac756b8c96555d",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 23,
+      "titles": [
+        "parse(string)",
+        "should convert d to ms"
+      ],
+      "status": "test",
+      "bodyHash": "336e311796937382",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 27,
+      "titles": [
+        "parse(string)",
+        "should convert w to ms"
+      ],
+      "status": "test",
+      "bodyHash": "f953dfd6b96ec990",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 31,
+      "titles": [
+        "parse(string)",
+        "should convert s to ms"
+      ],
+      "status": "test",
+      "bodyHash": "b8ab8109f5f22027",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 35,
+      "titles": [
+        "parse(string)",
+        "should convert ms to ms"
+      ],
+      "status": "test",
+      "bodyHash": "292c1530e24c02db",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 39,
+      "titles": [
+        "parse(string)",
+        "should convert y to ms"
+      ],
+      "status": "test",
+      "bodyHash": "cf8ad7d2032d7562",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 43,
+      "titles": [
+        "parse(string)",
+        "should work with ms"
+      ],
+      "status": "test",
+      "bodyHash": "83a120b5dc5a7b18",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 47,
+      "titles": [
+        "parse(string)",
+        "should work with multiple spaces"
+      ],
+      "status": "test",
+      "bodyHash": "fad06d75f1fc5c77",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 51,
+      "titles": [
+        "parse(string)",
+        "should return NaN if invalid"
+      ],
+      "status": "test",
+      "bodyHash": "bdc1cb152da70021",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 57,
+      "titles": [
+        "parse(string)",
+        "should be case-insensitive"
+      ],
+      "status": "test",
+      "bodyHash": "bf2717d5edd46237",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 65,
+      "titles": [
+        "parse(string)",
+        "should work with numbers starting with ."
+      ],
+      "status": "test",
+      "bodyHash": "4a17f63c58ff5dde",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 69,
+      "titles": [
+        "parse(string)",
+        "should work with negative integers"
+      ],
+      "status": "test",
+      "bodyHash": "aa6c718fa3bac80d",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 73,
+      "titles": [
+        "parse(string)",
+        "should work with negative decimals"
+      ],
+      "status": "test",
+      "bodyHash": "7cdb29218f249db9",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 78,
+      "titles": [
+        "parse(string)",
+        "should work with negative decimals starting with \".\""
+      ],
+      "status": "test",
+      "bodyHash": "534ccf8a546c3ed3",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 86,
+      "titles": [
+        "parse(long string)",
+        "should not throw an error"
+      ],
+      "status": "test",
+      "bodyHash": "8ee6ed5fdd9098eb",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 92,
+      "titles": [
+        "parse(long string)",
+        "should convert milliseconds to ms"
+      ],
+      "status": "test",
+      "bodyHash": "6b7aead1c50c71c8",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 96,
+      "titles": [
+        "parse(long string)",
+        "should convert msecs to ms"
+      ],
+      "status": "test",
+      "bodyHash": "6857c7b656ad373b",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 100,
+      "titles": [
+        "parse(long string)",
+        "should convert sec to ms"
+      ],
+      "status": "test",
+      "bodyHash": "6b849787a3636fef",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 104,
+      "titles": [
+        "parse(long string)",
+        "should convert from min to ms"
+      ],
+      "status": "test",
+      "bodyHash": "d71768f7d916c088",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 108,
+      "titles": [
+        "parse(long string)",
+        "should convert from hr to ms"
+      ],
+      "status": "test",
+      "bodyHash": "66d664923a68d642",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 112,
+      "titles": [
+        "parse(long string)",
+        "should convert days to ms"
+      ],
+      "status": "test",
+      "bodyHash": "d7595c828f79cb5d",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 116,
+      "titles": [
+        "parse(long string)",
+        "should convert weeks to ms"
+      ],
+      "status": "test",
+      "bodyHash": "b3f2dc2ede102ca5",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 120,
+      "titles": [
+        "parse(long string)",
+        "should convert months to ms"
+      ],
+      "status": "test",
+      "bodyHash": "9b3e82de7ec04688",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 124,
+      "titles": [
+        "parse(long string)",
+        "should convert years to ms"
+      ],
+      "status": "test",
+      "bodyHash": "71ae8fca18d45a5f",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 128,
+      "titles": [
+        "parse(long string)",
+        "should work with decimals"
+      ],
+      "status": "test",
+      "bodyHash": "5db14713d8b329a5",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 132,
+      "titles": [
+        "parse(long string)",
+        "should work with negative integers"
+      ],
+      "status": "test",
+      "bodyHash": "e100a28cea9127a4",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 136,
+      "titles": [
+        "parse(long string)",
+        "should work with negative decimals"
+      ],
+      "status": "test",
+      "bodyHash": "f12938e14044bc37",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 140,
+      "titles": [
+        "parse(long string)",
+        "should work with negative decimals starting with \".\""
+      ],
+      "status": "test",
+      "bodyHash": "1e576ce9410ee1e9",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 148,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse(\"\")"
+      ],
+      "status": "test",
+      "bodyHash": "97cb7dc869b40d97",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 154,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parseStrict(\"...>100 length string...\")"
+      ],
+      "status": "test",
+      "bodyHash": "bdb27995d12fc901",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 160,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse(undefined)"
+      ],
+      "status": "test",
+      "bodyHash": "25170fbf4ce9adc7",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 167,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse(null)"
+      ],
+      "status": "test",
+      "bodyHash": "3876911293e1c88e",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 174,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse([])"
+      ],
+      "status": "test",
+      "bodyHash": "582098857b4c46ac",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 181,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse({})"
+      ],
+      "status": "test",
+      "bodyHash": "c95a6035c747b642",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 188,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse(NaN)"
+      ],
+      "status": "test",
+      "bodyHash": "c3953e51400e93d0",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 195,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse(Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "dd54c4db6bb0729b",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "src/parse.test.ts",
+      "line": 202,
+      "titles": [
+        "parse(invalid inputs)",
+        "should throw an error, when parse(-Infinity)"
+      ],
+      "status": "test",
+      "bodyHash": "49854f80babbd3bb",
+      "calls": [
+        "parse"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-returns",
+      "file": "src/index.ts",
+      "line": 51,
+      "unit": "ms",
+      "message": "function ms returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "parse can throw \"Error\" but no @throws {@link Error} names it",
+      "file": "src/index.ts",
+      "line": 67,
+      "unit": "parse",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "parseStrict can throw \"Error\" but no @throws {@link Error} names it",
+      "file": "src/index.ts",
+      "line": 157,
+      "unit": "parseStrict",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "format can throw \"Error\" but no @throws {@link Error} names it",
+      "file": "src/index.ts",
+      "line": 227,
+      "unit": "format",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 4,
+    "unitsWithoutTest": 0,
+    "tests": 167,
+    "testsWithoutUnit": 0,
+    "findings": {
+      "fail": 4,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/index.ts",
+      "class": "pure"
+    }
+  ]
+}

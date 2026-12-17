@@ -1,0 +1,1442 @@
+{
+  "rerun": "rerun3",
+  "rules": [
+    {
+      "rule": "tsdoc-syntax",
+      "severity": "warn",
+      "findingsOriginal": 19,
+      "findingsNow": 19,
+      "newSinceOriginal": 0,
+      "reviewed": 19,
+      "original": {
+        "real": 1,
+        "false": 0,
+        "config": 18
+      },
+      "stillReported": {
+        "real": 1,
+        "false": 0,
+        "config": 18
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.21,
+        1
+      ],
+      "judgedNow": 1,
+      "projectsNow": {
+        "cron-parser": 9,
+        "es-toolkit": 9,
+        "express-rate-limit": 1
+      }
+    },
+    {
+      "rule": "operation-removed",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "surface-empty",
+      "severity": "warn",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "test-tautology",
+      "severity": "warn",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "decision-collection-truncated",
+      "severity": "info",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "mutant-survived",
+      "severity": "warn",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "unit-not-executed",
+      "severity": "warn",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "mutation-report-unreadable",
+      "severity": "warn",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "accept-tag-invalid",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "accept-tag-unused",
+      "severity": "warn",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "baseline-stale",
+      "severity": "info",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "pure-imports-io",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "imports-composition",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "pure-package",
+      "severity": "fail",
+      "findingsOriginal": 1,
+      "findingsNow": 1,
+      "newSinceOriginal": 0,
+      "reviewed": 1,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 1
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 1
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {
+        "cac": 1
+      }
+    },
+    {
+      "rule": "pure-io-module",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "unit-no-test",
+      "severity": "fail",
+      "findingsOriginal": 46,
+      "findingsNow": 34,
+      "newSinceOriginal": 0,
+      "reviewed": 40,
+      "original": {
+        "real": 30,
+        "false": 10,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 30,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 10,
+      "realGone": 0,
+      "precisionOriginal": 0.75,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.89,
+        1
+      ],
+      "judgedNow": 30,
+      "projectsNow": {
+        "cac": 21,
+        "cron-parser": 1,
+        "hono": 1,
+        "mantine-hooks": 1,
+        "neverthrow": 2,
+        "react-hotkeys-hook": 3,
+        "scule": 1,
+        "ufo": 4
+      }
+    },
+    {
+      "rule": "test-failed",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "test-results-unreadable",
+      "severity": "warn",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "test-expected-from-impl",
+      "severity": "fail",
+      "findingsOriginal": 29,
+      "findingsNow": 12,
+      "newSinceOriginal": 0,
+      "reviewed": 29,
+      "original": {
+        "real": 15,
+        "false": 14,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 12,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 14,
+      "realGone": 3,
+      "precisionOriginal": 0.52,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.76,
+        1
+      ],
+      "judgedNow": 12,
+      "projectsNow": {
+        "cron-parser": 7,
+        "neverthrow": 5
+      }
+    },
+    {
+      "rule": "test-mocks-pure",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "test-nondeterministic",
+      "severity": "fail",
+      "findingsOriginal": 144,
+      "findingsNow": 144,
+      "newSinceOriginal": 0,
+      "reviewed": 40,
+      "original": {
+        "real": 40,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 40,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.91,
+        1
+      ],
+      "judgedNow": 40,
+      "projectsNow": {
+        "ahooks": 6,
+        "cron-parser": 1,
+        "defu": 1,
+        "es-toolkit": 86,
+        "express-rate-limit": 4,
+        "mantine-hooks": 3,
+        "react-hook-form": 18,
+        "react-hotkeys-hook": 1,
+        "valibot": 23,
+        "zustand": 1
+      }
+    },
+    {
+      "rule": "test-no-assertion",
+      "severity": "fail",
+      "findingsOriginal": 1595,
+      "findingsNow": 35,
+      "newSinceOriginal": 0,
+      "reviewed": 40,
+      "original": {
+        "real": 1,
+        "false": 39,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 1,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 39,
+      "realGone": 0,
+      "precisionOriginal": 0.03,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.21,
+        1
+      ],
+      "judgedNow": 1,
+      "projectsNow": {
+        "express-rate-limit": 1,
+        "jotai": 1,
+        "mantine-hooks": 1,
+        "react-hook-form": 30,
+        "react-hotkeys-hook": 2
+      }
+    },
+    {
+      "rule": "doc-summary",
+      "severity": "fail",
+      "findingsOriginal": 31,
+      "findingsNow": 18,
+      "newSinceOriginal": 0,
+      "reviewed": 31,
+      "original": {
+        "real": 18,
+        "false": 13,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 18,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 13,
+      "realGone": 0,
+      "precisionOriginal": 0.58,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.82,
+        1
+      ],
+      "judgedNow": 18,
+      "projectsNow": {
+        "cac": 7,
+        "jotai": 1,
+        "neverthrow": 6,
+        "react-hotkeys-hook": 3,
+        "scule": 1
+      }
+    },
+    {
+      "rule": "doc-param",
+      "severity": "fail",
+      "findingsOriginal": 161,
+      "findingsNow": 124,
+      "newSinceOriginal": 0,
+      "reviewed": 40,
+      "original": {
+        "real": 29,
+        "false": 11,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 27,
+        "false": 3,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 8,
+      "realGone": 2,
+      "precisionOriginal": 0.73,
+      "precisionNow": 0.9,
+      "precisionNowInterval": [
+        0.74,
+        0.97
+      ],
+      "judgedNow": 30,
+      "projectsNow": {
+        "ahooks": 5,
+        "cac": 18,
+        "cron-parser": 2,
+        "defu": 7,
+        "es-toolkit": 1,
+        "hono": 1,
+        "jotai": 21,
+        "mantine-hooks": 6,
+        "neverthrow": 20,
+        "react-hook-form": 4,
+        "react-hotkeys-hook": 11,
+        "scule": 17,
+        "ufo": 4,
+        "zustand": 7
+      }
+    },
+    {
+      "rule": "doc-returns",
+      "severity": "fail",
+      "findingsOriginal": 118,
+      "findingsNow": 114,
+      "newSinceOriginal": 0,
+      "reviewed": 40,
+      "original": {
+        "real": 39,
+        "false": 1,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 38,
+        "false": 1,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 1,
+      "precisionOriginal": 0.98,
+      "precisionNow": 0.97,
+      "precisionNowInterval": [
+        0.87,
+        1
+      ],
+      "judgedNow": 39,
+      "projectsNow": {
+        "ahooks": 3,
+        "cac": 19,
+        "defu": 4,
+        "hono": 1,
+        "jotai": 10,
+        "mantine-hooks": 6,
+        "ms": 1,
+        "neverthrow": 39,
+        "react-hook-form": 6,
+        "react-hotkeys-hook": 6,
+        "scule": 11,
+        "ufo": 4,
+        "zustand": 4
+      }
+    },
+    {
+      "rule": "doc-returns-variant",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "doc-type-property",
+      "severity": "fail",
+      "findingsOriginal": 152,
+      "findingsNow": 152,
+      "newSinceOriginal": 0,
+      "reviewed": 40,
+      "original": {
+        "real": 40,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 40,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.91,
+        1
+      ],
+      "judgedNow": 40,
+      "projectsNow": {
+        "ahooks": 6,
+        "cron-parser": 23,
+        "hono": 3,
+        "jotai": 13,
+        "mantine-hooks": 14,
+        "neverthrow": 1,
+        "react-hook-form": 50,
+        "react-hotkeys-hook": 23,
+        "ufo": 12,
+        "zustand": 7
+      }
+    },
+    {
+      "rule": "port-method-kind",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "doc-io-file",
+      "severity": "fail",
+      "findingsOriginal": 3,
+      "findingsNow": 3,
+      "newSinceOriginal": 0,
+      "reviewed": 3,
+      "original": {
+        "real": 2,
+        "false": 0,
+        "config": 1
+      },
+      "stillReported": {
+        "real": 2,
+        "false": 0,
+        "config": 1
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.34,
+        1
+      ],
+      "judgedNow": 2,
+      "projectsNow": {
+        "cron-parser": 1,
+        "express-rate-limit": 2
+      }
+    },
+    {
+      "rule": "pure-clock",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "pure-locale",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "pure-random",
+      "severity": "fail",
+      "findingsOriginal": 2,
+      "findingsNow": 2,
+      "newSinceOriginal": 0,
+      "reviewed": 2,
+      "original": {
+        "real": 2,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 2,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.34,
+        1
+      ],
+      "judgedNow": 2,
+      "projectsNow": {
+        "hono": 2
+      }
+    },
+    {
+      "rule": "pure-env",
+      "severity": "fail",
+      "findingsOriginal": 9,
+      "findingsNow": 9,
+      "newSinceOriginal": 0,
+      "reviewed": 9,
+      "original": {
+        "real": 9,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 9,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.7,
+        1
+      ],
+      "judgedNow": 9,
+      "projectsNow": {
+        "jotai": 9
+      }
+    },
+    {
+      "rule": "pure-io-global",
+      "severity": "fail",
+      "findingsOriginal": 26,
+      "findingsNow": 18,
+      "newSinceOriginal": 0,
+      "reviewed": 26,
+      "original": {
+        "real": 18,
+        "false": 8,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 18,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 8,
+      "realGone": 0,
+      "precisionOriginal": 0.69,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.82,
+        1
+      ],
+      "judgedNow": 18,
+      "projectsNow": {
+        "jotai": 6,
+        "mantine-hooks": 2,
+        "react-hotkeys-hook": 9,
+        "zustand": 1
+      }
+    },
+    {
+      "rule": "pure-timer",
+      "severity": "fail",
+      "findingsOriginal": 2,
+      "findingsNow": 2,
+      "newSinceOriginal": 0,
+      "reviewed": 2,
+      "original": {
+        "real": 2,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 2,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.34,
+        1
+      ],
+      "judgedNow": 2,
+      "projectsNow": {
+        "react-hotkeys-hook": 2
+      }
+    },
+    {
+      "rule": "pure-log",
+      "severity": "fail",
+      "findingsOriginal": 6,
+      "findingsNow": 6,
+      "newSinceOriginal": 0,
+      "reviewed": 6,
+      "original": {
+        "real": 6,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 6,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.61,
+        1
+      ],
+      "judgedNow": 6,
+      "projectsNow": {
+        "cac": 2,
+        "jotai": 1,
+        "react-hotkeys-hook": 1,
+        "zustand": 2
+      }
+    },
+    {
+      "rule": "pure-module-state",
+      "severity": "fail",
+      "findingsOriginal": 11,
+      "findingsNow": 10,
+      "newSinceOriginal": 0,
+      "reviewed": 11,
+      "original": {
+        "real": 11,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 10,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 1,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.72,
+        1
+      ],
+      "judgedNow": 10,
+      "projectsNow": {
+        "react-hook-form": 1,
+        "react-hotkeys-hook": 9
+      }
+    },
+    {
+      "rule": "pure-hidden-injection",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "throw-non-error",
+      "severity": "fail",
+      "findingsOriginal": 2,
+      "findingsNow": 2,
+      "newSinceOriginal": 0,
+      "reviewed": 2,
+      "original": {
+        "real": 2,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 2,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.34,
+        1
+      ],
+      "judgedNow": 2,
+      "projectsNow": {
+        "neverthrow": 2
+      }
+    },
+    {
+      "rule": "pure-param-mutation",
+      "severity": "fail",
+      "findingsOriginal": 10,
+      "findingsNow": 10,
+      "newSinceOriginal": 0,
+      "reviewed": 10,
+      "original": {
+        "real": 10,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 10,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.72,
+        1
+      ],
+      "judgedNow": 10,
+      "projectsNow": {
+        "cron-parser": 1,
+        "defu": 2,
+        "hono": 2,
+        "jotai": 3,
+        "zustand": 2
+      }
+    },
+    {
+      "rule": "pure-instance-mutation",
+      "severity": "fail",
+      "findingsOriginal": 26,
+      "findingsNow": 26,
+      "newSinceOriginal": 0,
+      "reviewed": 26,
+      "original": {
+        "real": 26,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 26,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.87,
+        1
+      ],
+      "judgedNow": 26,
+      "projectsNow": {
+        "cac": 20,
+        "cron-parser": 6
+      }
+    },
+    {
+      "rule": "pure-react-hook",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 132,
+      "newSinceOriginal": 132,
+      "reviewed": 37,
+      "original": {
+        "real": 37,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 37,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "rerun2/verdicts-pure-react-hook.json",
+        "rerun3/verdicts-new.json"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.91,
+        1
+      ],
+      "judgedNow": 37,
+      "projectsNow": {
+        "ahooks": 9,
+        "jotai": 2,
+        "mantine-hooks": 20,
+        "react-hook-form": 73,
+        "react-hotkeys-hook": 28
+      }
+    },
+    {
+      "rule": "call-unresolved",
+      "severity": "fail",
+      "findingsOriginal": 12,
+      "findingsNow": 12,
+      "newSinceOriginal": 0,
+      "reviewed": 12,
+      "original": {
+        "real": 12,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 12,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 0,
+      "realGone": 0,
+      "precisionOriginal": 1,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.76,
+        1
+      ],
+      "judgedNow": 12,
+      "projectsNow": {
+        "defu": 2,
+        "hono": 1,
+        "neverthrow": 4,
+        "scule": 5
+      }
+    },
+    {
+      "rule": "doc-throws",
+      "severity": "fail",
+      "findingsOriginal": 38,
+      "findingsNow": 27,
+      "newSinceOriginal": 3,
+      "reviewed": 38,
+      "original": {
+        "real": 24,
+        "false": 14,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 24,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [
+        "original"
+      ],
+      "falseGone": 14,
+      "realGone": 0,
+      "precisionOriginal": 0.63,
+      "precisionNow": 1,
+      "precisionNowInterval": [
+        0.86,
+        1
+      ],
+      "judgedNow": 24,
+      "projectsNow": {
+        "cac": 7,
+        "cron-parser": 11,
+        "es-toolkit": 1,
+        "hono": 1,
+        "ms": 3,
+        "ufo": 4
+      }
+    },
+    {
+      "rule": "side-effect-undeclared",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "side-effect-extra",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "side-effect-partial",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "pbt-missing",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    },
+    {
+      "rule": "mutation-design-leak",
+      "severity": "fail",
+      "findingsOriginal": 0,
+      "findingsNow": 0,
+      "newSinceOriginal": 0,
+      "reviewed": 0,
+      "original": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "stillReported": {
+        "real": 0,
+        "false": 0,
+        "config": 0
+      },
+      "reviewedIn": [],
+      "falseGone": 0,
+      "realGone": 0,
+      "judgedNow": 0,
+      "projectsNow": {}
+    }
+  ]
+}

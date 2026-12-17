@@ -1,0 +1,41 @@
+specgate check (advisory): 11 units (1 without a test), 11 tests
+  fail 35 · warn 0 · info 0
+  ❌ [unit-no-test] src/index.ts:15 isUppercase is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-summary] src/index.ts:15 function isUppercase has no doc comment; write one with a summary
+  ❌ [doc-param] src/index.ts:15 function isUppercase has no @param for parameter "char"
+  ❌ [doc-returns] src/index.ts:15 function isUppercase returns a value but has no @returns; it must name `undefined`
+  ❌ [doc-param] src/index.ts:28 function splitByCase has no @param for parameter "str"
+  ❌ [doc-param] src/index.ts:28 function splitByCase has no @param for parameter "separators"
+  ❌ [doc-returns] src/index.ts:28 function splitByCase returns a value but has no @returns
+  ❌ [doc-param] src/index.ts:92 function upperFirst has no @param for parameter "str"
+  ❌ [doc-returns] src/index.ts:92 function upperFirst returns a value but has no @returns
+  ❌ [doc-param] src/index.ts:99 function lowerFirst has no @param for parameter "str"
+  ❌ [doc-returns] src/index.ts:99 function lowerFirst returns a value but has no @returns
+  ❌ [doc-param] src/index.ts:108 function pascalCase has no @param for parameter "str"
+  ❌ [doc-param] src/index.ts:108 function pascalCase has no @param for parameter "opts"
+  ❌ [doc-returns] src/index.ts:108 function pascalCase returns a value but has no @returns; it must name `""`
+  ❌ [call-unresolved] src/index.ts:119 pascalCase: "p.toLowerCase" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [doc-param] src/index.ts:128 function camelCase has no @param for parameter "str"
+  ❌ [doc-param] src/index.ts:128 function camelCase has no @param for parameter "opts"
+  ❌ [doc-returns] src/index.ts:128 function camelCase returns a value but has no @returns
+  ❌ [doc-param] src/index.ts:147 function kebabCase has no @param for parameter "str"
+  ❌ [doc-param] src/index.ts:147 function kebabCase has no @param for parameter "joiner"
+  ❌ [doc-returns] src/index.ts:147 function kebabCase returns a value but has no @returns; it must name `""`
+  ❌ [call-unresolved] src/index.ts:161 kebabCase: "p.toLowerCase" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [doc-param] src/index.ts:169 function snakeCase has no @param for parameter "str"
+  ❌ [doc-returns] src/index.ts:169 function snakeCase returns a value but has no @returns
+  ❌ [doc-param] src/index.ts:180 function flatCase has no @param for parameter "str"
+  ❌ [doc-returns] src/index.ts:180 function flatCase returns a value but has no @returns
+  ❌ [doc-param] src/index.ts:193 function trainCase has no @param for parameter "str"
+  ❌ [doc-param] src/index.ts:193 function trainCase has no @param for parameter "opts"
+  ❌ [doc-returns] src/index.ts:193 function trainCase returns a value but has no @returns
+  ❌ [call-unresolved] src/index.ts:204 trainCase: "p.toLowerCase" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [doc-param] src/index.ts:215 function titleCase has no @param for parameter "str"
+  ❌ [doc-param] src/index.ts:215 function titleCase has no @param for parameter "opts"
+  ❌ [doc-returns] src/index.ts:215 function titleCase returns a value but has no @returns
+  ❌ [call-unresolved] src/index.ts:231 titleCase: "p.toLowerCase" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [call-unresolved] src/index.ts:232 titleCase: "p.toLowerCase" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/scule/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/scule/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/scule/.specgate-0004/report.sarif

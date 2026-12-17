@@ -1,0 +1,189 @@
+[
+  {
+    "project": "ahooks",
+    "index": 6,
+    "rule": "pure-react-hook",
+    "file": "packages/hooks/src/useBoolean/index.ts",
+    "line": 16,
+    "unit": "useBoolean",
+    "message": "useBoolean: \"useToggle\" calls `useToggle`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useToggle`; `useToggle` (packages/hooks/src/useToggle/index.ts) calls `useState` and `useMemo` from react, so `useBoolean`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "ahooks",
+    "index": 14,
+    "rule": "pure-react-hook",
+    "file": "packages/hooks/src/useCounter/index.ts",
+    "line": 77,
+    "unit": "useCounter",
+    "message": "useCounter: \"useMemoizedFn\" calls `useMemoizedFn`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useMemoizedFn`; `useMemoizedFn` (packages/hooks/src/useMemoizedFn/index.ts) calls `useRef` and `useMemo` from react, so `useCounter`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "ahooks",
+    "index": 15,
+    "rule": "pure-react-hook",
+    "file": "packages/hooks/src/useCounter/index.ts",
+    "line": 78,
+    "unit": "useCounter",
+    "message": "useCounter: \"useMemoizedFn\" calls `useMemoizedFn`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useMemoizedFn`; `useMemoizedFn` (packages/hooks/src/useMemoizedFn/index.ts) calls `useRef` and `useMemo` from react, so `useCounter`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "ahooks",
+    "index": 16,
+    "rule": "pure-react-hook",
+    "file": "packages/hooks/src/useCounter/index.ts",
+    "line": 79,
+    "unit": "useCounter",
+    "message": "useCounter: \"useMemoizedFn\" calls `useMemoizedFn`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useMemoizedFn`; `useMemoizedFn` (packages/hooks/src/useMemoizedFn/index.ts) calls `useRef` and `useMemo` from react, so `useCounter`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "ahooks",
+    "index": 17,
+    "rule": "pure-react-hook",
+    "file": "packages/hooks/src/useCounter/index.ts",
+    "line": 80,
+    "unit": "useCounter",
+    "message": "useCounter: \"useMemoizedFn\" calls `useMemoizedFn`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useMemoizedFn`; `useMemoizedFn` (packages/hooks/src/useMemoizedFn/index.ts) calls `useRef` and `useMemo` from react, so `useCounter`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "jotai",
+    "index": 3,
+    "rule": "pure-react-hook",
+    "file": "src/react/utils/useResetAtom.ts",
+    "line": 17,
+    "unit": "useResetAtom",
+    "message": "useResetAtom: \"useSetAtom\" calls `useSetAtom`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useSetAtom`; `useSetAtom` (src/react/useSetAtom.ts, imported through the `../../react.js` barrel) calls `useCallback` from react and jotai's `useStore`, which calls `useContext`, so `useResetAtom`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "mantine-hooks",
+    "index": 40,
+    "rule": "pure-react-hook",
+    "file": "packages/@mantine/hooks/src/use-pagination/use-pagination.ts",
+    "line": 80,
+    "unit": "usePagination",
+    "message": "usePagination: \"useUncontrolled\" calls `useUncontrolled`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useUncontrolled`; `useUncontrolled` (packages/@mantine/hooks/src/use-uncontrolled/use-uncontrolled.ts) calls `useState` from react, so `usePagination`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 100,
+    "rule": "pure-react-hook",
+    "file": "src/useController.ts",
+    "line": 54,
+    "unit": "useController",
+    "message": "useController: \"useFormControlContext\" calls `useFormControlContext`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useFormControlContext`; `useFormControlContext` (src/useFormControlContext.ts) calls `React.useContext`, so `useController`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 102,
+    "rule": "pure-react-hook",
+    "file": "src/useController.ts",
+    "line": 81,
+    "unit": "useController",
+    "message": "useController: \"useWatch\" calls `useWatch`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useWatch`; `useWatch` (src/useWatch.ts) calls `React.useRef` and other React hooks, so `useController`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 103,
+    "rule": "pure-react-hook",
+    "file": "src/useController.ts",
+    "line": 88,
+    "unit": "useController",
+    "message": "useController: \"useFormState\" calls `useFormState`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useFormState`; `useFormState` (src/useFormState.ts) calls `React.useState` and `React.useRef`, so `useController`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 118,
+    "rule": "pure-react-hook",
+    "file": "src/useFieldArray.ts",
+    "line": 80,
+    "unit": "useFieldArray",
+    "message": "useFieldArray: \"useFormControlContext\" calls `useFormControlContext`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useFormControlContext`; `useFormControlContext` (src/useFormControlContext.ts) calls `React.useContext`, so `useFieldArray`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 122,
+    "rule": "pure-react-hook",
+    "file": "src/useFieldArray.ts",
+    "line": 103,
+    "unit": "useFieldArray",
+    "message": "useFieldArray: \"useResyncOnReconnect\" calls `useResyncOnReconnect`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useResyncOnReconnect`; `useResyncOnReconnect` (src/useResyncOnReconnect.ts) calls `React.useRef` and `React.useCallback`, so `useFieldArray`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 149,
+    "rule": "pure-react-hook",
+    "file": "src/useForm.ts",
+    "line": 135,
+    "unit": "useForm",
+    "message": "useForm: \"useResyncOnReconnect\" calls `useResyncOnReconnect`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useResyncOnReconnect`; `useResyncOnReconnect` (src/useResyncOnReconnect.ts) calls `React.useRef` and `React.useCallback`, so `useForm`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 167,
+    "rule": "pure-react-hook",
+    "file": "src/useWatch.ts",
+    "line": 133,
+    "unit": "useWatch",
+    "message": "useWatch: \"useFormControlContext\" calls `useFormControlContext`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useFormControlContext`; `useFormControlContext` (src/useFormControlContext.ts) calls `React.useContext`, so `useWatch`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hook-form",
+    "index": 176,
+    "rule": "pure-react-hook",
+    "file": "src/useWatch.ts",
+    "line": 208,
+    "unit": "useWatch",
+    "message": "useWatch: \"useResyncOnReconnect\" calls `useResyncOnReconnect`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useResyncOnReconnect`; `useResyncOnReconnect` (src/useResyncOnReconnect.ts) calls `React.useRef` and `React.useCallback`, so `useWatch`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hotkeys-hook",
+    "index": 72,
+    "rule": "pure-react-hook",
+    "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+    "line": 84,
+    "unit": "useHotkeys",
+    "message": "useHotkeys: \"useDeepEqualMemo\" calls `useDeepEqualMemo`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useDeepEqualMemo`; `useDeepEqualMemo` (packages/react-hotkeys-hook/src/lib/useDeepEqualMemo.ts) calls `useRef` from react, so `useHotkeys`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  },
+  {
+    "project": "react-hotkeys-hook",
+    "index": 77,
+    "rule": "pure-react-hook",
+    "file": "packages/react-hotkeys-hook/src/lib/useHotkeys.ts",
+    "line": 95,
+    "unit": "useHotkeys",
+    "message": "useHotkeys: \"useBoundHotkeysProxy\" calls `useBoundHotkeysProxy`, which calls a React hook; cannot be called as a plain function; list the file in `files.io` and keep the logic in pure functions the hook calls",
+    "verdict": "real",
+    "note": "the line calls `useBoundHotkeysProxy`; `useBoundHotkeysProxy` (packages/react-hotkeys-hook/src/lib/BoundHotkeysProxyProvider.tsx) calls `useContext` from react, so `useHotkeys`, itself a hook, runs only during a render. New since rerun2: PR #100 follows custom hooks into every pure-class file and through overloads"
+  }
+]

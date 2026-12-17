@@ -6,25 +6,30 @@ for each rule. Nothing here changes a rule or a severity. The user decides, and 
 any, goes in a separate pull request.
 
 No finding was judged again for this page. The verdicts are the recorded ones: `data/verdicts.json`
-(the original sample of 467, seed `0004`) and `data/rerun2/verdicts-pure-react-hook.json` (20
-findings of the rule added in PR #97). Each recorded verdict follows its finding into the latest
-re-run (`data/rerun2/`, specgate `0906837`) through `data/rerun2/compare.json`. The numbers come
-from `scripts/rule-precision.mjs`, which writes `data/rerun2/rule-precision.json`.
+(the original sample of 467, seed `0004`), `data/rerun2/verdicts-pure-react-hook.json` (20
+findings of the rule added in PR #97) and `data/rerun3/verdicts-new.json` (the 17 findings new in
+the re-run after PR #100). Each recorded verdict follows its finding into the latest re-run
+(`data/rerun3/`, specgate `095e8a4`): the original sample's through `data/rerun3/compare.json`, the
+re-runs' by matching the finding itself. The numbers come from `scripts/rule-precision.mjs`, which
+writes `data/rerun3/rule-precision.json`. The page was first written on `rerun2` (specgate
+`0906837`); between the two, only the `doc-throws` and `pure-react-hook` rows changed.
 
 ## How to read the table
 
-- **Findings**: all findings of the rule in the original run and in `rerun2`.
+- **Findings**: all findings of the rule in the original run and in `rerun3`.
 - **Reviewed**: the findings that have a verdict. That is every finding when the rule had at most
   40, else a stratified sample of 40. `pure-react-hook` had no finding in the original run, so its
-  20 come from `rerun2`.
+  37 come from the re-runs: a stratified sample of 20 of `rerun2`'s 115, and all 17 findings that
+  are new in `rerun3`. Together they are not a uniform sample of the 132; since all 37 are real,
+  the estimate does not depend on how they are weighted.
 - **R / F / C**: real, false and config verdicts in that sample.
-- **F gone, R gone**: reviewed false and real findings that `rerun2` no longer reports.
-- **Judged now**: reviewed real and false findings that `rerun2` still reports. The current
+- **F gone, R gone**: reviewed false and real findings that `rerun3` no longer reports.
+- **Judged now**: reviewed real and false findings that `rerun3` still reports. The current
   precision rests on these alone.
 - **Prec. orig**: real / (real + false) in the original sample.
 - **Prec. now**: real / (real + false) over the "judged now" findings, with a 95% Wilson interval.
   This is an estimate for the rule's findings that also existed in the original run. Findings new
-  in `rerun2` have no recorded verdict (except `pure-react-hook`'s sample), so they are not in it.
+  in a re-run have no recorded verdict (except `pure-react-hook`'s), so they are not in it.
 - **Coverage**: judged now / findings now. 100% means every current finding has a verdict, so the
   precision is a count, not an estimate. Precision figures are rounded to two places, so a few
   differ by 0.01 from report.md, which truncated.
@@ -39,14 +44,14 @@ completeness, 0: TSDoc). Rules with findings in neither run are listed after the
 | test-no-assertion       |    5 | fail     |            1,595 → 35 |       40 | 1 / 39 / 0  |     39 |      0 |      **1** |       0.03 |      1.00 | 0.21–1.00    |   **3%** |
 | test-expected-from-impl |    5 | fail     |               29 → 12 |       29 | 15 / 14 / 0 |     14 |      3 |         12 |       0.52 |      1.00 | 0.76–1.00    |     100% |
 | doc-summary             |    3 | fail     |               31 → 18 |       31 | 18 / 13 / 0 |     13 |      0 |         18 |       0.58 |      1.00 | 0.82–1.00    |     100% |
-| doc-throws              |    3 | fail     |               38 → 28 |       38 | 24 / 14 / 0 |     14 |      0 |         24 |       0.63 |      1.00 | 0.86–1.00    |      86% |
+| doc-throws              |    3 | fail     |               38 → 27 |       38 | 24 / 14 / 0 |     14 |      0 |         24 |       0.63 |      1.00 | 0.86–1.00    |      89% |
 | pure-io-global          |    2 | fail     |               26 → 18 |       26 | 18 / 8 / 0  |      8 |      0 |         18 |       0.69 |      1.00 | 0.82–1.00    |     100% |
 | doc-param               |    3 | fail     |             161 → 124 |       40 | 29 / 11 / 0 |      8 |      2 |         30 |       0.73 |      0.90 | 0.74–0.97    |      24% |
 | unit-no-test            |    5 | fail     |               46 → 34 |       40 | 30 / 10 / 0 |     10 |      0 |         30 |       0.75 |      1.00 | 0.89–1.00    |      88% |
 | doc-returns             |    3 | fail     |             118 → 114 |       40 | 39 / 1 / 0  |      0 |      1 |         39 |       0.98 |      0.97 | 0.87–1.00    |      34% |
 | doc-type-property       |    3 | fail     |             152 → 152 |       40 | 40 / 0 / 0  |      0 |      0 |         40 |       1.00 |      1.00 | 0.91–1.00    |      26% |
 | test-nondeterministic   |    5 | fail     |             144 → 144 |       40 | 40 / 0 / 0  |      0 |      0 |         40 |       1.00 |      1.00 | 0.91–1.00    |      28% |
-| pure-react-hook         |    2 | fail     |               0 → 115 |       20 | 20 / 0 / 0  |      0 |      0 |         20 |          — |      1.00 | 0.84–1.00    |      17% |
+| pure-react-hook         |    2 | fail     |               0 → 132 |       37 | 37 / 0 / 0  |      0 |      0 |         37 |          — |      1.00 | 0.91–1.00    |      28% |
 | pure-instance-mutation  |    2 | fail     |               26 → 26 |       26 | 26 / 0 / 0  |      0 |      0 |         26 |       1.00 |      1.00 | 0.87–1.00    |     100% |
 | call-unresolved         |    2 | fail     |               12 → 12 |       12 | 12 / 0 / 0  |      0 |      0 |         12 |       1.00 |      1.00 | 0.76–1.00    |     100% |
 | pure-module-state       |    2 | fail     |               11 → 10 |       11 | 11 / 0 / 0  |      0 |      1 |         10 |       1.00 |      1.00 | 0.72–1.00    |     100% |
@@ -60,15 +65,16 @@ completeness, 0: TSDoc). Rules with findings in neither run are listed after the
 | tsdoc-syntax            |    0 | warn     |               19 → 19 |       19 | 1 / 0 / 18  |      0 |      0 |          1 |       1.00 |      1.00 | 0.21–1.00    |       5% |
 | pure-package            |    2 | fail     |                 1 → 1 |        1 | 0 / 0 / 1   |      0 |      0 |          0 |          — |         — | —            |       0% |
 
-Totals: 2,443 findings in the original run, 896 in `rerun2`. Of the 110 false verdicts, 106 are
-gone. The 4 that remain (`doc-param` 3, `doc-returns` 1, all neverthrow) come from the benchmark's
+Totals: 2,443 findings in the original run, 896 in `rerun2`, 912 in `rerun3`. Of the 110 false
+verdicts, 106 are gone. The 4 that remain (`doc-param` 3, `doc-returns` 1, all neverthrow) come from the benchmark's
 guarantee patch, not from the project (report.md, "False findings that remain").
 
-`doc-throws` has 4 findings in `rerun2` that were not in the original run, so they are outside
+`doc-throws` has 3 findings in `rerun3` that were not in the original run, so they are outside
 the table's estimate. report.md judged them outside the protocol's sample: ufo `encodeQueryItem`
-and `stringifyQuery` and hono `secureHeaders` are real (issue candidate 20), and jotai
-`useResetAtom.ts:10` is false (issue candidate 21). With them, `doc-throws` is 27 real and 1 false
-over all 28 current findings.
+and `stringifyQuery` and hono `secureHeaders` are real (issue candidate 20). A fourth, jotai
+`useResetAtom.ts:10`, was in `rerun2` and was false (issue candidate 21); PR #100 fixed it and
+`rerun3` no longer reports it, with no new `doc-throws` finding in its place. With the three,
+`doc-throws` is 27 real and 0 false over all 27 current findings.
 
 ### Where the confidence is low
 
@@ -138,14 +144,14 @@ link the mutation gate stands on; there the bar is that the claim is true and th
 helps the gate.
 
 The protocol's own decision rule (more false than real reviewed verdicts) is met by no rule in
-`rerun2`. `test-no-assertion` met it in the original run. The proposals below that go beyond that
+`rerun2` or `rerun3`. `test-no-assertion` met it in the original run. The proposals below that go beyond that
 rule say so.
 
 | Rule                     | Proposal                    | Reason                                                                                                                                                                                                                                                                         |
 | ------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | test-no-assertion        | **lower to `warn`** for 0.9 | It met the demotion test on record (1 real, 39 false). The fixes removed the false findings that were sampled, but the 35 that remain are unreviewed (coverage 3%). Raise it back to `fail` once all 35 are judged and real outnumbers false.                                  |
 | test-nondeterministic    | **lower to `warn`**         | Beyond the protocol's rule: 40 of 40 reads are real, but in 37 of 40 the reviewer noted that the asserted outcome does not depend on the read (34 `new Date()` used as a value, 3 `Math.random()` that only makes values distinct). Such a test is not flaky.                  |
-| pure-react-hook          | keep `fail`                 | 20 of 20 real, in five projects. It answers issue candidate 18 (366 of Q2's 400 `Timeout` mutants, in react-hook-form's hook files); `useForm.ts`, the largest, is reported.                                                                                                   |
+| pure-react-hook          | keep `fail`                 | 37 of 37 real, in five projects. It answers issue candidate 18 (366 of Q2's 400 `Timeout` mutants, in react-hook-form's hook files); `useForm.ts`, the largest, is reported.                                                                                                   |
 | pure-io-global           | keep `fail`                 | 18 of 18 current findings real (count). Feature detection (`typeof window…`) reads the global without I/O; the message overstates that, the finding does not.                                                                                                                  |
 | pure-module-state        | keep `fail`                 | 10 of 10 real (count). Module state makes a function's result depend on what ran before it.                                                                                                                                                                                    |
 | pure-param-mutation      | keep `fail`                 | 10 of 10 real. 7 are intended by the project's design (middleware contracts, memo caches) and 3 change a copy the caller made; `@acceptFinding` is the way out.                                                                                                                |
@@ -159,7 +165,7 @@ rule say so.
 | pure-package             | keep `fail`                 | Not measured: the benchmark allowed every declared dependency. It is what makes a `pure` file's imports decidable (design section 1).                                                                                                                                          |
 | test-expected-from-impl  | keep `fail`                 | 12 of 12 current findings real (count). Reviewers called them idiomatic (error-message constants in `toThrow`, Result factories), but a mutant of such a constant changes both sides of the assertion and survives, which is what the rule is for. Two projects only.          |
 | unit-no-test             | keep `fail`                 | 30 of 30 current reviewed findings real. For 27 of the 30, the reviewer noted that the unit runs through another unit, a callback or a subprocess, but no test calls it, so the mutation gate has no test to link their mutants to. See the open question on internal helpers. |
-| doc-throws               | keep `fail`                 | 24 of 24 in the estimate, 27 of 28 over all current findings. Its false findings came back twice after fixes (issue candidates 20 and 21), so it should be re-measured after the fix for 21.                                                                                   |
+| doc-throws               | keep `fail`                 | 24 of 24 in the estimate, 27 of 27 over all current findings. Its false findings came back twice after fixes (issue candidates 20 and 21), so it should be re-measured after the fix for 21. That re-measure is `rerun3`: the false finding is gone and none came in.          |
 | doc-param                | keep `fail`                 | 0.90 (27 of 30); the 3 false findings come from the guarantee patch. Without the patch, 27 of 27.                                                                                                                                                                              |
 | doc-returns              | keep `fail`                 | 0.97 (38 of 39); the 1 false finding comes from the guarantee patch.                                                                                                                                                                                                           |
 | doc-summary              | keep `fail`                 | 18 of 18 real (count).                                                                                                                                                                                                                                                         |
@@ -191,6 +197,8 @@ finding were mostly unable to fire under this benchmark's configuration.
    alone? The side-effect, port and mutation rules need a project written for specgate (for
    example `examples/shop`).
 6. **`doc-throws`.** Re-run the benchmark after the fix for issue candidate 21, before deciding
-   anything on this rule? Each extraction change so far has brought new findings with it.
+   anything on this rule? Each extraction change so far has brought new findings with it. (Done in
+   `rerun3`: the fix removed jotai's false finding and brought no new `doc-throws` finding; 27 of
+   27 current findings are real.)
 7. **0.9.0 release.** Apply the severity changes the user accepts before tagging 0.9.0, or ship
    0.9.0 with the current defaults and change them in 0.9.x?
