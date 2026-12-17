@@ -26,7 +26,7 @@ export const RULE_DESCRIPTIONS: Record<RuleId, string> = {
     "An `@acceptFinding` tag names an unknown rule, or gives no value or no reason. Write `@acceptFinding <rule-id> <value> <reason>`.",
   "accept-tag-unused": "An `@acceptFinding` tag no longer matches a finding on its unit. Remove it.",
   "baseline-stale":
-    "The default baseline (`.specgate/report.json`) was written on another revision or config, so change-detection findings are one step lower. Pass `--baseline` to compare on purpose.",
+    "The default baseline (`.specgate/report.json`, or `<out>/report.json` with `--out`) was written on another revision or config, so change-detection findings are one step lower. Pass `--baseline` to compare on purpose.",
   "pure-imports-io":
     "A `pure` file imports a value from an `io` file. Import only the port type (`import type`) and receive the implementation as a parameter.",
   "imports-composition":
