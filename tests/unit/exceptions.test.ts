@@ -275,3 +275,167 @@ void LimitError;
     expect(report.findings.filter((f) => f.rule === "doc-throws").map((f) => f.unit)).toEqual(["a"]);
   });
 });
+
+describe("false throws found in benchmark 0004", () => {
+  test("pure.allow throws read only their own keys, not Object.prototype members (#6)", async () => {
+    const found = await thrown(
+      {
+        "src/use.ts": `import { DateTime } from "fakedate";
+export function stamp(d: DateTime): number {
+  return d.valueOf();
+}
+export function label(d: DateTime): string {
+  return d.toString();
+}
+export function parse(text: string): DateTime {
+  return DateTime.parse(text);
+}
+`,
+        "node_modules/fakedate/package.json": JSON.stringify({ name: "fakedate", types: "index.d.ts" }),
+        "node_modules/fakedate/index.d.ts":
+          "export declare class DateTime {\n  static parse(text: string): DateTime;\n  valueOf(): number;\n  toString(): string;\n}\n",
+      },
+      { pure: { allow: { fakedate: { throws: { "DateTime.parse": "ParseError" } } } } },
+    );
+    expect(found).toEqual({ parse: ["ParseError"] });
+  });
+
+  test("built-in calls whose arguments rule the error out do not throw (#5)", async () => {
+    const found = await thrown({
+      "src/text.ts": `export function padRight(str: string, length: number): string {
+  return str.length >= length ? str : \`\${str}\${" ".repeat(length - str.length)}\`;
+}
+export function padEarly(str: string, length: number): string {
+  if (str.length >= length) return str;
+  return str + " ".repeat(length - str.length);
+}
+export function padIf(str: string, length: number): string {
+  if (length > str.length) {
+    return str + " ".repeat(length - str.length);
+  }
+  return str;
+}
+export function indent(depth: string[]): string {
+  const width = depth.length;
+  return " ".repeat(2) + "-".repeat(width);
+}
+export function copy<T>(data: T[]): T[] {
+  const out = new Array<T>(data.length);
+  for (let i = 0; i < data.length; i++) out[i] = data[i] as T;
+  return out;
+}
+export function wrap(text: string): string[] {
+  return new Array(text);
+}
+export function money(n: number): string {
+  return n.toFixed(2) + n.toPrecision(3);
+}
+export function unguarded(str: string, length: number): string {
+  return " ".repeat(length - str.length);
+}
+export function wrongGuard(str: string, length: number): string {
+  return str.length < length ? str : " ".repeat(length - str.length);
+}
+export function sized(n: number): unknown[] {
+  return new Array(n);
+}
+export function digits(n: number, d: number): string {
+  return n.toFixed(d);
+}
+`,
+    });
+    expect(found).toEqual({
+      unguarded: ["RangeError"],
+      wrongGuard: ["RangeError"],
+      sized: ["RangeError"],
+      digits: ["RangeError"],
+    });
+  });
+
+  test("a callback stored for later does not run at the call; one called or passed on does (#14)", async () => {
+    const found = await thrown({
+      "src/errors.ts": ERRORS,
+      "src/atoms.ts": `import { EmptyError } from "./errors";
+interface Config {
+  write?: (n: number) => void;
+}
+function store(write: (n: number) => void): Config {
+  const config: Config = {};
+  config.write = write;
+  return config;
+}
+function atom(read: () => number): Config;
+function atom(read: () => number, write: (n: number) => void): Config;
+function atom(read: () => number, write?: (n: number) => void): Config {
+  const config: Config = {};
+  if (write) config.write = write;
+  return config;
+}
+function run(fn: () => void): void {
+  fn();
+}
+function passOn(fn: () => void): void {
+  [1].forEach(() => fn());
+}
+function later(fn: () => void): () => void {
+  return () => fn();
+}
+export function stored(): Config {
+  return store(() => {
+    throw new EmptyError("stored");
+  });
+}
+export function overloaded(): Config {
+  return atom(
+    () => 0,
+    () => {
+      throw new EmptyError("write");
+    },
+  );
+}
+export function ran(): void {
+  run(() => {
+    throw new EmptyError("ran");
+  });
+}
+export function passedOn(): void {
+  passOn(() => {
+    throw new EmptyError("passed");
+  });
+}
+export function wrappedForLater(): () => void {
+  return later(() => {
+    throw new EmptyError("later");
+  });
+}
+`,
+    });
+    expect(found).toEqual({ ran: ["EmptyError"], passedOn: ["EmptyError"] });
+  });
+
+  test("calling a generator only creates it; its throws stay with the generator (#14)", async () => {
+    const found = await thrown({
+      "src/errors.ts": ERRORS,
+      "src/gen.ts": `import { EmptyError } from "./errors";
+function* numbers(): Generator<number> {
+  yield 1;
+  throw new EmptyError("done");
+}
+export function make(): Generator<number> {
+  return numbers();
+}
+export function immediately(): Generator<number> {
+  return (function* () {
+    yield 1;
+    throw new EmptyError("done");
+  })();
+}
+export function* own(): Generator<number> {
+  yield 1;
+  throw new EmptyError("done");
+}
+`,
+    });
+    expect(found).toEqual({ own: ["EmptyError"] });
+  });
+});

@@ -57,12 +57,26 @@ const BUILTIN_THROWS: ReadonlyMap<string, readonly string[]> = new Map([
   ["new Array", ["RangeError"]],
 ]);
 
+/**
+ * A record's own entry: `record[key]` alone would also find `Object.prototype` members, so a
+ * config key `valueOf` absent from the record reads as `Object.prototype.valueOf`.
+ */
+function ownEntry<T>(record: Readonly<Record<string, T>>, key: string): T | undefined {
+  return Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
+function unparenthesized(expression: ts.Expression): ts.Expression {
+  let e = expression;
+  while (ts.isParenthesizedExpression(e)) e = e.expression;
+  return e;
+}
+
 function lastSegment(name: string): string {
   return name.split(".").pop() ?? name;
 }
 
-/** The function body a declaration runs, if it has one in source. */
-function bodyOf(declaration: ts.Node): ts.Node | undefined {
+/** The function a declaration is or holds (`const f = () => …`), if any. */
+function functionOf(declaration: ts.Node): ts.FunctionLikeDeclaration | undefined {
   if (
     ts.isFunctionDeclaration(declaration) ||
     ts.isMethodDeclaration(declaration) ||
@@ -72,14 +86,25 @@ function bodyOf(declaration: ts.Node): ts.Node | undefined {
     ts.isGetAccessorDeclaration(declaration) ||
     ts.isSetAccessorDeclaration(declaration)
   )
-    return declaration.body;
+    return declaration;
   if (
     (ts.isVariableDeclaration(declaration) || ts.isPropertyDeclaration(declaration)) &&
     declaration.initializer !== undefined &&
     (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer))
   )
-    return declaration.initializer.body;
+    return declaration.initializer;
   return undefined;
+}
+
+/** The function body a declaration runs, if it has one in source. */
+function bodyOf(declaration: ts.Node): ts.Node | undefined {
+  return functionOf(declaration)?.body;
+}
+
+/** Whether a declaration is a generator function (`function*`, `async function*`, `*method()`). */
+function isGenerator(declaration: ts.Node): boolean {
+  const fn = functionOf(declaration);
+  return fn !== undefined && !ts.isArrowFunction(fn) && fn.asteriskToken !== undefined;
 }
 
 /** Whether a node contains `throw <name>` (outside nested functions). */
@@ -128,7 +153,8 @@ export function extractExceptions(
     if (at < 0) return [];
     const pkg = packageName(fileName.slice(at + "/node_modules/".length));
     const allowance =
-      pure.allow[pkg] ?? (pkg.startsWith("@types/") ? pure.allow[pkg.slice("@types/".length)] : undefined);
+      ownEntry(pure.allow, pkg) ??
+      (pkg.startsWith("@types/") ? ownEntry(pure.allow, pkg.slice("@types/".length)) : undefined);
     if (allowance === undefined) return [];
     const named =
       ts.isFunctionDeclaration(declaration) ||
@@ -146,7 +172,8 @@ export function extractExceptions(
       (ts.isClassDeclaration(container) || ts.isInterfaceDeclaration(container)) && container.name !== undefined
         ? `${container.name.text}.${name}`
         : undefined;
-    const thrown = (owner !== undefined ? allowance.throws[owner] : undefined) ?? allowance.throws[name];
+    const thrown =
+      (owner !== undefined ? ownEntry(allowance.throws, owner) : undefined) ?? ownEntry(allowance.throws, name);
     return thrown === undefined ? [] : [thrown];
   };
 
@@ -179,9 +206,78 @@ export function extractExceptions(
     return merged;
   };
 
+  /**
+   * Whether a call runs a function passed to it as `argument`. Only a callee whose implementation
+   * is in a `pure` file is read: there, the argument runs when the parameter it binds is called
+   * (`fn()`, `fn.call(…)`) or passed on to another call; a parameter only stored (`config.write =
+   * write`) or returned does not run. A callee the checker cannot resolve, or one outside `pure`
+   * files (`Array#map`, a package), is taken to run it.
+   */
+  const runsAtCall = (call: ts.CallExpression, argument: ts.Expression): boolean => {
+    const callee = host.calleeOf(call);
+    if (callee === undefined) return true;
+    const implementation = implementationOf(callee);
+    if (implementation === undefined || !isPureSource(implementation)) return true;
+    if (isGenerator(implementation)) return false;
+    const fn = functionOf(implementation);
+    if (fn === undefined || fn.body === undefined) return true;
+    const index = call.arguments.indexOf(argument);
+    const parameter = fn.parameters[index];
+    if (parameter === undefined || parameter.dotDotDotToken !== undefined || !ts.isIdentifier(parameter.name))
+      return true;
+    return invokesParameter(fn.body, parameter.name.text);
+  };
+
+  /** The declaration with the body of an overloaded function or method, or the declaration itself. */
+  const implementationOf = (declaration: ts.Declaration): ts.Node | undefined => {
+    if (!(ts.isFunctionDeclaration(declaration) || ts.isMethodDeclaration(declaration))) return declaration;
+    if (declaration.body !== undefined || declaration.name === undefined) return declaration;
+    return host
+      .declarationsOf(declaration.name)
+      .find((d) => (ts.isFunctionDeclaration(d) || ts.isMethodDeclaration(d)) && d.body !== undefined);
+  };
+
+  /** Whether `name` (a parameter) is called, or passed to a call, in `body`. */
+  const invokesParameter = (body: ts.Node, name: string): boolean => {
+    const isName = (e: ts.Expression): boolean => {
+      const u = unparenthesized(e);
+      return ts.isIdentifier(u) && u.text === name;
+    };
+    let found = false;
+    const visit = (n: ts.Node): void => {
+      if (found) return;
+      // A nested function stored for later does not run the parameter now.
+      if (
+        n !== body &&
+        (ts.isFunctionDeclaration(n) ||
+          ((ts.isArrowFunction(n) || ts.isFunctionExpression(n)) &&
+            !(ts.isCallExpression(n.parent) && n.parent.arguments.some((a) => a === n))))
+      )
+        return;
+      if (ts.isCallExpression(n) || ts.isNewExpression(n)) {
+        const callee = n.expression;
+        if (
+          isName(callee) ||
+          (ts.isPropertyAccessExpression(callee) &&
+            isName(callee.expression) &&
+            ["call", "apply", "bind"].includes(callee.name.text)) ||
+          (n.arguments ?? []).some((a) => isName(a) || (ts.isSpreadElement(a) && isName(a.expression)))
+        ) {
+          found = true;
+          return;
+        }
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(body);
+    return found;
+  };
+
   /** What calling a resolved declaration can throw. */
   const throwsOfDeclaration = (declaration: ts.Node): ThrownSet => {
     const out: ThrownSet = new Map();
+    // Calling a generator only creates it: its body, and what it throws, runs as it is iterated.
+    if (isGenerator(declaration)) return out;
     if (isPureSource(declaration)) {
       const body = bodyOf(declaration);
       if (body !== undefined) return throwsOfFunction(declaration, body);
@@ -198,26 +294,158 @@ export function extractExceptions(
     return out;
   };
 
-  const builtinThrows = (node: ts.CallExpression | ts.NewExpression): readonly string[] => {
+  /** The table's entry for a call to a global or a primitive method, by name only. */
+  const builtinEntry = (node: ts.CallExpression | ts.NewExpression): { key: string; names: readonly string[] } => {
     const callee = node.expression;
     const isNew = ts.isNewExpression(node);
+    const lookup = (key: string): { key: string; names: readonly string[] } => ({
+      key,
+      names: BUILTIN_THROWS.get(key) ?? [],
+    });
     if (ts.isIdentifier(callee) && host.isAmbient(callee)) {
       const key = isNew ? `new ${callee.text}` : callee.text;
-      if (key === "new Array" && (node.arguments?.length ?? 0) !== 1) return [];
-      return BUILTIN_THROWS.get(key) ?? [];
+      return lookup(key);
     }
     if (ts.isPropertyAccessExpression(callee)) {
       const root = callee.expression;
       if (ts.isIdentifier(root) && host.isAmbient(root)) {
-        const found = BUILTIN_THROWS.get(`${root.text}.${callee.name.text}`);
-        if (found !== undefined) return found;
+        const found = lookup(`${root.text}.${callee.name.text}`);
+        if (found.names.length > 0) return found;
       }
       const receiver = host.typeToString(root);
       const primitive =
         receiver === "string" || /^".*"$/.test(receiver) ? "string" : receiver === "number" ? "number" : "";
-      if (primitive !== "") return BUILTIN_THROWS.get(`${primitive}.${callee.name.text}`) ?? [];
+      if (primitive !== "") return lookup(`${primitive}.${callee.name.text}`);
     }
-    return [];
+    return { key: "", names: [] };
+  };
+
+  /**
+   * The built-in errors a call can throw. The arguments clear an entry when they show the call
+   * cannot throw (`builtinArgumentsSafe`); otherwise the table's names stand.
+   */
+  const builtinThrows = (node: ts.CallExpression | ts.NewExpression): readonly string[] => {
+    const { key, names } = builtinEntry(node);
+    if (names.length === 0) return names;
+    return builtinArgumentsSafe(key, node.arguments ?? []) ? [] : names;
+  };
+
+  /**
+   * Whether the arguments of a call to a table entry rule its error out. Kept to forms read off
+   * the code without data flow: literals, `.length` of a string or array, a `const` bound to one,
+   * and for `repeat` a difference `a - b` under a guard that `a >= b` or `a > b` (a ternary or
+   * `if` around it, or an earlier `if (…) return` in the same block). A guard is trusted on its
+   * comparison: `Infinity` or `NaN` operands are not followed.
+   */
+  const builtinArgumentsSafe = (key: string, args: readonly ts.Expression[]): boolean => {
+    const first = args[0];
+    switch (key) {
+      case "string.repeat":
+        return first === undefined || isCount(first, true);
+      case "new Array":
+        // With other than one argument, or one that is not a number, `new Array` lists its arguments.
+        return args.length !== 1 || first === undefined || !mayBeNumber(first) || isCount(first, false);
+      case "number.toFixed":
+        return first === undefined || literalIn(first, 0, 100);
+      case "number.toPrecision":
+        return first === undefined || literalIn(first, 1, 100);
+      default:
+        return false;
+    }
+  };
+
+  const mayBeNumber = (expression: ts.Expression): boolean => {
+    const type = host.typeOf(expression);
+    const flags = ts.TypeFlags.NumberLike | ts.TypeFlags.Any | ts.TypeFlags.Unknown | ts.TypeFlags.TypeParameter;
+    return type.isUnion() ? type.types.some((t) => (t.flags & flags) !== 0) : (type.flags & flags) !== 0;
+  };
+
+  const literalIn = (expression: ts.Expression, min: number, max: number): boolean => {
+    const e = unparenthesized(expression);
+    if (!ts.isNumericLiteral(e)) return false;
+    const value = Number(e.text);
+    return Number.isInteger(value) && value >= min && value <= max;
+  };
+
+  /** Whether an expression is a valid count: a non-negative integer below 2^32. */
+  const isCount = (expression: ts.Expression, guardedDifference: boolean, depth = 0): boolean => {
+    const e = unparenthesized(expression);
+    if (ts.isNumericLiteral(e)) return literalIn(e, 0, 2 ** 32 - 1);
+    if (ts.isPropertyAccessExpression(e) && e.name.text === "length") {
+      const type = host.typeOf(e.expression);
+      return (
+        (type.flags & ts.TypeFlags.StringLike) !== 0 ||
+        host.checker.isArrayLikeType(type) ||
+        (type.isUnion() && type.types.every((t) => (t.flags & ts.TypeFlags.StringLike) !== 0))
+      );
+    }
+    if (ts.isIdentifier(e) && depth < 3) {
+      const declaration = host.declarationsOf(e)[0];
+      if (
+        declaration !== undefined &&
+        ts.isVariableDeclaration(declaration) &&
+        declaration.initializer !== undefined &&
+        ts.isVariableDeclarationList(declaration.parent) &&
+        (declaration.parent.flags & ts.NodeFlags.Const) !== 0
+      )
+        return isCount(declaration.initializer, guardedDifference, depth + 1);
+      return false;
+    }
+    if (guardedDifference && ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.MinusToken)
+      return guardedNonNegative(e, e.left, e.right);
+    return false;
+  };
+
+  /** Whether a guard around `at` establishes `left >= right`. */
+  const guardedNonNegative = (at: ts.Node, left: ts.Expression, right: ts.Expression): boolean => {
+    const same = (a: ts.Expression, b: ts.Expression): boolean =>
+      unparenthesized(a).getText() === unparenthesized(b).getText();
+    /** Whether `condition` being `holds` gives `left >= right`. */
+    const gives = (condition: ts.Expression, holds: boolean): boolean => {
+      const c = unparenthesized(condition);
+      if (!ts.isBinaryExpression(c)) return false;
+      const op = c.operatorToken.kind;
+      const greater = op === ts.SyntaxKind.GreaterThanToken || op === ts.SyntaxKind.GreaterThanEqualsToken;
+      const less = op === ts.SyntaxKind.LessThanToken || op === ts.SyntaxKind.LessThanEqualsToken;
+      if (!greater && !less) return false;
+      // Normalize to `big OP small` meaning `big >= small` when it holds.
+      const [big, small] = greater === holds ? [c.left, c.right] : [c.right, c.left];
+      return same(big, left) && same(small, right);
+    };
+    let child: ts.Node = at;
+    for (let node = at.parent; node !== undefined && !ts.isFunctionLike(node); child = node, node = node.parent) {
+      if (ts.isConditionalExpression(node)) {
+        if (child === node.whenTrue && gives(node.condition, true)) return true;
+        if (child === node.whenFalse && gives(node.condition, false)) return true;
+      }
+      if (ts.isIfStatement(node)) {
+        if (child === node.thenStatement && gives(node.expression, true)) return true;
+        if (child === node.elseStatement && gives(node.expression, false)) return true;
+      }
+      if (ts.isBlock(node) || ts.isSourceFile(node)) {
+        // An earlier `if (cond) return …` (or throw) without `else`: what follows runs when cond fails.
+        for (const statement of node.statements) {
+          if (statement === child) break;
+          if (
+            ts.isIfStatement(statement) &&
+            statement.elseStatement === undefined &&
+            exits(statement.thenStatement) &&
+            gives(statement.expression, false)
+          )
+            return true;
+        }
+      }
+    }
+    return false;
+  };
+
+  const exits = (statement: ts.Statement): boolean => {
+    if (ts.isReturnStatement(statement) || ts.isThrowStatement(statement)) return true;
+    if (ts.isBlock(statement)) {
+      const last = statement.statements[statement.statements.length - 1];
+      return last !== undefined && exits(last);
+    }
+    return false;
   };
 
   const scanCall = (node: ts.CallExpression | ts.NewExpression, set: ThrownSet): void => {
@@ -310,12 +538,17 @@ export function extractExceptions(
     const visit = (node: ts.Node): void => {
       // Nested function declarations run when called; the call is followed by name.
       if (node !== root && (ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node))) return;
-      // A function expression runs here only when it is passed to a call (`items.map(x => …)`);
-      // one stored or returned runs when its holder is called, which is followed by name.
+      // A function expression runs here only when it is passed to a call that runs it
+      // (`items.map(x => …)`); one stored or returned runs when its holder is called, which is
+      // followed by name.
       if (
         node !== root &&
         (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) &&
-        !(ts.isCallExpression(node.parent) && node.parent.arguments.some((a) => a === node))
+        !(
+          ts.isCallExpression(node.parent) &&
+          node.parent.arguments.some((a) => a === node) &&
+          runsAtCall(node.parent, node)
+        )
       )
         return;
       if (ts.isTryStatement(node)) {
