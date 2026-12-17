@@ -17,7 +17,7 @@ import { fullTitle, outcomeOf, type TestResult } from "../tests-report/index.ts"
  * | `test-expected-from-impl` | a test compares against a constant or function of the called unit's module |
  * | `test-mocks-pure`         | a test mocks a `pure` module                                               |
  * | `test-nondeterministic`   | a clock, random, timer or network read in a test                           |
- * | `test-no-assertion`       | a test with no `expect`, `assert` or `fc.assert`                           |
+ * | `test-no-assertion`       | a test with no `expect`, `assert`, `fc.assert`, `getBy*` or `findBy*`      |
  * | `pbt-missing`             | a unit in `pbt.require` that no property-running test calls                |
  */
 export type TestRuleId =

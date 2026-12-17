@@ -352,6 +352,54 @@ export function digits(n: number, d: number): string {
     });
   });
 
+  test("JSON.stringify throws TypeError only when its value can hold a BigInt or a cycle (#20)", async () => {
+    const files = {
+      "src/json.ts": `export function ofString(str: string): string {
+  if (typeof str !== "string") throw new Error(\`not a string: \${JSON.stringify(str)}\`);
+  return JSON.stringify(str);
+}
+export function ofNarrowed(value: string | number): string {
+  if (typeof value === "string") return value;
+  if (typeof value === "number") return String(value);
+  return JSON.stringify(value);
+}
+export function ofPrimitives(value: "a" | 1 | true | null | undefined, flag: boolean): string {
+  return JSON.stringify(value) + JSON.stringify(flag, null, 2) + JSON.stringify(value, ["a"]);
+}
+export function viaString(str: string): string {
+  return ofString(str);
+}
+export function ofRecord(value: Record<string, any>): string {
+  return JSON.stringify(value);
+}
+export function ofObject(value: { name: string }): string {
+  return JSON.stringify(value);
+}
+export function ofBigint(value: bigint): string {
+  return JSON.stringify(value);
+}
+export function ofUnknown(value: unknown): string {
+  return JSON.stringify(value);
+}
+export function withReplacer(str: string, replacer: (key: string, value: unknown) => unknown): string {
+  return JSON.stringify(str, replacer);
+}
+`,
+    };
+    const expected = {
+      ofString: ["Error"],
+      ofRecord: ["TypeError"],
+      ofObject: ["TypeError"],
+      ofBigint: ["TypeError"],
+      ofUnknown: ["TypeError"],
+      withReplacer: ["TypeError"],
+      viaString: ["Error"],
+    };
+    // lib.es5.d.ts documents \`@throws {TypeError}\` on JSON.stringify, which JSDoc mode reads.
+    expect(await thrown(files, { tsdoc: { jsdoc: true } })).toEqual(expected);
+    expect(await thrown(files)).toEqual(expected);
+  });
+
   test("a callback stored for later does not run at the call; one called or passed on does (#14)", async () => {
     const found = await thrown({
       "src/errors.ts": ERRORS,

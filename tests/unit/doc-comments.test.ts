@@ -83,6 +83,108 @@ export class Ok implements IResult {
     ).toEqual([["doc-param", 'method Ok#run has no @param for parameter "f"']]);
   });
 
+  test("an inherited @param names the interface's parameter; the implementation may rename it", async () => {
+    expect(
+      await findingsOf({
+        "src/result.ts": `interface IResult {
+  /**
+   * Maps the error.
+   * @param f - the function to run on the error
+   * @param label - a label for the error
+   * @returns \`true\` when it ran
+   */
+  mapErr(f: (e: string) => string, label: string): boolean;
+}
+
+/** A success. */
+export class Ok implements IResult {
+  mapErr(_f: (e: string) => string, _label: string): boolean {
+    return true;
+  }
+}
+`,
+      }),
+    ).toEqual([]);
+  });
+
+  test("an inherited @param that names no parameter of the interface member is still reported", async () => {
+    expect(
+      await findingsOf({
+        "src/result.ts": `interface IResult {
+  /**
+   * Maps the error.
+   * @param fn - the function to run on the error
+   * @returns \`true\` when it ran
+   */
+  mapErr(f: (e: string) => string): boolean;
+}
+
+/** A success. */
+export class Ok implements IResult {
+  mapErr(_f: (e: string) => string): boolean {
+    return true;
+  }
+}
+`,
+      }),
+    ).toEqual([
+      ["doc-param", 'method Ok#mapErr has no @param for parameter "_f"'],
+      ["doc-param", 'method Ok#mapErr documents @param "fn", but has no parameter of that name'],
+    ]);
+  });
+
+  test("a method's own @param must name its own parameter, even when it implements an interface", async () => {
+    expect(
+      await findingsOf({
+        "src/result.ts": `interface IResult {
+  /**
+   * Maps the error.
+   * @param f - the function to run on the error
+   * @returns \`true\` when it ran
+   */
+  mapErr(f: (e: string) => string): boolean;
+}
+
+/** A success. */
+export class Ok implements IResult {
+  /**
+   * Maps the error, documented here.
+   * @param f - the function to run on the error
+   * @returns \`true\` when it ran
+   */
+  mapErr(_f: (e: string) => string): boolean {
+    return true;
+  }
+}
+`,
+      }),
+    ).toEqual([
+      ["doc-param", 'method Ok#mapErr has no @param for parameter "_f"'],
+      ["doc-param", 'method Ok#mapErr documents @param "f", but has no parameter of that name'],
+    ]);
+  });
+
+  test("`export const x = Y.method` reads Y.method's @param against Y.method's parameters", async () => {
+    expect(
+      await findingsOf({
+        "src/result.ts": `export namespace Result {
+  /**
+   * Wraps a function that may throw.
+   * @param fn - the function
+   * @param extra - not a parameter
+   * @returns the wrapped function
+   */
+  export function fromThrowable(fn: () => number): () => number {
+    return fn;
+  }
+}
+
+export const fromThrowable = Result.fromThrowable;
+`,
+      }),
+    ).toEqual([["doc-param", 'function fromThrowable documents @param "extra", but has no parameter of that name']]);
+  });
+
   test("every overload's @param counts, not only the first documented overload's (#7)", async () => {
     expect(
       await findingsOf({

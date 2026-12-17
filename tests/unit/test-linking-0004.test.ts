@@ -100,6 +100,56 @@ test("calls only", () => {
     });
     expect(findings(await reportOf(dir), "test-no-assertion")).toEqual(["tests/math.test.ts:3"]);
   });
+
+  test("a Testing Library getBy*/findBy* query asserts (it throws on no match); queryBy* does not", async () => {
+    const dir = project(
+      {
+        "src/label.tsx": "export function Label(props: { text: string }): unknown {\n  return props.text;\n}\n",
+        "tests/testing-library.d.ts": `declare module "@testing-library/react" {
+  interface Queries {
+    getByText(text: string): unknown;
+    getAllByText(text: string): unknown[];
+    queryByText(text: string): unknown;
+    findByRole(role: string): Promise<unknown>;
+  }
+  export const screen: Queries;
+  export function render(ui: unknown): Queries;
+  export function within(element: unknown): Queries;
+}
+`,
+        "tests/label.test.tsx": `import { test } from "bun:test";
+import { render, screen, within } from "@testing-library/react";
+import { Label } from "../src/label.tsx";
+function getByText(_text: string): void {}
+test("getByText on screen", () => {
+  render(<Label text="a" />);
+  screen.getByText("a");
+});
+test("getAllByText on within() of a render() result", () => {
+  const { getByText: get } = render(<Label text="a" />);
+  within(get("a")).getAllByText("a");
+});
+test("await findByRole", async () => {
+  render(<Label text="a" />);
+  await screen.findByRole("note");
+});
+test("queryByText only", () => {
+  render(<Label text="a" />);
+  screen.queryByText("a");
+});
+test("a local getByText", () => {
+  render(<Label text="a" />);
+  getByText("a");
+});
+`,
+      },
+      { jsx: "preserve" },
+    );
+    expect(findings(await reportOf(dir), "test-no-assertion")).toEqual([
+      "tests/label.test.tsx:17",
+      "tests/label.test.tsx:21",
+    ]);
+  });
 });
 
 const RESULT = `export class Ok {

@@ -315,17 +315,68 @@ function commentsOf(docs: readonly DocExtraction[]): Array<{ doc: ParsedDoc; doc
  * The doc of other declarations, merged in order: what a class method inherits from the
  * interface it implements, or a constant from the function it aliases (`export const x = Y.method`).
  * A variable's comment sits on its statement.
+ *
+ * @remarks
+ * An inherited doc names the parameters of the declaration it is written on, not those of the
+ * unit (`@param f` on the interface, `_f` in the class). So each `@param` that names a parameter
+ * of its own declaration is renamed to the unit's parameter at the same position, in `params`.
+ * A `@param` that names no parameter of its own declaration, or a position the unit lacks, keeps
+ * its name and is checked as written. A unit's own doc comment is never renamed.
  */
-function docOfDeclarations(ctx: Context, declarations: readonly ts.Node[]): ParsedDoc | undefined {
+function docOfDeclarations(
+  ctx: Context,
+  declarations: readonly ts.Node[],
+  params: readonly string[],
+): ParsedDoc | undefined {
   return mergeDocs(
     declarations.flatMap((declaration) => {
       const owner =
         ts.isVariableDeclaration(declaration) && ts.isVariableDeclarationList(declaration.parent)
           ? declaration.parent.parent
           : declaration;
-      return describeExtraction(ctx, declaration.getSourceFile(), owner).doc ?? [];
+      const doc = describeExtraction(ctx, declaration.getSourceFile(), owner).doc;
+      if (doc === undefined) return [];
+      const own = parameterNamesOf(declaration);
+      return own ? renameParams(doc, own, params) : doc;
     }),
   );
+}
+
+/** The parameter names of a function-like declaration (or of a variable or property holding one). */
+function parameterNamesOf(declaration: ts.Node): string[] | undefined {
+  if (ts.isFunctionLike(declaration)) return parameterNames(declaration);
+  if (
+    !ts.isVariableDeclaration(declaration) &&
+    !ts.isPropertyDeclaration(declaration) &&
+    !ts.isPropertySignature(declaration)
+  )
+    return undefined;
+  const initializer = ts.isPropertySignature(declaration) ? undefined : declaration.initializer;
+  const value = initializer ? unwrapExpression(initializer) : undefined;
+  if (value && ts.isFunctionLike(value)) return parameterNames(value);
+  let type = declaration.type;
+  while (type && ts.isParenthesizedTypeNode(type)) type = type.type;
+  return type && ts.isFunctionLike(type) ? parameterNames(type) : undefined;
+}
+
+/** Parameter names as `paramsOf` spells them: the source text, `this` left out. */
+function parameterNames(fn: ts.SignatureDeclaration): string[] {
+  return fn.parameters.filter((p) => !(ts.isIdentifier(p.name) && p.name.text === "this")).map((p) => p.name.getText());
+}
+
+/**
+ * `@param` names of `doc` moved from `from` to `to` by position. A property path
+ * (`options.strict`) moves with its root. The first name to claim a target wins.
+ */
+function renameParams(doc: ParsedDoc, from: readonly string[], to: readonly string[]): ParsedDoc {
+  const params = new Map<string, string>();
+  for (const [name, text] of doc.params) {
+    const root = name.split(/[.[]/, 1)[0] ?? name;
+    const target = to[from.indexOf(root)];
+    const renamed = from.includes(root) && target !== undefined ? target + name.slice(root.length) : name;
+    if (!params.has(renamed)) params.set(renamed, text);
+  }
+  return { ...doc, params };
 }
 
 /**
@@ -504,7 +555,14 @@ export function extractSurface(
               : ts.isIdentifier(fnInit)
                 ? fnInit
                 : undefined;
-            const inheritedDoc = aliased ? () => docOfDeclarations(ctx, host.declarationsOf(aliased)) : undefined;
+            const inheritedDoc = aliased
+              ? () =>
+                  docOfDeclarations(
+                    ctx,
+                    host.declarationsOf(aliased),
+                    callableParams(host, decl.name).map((p) => p.name),
+                  )
+              : undefined;
             addFunctionUnit(name, undefined, [statement], decl.name, referencedBy(name), undefined, impl, inheritedDoc);
           }
         }
@@ -576,7 +634,7 @@ export function extractSurface(
           // (or base class's) member, as TypeScript's tooling shows it.
           const doc =
             mergeDocs(docs.flatMap((d) => d.doc ?? [])) ??
-            docOfDeclarations(ctx, inheritedDeclarations(host, statement, methodName));
+            docOfDeclarations(ctx, inheritedDeclarations(host, statement, methodName), parameterNames(member));
           const comment = docs.find((d) => d.comment !== undefined)?.comment;
           const allDocs = commentsOf(docs);
           const firstSignature = group[0] ?? member;
