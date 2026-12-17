@@ -204,7 +204,9 @@ These four were measured only on the test project.
 
 ## Issue candidates
 
-Numbered after the benchmark's 21. None is fixed here (`src/` is untouched).
+Numbered after the benchmark's 21. None was fixed in the measurement itself (`src/` was untouched);
+all four were fixed afterwards, in the same pull request that added this page. The "Where"
+column gives the code as it was measured.
 
 | #   | Rule / area       | Problem                                                                                                                                                                                                                                                                                                             | Where                                                                                  |
 | --- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |

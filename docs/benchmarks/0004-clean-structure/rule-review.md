@@ -229,8 +229,9 @@ The user decided the questions above as follows.
    read. README, `docs/config.md` and design 0005 give this reason.
 3. **`pure-env`: keep `fail`, `NODE_ENV` included.** No code change.
 4. **`unit-no-test`: keep requiring a direct call from a test.** No code change.
-5. **Rules with no finding: measure them before 1.0.** That measurement is a separate piece of
-   work under this benchmark.
+5. **Rules with no finding: measure them before 1.0.** Done in
+   [zero-finding-rules.md](zero-finding-rules.md): all 26 fire on a realistic positive case and
+   stay silent on its near miss. The four bugs it found (issue candidates 22–25) are fixed.
 6. **`doc-throws`: keep `fail`.** `rerun3` re-measured it after the fix for issue candidate 21.
    No code change.
 7. **Timing: the severity changes go in before 0.9.0.** The version is not bumped here.
