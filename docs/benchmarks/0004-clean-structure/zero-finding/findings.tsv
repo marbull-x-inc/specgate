@@ -1,0 +1,214 @@
+run	rule	severity	where	message
+main	operation-removed	fail	before/pricing-v1.ts:17	roundTotal disappeared from the public surface without @supersedes
+main	pure-imports-io	fail	src/application/issue-invoice.ts:2	src/application/issue-invoice.ts imports a value from src/infra/system-clock.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+main	call-unresolved	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "SystemClock" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+main	pure-hidden-injection	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "private readonly clock: Clock = new SystemClock()" builds a default `Clock` instead of receiving one from the caller; obtains its own implementation; let the caller pass it in
+main	side-effect-undeclared	fail	src/application/issue-invoice.ts:38	IssueInvoiceUseCase#reissue changes "invoices" through a @command method but has no @sideEffect
+main	unit-no-test	fail	src/application/issue-invoice.ts:43	IssueInvoiceUseCase#reissue is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	side-effect-extra	fail	src/application/issue-invoice.ts:47	IssueInvoiceUseCase#void names "audit" in @sideEffect, but reaches no @command method on it
+main	unit-no-test	fail	src/application/issue-invoice.ts:54	IssueInvoiceUseCase#void is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	side-effect-partial	fail	src/application/issue-invoice.ts:71	IssueInvoiceUseCase#send: "throw new InvoiceDeliveryError(invoice.id);" (line 71) can throw after "this.invoices.save(invoice)" (line 69) has changed state; run both in a transaction listed in sideEffects.transactions, or return the failure as a value
+main	unit-no-test	fail	src/application/issue-invoice.ts:81	IssueInvoiceUseCase#sendInTransaction is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	unit-no-test	fail	src/application/issue-invoice.ts:96	IssueInvoiceUseCase#markViewed is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	mutation-design-leak	fail	src/application/issue-invoice.ts:97	IssueInvoiceUseCase#markViewed: StringLiteral mutant on line 97 ended in RuntimeError in a pure file; check for a promise without a rejection handler (no-floating-promises), else for I/O, a timer or module state the anti-pattern rules missed
+main	unit-no-test	fail	src/application/issue-invoice.ts:117	ReminderUseCase#remind is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	side-effect-undeclared	fail	src/application/locator.ts:4	sendReceipt changes "mailer" through a @command method, but @sideEffect does not name it in a code span
+main	unit-no-test	fail	src/application/locator.ts:14	sendReceipt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-hidden-injection	fail	src/application/locator.ts:15	sendReceipt: "container.get" fetches an implementation instead of receiving it; obtains its own implementation; let the caller pass it in
+main	unit-no-test	fail	src/application/locator.ts:25	greeting is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	imports-composition	fail	src/domain/branding.ts:1	src/domain/branding.ts (pure) imports src/main.ts, a composition file; only composition files import composition files
+main	unit-no-test	fail	src/domain/branding.ts:11	invoiceSubject is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-imports-io	fail	src/domain/exchange.ts:1	src/domain/exchange.ts imports a value from src/infra/http-rates.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+main	unit-no-test	fail	src/domain/exchange.ts:25	convertAt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-locale	fail	src/domain/format.ts:10	formatAmount: "amount.toLocaleString()" needs an explicit locale; depends on the time zone or locale of the machine
+main	unit-no-test	fail	src/domain/format.ts:18	formatAmountJa is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-locale	fail	src/domain/format.ts:30	formatMoney: "new Intl.NumberFormat(undefined, { style: "currency", currency })" needs an explicit locale; depends on the time zone or locale of the machine
+main	pure-locale	fail	src/domain/format.ts:40	formatDueDate: "new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+main	unit-no-test	fail	src/domain/format.ts:48	formatDueDateUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-locale	fail	src/domain/format.ts:58	billingMonth: "date.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+main	unit-no-test	fail	src/domain/format.ts:66	billingMonthUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-locale	fail	src/domain/format.ts:76	sortCustomers: "a.localeCompare(b)" needs an explicit locale; depends on the time zone or locale of the machine
+main	unit-no-test	fail	src/domain/format.ts:84	sortCustomersEn is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-clock	fail	src/domain/invoice.ts:41	invoiceReducer: "Date.now" reads the clock; receive the time, or a clock port, as a parameter
+main	doc-returns-variant	fail	src/domain/invoice.ts:78	@returns of function invoiceStatus does not name "open" (literal) in a code span; write `"open"`
+main	doc-returns-variant	fail	src/domain/invoice.ts:101	@returns of function daysLeft does not name "null" (null) in a code span; write `null`
+main	unit-no-test	fail	src/domain/invoice.ts:113	debugStamp is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	accept-tag-invalid	fail	src/domain/invoice.ts:122	@acceptFinding on draftInvoice names no rule specgate has ("pure-clok"); write @acceptFinding <rule-id> <value> <reason>
+main	accept-tag-invalid	fail	src/domain/invoice.ts:123	@acceptFinding on draftInvoice gives no reason; write @acceptFinding <rule-id> <value> <reason>
+main	unit-no-test	fail	src/domain/invoice.ts:125	draftInvoice is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pure-clock	fail	src/domain/invoice.ts:126	draftInvoice: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+main	unit-no-test	fail	src/domain/pricing.ts:8	applyCoupon is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	pbt-missing	fail	src/domain/rounding.ts:22	roundUpTo is in a pbt.require file but no test that calls it runs a property (fc.assert or fc.check)
+main	pure-io-module	fail	src/domain/tax-table.ts:2	src/domain/tax-table.ts imports node:fs, which performs I/O; move that code to an io file and pass it in through a port
+main	doc-throws	fail	src/domain/tax-table.ts:4	loadReducedRates can throw "SyntaxError" but no @throws {@link SyntaxError} names it
+main	unit-no-test	fail	src/domain/tax-table.ts:12	loadReducedRates is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+main	port-method-kind	fail	src/ports/invoice-repository.ts:26	port method InvoiceRepository#nextNumber ("nextNumber") carries neither @query nor @command; mark whether it only reads or changes the state behind the port
+main	port-method-kind	fail	src/ports/invoice-repository.ts:34	port method InvoiceRepository#archive ("archive") carries both @query and @command; keep the one it is
+main	test-mocks-pure	fail	tests/billing.test.ts:6	tests/billing.test.ts mocks "../src/domain/tax.ts" (src/domain/tax.ts), a pure module; call the real code and fake only the ports it receives
+main	test-failed	fail	tests/format.test.ts:17	"format sorts customers" was skipped in tests.results (calls sortCustomers); a test that does not run checks nothing
+main	test-failed	fail	tests/invoice.test.ts:17	"invoice shows the status" failed in tests.results (calls invoiceStatus)
+main	accept-tag-unused	warn	src/domain/invoice.ts:53	@acceptFinding pure-clock "Date.now()" on markPaid matches no finding any more; remove it
+main	mutant-survived	warn	src/domain/invoice.ts:78	invoiceStatus: StringLiteral mutant: `""` survived; no linked test fails when the code changes like this
+main	unit-not-executed	warn	src/domain/tax.ts:7	computeTax has 1 linked test(s), but none of them runs its code: all 2 mutant(s) in it are NoCoverage. The tests may replace it with a stub or call another implementation
+main	test-tautology	warn	tests/currency.test.ts:6	currency supports %s takes its cases from SUPPORTED_CURRENCIES itself; it passes whatever SUPPORTED_CURRENCIES holds, so removing an element cannot fail it. List the elements it should hold as literals
+main	decision-collection-truncated	info	src/domain/email.ts:	DISPOSABLE_DOMAINS holds 60 elements; only the first 50 are recorded as member decisions, so value mutants change only those (decisions.collectionLimit)
+main	pure-clock	info	src/domain/invoice.ts:114	debugStamp: "Date.now" reads the clock; receive the time, or a clock port, as a parameter
+unreadable	pure-imports-io	fail	src/application/issue-invoice.ts:2	src/application/issue-invoice.ts imports a value from src/infra/system-clock.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+unreadable	call-unresolved	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "SystemClock" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+unreadable	pure-hidden-injection	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "private readonly clock: Clock = new SystemClock()" builds a default `Clock` instead of receiving one from the caller; obtains its own implementation; let the caller pass it in
+unreadable	side-effect-undeclared	fail	src/application/issue-invoice.ts:38	IssueInvoiceUseCase#reissue changes "invoices" through a @command method but has no @sideEffect
+unreadable	unit-no-test	fail	src/application/issue-invoice.ts:43	IssueInvoiceUseCase#reissue is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	side-effect-extra	fail	src/application/issue-invoice.ts:47	IssueInvoiceUseCase#void names "audit" in @sideEffect, but reaches no @command method on it
+unreadable	unit-no-test	fail	src/application/issue-invoice.ts:54	IssueInvoiceUseCase#void is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	side-effect-partial	fail	src/application/issue-invoice.ts:71	IssueInvoiceUseCase#send: "throw new InvoiceDeliveryError(invoice.id);" (line 71) can throw after "this.invoices.save(invoice)" (line 69) has changed state; run both in a transaction listed in sideEffects.transactions, or return the failure as a value
+unreadable	unit-no-test	fail	src/application/issue-invoice.ts:81	IssueInvoiceUseCase#sendInTransaction is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	unit-no-test	fail	src/application/issue-invoice.ts:96	IssueInvoiceUseCase#markViewed is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	unit-no-test	fail	src/application/issue-invoice.ts:117	ReminderUseCase#remind is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	side-effect-undeclared	fail	src/application/locator.ts:4	sendReceipt changes "mailer" through a @command method, but @sideEffect does not name it in a code span
+unreadable	unit-no-test	fail	src/application/locator.ts:14	sendReceipt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-hidden-injection	fail	src/application/locator.ts:15	sendReceipt: "container.get" fetches an implementation instead of receiving it; obtains its own implementation; let the caller pass it in
+unreadable	unit-no-test	fail	src/application/locator.ts:25	greeting is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	imports-composition	fail	src/domain/branding.ts:1	src/domain/branding.ts (pure) imports src/main.ts, a composition file; only composition files import composition files
+unreadable	unit-no-test	fail	src/domain/branding.ts:11	invoiceSubject is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-imports-io	fail	src/domain/exchange.ts:1	src/domain/exchange.ts imports a value from src/infra/http-rates.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+unreadable	unit-no-test	fail	src/domain/exchange.ts:25	convertAt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-locale	fail	src/domain/format.ts:10	formatAmount: "amount.toLocaleString()" needs an explicit locale; depends on the time zone or locale of the machine
+unreadable	unit-no-test	fail	src/domain/format.ts:18	formatAmountJa is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-locale	fail	src/domain/format.ts:30	formatMoney: "new Intl.NumberFormat(undefined, { style: "currency", currency })" needs an explicit locale; depends on the time zone or locale of the machine
+unreadable	pure-locale	fail	src/domain/format.ts:40	formatDueDate: "new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+unreadable	unit-no-test	fail	src/domain/format.ts:48	formatDueDateUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-locale	fail	src/domain/format.ts:58	billingMonth: "date.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+unreadable	unit-no-test	fail	src/domain/format.ts:66	billingMonthUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-locale	fail	src/domain/format.ts:76	sortCustomers: "a.localeCompare(b)" needs an explicit locale; depends on the time zone or locale of the machine
+unreadable	unit-no-test	fail	src/domain/format.ts:84	sortCustomersEn is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-clock	fail	src/domain/invoice.ts:41	invoiceReducer: "Date.now" reads the clock; receive the time, or a clock port, as a parameter
+unreadable	doc-returns-variant	fail	src/domain/invoice.ts:78	@returns of function invoiceStatus does not name "open" (literal) in a code span; write `"open"`
+unreadable	doc-returns-variant	fail	src/domain/invoice.ts:101	@returns of function daysLeft does not name "null" (null) in a code span; write `null`
+unreadable	unit-no-test	fail	src/domain/invoice.ts:113	debugStamp is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	accept-tag-invalid	fail	src/domain/invoice.ts:122	@acceptFinding on draftInvoice names no rule specgate has ("pure-clok"); write @acceptFinding <rule-id> <value> <reason>
+unreadable	accept-tag-invalid	fail	src/domain/invoice.ts:123	@acceptFinding on draftInvoice gives no reason; write @acceptFinding <rule-id> <value> <reason>
+unreadable	unit-no-test	fail	src/domain/invoice.ts:125	draftInvoice is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pure-clock	fail	src/domain/invoice.ts:126	draftInvoice: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+unreadable	unit-no-test	fail	src/domain/pricing.ts:8	applyCoupon is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	pbt-missing	fail	src/domain/rounding.ts:22	roundUpTo is in a pbt.require file but no test that calls it runs a property (fc.assert or fc.check)
+unreadable	pure-io-module	fail	src/domain/tax-table.ts:2	src/domain/tax-table.ts imports node:fs, which performs I/O; move that code to an io file and pass it in through a port
+unreadable	doc-throws	fail	src/domain/tax-table.ts:4	loadReducedRates can throw "SyntaxError" but no @throws {@link SyntaxError} names it
+unreadable	unit-no-test	fail	src/domain/tax-table.ts:12	loadReducedRates is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+unreadable	port-method-kind	fail	src/ports/invoice-repository.ts:26	port method InvoiceRepository#nextNumber ("nextNumber") carries neither @query nor @command; mark whether it only reads or changes the state behind the port
+unreadable	port-method-kind	fail	src/ports/invoice-repository.ts:34	port method InvoiceRepository#archive ("archive") carries both @query and @command; keep the one it is
+unreadable	test-mocks-pure	fail	tests/billing.test.ts:6	tests/billing.test.ts mocks "../src/domain/tax.ts" (src/domain/tax.ts), a pure module; call the real code and fake only the ports it receives
+unreadable	test-results-unreadable	warn	reports/junit-empty.xml:	tests.results reports/junit-empty.xml: neither XML nor valid JSON (JSON Parse error: Unexpected EOF); test-failed did not run
+unreadable	mutation-report-unreadable	warn	reports/mutation-truncated.json:	mutation.report reports/mutation-truncated.json: not valid JSON (JSON Parse error: Property name must be a string literal); the mutation rules did not run
+unreadable	accept-tag-unused	warn	src/domain/invoice.ts:53	@acceptFinding pure-clock "Date.now()" on markPaid matches no finding any more; remove it
+unreadable	test-tautology	warn	tests/currency.test.ts:6	currency supports %s takes its cases from SUPPORTED_CURRENCIES itself; it passes whatever SUPPORTED_CURRENCIES holds, so removing an element cannot fail it. List the elements it should hold as literals
+unreadable	decision-collection-truncated	info	src/domain/email.ts:	DISPOSABLE_DOMAINS holds 60 elements; only the first 50 are recorded as member decisions, so value mutants change only those (decisions.collectionLimit)
+unreadable	pure-clock	info	src/domain/invoice.ts:114	debugStamp: "Date.now" reads the clock; receive the time, or a clock port, as a parameter
+surface-typo	surface-empty	warn	:	surface.include / exclude matched no file
+stale	pure-imports-io	fail	src/application/issue-invoice.ts:2	src/application/issue-invoice.ts imports a value from src/infra/system-clock.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+stale	call-unresolved	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "SystemClock" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+stale	pure-hidden-injection	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "private readonly clock: Clock = new SystemClock()" builds a default `Clock` instead of receiving one from the caller; obtains its own implementation; let the caller pass it in
+stale	side-effect-undeclared	fail	src/application/issue-invoice.ts:38	IssueInvoiceUseCase#reissue changes "invoices" through a @command method but has no @sideEffect
+stale	unit-no-test	fail	src/application/issue-invoice.ts:43	IssueInvoiceUseCase#reissue is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	side-effect-extra	fail	src/application/issue-invoice.ts:47	IssueInvoiceUseCase#void names "audit" in @sideEffect, but reaches no @command method on it
+stale	unit-no-test	fail	src/application/issue-invoice.ts:54	IssueInvoiceUseCase#void is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	side-effect-partial	fail	src/application/issue-invoice.ts:71	IssueInvoiceUseCase#send: "throw new InvoiceDeliveryError(invoice.id);" (line 71) can throw after "this.invoices.save(invoice)" (line 69) has changed state; run both in a transaction listed in sideEffects.transactions, or return the failure as a value
+stale	unit-no-test	fail	src/application/issue-invoice.ts:81	IssueInvoiceUseCase#sendInTransaction is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	unit-no-test	fail	src/application/issue-invoice.ts:96	IssueInvoiceUseCase#markViewed is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	mutation-design-leak	fail	src/application/issue-invoice.ts:97	IssueInvoiceUseCase#markViewed: StringLiteral mutant on line 97 ended in RuntimeError in a pure file; check for a promise without a rejection handler (no-floating-promises), else for I/O, a timer or module state the anti-pattern rules missed
+stale	unit-no-test	fail	src/application/issue-invoice.ts:117	ReminderUseCase#remind is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	side-effect-undeclared	fail	src/application/locator.ts:4	sendReceipt changes "mailer" through a @command method, but @sideEffect does not name it in a code span
+stale	unit-no-test	fail	src/application/locator.ts:14	sendReceipt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-hidden-injection	fail	src/application/locator.ts:15	sendReceipt: "container.get" fetches an implementation instead of receiving it; obtains its own implementation; let the caller pass it in
+stale	unit-no-test	fail	src/application/locator.ts:25	greeting is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	imports-composition	fail	src/domain/branding.ts:1	src/domain/branding.ts (pure) imports src/main.ts, a composition file; only composition files import composition files
+stale	unit-no-test	fail	src/domain/branding.ts:11	invoiceSubject is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-imports-io	fail	src/domain/exchange.ts:1	src/domain/exchange.ts imports a value from src/infra/http-rates.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+stale	unit-no-test	fail	src/domain/exchange.ts:25	convertAt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-locale	fail	src/domain/format.ts:10	formatAmount: "amount.toLocaleString()" needs an explicit locale; depends on the time zone or locale of the machine
+stale	unit-no-test	fail	src/domain/format.ts:18	formatAmountJa is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-locale	fail	src/domain/format.ts:30	formatMoney: "new Intl.NumberFormat(undefined, { style: "currency", currency })" needs an explicit locale; depends on the time zone or locale of the machine
+stale	pure-locale	fail	src/domain/format.ts:40	formatDueDate: "new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+stale	unit-no-test	fail	src/domain/format.ts:48	formatDueDateUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-locale	fail	src/domain/format.ts:58	billingMonth: "date.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+stale	unit-no-test	fail	src/domain/format.ts:66	billingMonthUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-locale	fail	src/domain/format.ts:76	sortCustomers: "a.localeCompare(b)" needs an explicit locale; depends on the time zone or locale of the machine
+stale	unit-no-test	fail	src/domain/format.ts:84	sortCustomersEn is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-clock	fail	src/domain/invoice.ts:41	invoiceReducer: "Date.now" reads the clock; receive the time, or a clock port, as a parameter
+stale	doc-returns-variant	fail	src/domain/invoice.ts:78	@returns of function invoiceStatus does not name "open" (literal) in a code span; write `"open"`
+stale	doc-returns-variant	fail	src/domain/invoice.ts:101	@returns of function daysLeft does not name "null" (null) in a code span; write `null`
+stale	unit-no-test	fail	src/domain/invoice.ts:113	debugStamp is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	accept-tag-invalid	fail	src/domain/invoice.ts:122	@acceptFinding on draftInvoice names no rule specgate has ("pure-clok"); write @acceptFinding <rule-id> <value> <reason>
+stale	accept-tag-invalid	fail	src/domain/invoice.ts:123	@acceptFinding on draftInvoice gives no reason; write @acceptFinding <rule-id> <value> <reason>
+stale	unit-no-test	fail	src/domain/invoice.ts:125	draftInvoice is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pure-clock	fail	src/domain/invoice.ts:126	draftInvoice: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+stale	unit-no-test	fail	src/domain/pricing.ts:8	applyCoupon is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	pbt-missing	fail	src/domain/rounding.ts:22	roundUpTo is in a pbt.require file but no test that calls it runs a property (fc.assert or fc.check)
+stale	pure-io-module	fail	src/domain/tax-table.ts:2	src/domain/tax-table.ts imports node:fs, which performs I/O; move that code to an io file and pass it in through a port
+stale	doc-throws	fail	src/domain/tax-table.ts:4	loadReducedRates can throw "SyntaxError" but no @throws {@link SyntaxError} names it
+stale	unit-no-test	fail	src/domain/tax-table.ts:12	loadReducedRates is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+stale	port-method-kind	fail	src/ports/invoice-repository.ts:26	port method InvoiceRepository#nextNumber ("nextNumber") carries neither @query nor @command; mark whether it only reads or changes the state behind the port
+stale	port-method-kind	fail	src/ports/invoice-repository.ts:34	port method InvoiceRepository#archive ("archive") carries both @query and @command; keep the one it is
+stale	test-mocks-pure	fail	tests/billing.test.ts:6	tests/billing.test.ts mocks "../src/domain/tax.ts" (src/domain/tax.ts), a pure module; call the real code and fake only the ports it receives
+stale	test-failed	fail	tests/format.test.ts:17	"format sorts customers" was skipped in tests.results (calls sortCustomers); a test that does not run checks nothing
+stale	test-failed	fail	tests/invoice.test.ts:17	"invoice shows the status" failed in tests.results (calls invoiceStatus)
+stale	operation-removed	warn	before/pricing-v1.ts:17	roundTotal disappeared from the public surface without @supersedes
+stale	accept-tag-unused	warn	src/domain/invoice.ts:53	@acceptFinding pure-clock "Date.now()" on markPaid matches no finding any more; remove it
+stale	mutant-survived	warn	src/domain/invoice.ts:78	invoiceStatus: StringLiteral mutant: `""` survived; no linked test fails when the code changes like this
+stale	unit-not-executed	warn	src/domain/tax.ts:7	computeTax has 1 linked test(s), but none of them runs its code: all 2 mutant(s) in it are NoCoverage. The tests may replace it with a stub or call another implementation
+stale	test-tautology	warn	tests/currency.test.ts:6	currency supports %s takes its cases from SUPPORTED_CURRENCIES itself; it passes whatever SUPPORTED_CURRENCIES holds, so removing an element cannot fail it. List the elements it should hold as literals
+stale	baseline-stale	info	<out>/default/report.json:	the baseline report was written on config d3a0634b8aa99167, this run is on config 86ed96bbb01ae3d9; it may come from another branch, so the change-detection findings are one step lower and the completeness gate is off. Pass --baseline to compare on purpose
+stale	decision-collection-truncated	info	src/domain/email.ts:	DISPOSABLE_DOMAINS holds 60 elements; only the first 50 are recorded as member decisions, so value mutants change only those (decisions.collectionLimit)
+stale	pure-clock	info	src/domain/invoice.ts:114	debugStamp: "Date.now" reads the clock; receive the time, or a clock port, as a parameter
+fresh	pure-imports-io	fail	src/application/issue-invoice.ts:2	src/application/issue-invoice.ts imports a value from src/infra/system-clock.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+fresh	call-unresolved	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "SystemClock" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+fresh	pure-hidden-injection	fail	src/application/issue-invoice.ts:22	src/application/issue-invoice.ts: "private readonly clock: Clock = new SystemClock()" builds a default `Clock` instead of receiving one from the caller; obtains its own implementation; let the caller pass it in
+fresh	side-effect-undeclared	fail	src/application/issue-invoice.ts:38	IssueInvoiceUseCase#reissue changes "invoices" through a @command method but has no @sideEffect
+fresh	unit-no-test	fail	src/application/issue-invoice.ts:43	IssueInvoiceUseCase#reissue is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	side-effect-extra	fail	src/application/issue-invoice.ts:47	IssueInvoiceUseCase#void names "audit" in @sideEffect, but reaches no @command method on it
+fresh	unit-no-test	fail	src/application/issue-invoice.ts:54	IssueInvoiceUseCase#void is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	side-effect-partial	fail	src/application/issue-invoice.ts:71	IssueInvoiceUseCase#send: "throw new InvoiceDeliveryError(invoice.id);" (line 71) can throw after "this.invoices.save(invoice)" (line 69) has changed state; run both in a transaction listed in sideEffects.transactions, or return the failure as a value
+fresh	unit-no-test	fail	src/application/issue-invoice.ts:81	IssueInvoiceUseCase#sendInTransaction is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	unit-no-test	fail	src/application/issue-invoice.ts:96	IssueInvoiceUseCase#markViewed is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	mutation-design-leak	fail	src/application/issue-invoice.ts:97	IssueInvoiceUseCase#markViewed: StringLiteral mutant on line 97 ended in RuntimeError in a pure file; check for a promise without a rejection handler (no-floating-promises), else for I/O, a timer or module state the anti-pattern rules missed
+fresh	unit-no-test	fail	src/application/issue-invoice.ts:117	ReminderUseCase#remind is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	side-effect-undeclared	fail	src/application/locator.ts:4	sendReceipt changes "mailer" through a @command method, but @sideEffect does not name it in a code span
+fresh	unit-no-test	fail	src/application/locator.ts:14	sendReceipt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-hidden-injection	fail	src/application/locator.ts:15	sendReceipt: "container.get" fetches an implementation instead of receiving it; obtains its own implementation; let the caller pass it in
+fresh	unit-no-test	fail	src/application/locator.ts:25	greeting is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	imports-composition	fail	src/domain/branding.ts:1	src/domain/branding.ts (pure) imports src/main.ts, a composition file; only composition files import composition files
+fresh	unit-no-test	fail	src/domain/branding.ts:11	invoiceSubject is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-imports-io	fail	src/domain/exchange.ts:1	src/domain/exchange.ts imports a value from src/infra/http-rates.ts, an io file; a pure file imports only types from io files (`import type`) and receives the implementation as a parameter
+fresh	unit-no-test	fail	src/domain/exchange.ts:25	convertAt is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-locale	fail	src/domain/format.ts:10	formatAmount: "amount.toLocaleString()" needs an explicit locale; depends on the time zone or locale of the machine
+fresh	unit-no-test	fail	src/domain/format.ts:18	formatAmountJa is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-locale	fail	src/domain/format.ts:30	formatMoney: "new Intl.NumberFormat(undefined, { style: "currency", currency })" needs an explicit locale; depends on the time zone or locale of the machine
+fresh	pure-locale	fail	src/domain/format.ts:40	formatDueDate: "new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })" needs an explicit locale and timeZone; depends on the time zone or locale of the machine
+fresh	unit-no-test	fail	src/domain/format.ts:48	formatDueDateUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-locale	fail	src/domain/format.ts:58	billingMonth: "date.getMonth()" reads or writes local time; depends on the time zone or locale of the machine
+fresh	unit-no-test	fail	src/domain/format.ts:66	billingMonthUtc is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-locale	fail	src/domain/format.ts:76	sortCustomers: "a.localeCompare(b)" needs an explicit locale; depends on the time zone or locale of the machine
+fresh	unit-no-test	fail	src/domain/format.ts:84	sortCustomersEn is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-clock	fail	src/domain/invoice.ts:41	invoiceReducer: "Date.now" reads the clock; receive the time, or a clock port, as a parameter
+fresh	doc-returns-variant	fail	src/domain/invoice.ts:78	@returns of function invoiceStatus does not name "open" (literal) in a code span; write `"open"`
+fresh	doc-returns-variant	fail	src/domain/invoice.ts:101	@returns of function daysLeft does not name "null" (null) in a code span; write `null`
+fresh	unit-no-test	fail	src/domain/invoice.ts:113	debugStamp is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	accept-tag-invalid	fail	src/domain/invoice.ts:122	@acceptFinding on draftInvoice names no rule specgate has ("pure-clok"); write @acceptFinding <rule-id> <value> <reason>
+fresh	accept-tag-invalid	fail	src/domain/invoice.ts:123	@acceptFinding on draftInvoice gives no reason; write @acceptFinding <rule-id> <value> <reason>
+fresh	unit-no-test	fail	src/domain/invoice.ts:125	draftInvoice is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pure-clock	fail	src/domain/invoice.ts:126	draftInvoice: "new Date()" reads the clock; receive the time, or a clock port, as a parameter
+fresh	unit-no-test	fail	src/domain/pricing.ts:8	applyCoupon is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	pbt-missing	fail	src/domain/rounding.ts:22	roundUpTo is in a pbt.require file but no test that calls it runs a property (fc.assert or fc.check)
+fresh	pure-io-module	fail	src/domain/tax-table.ts:2	src/domain/tax-table.ts imports node:fs, which performs I/O; move that code to an io file and pass it in through a port
+fresh	doc-throws	fail	src/domain/tax-table.ts:4	loadReducedRates can throw "SyntaxError" but no @throws {@link SyntaxError} names it
+fresh	unit-no-test	fail	src/domain/tax-table.ts:12	loadReducedRates is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+fresh	port-method-kind	fail	src/ports/invoice-repository.ts:26	port method InvoiceRepository#nextNumber ("nextNumber") carries neither @query nor @command; mark whether it only reads or changes the state behind the port
+fresh	port-method-kind	fail	src/ports/invoice-repository.ts:34	port method InvoiceRepository#archive ("archive") carries both @query and @command; keep the one it is
+fresh	test-mocks-pure	fail	tests/billing.test.ts:6	tests/billing.test.ts mocks "../src/domain/tax.ts" (src/domain/tax.ts), a pure module; call the real code and fake only the ports it receives
+fresh	test-failed	fail	tests/format.test.ts:17	"format sorts customers" was skipped in tests.results (calls sortCustomers); a test that does not run checks nothing
+fresh	test-failed	fail	tests/invoice.test.ts:17	"invoice shows the status" failed in tests.results (calls invoiceStatus)
+fresh	accept-tag-unused	warn	src/domain/invoice.ts:53	@acceptFinding pure-clock "Date.now()" on markPaid matches no finding any more; remove it
+fresh	mutant-survived	warn	src/domain/invoice.ts:78	invoiceStatus: StringLiteral mutant: `""` survived; no linked test fails when the code changes like this
+fresh	unit-not-executed	warn	src/domain/tax.ts:7	computeTax has 1 linked test(s), but none of them runs its code: all 2 mutant(s) in it are NoCoverage. The tests may replace it with a stub or call another implementation
+fresh	test-tautology	warn	tests/currency.test.ts:6	currency supports %s takes its cases from SUPPORTED_CURRENCIES itself; it passes whatever SUPPORTED_CURRENCIES holds, so removing an element cannot fail it. List the elements it should hold as literals
+fresh	decision-collection-truncated	info	src/domain/email.ts:	DISPOSABLE_DOMAINS holds 60 elements; only the first 50 are recorded as member decisions, so value mutants change only those (decisions.collectionLimit)
+fresh	pure-clock	info	src/domain/invoice.ts:114	debugStamp: "Date.now" reads the clock; receive the time, or a clock port, as a parameter

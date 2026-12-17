@@ -1,0 +1,128 @@
+{
+  "numTotalTests": 13,
+  "success": false,
+  "testResults": [
+    {
+      "name": "tests/invoice.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "invoice"
+          ],
+          "title": "adds a line",
+          "fullName": "invoice adds a line",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "invoice"
+          ],
+          "title": "marks paid",
+          "fullName": "invoice marks paid",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "invoice"
+          ],
+          "title": "is overdue after the due date",
+          "fullName": "invoice is overdue after the due date",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "invoice"
+          ],
+          "title": "shows the status",
+          "fullName": "invoice shows the status",
+          "status": "failed"
+        },
+        {
+          "ancestorTitles": [
+            "invoice"
+          ],
+          "title": "finds a line",
+          "fullName": "invoice finds a line",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "invoice"
+          ],
+          "title": "counts days left",
+          "fullName": "invoice counts days left",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "tests/format.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "format"
+          ],
+          "title": "formats an amount",
+          "fullName": "format formats an amount",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "format"
+          ],
+          "title": "formats money",
+          "fullName": "format formats money",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "format"
+          ],
+          "title": "formats a due date",
+          "fullName": "format formats a due date",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "format"
+          ],
+          "title": "finds the billing month",
+          "fullName": "format finds the billing month",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "format"
+          ],
+          "title": "sorts customers",
+          "fullName": "format sorts customers",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "tests/billing.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "billing"
+          ],
+          "title": "adds tax",
+          "fullName": "billing adds tax",
+          "status": "passed"
+        },
+        {
+          "ancestorTitles": [
+            "billing"
+          ],
+          "title": "converts at the fetched rate",
+          "fullName": "billing converts at the fetched rate",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}
