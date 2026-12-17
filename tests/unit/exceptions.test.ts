@@ -461,6 +461,54 @@ export function wrappedForLater(): () => void {
     expect(found).toEqual({ ran: ["EmptyError"], passedOn: ["EmptyError"] });
   });
 
+  test("a package function whose signature returns its function argument does not run it; a callback typed as a function does", async () => {
+    const found = await thrown({
+      "src/errors.ts": ERRORS,
+      "src/hooks.ts": `import { useCallback, useMemo } from "react";
+import { EmptyError } from "./errors";
+type Setter = (n: number) => void;
+function useSetter(): Setter;
+function useSetter(strict: boolean): Setter;
+function useSetter(strict?: boolean): Setter {
+  return useCallback(
+    (n: number) => {
+      if (strict && n < 0) throw new EmptyError("negative");
+    },
+    [strict],
+  );
+}
+export function memoized(): () => void {
+  return useCallback(() => {
+    throw new EmptyError("memoized");
+  }, []);
+}
+export function viaOverload(): Setter {
+  return useSetter(true);
+}
+export function caller(): void {
+  const set = viaOverload();
+  void set;
+}
+export function factory(): number {
+  return useMemo(() => {
+    throw new EmptyError("factory");
+  }, []);
+}
+export function mapped(items: number[]): number[] {
+  return items.map((n) => {
+    if (n < 0) throw new EmptyError("negative");
+    return n;
+  });
+}
+`,
+      "node_modules/react/package.json": JSON.stringify({ name: "react", types: "index.d.ts" }),
+      "node_modules/react/index.d.ts": `export declare function useCallback<T extends Function>(callback: T, deps: readonly unknown[]): T;
+export declare function useMemo<T>(factory: () => T, deps: readonly unknown[]): T;
+`,
+    });
+    expect(found).toEqual({ factory: ["EmptyError"], mapped: ["EmptyError"] });
+  });
+
   test("calling a generator only creates it; its throws stay with the generator (#14)", async () => {
     const found = await thrown({
       "src/errors.ts": ERRORS,
