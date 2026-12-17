@@ -11,6 +11,7 @@
       "!node_modules",
       "!dist",
       "!.specgate",
+      "!.claude",
       "!**/dist",
       "!docs/benchmarks/*/data",
       "!docs/benchmarks/*/protocol.md",
