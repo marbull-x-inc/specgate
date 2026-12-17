@@ -1,0 +1,22 @@
+specgate check (advisory): 4 units (0 without a test), 23 tests
+  fail 16 · warn 0 · info 0
+  ❌ [doc-param] src/defu.ts:49 function createDefu has no @param for parameter "merger"
+  ❌ [doc-returns] src/defu.ts:49 function createDefu returns a value but has no @returns
+  ❌ [doc-param] src/defu.ts:64 function defu has no @param for parameter "source"
+  ❌ [doc-param] src/defu.ts:64 function defu has no @param for parameter "defaults"
+  ❌ [doc-returns] src/defu.ts:64 function defu returns a value but has no @returns
+  ❌ [doc-param] src/defu.ts:73 function defuFn has no @param for parameter "source"
+  ❌ [doc-param] src/defu.ts:73 function defuFn has no @param for parameter "defaults"
+  ❌ [doc-returns] src/defu.ts:73 function defuFn returns a value but has no @returns
+  ❌ [call-unresolved] src/defu.ts:75 defuFn: "currentValue" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [pure-param-mutation] src/defu.ts:75 defuFn: "object[key] = currentValue(object[key])" changes the caller's `object`; mutates an argument; return a new value instead
+  ❌ [doc-param] src/defu.ts:86 function defuArrayFn has no @param for parameter "source"
+  ❌ [doc-param] src/defu.ts:86 function defuArrayFn has no @param for parameter "defaults"
+  ❌ [doc-returns] src/defu.ts:86 function defuArrayFn returns a value but has no @returns
+  ❌ [call-unresolved] src/defu.ts:88 defuArrayFn: "currentValue" calls through `any`, so what it does and throws is unknown; give the callee a type (a declaration, `@types` package or port) so the call can be checked
+  ❌ [pure-param-mutation] src/defu.ts:88 defuArrayFn: "object[key] = currentValue(object[key])" changes the caller's `object`; mutates an argument; return a new value instead
+  ❌ [test-nondeterministic] test/utils.test.ts:37 "isPlainObject non plain objects" uses new Date(); inject a clock, random source, scheduler or port fake instead
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/defu/.specgate-0004/report.sarif

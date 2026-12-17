@@ -1,0 +1,34 @@
+specgate check (advisory): 9 units (4 without a test), 54 tests
+  fail 28 · warn 0 · info 0
+  ❌ [doc-type-property] src/parse.ts:7 property "protocol" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:8 property "host" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:9 property "auth" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:10 property "href" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:11 property "pathname" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:12 property "hash" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:13 property "search" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:14 property "[protocolRelative]" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL
+  ❌ [doc-type-property] src/parse.ts:20 property "username" of ParsedAuth has no doc comment; ParsedAuth is part of the contract of parseAuth
+  ❌ [doc-type-property] src/parse.ts:21 property "password" of ParsedAuth has no doc comment; ParsedAuth is part of the contract of parseAuth
+  ❌ [doc-type-property] src/parse.ts:25 property "hostname" of ParsedHost has no doc comment; ParsedHost is part of the contract of parseHost
+  ❌ [doc-type-property] src/parse.ts:26 property "port" of ParsedHost has no doc comment; ParsedHost is part of the contract of parseHost
+  ❌ [unit-no-test] src/parse.ts:138 parseAuth is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-returns] src/parse.ts:229 function parseFilename returns a value but has no @returns
+  ❌ [unit-no-test] src/query.ts:50 parseQuery is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/query.ts:50 function parseQuery has no @param for parameter "parametersString"
+  ❌ [doc-returns] src/query.ts:50 function parseQuery returns a value but has no @returns
+  ❌ [doc-throws] src/query.ts:80 encodeQueryItem can throw "TypeError" but no @throws {@link TypeError} names it
+  ❌ [doc-throws] src/query.ts:80 encodeQueryItem can throw "URIError" but no @throws {@link URIError} names it
+  ❌ [unit-no-test] src/query.ts:99 encodeQueryItem is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/query.ts:99 function encodeQueryItem has no @param for parameter "key"
+  ❌ [doc-param] src/query.ts:99 function encodeQueryItem has no @param for parameter "value"
+  ❌ [doc-returns] src/query.ts:99 function encodeQueryItem returns a value but has no @returns
+  ❌ [doc-throws] src/query.ts:122 stringifyQuery can throw "TypeError" but no @throws {@link TypeError} names it
+  ❌ [doc-throws] src/query.ts:122 stringifyQuery can throw "URIError" but no @throws {@link URIError} names it
+  ❌ [unit-no-test] src/query.ts:139 stringifyQuery is in a pure file but no test calls it (directly, through a function of the test file or an each table)
+  ❌ [doc-param] src/query.ts:139 function stringifyQuery has no @param for parameter "query"
+  ❌ [doc-returns] src/query.ts:139 function stringifyQuery returns a value but has no @returns
+
+wrote /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ufo/.specgate-0004/report.json
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ufo/.specgate-0004/summary.md
+      /private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ufo/.specgate-0004/report.sarif

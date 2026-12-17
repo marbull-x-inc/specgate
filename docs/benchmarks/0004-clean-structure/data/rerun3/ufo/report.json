@@ -1,0 +1,1534 @@
+{
+  "$schema": "https://raw.githubusercontent.com/marbull-x-inc/specgate/main/schema/ir.schema.json",
+  "version": "2",
+  "tool": {
+    "name": "specgate",
+    "version": "0.7.0"
+  },
+  "generatedAt": "2026-12-17T13:04:03.454Z",
+  "root": "/private/tmp/claude-501/s/342184205539/scratchpad/bench0004/ufo",
+  "revision": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+  "configHash": "873b637c7e896726",
+  "mode": "advisory",
+  "units": [
+    {
+      "id": "parseURL",
+      "kind": "function",
+      "operation": "parseURL",
+      "file": "src/parse.ts",
+      "fileClass": "pure",
+      "line": 54,
+      "endLine": 98,
+      "referencedBy": [
+        "src/url.ts",
+        "src/utils.ts"
+      ],
+      "summary": "Takes a URL string and returns an object with the URL's `protocol`, `auth`, `host`, `pathname`, `search`, and `hash`.",
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": true,
+          "doc": "The URL to parse."
+        },
+        {
+          "name": "defaultProto",
+          "type": "string",
+          "optional": true,
+          "doc": "The default protocol to use if the input doesn't have one."
+        }
+      ],
+      "returns": "ParsedURL",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "input",
+          "member": "match",
+          "count": 1
+        },
+        {
+          "port": "input",
+          "member": "replace",
+          "count": 1
+        }
+      ],
+      "operationCalls": [
+        "parsePath"
+      ],
+      "decisions": [
+        {
+          "kind": "match",
+          "expression": "protocol === \"file:\"",
+          "line": 83,
+          "values": [
+            "file:"
+          ],
+          "names": []
+        }
+      ],
+      "constantRanges": [
+        {
+          "name": "protocolRelative",
+          "file": "src/parse.ts",
+          "line": 4,
+          "endLine": 4
+        }
+      ],
+      "implHash": "fd20ad776d968a4a",
+      "hasDoc": true,
+      "tests": [
+        "test/parse.test.ts:180"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "80668d29c68c57fcc37476e25430714154cf446305ff75e2f4770351641b3563"
+    },
+    {
+      "id": "parsePath",
+      "kind": "function",
+      "operation": "parsePath",
+      "file": "src/parse.ts",
+      "fileClass": "pure",
+      "line": 116,
+      "endLine": 126,
+      "referencedBy": [],
+      "summary": "Splits the input string into three parts, and returns an object with those three parts.",
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": true,
+          "doc": "The URL to parse."
+        }
+      ],
+      "returns": "ParsedPath",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "input",
+          "member": "match",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "a20b62519b7247d3",
+      "hasDoc": true,
+      "tests": [
+        "test/utilities.test.ts:128"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "8450a8f118689cc2c1ef7791aa6c5f4e99c601e2eeacbedc5108f2a252201855"
+    },
+    {
+      "id": "parseAuth",
+      "kind": "function",
+      "operation": "parseAuth",
+      "file": "src/parse.ts",
+      "fileClass": "pure",
+      "line": 138,
+      "endLine": 144,
+      "referencedBy": [
+        "src/url.ts"
+      ],
+      "summary": "Takes a string of the form `username:password` and returns an object with the username and password decoded. parsing_utils",
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": true,
+          "doc": "The URL to parse."
+        }
+      ],
+      "returns": "ParsedAuth",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "input",
+          "member": "split",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "882559e873c34a4d",
+      "hasDoc": true,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "621dcb26b24f660758666af678a30e89a138035b83fe27ac1ac89cc1bbaa6c81"
+    },
+    {
+      "id": "parseHost",
+      "kind": "function",
+      "operation": "parseHost",
+      "file": "src/parse.ts",
+      "fileClass": "pure",
+      "line": 163,
+      "endLine": 169,
+      "referencedBy": [
+        "src/url.ts"
+      ],
+      "summary": "Takes a string, and returns an object with two properties: `hostname` and `port`.",
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": true,
+          "doc": "The URL to parse."
+        }
+      ],
+      "returns": "ParsedHost",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "input",
+          "member": "match",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "48df97fe06002216",
+      "hasDoc": true,
+      "tests": [
+        "test/parse.test.ts:193"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "0bf3b450a53b6291279464bcca4fb313b196086d1cd59b8cc5f03561363a6d64"
+    },
+    {
+      "id": "stringifyParsedURL",
+      "kind": "function",
+      "operation": "stringifyParsedURL",
+      "file": "src/parse.ts",
+      "fileClass": "pure",
+      "line": 189,
+      "endLine": 202,
+      "referencedBy": [
+        "src/utils.ts"
+      ],
+      "summary": "Takes a `ParsedURL` object and returns the stringified URL. parsing_utils",
+      "params": [
+        {
+          "name": "parsed",
+          "type": "Partial<ParsedURL>",
+          "optional": false,
+          "doc": "The parsed URL"
+        }
+      ],
+      "returns": "string",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "protocolRelative",
+          "file": "src/parse.ts",
+          "line": 4,
+          "endLine": 4
+        }
+      ],
+      "implHash": "0fc4f71af95d4ef8",
+      "hasDoc": true,
+      "tests": [
+        "test/utilities.test.ts:128"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "e10dcbee6363b91d368398c4fe6988d6d3d619cacc43a255836d2339da0f61b7"
+    },
+    {
+      "id": "parseFilename",
+      "kind": "function",
+      "operation": "parseFilename",
+      "file": "src/parse.ts",
+      "fileClass": "pure",
+      "line": 229,
+      "endLine": 238,
+      "referencedBy": [],
+      "summary": "Parses a URL and returns last segment in path as filename. If `{ strict: true }` is passed as the second argument, it will only return the last segment only if ending with an extension. parsing_utils",
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": true,
+          "doc": "The URL to parse."
+        },
+        {
+          "name": "opts",
+          "type": "{ strict?: boolean }",
+          "optional": true,
+          "doc": "Options to use while parsing ok.last-segment returns the last segment of the path of `input` (\"http://example.com/path/to/filename.ext\" gives \"filename.ext\") ok.strict with `strict` true, returns the last segment only when it ends with an extension, else undefined (\"/path/to/.hidden-file\" gives undefined)"
+        }
+      ],
+      "returns": "string | undefined",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "parseURL"
+      ],
+      "decisions": [],
+      "constantRanges": [
+        {
+          "name": "FILENAME_STRICT_REGEX",
+          "file": "src/parse.ts",
+          "line": 204,
+          "endLine": 204
+        },
+        {
+          "name": "FILENAME_REGEX",
+          "file": "src/parse.ts",
+          "line": 205,
+          "endLine": 205
+        }
+      ],
+      "implHash": "9e3b14a6d9544730",
+      "hasDoc": true,
+      "tests": [
+        "test/parse.test.ts:285",
+        "test/parse.test.ts:290"
+      ],
+      "property": false,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "976a577116ad9e374bb44bccf3162a76c0660baa159aa73499624ad333c3cb99"
+    },
+    {
+      "id": "parseQuery",
+      "kind": "function",
+      "operation": "parseQuery",
+      "file": "src/query.ts",
+      "fileClass": "pure",
+      "line": 50,
+      "endLine": 78,
+      "referencedBy": [
+        "src/url.ts",
+        "src/utils.ts"
+      ],
+      "summary": "Parses and decodes a query string into an object. The input can be a query string with or without the leading `?`.",
+      "params": [
+        {
+          "name": "parametersString",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returns": "T",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "parametersString",
+          "member": "slice",
+          "count": 1
+        },
+        {
+          "port": "parametersString",
+          "member": "split",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [
+        {
+          "kind": "match",
+          "expression": "parametersString[0] === \"?\"",
+          "line": 56,
+          "values": [
+            "?"
+          ],
+          "names": []
+        },
+        {
+          "kind": "boundary",
+          "expression": "s.length < 2",
+          "line": 61,
+          "values": [
+            "2"
+          ],
+          "names": [],
+          "length": true
+        },
+        {
+          "kind": "match",
+          "expression": "key === \"__proto__\"",
+          "line": 65,
+          "values": [
+            "__proto__"
+          ],
+          "names": []
+        },
+        {
+          "kind": "match",
+          "expression": "key === \"constructor\"",
+          "line": 65,
+          "values": [
+            "constructor"
+          ],
+          "names": []
+        }
+      ],
+      "implHash": "fa6c9e6bfa6caf89",
+      "hasDoc": true,
+      "sideEffects": [],
+      "throws": [],
+      "codeHash": "8e9ebd9ea2c2dcbbf39ec612172423cc1fc091c7cd789071524e3d3bf53e58f1"
+    },
+    {
+      "id": "encodeQueryItem",
+      "kind": "function",
+      "operation": "encodeQueryItem",
+      "file": "src/query.ts",
+      "fileClass": "pure",
+      "line": 99,
+      "endLine": 120,
+      "referencedBy": [],
+      "summary": "Encodes a pair of key and value into a url query string value. If the value is an array, it will be encoded as multiple key-value pairs with the same key.",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "QueryValue | QueryValue[]",
+          "optional": false
+        }
+      ],
+      "returns": "string",
+      "injectedPorts": [],
+      "portCalls": [
+        {
+          "port": "value",
+          "member": "map",
+          "count": 1
+        }
+      ],
+      "operationCalls": [],
+      "decisions": [],
+      "implHash": "6f8a15f7a98e6a65",
+      "hasDoc": true,
+      "sideEffects": [],
+      "throws": [
+        "TypeError",
+        "URIError"
+      ],
+      "codeHash": "69ef474bf63315025a3a0dea82b5a1d1d670319a413f41aa945f193d07fcf96b"
+    },
+    {
+      "id": "stringifyQuery",
+      "kind": "function",
+      "operation": "stringifyQuery",
+      "file": "src/query.ts",
+      "fileClass": "pure",
+      "line": 139,
+      "endLine": 145,
+      "referencedBy": [
+        "src/url.ts",
+        "src/utils.ts"
+      ],
+      "summary": "Stringfies and encodes a query object into a query string.",
+      "params": [
+        {
+          "name": "query",
+          "type": "QueryObject",
+          "optional": false
+        }
+      ],
+      "returns": "string",
+      "injectedPorts": [],
+      "portCalls": [],
+      "operationCalls": [
+        "encodeQueryItem"
+      ],
+      "decisions": [],
+      "implHash": "aec2eebc2b534734",
+      "hasDoc": true,
+      "sideEffects": [],
+      "throws": [
+        "TypeError",
+        "URIError"
+      ],
+      "codeHash": "e8b7ef84f27868137d4ca81521718b2de9cc4015643e005b9e298a3b07b5f468"
+    }
+  ],
+  "ports": [],
+  "tests": [
+    {
+      "file": "test/base.test.ts",
+      "line": 35,
+      "titles": [
+        "withBase",
+        "JSON.stringify(t.base) + \" + \" + JSON.stringify(t.input)"
+      ],
+      "status": "test",
+      "bodyHash": "2b53c030c358825f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/base.test.ts",
+      "line": 73,
+      "titles": [
+        "withoutBase",
+        "JSON.stringify(t.input) + \"-\" + JSON.stringify(t.base)"
+      ],
+      "status": "test",
+      "bodyHash": "f1614104d97efcff",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/double-slash.test.ts",
+      "line": 14,
+      "titles": [
+        "cleanDoubleSlashes",
+        "input"
+      ],
+      "status": "test",
+      "bodyHash": "030156ccc3d13181",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/double-slash.test.ts",
+      "line": 19,
+      "titles": [
+        "cleanDoubleSlashes",
+        "no input"
+      ],
+      "status": "test",
+      "bodyHash": "b845282a3ffd2c4b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 58,
+      "titles": [
+        "encode",
+        "t.input"
+      ],
+      "status": "test",
+      "bodyHash": "cee46dddbc77073c",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 78,
+      "titles": [
+        "encodeHash",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "f30e1c75476d8071",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 103,
+      "titles": [
+        "encodeQueryValue",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "7183f2ca3930055e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 118,
+      "titles": [
+        "encodeQueryKey",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "ff98aa786de9faf3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 139,
+      "titles": [
+        "encodePath",
+        "t.input"
+      ],
+      "status": "test",
+      "bodyHash": "dcd654e8af7419c1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 160,
+      "titles": [
+        "encodeParam",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "2b72db54120d79f4",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 188,
+      "titles": [
+        "decode",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "f04553ca3e170842",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "line": 205,
+      "titles": [
+        "decodeQueryKey",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "ee0bc44dc861c2ed",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/is-same.test.ts",
+      "line": 15,
+      "titles": [
+        "isSamePath",
+        "u1 + \" == \" + u2"
+      ],
+      "status": "test",
+      "bodyHash": "0ea242a1a7893b66",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/is-same.test.ts",
+      "line": 21,
+      "titles": [
+        "isSamePath",
+        "u1 + \" != \" + u2"
+      ],
+      "status": "test",
+      "bodyHash": "774a076fa747175b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/join.test.ts",
+      "line": 31,
+      "titles": [
+        "joinURL",
+        "joinURL(${}) === ${}"
+      ],
+      "status": "test",
+      "bodyHash": "4a93c5d5fd7aa0ba",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/join.test.ts",
+      "line": 60,
+      "titles": [
+        "joinRelativeURL",
+        "joinRelativeURL(${}) === ${}"
+      ],
+      "status": "test",
+      "bodyHash": "59fb4e08ef3ed10d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/normalize.test.ts",
+      "line": 87,
+      "titles": [
+        "normalizeURL",
+        "input"
+      ],
+      "status": "test",
+      "bodyHash": "2425dc4d4d496fbf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/normalize.test.ts",
+      "line": 93,
+      "titles": [
+        "normalizeURL",
+        "input"
+      ],
+      "status": "test",
+      "bodyHash": "5b2bd31fad47c917",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/parse.test.ts",
+      "line": 180,
+      "titles": [
+        "parseURL",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "bb9fa6cdbed8485b",
+      "calls": [
+        "parseURL"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/parse.test.ts",
+      "line": 193,
+      "titles": [
+        "parseHost",
+        "t.input"
+      ],
+      "status": "test",
+      "bodyHash": "47e927c7cae31bce",
+      "calls": [
+        "parseHost"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/parse.test.ts",
+      "line": 285,
+      "titles": [
+        "parseFilename",
+        "works"
+      ],
+      "status": "test",
+      "bodyHash": "3718eb8fbff64f3b",
+      "calls": [
+        "parseFilename"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/parse.test.ts",
+      "line": 290,
+      "titles": [
+        "parseFilename",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "7eaa786cbd4b04d0",
+      "calls": [
+        "parseFilename"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/punycode.test.ts",
+      "line": 13,
+      "titles": [
+        "punycode (toASCII)",
+        "t.input + (t.comment ? \": \" + t.comment : \"\")"
+      ],
+      "status": "test",
+      "bodyHash": "dc887ae390004f65",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/query.test.ts",
+      "line": 69,
+      "titles": [
+        "withQuery",
+        "t.input.toString() + \" with \" + JSON.stringify(t.query)"
+      ],
+      "status": "test",
+      "bodyHash": "8eebbfc3371980c8",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/query.test.ts",
+      "line": 84,
+      "titles": [
+        "filterQuery",
+        "t.input.toString() + ' filter \"bar\"'"
+      ],
+      "status": "test",
+      "bodyHash": "b0412cd3777b0813",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/query.test.ts",
+      "line": 107,
+      "titles": [
+        "getQuery",
+        "t"
+      ],
+      "status": "test",
+      "bodyHash": "34029610e266986d",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/resolve.test.ts",
+      "line": 5,
+      "titles": [
+        "resolveURL",
+        "$input -> $out"
+      ],
+      "status": "each",
+      "bodyHash": "14a05ca875429a86",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/resolve.test.ts",
+      "line": 19,
+      "titles": [
+        "resolveURL",
+        "invalid URL (null)"
+      ],
+      "status": "test",
+      "bodyHash": "47b9ceae110835b2",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/resolve.test.ts",
+      "line": 25,
+      "titles": [
+        "resolveURL",
+        "invalid URL (array)"
+      ],
+      "status": "test",
+      "bodyHash": "a782430cc199ef38",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/resolve.test.ts",
+      "line": 31,
+      "titles": [
+        "resolveURL",
+        "no arguments"
+      ],
+      "status": "test",
+      "bodyHash": "f491be70922e5d7f",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 16,
+      "titles": [
+        "withTrailingSlash, queryParams: false",
+        "input"
+      ],
+      "status": "test",
+      "bodyHash": "b440103c207f799a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 21,
+      "titles": [
+        "withTrailingSlash, queryParams: false",
+        "falsy value"
+      ],
+      "status": "test",
+      "bodyHash": "c0686b3dd9bce9b3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 40,
+      "titles": [
+        "withTrailingSlash, queryParams: true",
+        "input"
+      ],
+      "status": "test",
+      "bodyHash": "7d93660fb1369891",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 45,
+      "titles": [
+        "withTrailingSlash, queryParams: true",
+        "falsy value"
+      ],
+      "status": "test",
+      "bodyHash": "c0686b3dd9bce9b3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 65,
+      "titles": [
+        "withoutTrailingSlash, queryParams: false",
+        "input"
+      ],
+      "status": "test",
+      "bodyHash": "dc6764137822b819",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 70,
+      "titles": [
+        "withoutTrailingSlash, queryParams: false",
+        "falsy value"
+      ],
+      "status": "test",
+      "bodyHash": "335023544c7cc3fb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 95,
+      "titles": [
+        "withoutTrailingSlash, queryParams: true",
+        "input"
+      ],
+      "status": "test",
+      "bodyHash": "5f0053046ea18b18",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "line": 100,
+      "titles": [
+        "withoutTrailingSlash, queryParams: true",
+        "falsy value"
+      ],
+      "status": "test",
+      "bodyHash": "335023544c7cc3fb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/url.test.ts",
+      "line": 5,
+      "titles": [
+        "$URL",
+        "getters"
+      ],
+      "status": "test",
+      "bodyHash": "11a341ef5d87ffbf",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/url.test.ts",
+      "line": 36,
+      "titles": [
+        "$URL",
+        "append"
+      ],
+      "status": "test",
+      "bodyHash": "c89153199e6ffabb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/url.test.ts",
+      "line": 49,
+      "titles": [
+        "$URL",
+        "throws error if appending with another url with protocol"
+      ],
+      "status": "test",
+      "bodyHash": "ea738191969fdcf0",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/url.test.ts",
+      "line": 71,
+      "titles": [
+        "$URL",
+        "constructor errors",
+        "t.input + \" throw\""
+      ],
+      "status": "test",
+      "bodyHash": "282eab8a6e743f5b",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 51,
+      "titles": [
+        "hasProtocol",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "5155a1e2389c2c65",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 73,
+      "titles": [
+        "isScriptProtocol",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "8a7678d375e6af63",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 88,
+      "titles": [
+        "isRelative",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "caf128d4589e4cbd",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 128,
+      "titles": [
+        "stringifyParsedURL",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "348a8c106b329630",
+      "calls": [
+        "parsePath",
+        "stringifyParsedURL"
+      ],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 151,
+      "titles": [
+        "withHttp",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "507181907a8796eb",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 173,
+      "titles": [
+        "withHttps",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "6379d36af6786630",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 230,
+      "titles": [
+        "withProtocol",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "a1baa24a64159f14",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 253,
+      "titles": [
+        "withoutProtocol",
+        "t.input.toString()"
+      ],
+      "status": "test",
+      "bodyHash": "818a436fa7363d7a",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 271,
+      "titles": [
+        "isEqual",
+        "${} == ${} ${}"
+      ],
+      "status": "test",
+      "bodyHash": "ddea21161670b61e",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 315,
+      "titles": [
+        "withFragment",
+        "${} + ${}"
+      ],
+      "status": "test",
+      "bodyHash": "1e5af1b99bc277c3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 346,
+      "titles": [
+        "withoutFragment",
+        "${}"
+      ],
+      "status": "test",
+      "bodyHash": "5fc193f62406f5d3",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "line": 377,
+      "titles": [
+        "withoutHost",
+        "${}"
+      ],
+      "status": "test",
+      "bodyHash": "5576285bc6c81da1",
+      "calls": [],
+      "asserts": true,
+      "properties": false,
+      "iterates": [],
+      "requirementIds": []
+    }
+  ],
+  "findings": [
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 7,
+      "unit": "parseURL",
+      "message": "property \"protocol\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 8,
+      "unit": "parseURL",
+      "message": "property \"host\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 9,
+      "unit": "parseURL",
+      "message": "property \"auth\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 10,
+      "unit": "parseURL",
+      "message": "property \"href\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 11,
+      "unit": "parseURL",
+      "message": "property \"pathname\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 12,
+      "unit": "parseURL",
+      "message": "property \"hash\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 13,
+      "unit": "parseURL",
+      "message": "property \"search\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 14,
+      "unit": "parseURL",
+      "message": "property \"[protocolRelative]\" of ParsedURL has no doc comment; ParsedURL is part of the contract of parseURL",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 20,
+      "unit": "parseAuth",
+      "message": "property \"username\" of ParsedAuth has no doc comment; ParsedAuth is part of the contract of parseAuth",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 21,
+      "unit": "parseAuth",
+      "message": "property \"password\" of ParsedAuth has no doc comment; ParsedAuth is part of the contract of parseAuth",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 25,
+      "unit": "parseHost",
+      "message": "property \"hostname\" of ParsedHost has no doc comment; ParsedHost is part of the contract of parseHost",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-type-property",
+      "file": "src/parse.ts",
+      "line": 26,
+      "unit": "parseHost",
+      "message": "property \"port\" of ParsedHost has no doc comment; ParsedHost is part of the contract of parseHost",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "parseAuth is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/parse.ts",
+      "line": 138,
+      "unit": "parseAuth",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/parse.ts",
+      "line": 229,
+      "unit": "parseFilename",
+      "message": "function parseFilename returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "parseQuery is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/query.ts",
+      "line": 50,
+      "unit": "parseQuery",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/query.ts",
+      "line": 50,
+      "unit": "parseQuery",
+      "message": "function parseQuery has no @param for parameter \"parametersString\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/query.ts",
+      "line": 50,
+      "unit": "parseQuery",
+      "message": "function parseQuery returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "encodeQueryItem can throw \"TypeError\" but no @throws {@link TypeError} names it",
+      "file": "src/query.ts",
+      "line": 80,
+      "unit": "encodeQueryItem",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "encodeQueryItem can throw \"URIError\" but no @throws {@link URIError} names it",
+      "file": "src/query.ts",
+      "line": 80,
+      "unit": "encodeQueryItem",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "encodeQueryItem is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/query.ts",
+      "line": 99,
+      "unit": "encodeQueryItem",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/query.ts",
+      "line": 99,
+      "unit": "encodeQueryItem",
+      "message": "function encodeQueryItem has no @param for parameter \"key\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/query.ts",
+      "line": 99,
+      "unit": "encodeQueryItem",
+      "message": "function encodeQueryItem has no @param for parameter \"value\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/query.ts",
+      "line": 99,
+      "unit": "encodeQueryItem",
+      "message": "function encodeQueryItem returns a value but has no @returns",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "stringifyQuery can throw \"TypeError\" but no @throws {@link TypeError} names it",
+      "file": "src/query.ts",
+      "line": 122,
+      "unit": "stringifyQuery",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-throws",
+      "message": "stringifyQuery can throw \"URIError\" but no @throws {@link URIError} names it",
+      "file": "src/query.ts",
+      "line": 122,
+      "unit": "stringifyQuery",
+      "severity": "fail"
+    },
+    {
+      "rule": "unit-no-test",
+      "message": "stringifyQuery is in a pure file but no test calls it (directly, through a function of the test file or an each table)",
+      "file": "src/query.ts",
+      "line": 139,
+      "unit": "stringifyQuery",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-param",
+      "file": "src/query.ts",
+      "line": 139,
+      "unit": "stringifyQuery",
+      "message": "function stringifyQuery has no @param for parameter \"query\"",
+      "severity": "fail"
+    },
+    {
+      "rule": "doc-returns",
+      "file": "src/query.ts",
+      "line": 139,
+      "unit": "stringifyQuery",
+      "message": "function stringifyQuery returns a value but has no @returns",
+      "severity": "fail"
+    }
+  ],
+  "summary": {
+    "units": 9,
+    "unitsWithoutTest": 4,
+    "tests": 54,
+    "testsWithoutUnit": 49,
+    "findings": {
+      "fail": 28,
+      "warn": 0,
+      "info": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/parse.ts",
+      "class": "pure"
+    },
+    {
+      "path": "src/query.ts",
+      "class": "pure"
+    }
+  ]
+}
