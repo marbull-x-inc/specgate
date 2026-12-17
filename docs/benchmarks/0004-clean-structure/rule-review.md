@@ -22,6 +22,8 @@ writes `data/rerun3/rule-precision.json`. The page was first written on `rerun2`
   37 come from the re-runs: a stratified sample of 20 of `rerun2`'s 115, and all 17 findings that
   are new in `rerun3`. Together they are not a uniform sample of the 132; since all 37 are real,
   the estimate does not depend on how they are weighted.
+  `test-no-assertion`'s 74 are the original 40 and the 34 of `rerun2`'s 35 that were not among
+  them (`data/rerun2/verdicts-test-no-assertion.json`).
 - **R / F / C**: real, false and config verdicts in that sample.
 - **F gone, R gone**: reviewed false and real findings that `rerun3` no longer reports.
 - **Judged now**: reviewed real and false findings that `rerun3` still reports. The current
@@ -41,7 +43,7 @@ completeness, 0: TSDoc). Rules with findings in neither run are listed after the
 
 | Rule                    | Sec. | Severity | Findings (orig → now) | Reviewed | R / F / C   | F gone | R gone | Judged now | Prec. orig | Prec. now | 95% interval | Coverage |
 | ----------------------- | ---: | -------- | --------------------: | -------: | ----------- | -----: | -----: | ---------: | ---------: | --------: | ------------ | -------: |
-| test-no-assertion       |    5 | fail     |            1,595 → 35 |       40 | 1 / 39 / 0  |     39 |      0 |      **1** |       0.03 |      1.00 | 0.21–1.00    |   **3%** |
+| test-no-assertion       |    5 | fail     |            1,595 → 35 |       74 | 35 / 39 / 0 |     39 |      0 |         35 |       0.03 |      1.00 | 0.90–1.00    |     100% |
 | test-expected-from-impl |    5 | fail     |               29 → 12 |       29 | 15 / 14 / 0 |     14 |      3 |         12 |       0.52 |      1.00 | 0.76–1.00    |     100% |
 | doc-summary             |    3 | fail     |               31 → 18 |       31 | 18 / 13 / 0 |     13 |      0 |         18 |       0.58 |      1.00 | 0.82–1.00    |     100% |
 | doc-throws              |    3 | fail     |               38 → 27 |       38 | 24 / 14 / 0 |     14 |      0 |         24 |       0.63 |      1.00 | 0.86–1.00    |      89% |
@@ -159,7 +161,7 @@ rule say so.
 
 | Rule                     | Proposal                    | Reason                                                                                                                                                                                                                                                                         |
 | ------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| test-no-assertion        | **lower to `warn`** for 0.9 | It met the demotion test on record (1 real, 39 false). The fixes removed the false findings that were sampled, but the 35 that remain are unreviewed (coverage 3%). Raise it back to `fail` once all 35 are judged and real outnumbers false.                                  |
+| test-no-assertion        | **lower to `warn`** for 0.9 | It met the demotion test on record (1 real, 39 false). The fixes removed the false findings that were sampled, but the 35 that remain are unreviewed (coverage 3%). Raise it back to `fail` once all 35 are judged and real outnumbers false. All 35 have since been judged real (see "Where the confidence is low"), so the basis for lowering it no longer holds.                                  |
 | test-nondeterministic    | **lower to `warn`**         | Beyond the protocol's rule: 40 of 40 reads are real, but in 37 of 40 the reviewer noted that the asserted outcome does not depend on the read (34 `new Date()` used as a value, 3 `Math.random()` that only makes values distinct). Such a test is not flaky.                  |
 | pure-react-hook          | keep `fail`                 | 37 of 37 real, in five projects. It answers issue candidate 18 (366 of Q2's 400 `Timeout` mutants, in react-hook-form's hook files); `useForm.ts`, the largest, is reported.                                                                                                   |
 | pure-io-global           | keep `fail`                 | 18 of 18 current findings real (count). Feature detection (`typeof window…`) reads the global without I/O; the message overstates that, the finding does not.                                                                                                                  |

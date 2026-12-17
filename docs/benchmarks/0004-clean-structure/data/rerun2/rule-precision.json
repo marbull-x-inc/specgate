@@ -18,7 +18,9 @@
         "false": 0,
         "config": 18
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -51,7 +53,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -74,7 +76,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -97,7 +99,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -120,7 +122,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -143,7 +145,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -166,7 +168,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -189,7 +191,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -212,7 +214,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -235,7 +237,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -258,7 +260,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -281,7 +283,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -304,7 +306,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -327,7 +329,9 @@
         "false": 0,
         "config": 1
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -352,7 +356,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -375,7 +379,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 10,
       "realGone": 0,
       "precisionOriginal": 0.75,
@@ -413,7 +419,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -436,7 +442,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -459,7 +465,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 14,
       "realGone": 3,
       "precisionOriginal": 0.52,
@@ -491,7 +499,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -514,7 +522,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -543,27 +553,30 @@
       "findingsOriginal": 1595,
       "findingsNow": 35,
       "newSinceOriginal": 0,
-      "reviewed": 40,
+      "reviewed": 74,
       "original": {
-        "real": 1,
+        "real": 35,
         "false": 39,
         "config": 0
       },
       "stillReported": {
-        "real": 1,
+        "real": 35,
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original",
+        "rerun2/verdicts-test-no-assertion.json"
+      ],
       "falseGone": 39,
       "realGone": 0,
       "precisionOriginal": 0.03,
       "precisionNow": 1,
       "precisionNowInterval": [
-        0.21,
+        0.9,
         1
       ],
-      "judgedNow": 1,
+      "judgedNow": 35,
       "projectsNow": {
         "express-rate-limit": 1,
         "jotai": 1,
@@ -589,7 +602,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 13,
       "realGone": 0,
       "precisionOriginal": 0.58,
@@ -624,7 +639,9 @@
         "false": 3,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 8,
       "realGone": 2,
       "precisionOriginal": 0.73,
@@ -668,7 +685,9 @@
         "false": 1,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 1,
       "precisionOriginal": 0.98,
@@ -711,7 +730,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -734,7 +753,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -774,7 +795,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -797,7 +818,9 @@
         "false": 0,
         "config": 1
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -829,7 +852,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -852,7 +875,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -875,7 +898,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -906,7 +931,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -937,7 +964,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 8,
       "realGone": 0,
       "precisionOriginal": 0.69,
@@ -971,7 +1000,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -1002,7 +1033,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -1036,7 +1069,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 1,
       "precisionOriginal": 1,
@@ -1068,7 +1103,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -1091,7 +1126,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -1122,7 +1159,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -1157,7 +1196,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -1189,10 +1230,11 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "rerun2",
+      "reviewedIn": [
+        "rerun2/verdicts-pure-react-hook.json"
+      ],
       "falseGone": 0,
       "realGone": 0,
-      "precisionOriginal": 1,
       "precisionNow": 1,
       "precisionNowInterval": [
         0.84,
@@ -1224,7 +1266,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 0,
       "realGone": 0,
       "precisionOriginal": 1,
@@ -1258,7 +1302,9 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [
+        "original"
+      ],
       "falseGone": 14,
       "realGone": 0,
       "precisionOriginal": 0.63,
@@ -1295,7 +1341,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -1318,7 +1364,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -1341,7 +1387,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -1364,7 +1410,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
@@ -1387,7 +1433,7 @@
         "false": 0,
         "config": 0
       },
-      "reviewedIn": "original",
+      "reviewedIn": [],
       "falseGone": 0,
       "realGone": 0,
       "judgedNow": 0,
