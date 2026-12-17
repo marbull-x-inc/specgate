@@ -1,9 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { main, specgateCommand } from "../../src/commands/mutate.ts";
-import { PACKAGE_ROOT, workDir } from "../helpers/paths.ts";
+import { main } from "../../src/cli.ts";
+import { workDir } from "../helpers/paths.ts";
 
 const VALUES = `export const ARTICLES = ["a", "an", "the", "of"];
 
@@ -22,7 +21,7 @@ test("isKnown.ok.known", () => {
 `;
 
 function project(): string {
-  const dir = workDir("specgate-mutate");
+  const dir = workDir("mutate");
   const files: Record<string, string> = {
     "src/values.ts": VALUES,
     "tests/values.test.ts": TEST,
@@ -44,9 +43,6 @@ function project(): string {
   return dir;
 }
 
-/** specgate from this repository's source, so the test needs no build. */
-const SPECGATE = `'${process.execPath}' '${join(PACKAGE_ROOT, "src", "cli.ts")}'`;
-
 async function quietly<T>(run: () => Promise<T>): Promise<T> {
   const out = spyOn(process.stdout, "write").mockImplementation(() => true);
   const err = spyOn(process.stderr, "write").mockImplementation(() => true);
@@ -58,21 +54,11 @@ async function quietly<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
-describe("specgate-mutate", () => {
+describe("specgate mutate", () => {
   test("all lists the changes, runs them and lets specgate check report the survivors", async () => {
     const dir = project();
     const code = await quietly(() =>
-      main([
-        "all",
-        "--root",
-        dir,
-        "--specgate",
-        SPECGATE,
-        "--command",
-        `'${process.execPath}' test`,
-        "--concurrency",
-        "1",
-      ]),
+      main(["mutate", "all", "--root", dir, "--command", `'${process.execPath}' test`, "--concurrency", "1"]),
     );
     expect(code).toBe(0);
     expect(existsSync(join(dir, ".specgate/mutants.json"))).toBe(true);
@@ -97,19 +83,11 @@ describe("specgate-mutate", () => {
 
   test("list writes only the change list; run needs a test command", async () => {
     const dir = project();
-    expect(await quietly(() => main(["list", "--root", dir, "--specgate", SPECGATE]))).toBe(0);
+    expect(await quietly(() => main(["mutate", "list", "--root", dir]))).toBe(0);
     expect(existsSync(join(dir, ".specgate/mutants.json"))).toBe(true);
     expect(existsSync(join(dir, "reports/mutation/value.json"))).toBe(false);
-    expect(await quietly(() => main(["run", "--root", dir]))).toBe(2);
-    expect(await quietly(() => main(["unknown"]))).toBe(2);
-  });
-
-  test("specgate is taken from the project, else from npx", () => {
-    expect(specgateCommand(mkdtempSync(join(tmpdir(), "specgate-mutate-")))).toEqual([
-      "npx",
-      "--no-install",
-      "specgate",
-    ]);
-    expect(specgateCommand("/", "bun x specgate")).toEqual(["sh", "-c", 'bun x specgate "$@"', "specgate"]);
+    expect(await quietly(() => main(["mutate", "run", "--root", dir]))).toBe(2);
+    expect(await quietly(() => main(["mutate", "unknown"]))).toBe(2);
+    expect(await quietly(() => main(["mutate", "--help"]))).toBe(0);
   });
 });

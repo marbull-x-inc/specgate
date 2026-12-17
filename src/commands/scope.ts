@@ -15,7 +15,7 @@ export interface Scope {
   units: Array<{ id: string; file: string; line: number; endLine: number }>;
   /** Owned line ranges per file, merged, sorted: `file:start-end` (Stryker's `--mutate`). */
   ranges: string[];
-  /** Ids of the value mutants on those units (`specgate-mutate run --only`). */
+  /** Ids of the value mutants on those units (`specgate mutate run --only`). */
   valueMutants: string[];
 }
 
@@ -115,7 +115,7 @@ export function renderScope(scope: Scope, ref: string): string {
     ...scope.units.map((u) => `  ${u.id}  ${u.file}:${u.line}-${u.endLine}`),
     "",
     `stryker: --mutate ${scope.ranges.join(",")}`,
-    ...(scope.valueMutants.length > 0 ? [`specgate-mutate run: --only ${scope.valueMutants.join(",")}`] : []),
+    ...(scope.valueMutants.length > 0 ? [`specgate mutate run: --only ${scope.valueMutants.join(",")}`] : []),
   ];
   return `${lines.join("\n")}\n`;
 }
