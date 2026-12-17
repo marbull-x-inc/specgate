@@ -142,6 +142,49 @@ export const parts = new Date(2024, 0, 1);
       ["pure-locale", "new Date(2024, 0, 1)"],
     ]);
   });
+
+  test("a timeZone carried by a variable, a spread or a reduce seed counts; an optional one does not", async () => {
+    const found = await purity({
+      "src/zone.ts": `const UTC = { timeZone: "UTC", dateStyle: "medium" } as const;
+const TYPED: Intl.DateTimeFormatOptions = { timeZone: "UTC" };
+export function viaVariable(d: Date): string {
+  return new Intl.DateTimeFormat("en-US", UTC).format(d);
+}
+export function viaTypedVariable(d: Date): string {
+  return new Intl.DateTimeFormat("en-US", TYPED).format(d);
+}
+export function viaSpread(d: Date): string {
+  return new Intl.DateTimeFormat("en-US", { ...UTC, hour: "2-digit" }).format(d);
+}
+export function viaSeed(d: Date, keys: readonly string[]): string {
+  const options = keys.reduce((o, k) => ({ ...o, [k]: "numeric" }), { timeZone: "UTC" });
+  return new Intl.DateTimeFormat("en-US", options).format(d);
+}
+export function viaRequiredType(d: Date, options: { timeZone: string }): string {
+  return d.toLocaleDateString("en-US", options);
+}
+export function viaOptional(d: Date, options: { timeZone?: string }): string {
+  return new Intl.DateTimeFormat("en-US", options).format(d);
+}
+export function viaMaybeUndefined(d: Date, options: { timeZone: string | undefined }): string {
+  return new Intl.DateTimeFormat("en-US", options).format(d);
+}
+const NO_ZONE = { dateStyle: "medium" } as const;
+export function withoutZone(d: Date): string {
+  return new Intl.DateTimeFormat("en-US", NO_ZONE).format(d);
+}
+export function spreadWithoutZone(d: Date): string {
+  return new Intl.DateTimeFormat("en-US", { ...NO_ZONE }).format(d);
+}
+`,
+    });
+    expect(found).toEqual([
+      ["pure-locale", 'new Intl.DateTimeFormat("en-US", options)'],
+      ["pure-locale", 'new Intl.DateTimeFormat("en-US", options)'],
+      ["pure-locale", 'new Intl.DateTimeFormat("en-US", NO_ZONE)'],
+      ["pure-locale", 'new Intl.DateTimeFormat("en-US", { ...NO_ZONE })'],
+    ]);
+  });
 });
 
 describe("pure-random, pure-env, pure-io-global, pure-timer, pure-log", () => {
