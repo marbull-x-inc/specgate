@@ -1,7 +1,7 @@
 import { expect, spyOn, test } from "bun:test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { main as mutate } from "../../packages/specgate-mutate/src/cli.ts";
+import { main as mutate } from "../../src/commands/mutate.ts";
 import type { Report } from "../../src/ir/schema.ts";
 import { PACKAGE_ROOT, workDir } from "../helpers/paths.ts";
 

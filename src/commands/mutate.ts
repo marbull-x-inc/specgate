@@ -14,7 +14,7 @@ import { createRequire } from "node:module";
 import { availableParallelism } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { main as runRunner } from "./runner.ts";
+import { main as runRunner } from "../mutate/runner.ts";
 
 const USAGE = `specgate-mutate [command] [options]
 

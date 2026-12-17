@@ -2,7 +2,7 @@ import { describe, expect, spyOn, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { main, specgateCommand } from "../../packages/specgate-mutate/src/cli.ts";
+import { main, specgateCommand } from "../../src/commands/mutate.ts";
 import { PACKAGE_ROOT, workDir } from "../helpers/paths.ts";
 
 const VALUES = `export const ARTICLES = ["a", "an", "the", "of"];
