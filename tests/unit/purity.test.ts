@@ -260,6 +260,25 @@ export { Button };
     });
     expect(found).toEqual([["pure-module-state", 'Button.displayName = "Button";']]);
   });
+
+  test("changes inside a function a top-level statement registers are still reported", async () => {
+    const found = await purity({
+      "src/keys.ts": `const pressed: Set<string> = new Set();
+(() => {
+  addEventListener("blur", () => {
+    pressed.clear();
+  });
+})();
+export function isPressed(key: string): boolean {
+  return pressed.has(key);
+}
+`,
+    });
+    expect(found).toEqual([
+      ["pure-module-state", "(() => { …"],
+      ["pure-module-state", "pressed.clear()"],
+    ]);
+  });
 });
 
 describe("pure-hidden-injection", () => {

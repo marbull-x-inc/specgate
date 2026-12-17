@@ -579,10 +579,17 @@ function oneLine(text: string): string {
   return rest.length > 0 ? `${first.trimEnd()} …` : first;
 }
 
-/** Whether `node` sits in a top-level statement that is not a declaration (those are reported whole). */
+/**
+ * Whether `node` runs as part of a top-level statement that is not a declaration (those are
+ * reported whole). The search stops at a function body: code in a function the statement defines
+ * (a listener an IIFE registers) runs later, and its changes are reported on their own.
+ */
 function inImportStatement(node: ts.Node): boolean {
   let current = node;
-  while (!ts.isSourceFile(current.parent)) current = current.parent;
+  while (!ts.isSourceFile(current.parent)) {
+    current = current.parent;
+    if (ts.isFunctionLike(current)) return false;
+  }
   return ts.isStatement(current) && !isDeclarationStatement(current);
 }
 
