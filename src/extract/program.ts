@@ -441,17 +441,25 @@ export function lineOf(sf: ts.SourceFile, pos: number): number {
 
 /** The `/** ... *\/` comment immediately preceding `node`, if any. */
 export function docCommentOf(sf: ts.SourceFile, node: ts.Node): { pos: number; end: number; text: string } | undefined {
+  const all = docCommentsOf(sf, node);
+  return all[all.length - 1];
+}
+
+/**
+ * Every `/** ... *\/` comment before `node`, in source order. TypeScript attaches them all to
+ * the declaration, not only the last.
+ */
+export function docCommentsOf(sf: ts.SourceFile, node: ts.Node): Array<{ pos: number; end: number; text: string }> {
   const ranges = ts.getLeadingCommentRanges(sf.text, node.getFullStart()) ?? [];
-  for (let i = ranges.length - 1; i >= 0; i--) {
-    const range = ranges[i];
-    if (!range) continue;
+  const out: Array<{ pos: number; end: number; text: string }> = [];
+  for (const range of ranges) {
     const text = sf.text.slice(range.pos, range.end);
     // A module's @packageDocumentation comment precedes its first statement but documents the
     // module (an entry unit), never that statement.
     if (/@packageDocumentation\b/.test(text)) continue;
-    if (text.startsWith("/**") && !text.startsWith("/***")) return { pos: range.pos, end: range.end, text };
+    if (text.startsWith("/**") && !text.startsWith("/***")) out.push({ pos: range.pos, end: range.end, text });
   }
-  return undefined;
+  return out;
 }
 
 export function projectDir(root: string, tsconfigPath: string): string {

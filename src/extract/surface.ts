@@ -4,8 +4,8 @@ import type { FileClass, PortDecl, Unit } from "../ir/schema.ts";
 import { textHash } from "../util/hash.ts";
 import { relativeTo } from "../util/paths.ts";
 import { collectDecisions, type DecisionOptions, type TruncatedCollection } from "./decisions.ts";
-import { docCommentOf, lineOf, type ProgramHost } from "./program.ts";
-import { type ParsedDoc, parseDocComment, type TSDocParser } from "./tsdoc-parser.ts";
+import { docCommentsOf, lineOf, type ProgramHost } from "./program.ts";
+import { mergeDocs, type ParsedDoc, parseDocComment, type TSDocParser } from "./tsdoc-parser.ts";
 
 /**
  * A specification unit together with the syntax it was extracted from.
@@ -279,16 +279,65 @@ function memberNames(
   return names;
 }
 
-function describeExtraction(
-  ctx: Context,
-  sf: ts.SourceFile,
-  node: ts.Node,
-): { doc: ParsedDoc | undefined; comment: ReturnType<typeof docCommentOf>; docLine: number } {
-  const comment = docCommentOf(sf, node);
-  if (!comment) return { doc: undefined, comment: undefined, docLine: 0 };
-  const doc = parseDocComment(ctx.parser, comment.text, { jsdoc: ctx.config.tsdoc.jsdoc });
-  const docLine = lineOf(sf, comment.pos);
-  return { doc, comment, docLine };
+type DocComment = { pos: number; end: number; text: string };
+
+interface DocExtraction {
+  /** Each doc comment before the declaration, in source order, with its first line. */
+  comments: Array<{ doc: ParsedDoc; comment: DocComment; docLine: number }>;
+  /** The comments read as one doc, the nearest first (TypeScript attaches them all). */
+  doc: ParsedDoc | undefined;
+  /** The nearest comment. */
+  comment: DocComment | undefined;
+  docLine: number;
+}
+
+function describeExtraction(ctx: Context, sf: ts.SourceFile, node: ts.Node): DocExtraction {
+  const comments = docCommentsOf(sf, node).map((comment) => ({
+    doc: parseDocComment(ctx.parser, comment.text, { jsdoc: ctx.config.tsdoc.jsdoc }),
+    comment,
+    docLine: lineOf(sf, comment.pos),
+  }));
+  const nearest = comments[comments.length - 1];
+  return {
+    comments,
+    doc: mergeDocs(comments.map((c) => c.doc).reverse()),
+    comment: nearest?.comment,
+    docLine: nearest?.docLine ?? 0,
+  };
+}
+
+/** The separate comments of several declarations, for lines (`@acceptFinding`, messages). */
+function commentsOf(docs: readonly DocExtraction[]): Array<{ doc: ParsedDoc; docLine: number }> {
+  return docs.flatMap((d) => d.comments.map((c) => ({ doc: c.doc, docLine: c.docLine })));
+}
+
+/**
+ * The doc of other declarations, merged in order: what a class method inherits from the
+ * interface it implements, or a constant from the function it aliases (`export const x = Y.method`).
+ * A variable's comment sits on its statement.
+ */
+function docOfDeclarations(ctx: Context, declarations: readonly ts.Node[]): ParsedDoc | undefined {
+  return mergeDocs(
+    declarations.flatMap((declaration) => {
+      const owner =
+        ts.isVariableDeclaration(declaration) && ts.isVariableDeclarationList(declaration.parent)
+          ? declaration.parent.parent
+          : declaration;
+      return describeExtraction(ctx, declaration.getSourceFile(), owner).doc ?? [];
+    }),
+  );
+}
+
+/**
+ * The declarations of `name` on the types a class implements or extends, in clause order. A
+ * class member without a doc comment takes theirs, as TypeScript's tooling does.
+ */
+function inheritedDeclarations(host: ProgramHost, cls: ts.ClassDeclaration, name: string): ts.Declaration[] {
+  const out: ts.Declaration[] = [];
+  for (const clause of cls.heritageClauses ?? [])
+    for (const heritage of clause.types)
+      out.push(...(host.checker.getTypeAtLocation(heritage).getProperty(name)?.declarations ?? []));
+  return out;
 }
 
 /**
@@ -342,16 +391,17 @@ export function extractSurface(
       if (!exported.has(name)) return false;
       return config.surface.mode === "exported" || referencedBy(name).length > 0;
     };
-    const recordDocMessages = (doc: ParsedDoc | undefined, docLine: number): void => {
-      if (!doc) return;
-      for (const m of doc.messages) docMessages.push({ file: relFile, line: docLine + m.lineOffset, text: m.text });
+    const recordDocMessages = (extraction: DocExtraction): void => {
+      for (const { doc, docLine } of extraction.comments)
+        for (const m of doc.messages) docMessages.push({ file: relFile, line: docLine + m.lineOffset, text: m.text });
     };
 
     /**
      * One unit per operation name. `docNodes` are every declaration that may carry its doc
      * (overload signatures and the implementation, in source order). `fn` is the declaration with the body, or `undefined` for a
      * callable produced by an expression (`export const defu = createDefu()`), whose signature
-     * then comes from the checker.
+     * then comes from the checker. `inheritedDoc`: the doc of the function a constant aliases,
+     * used when the unit's own declarations carry none.
      */
     const addFunctionUnit = (
       name: string,
@@ -361,12 +411,13 @@ export function extractSurface(
       referencers: string[],
       target?: string,
       impl?: ts.SignatureDeclaration,
+      inheritedDoc?: () => ParsedDoc | undefined,
     ): void => {
       const docs = docNodes.map((n) => describeExtraction(ctx, sf, n));
-      for (const d of docs) recordDocMessages(d.doc, d.docLine);
-      const primary = docs.find((d) => d.doc !== undefined) ?? docs[0];
-      const doc = primary?.doc;
-      const comment = primary?.comment;
+      for (const d of docs) recordDocMessages(d);
+      // Every overload's comments count (an overload may document a parameter only it has).
+      const doc = mergeDocs(docs.flatMap((d) => d.doc ?? [])) ?? inheritedDoc?.();
+      const comment = docs.find((d) => d.comment !== undefined)?.comment;
       const unitId = target ? `${target}#${name}` : name;
       // `impl`: the function a cast-exported constant renames. Its body is walked, its lines count as
       // a helper's, while the signature and the unit's position stay those of the export.
@@ -376,7 +427,7 @@ export function extractSurface(
       const scan = body ? scanBody(body, host, new Set(), portParams, new Map()) : emptyScan();
       const first = docNodes[0] ?? nameNode;
       const last = fn ?? docNodes[docNodes.length - 1] ?? nameNode;
-      const allDocs = docs.flatMap((d) => (d.doc ? [{ doc: d.doc, docLine: d.docLine }] : []));
+      const allDocs = commentsOf(docs);
       const unit: Unit = {
         id: unitId,
         kind: target ? "method" : "function",
@@ -387,7 +438,7 @@ export function extractSurface(
         line: lineOf(sf, first.getStart(sf)),
         endLine: lineOf(sf, last.getEnd()),
         referencedBy: referencers,
-        summary: allDocs.find((d) => d.doc.summary !== "")?.doc.summary ?? "",
+        summary: doc?.summary ?? "",
         ...(doc?.remarks ? { remarks: doc.remarks } : {}),
         params: fn ? paramsOf(host, fn, doc) : callableParams(host, nameNode),
         returns: fn ? returnsOf(host, fn) : callableReturns(host, nameNode),
@@ -447,7 +498,14 @@ export function extractSurface(
             // When the expression only renames a function of this module (`impl as unknown as T`),
             // that function's body belongs to the unit (#64).
             const impl = ts.isIdentifier(fnInit) ? sameModuleFunction(host, fnInit, sf) : undefined;
-            addFunctionUnit(name, undefined, [statement], decl.name, referencedBy(name), undefined, impl);
+            // `export const x = Y.method` (or `= y`) takes the aliased function's doc (#12 of benchmark 0004).
+            const aliased = ts.isPropertyAccessExpression(fnInit)
+              ? fnInit.name
+              : ts.isIdentifier(fnInit)
+                ? fnInit
+                : undefined;
+            const inheritedDoc = aliased ? () => docOfDeclarations(ctx, host.declarationsOf(aliased)) : undefined;
+            addFunctionUnit(name, undefined, [statement], decl.name, referencedBy(name), undefined, impl, inheritedDoc);
           }
         }
         continue;
@@ -455,8 +513,7 @@ export function extractSurface(
       if (ts.isClassDeclaration(statement) && statement.name) {
         const className = statement.name.text;
         if (!exported.has(className)) continue;
-        const { doc: classDoc, docLine: classDocLine } = describeExtraction(ctx, sf, statement);
-        recordDocMessages(classDoc, classDocLine);
+        recordDocMessages(describeExtraction(ctx, sf, statement));
         if (classPattern && !classPattern.test(className)) continue;
         if (!inSurface(className)) continue;
         const referencers = referencedBy(className);
@@ -514,11 +571,14 @@ export function extractSurface(
           const member = group.find((m) => m.body !== undefined) ?? group[group.length - 1];
           if (!member?.name || !operationIncluded(methodName)) continue;
           const docs = group.map((m) => describeExtraction(ctx, sf, m));
-          for (const d of docs) recordDocMessages(d.doc, d.docLine);
-          const primary = docs.find((d) => d.doc !== undefined);
-          const doc = primary?.doc;
-          const comment = primary?.comment;
-          const allDocs = docs.flatMap((d) => (d.doc ? [{ doc: d.doc, docLine: d.docLine }] : []));
+          for (const d of docs) recordDocMessages(d);
+          // Every overload's comments count; without any, the doc of the implemented interface's
+          // (or base class's) member, as TypeScript's tooling shows it.
+          const doc =
+            mergeDocs(docs.flatMap((d) => d.doc ?? [])) ??
+            docOfDeclarations(ctx, inheritedDeclarations(host, statement, methodName));
+          const comment = docs.find((d) => d.comment !== undefined)?.comment;
+          const allDocs = commentsOf(docs);
           const firstSignature = group[0] ?? member;
           const unitId = `${className}#${methodName}`;
           const scan = member.body ? scanBody(member.body, host, portMembers, new Set(), helpers) : emptyScan();
@@ -532,7 +592,7 @@ export function extractSurface(
             line: lineOf(sf, firstSignature.getStart(sf)),
             endLine: lineOf(sf, member.getEnd()),
             referencedBy: referencers,
-            summary: allDocs.find((d) => d.doc.summary !== "")?.doc.summary ?? "",
+            summary: doc?.summary ?? "",
             ...(doc?.remarks ? { remarks: doc.remarks } : {}),
             params: paramsOf(host, member, doc),
             returns: returnsOf(host, member),
@@ -563,15 +623,15 @@ export function extractSurface(
       }
       if (ts.isTypeAliasDeclaration(statement)) {
         if (!exported.has(statement.name.text)) continue;
-        const { doc, docLine } = describeExtraction(ctx, sf, statement);
-        recordDocMessages(doc, docLine);
+        recordDocMessages(describeExtraction(ctx, sf, statement));
         continue;
       }
       if (ts.isInterfaceDeclaration(statement)) {
         const name = statement.name.text;
         if (!exported.has(name)) continue;
-        const { doc, comment, docLine } = describeExtraction(ctx, sf, statement);
-        recordDocMessages(doc, docLine);
+        const extraction = describeExtraction(ctx, sf, statement);
+        const { doc, comment } = extraction;
+        recordDocMessages(extraction);
         if (!doc?.isPort) continue;
         ports.push({
           name,
@@ -599,7 +659,7 @@ export function extractSurface(
           operationCalls: [],
           decisions: [],
           implHash: textHash(statement.getText(sf)),
-          ...acceptsOf([{ doc, docLine }]),
+          ...acceptsOf(commentsOf([extraction])),
           hasDoc: true,
         };
         units.push({
