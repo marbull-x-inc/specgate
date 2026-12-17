@@ -77,6 +77,16 @@ over all 28 current findings.
   The other 34 (react-hook-form 29, react-hotkeys-hook 2, mantine-hooks, express-rate-limit, jotai)
   were never reviewed. Under the protocol, a rule with at most 40 findings is reviewed in full, so
   the 35 could all be judged.
+
+  **Result of judging all 35** (`data/rerun2/verdicts-test-no-assertion.json`): 35 real,
+  0 false, 0 config. Precision 1.00 (Wilson 95%: 0.90–1.00), coverage 100%. The demotion test
+  (more false than real) is not met. No test asserts through a mechanism specgate misses, so there
+  is no new issue candidate. The 35 are 20 type-only tests (react-hook-form `type.test.tsx` 18,
+  jotai, express-rate-limit: values typed for `tsc` or calls under `@ts-expect-error`), 14 smoke
+  tests that render or call the unit and check nothing, and 1 `test.skip` with an empty body
+  (react-hotkeys-hook). As with the one finding reviewed before, the message's "passes whatever the
+  code does" overstates the 34 tests that run: a thrown error, or a type error under `tsc`, still
+  fails them. No runtime assertion on the unit's behaviour exists in any of them.
 - **Fewer than 10 judged now**: `pure-env` (9, all one project), `pure-log` (6), `pure-random`,
   `pure-timer`, `throw-non-error`, `doc-io-file` (2 each), `tsdoc-syntax` (1). The lower bound of
   the interval is 0.70 or below. These are counts, not samples (coverage 100% except `doc-io-file`
